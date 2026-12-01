@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "effort": "high",
@@ -17,7 +17,16 @@
     "summary": "Addressed both review comments in tests/Bzip2/Test/ByteExact.lean. (1) The 18 large periodic #guards (ab x4999/5500, a x9999/11000, 1000-byte pattern x9/11, levels 1/5/9) now compare the full compressed bytes against the vendored bzip2 stream embedded as hex (level-9 stream from tests/vectors/byte-exact, level digit at byte 3 set per level; I checked with cmp that level1/5/9 vectors are identical after the 4-byte header). Mutation check: changing one hex digit in the patternOver golden made the build fail with #guard errors on exactly those lines; restored. (2) The fallbackSort threshold citation is now blocksort.c:1044-1046 (read: `if (nblock < 10000) fallbackSort`); the header-digit claim cites compress.c:626-627 (read). The earlier sorter work (MainSort/FallbackSort/ExactBwt) was reviewed as matching in the previous round. Checks: `sh projects/bzip2/tools/verify.sh` printed verify: packages: ok, sources: ok, build: ok, style: ok, axioms: ok, lint: ok, test: ok, 'bzip2-tests: 53 passed, 0 skipped, 0 failed', 'verify: ok'. tests/vectors/byte-exact/check.py against the built oracle: 'byte-exact: 24 passed, 0 failed'. git status clean; changed files are all under allowed paths.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-01T20:28:19Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-01T20:28:19Z",
+    "kind": "review",
+    "nonce": "e68493e5d34254ed",
+    "spec": "137ca25c0ff48007",
+    "spec_rev": "58314308e755947e86695becfd9307f4b8e04fd0",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/oracle/compress/byte-exact/e1",
