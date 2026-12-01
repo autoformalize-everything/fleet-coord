@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 4,
+  "epoch": 5,
   "failed_at": "2026-11-17T03:04:00Z",
   "last": {
     "agent": {
@@ -25,7 +25,16 @@
     "summary": "Committed 88fbdf3: proved checked inverse accepts exactly in-range origPtr values, agrees with the spec under the high-link premise, and reduced TableMatches to that premise. Checked: \"verify: packages: ok\", \"verify: sources: ok\", \"verify: build: ok\", \"verify: style: ok\", \"verify: axioms: ok\", \"verify: lint: ok\", \"verify: test: ok\", \"verify: ok\", and \"check-task: proofs/bwt: ok\". Git status is clean; git diff --stat origin/master...HEAD lists only projects/bzip2/proofs/Bzip2/Proofs/Bwt.lean.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-01T20:27:35Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-01T20:27:35Z",
+    "kind": "work",
+    "nonce": "6a49345d4fe851e4",
+    "spec": "188dbc05b37ff567",
+    "spec_rev": "58314308e755947e86695becfd9307f4b8e04fd0",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/proofs/bwt/e1",
