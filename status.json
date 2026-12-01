@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 11,
+  "epoch": 12,
   "last": {
     "agent": {
       "effort": "high",
@@ -23,7 +23,16 @@
     "summary": "Fixed the reviewer's blocking bug: in MainSort.lean (step 2 of mainSort, blocksort.c:919-934) copyEnd and the reverse-scan index `rev` are now Int (C Int32), so -1 no longer saturates to 0 and position 0 of the big bucket is scanned. Regression: new vector tests/vectors/byte-exact/digits-count-zero (4999 ASCII digits 0-3, seed 93, repeated twice; RLE1 gives a 10072-byte block with count byte 0 and no 00 pair, so mainSort runs) added to generate.py (vendored bzip2 output at levels 1/5/9), plus #guards for levels 1/5/9 in tests/Bzip2/Test/ByteExact.lean. I confirmed it is a real regression test: the previous MainSort.lean (built to /tmp) produced a different stream from vendored bzip2 -9 on this input, the fixed one is byte-identical. Checks run: `sh projects/bzip2/tools/verify.sh` -> 'verify: packages: ok, sources: ok, build: ok, style: ok, axioms: ok, lint: ok, test: ok, verify: ok', 'bzip2-tests: 53 passed, 0 skipped, 0 failed'; tests/vectors/byte-exact/check.py -> 'byte-exact: 30 passed, 0 failed'. `git diff --stat origin/master...HEAD` touches only allowed paths (oracle Compress/*, ByteExact.lean, vectors/byte-exact/*, fuzz/compress_diff.c); git status clean after commit 5db63a6. Fuzz: fuzz/run.sh compress 420 -fork=4 -ignore_crashes=1 with the byte-exact check on (default AFE_FUZZ_BYTE_EXACT 1): 'INFO: fuzzed for 430 seconds', ~16.7k execs, crash counters 0/0/0, no AFE-FUZZ lines.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-01T21:44:09Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-01T21:44:09Z",
+    "kind": "work",
+    "nonce": "dd8e3e5db1c0ba6b",
+    "spec": "137ca25c0ff48007",
+    "spec_rev": "7d28d0e0b7eb0f0bdd5ba9885d009bd847272752",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/oracle/compress/byte-exact/e1",
