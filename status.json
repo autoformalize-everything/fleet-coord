@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 11,
+  "epoch": 12,
   "failed_at": "2026-12-01T22:29:58Z",
   "last": {
     "at": "2026-12-01T22:29:58Z",
@@ -10,7 +10,16 @@
     "reason": "no heartbeat",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-01T23:10:29Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-01T23:10:29Z",
+    "kind": "work",
+    "nonce": "a6dc90d78870e530",
+    "spec": "188dbc05b37ff567",
+    "spec_rev": "7d28d0e0b7eb0f0bdd5ba9885d009bd847272752",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/proofs/bwt/e1",
