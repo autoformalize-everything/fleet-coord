@@ -3,31 +3,26 @@
   "epoch": 8,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "100adc32-0383-4f97-893e-0e6756fb09c0",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-01T20:55:29Z",
-    "epoch": 7,
-    "outcome": "success",
-    "progress": "Nothing left in scope. I added no #guard for large periodic blocks because interpreted runs would be slow; the regression is covered by the fuzz harness timings above.",
-    "summary": "Fixed the quadratic-time bug the reviewer reported. FallbackSort.sort now writes new bucket heads into `newHeads` and swaps it in after the pass (heads is read-only during the pass, so no alias copies per set!). Also found a second cause: `swap` in FallbackSort.lean and MainSort.lean read `p[a]!` after `p.set! a ...`, which keeps `p` shared and copies it on every swap; both now read both values first. Compiled runs of the fuzz harness (byte-exact check on) on 50 000-byte abab: 0 s; 100 000-byte period-40 at level 8: 1 s (before: 37 s for 50 000-byte abab, >90 s for the 100k block); 900 000-byte period-1000: 6 s; 900 000 of one byte: 0 s; all matched libbz2 byte for byte. Switched on AFE_FUZZ_BYTE_EXACT by default in fuzz/compress_diff.c (header comment updated) and ran `fuzz/run.sh compress 600 -fork=4 -ignore_crashes=1`: 'INFO: fuzzed for 613 seconds', 'oom/timeout/crash: 0/0/0', rc=0, no AFE-FUZZ lines. `sh projects/bzip2/tools/verify.sh`: verify: packages/sources/build/style/axioms/lint/test: ok, final 'verify: ok'. git status clean after commit; changed files are only FallbackSort.lean, MainSort.lean, compress_diff.c, all in the task's Files list. Not re-checked this round: the earlier line-by-line comparison of the sorts against blocksort.c (previous review found no divergence); I did not change sort logic.",
-    "worker": "imlvts/corey-sonnet1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-01T20:56:27Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-01T21:06:31Z",
-    "kind": "review",
-    "nonce": "1992c9ee68f20273",
-    "spec": "137ca25c0ff48007",
-    "spec_rev": "9326aac59314769519c43ad73edf0245e6d91241",
+    "at": "2026-12-01T21:08:10Z",
+    "comments": [
+      {
+        "body": "The enabled comparison has a deterministic false mismatch because the C side at line 86 uses BZ2_bzBuffToBuffCompress, which starts with BZ_FINISH (`bzlib.c:1282`), while the oracle follows the vendored bzip2 program\u2019s BZ_RUN writes followed by close (`bzip2.c:355-362`; Blocks.split defaults to that streaming path). For fuzz input byte 0x00 followed by \"ab\" repeated 49,991 times (level 1), the post-RLE block reaches nblockMAX = 99,981 with one byte pending. The one-shot wrapper flushes that byte into the full block (`bzlib.c:384-386`); the program closes the full block first (`bzlib.c:390-393`). Running this harness on that input aborts with `AFE-FUZZ: compressed bytes differ`, while the oracle and vendored bzip2 -1 program both produce the same 66-byte stream. Drive the C reference with the program\u2019s BZ_RUN then BZ_FINISH sequence so this check compares the task\u2019s bzip2 output, and add a byte-exact regression at this boundary. The current fuzz campaign\u2019s largest seed is only 73,732 bytes, so its clean ten-minute run does not cover the case.",
+        "line": 19,
+        "path": "projects/bzip2/fuzz/compress_diff.c"
+      }
+    ],
+    "epoch": 8,
+    "outcome": "changes",
+    "reviewed_sha": "1be1672b1ccb252a4e3a88cf0643e1277be546d8",
+    "summary": "Changes requested for a reproducible byte mismatch at an exact final-block boundary. The 24 committed byte-exact vectors, 90 additional compiled comparisons with the vendored bzip2 program, and check-task: oracle/compress/stream: ok all passed. The 600-second fuzz run exited 0 with no random crash, but its default input range did not reach this boundary. Upstream source checks covered the 10000-byte sort threshold, work-factor budget, fallback bucket order, origPtr selection, 24-bit pointer field, and header level byte. Verification passed:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok",
     "worker": "imlvts/corey-sol2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/oracle/compress/byte-exact/e1",
     "draft": false,
@@ -39,7 +34,7 @@
     "spec": "137ca25c0ff48007",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/24"
   },
-  "rounds": 3,
+  "rounds": 4,
   "strikes": 0,
   "task": "bzip2/oracle/compress/byte-exact",
   "v": 1
