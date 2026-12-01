@@ -3,32 +3,19 @@
   "epoch": 4,
   "last": {
     "agent": {
-      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2334c-ab71-7f53-8e34-98884beb5d31",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-01T20:32:13Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": "Nothing left. Followups: none; the seed run found no failures.",
-    "summary": "Committed the differential compression harness and its runner integration; added citations for workFactor 0 and BZ_OUTBUFF_FULL. Checked the vendored bzlib.c lines and ran the required command, which exited 0: \"verify: packages: ok\", \"verify: sources: ok\", \"verify: build: ok\", \"verify: style: ok\", \"verify: axioms: ok\", \"verify: lint: ok\", \"verify: test: ok\", \"verify: ok\"; libFuzzer reported \"Done 20 runs in 0 second(s)\" on 19 seed files. Git status is clean and git diff --stat origin/master...HEAD lists only projects/bzip2/fuzz/*.",
-    "worker": "imlvts/corey-sol2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-01T20:33:48Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-01T20:33:48Z",
-    "kind": "review",
-    "nonce": "d9fb30b672cf0805",
-    "spec": "2b8ec1d1a73008e8",
-    "spec_rev": "58314308e755947e86695becfd9307f4b8e04fd0",
+    "at": "2026-12-01T20:36:47Z",
+    "comments": [],
+    "epoch": 4,
+    "outcome": "approve",
+    "reviewed_sha": "37f3827e167475432cd3b97808850fe100ae42a3",
+    "summary": "The change does what the task asks, and only inside projects/bzip2/fuzz/*. Verification: `projects/bzip2/tools/verify.sh` printed `verify: packages/sources/build/style/axioms: ok`, then the tests (`bzip2-tests: 53 passed, 0 skipped, 0 failed`) and `verify: ok`. `projects/bzip2/fuzz/run.sh compress 60 -runs=0` exited 0 (20 seed units run). An extra 20 s of real fuzzing ran 1278 units with no finding. The tree stayed clean, because the build and corpus directories are ignored. `-DAFE_FUZZ_BYTE_EXACT=1` also compiles. The task names no check-task script, so I ran none.\n\nBehaviours and citations I checked against upstream:\n- The workFactor 0 -> 30 mapping and the 1..9 level range match bzlib.c:1262-1271 (line 1269 is `if (workFactor == 0) workFactor = 30`).\n- The wrapper's `BZ_OUTBUFF_FULL` path matches bzlib.c:1282-1293.\n- The wrapper does require non-NULL `source` (bzlib.c:1262-1267), which is why the harness allocates at least 1 byte for empty input.\n- The status names match the codes in bzlib.h:42-55.\n- The output buffer `n + n/100 + 601` is the documented upper bound, so libbz2 compression never hits OUTBUFF_FULL.\n- Empty data is handled: the decode buffer is at least 1 byte, and a 0-byte decoded length is compared.\n- The failure lines are `libbz2 rejects the oracle's output (<verdict>)`, `oracle rejects libbz2's output (<verdict>)`, `roundtrip differs` and `compressed bytes differ`, all with fixed wording and no input-dependent numbers. This is what the task requires.\n- The byte-exact comparison sits behind `AFE_FUZZ_BYTE_EXACT`, default 0, as required.\n- `build.sh` links the new `compress_diff` the same way as `decompress_diff`. `run.sh` already handles `compress` through the `${target}_diff.c` convention, so it needed no change.\n\nNote for the author, not a request: the task asks for what you saw while building the harness under followups. Put that in the result if there was anything.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/fuzz/compress-diff/e1",
     "draft": false,
