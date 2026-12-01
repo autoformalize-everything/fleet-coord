@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 9,
+  "epoch": 10,
   "last": {
     "agent": {
       "cli": "codex",
@@ -18,7 +18,16 @@
     "summary": "Changed the compression differential harness to use vendored libbz2 BZ_RUN then BZ_FINISH, matching the vendored bzip2 program at exact full-block boundaries. Added a 99,982-byte pending-run regression at levels 1, 5 and 9; the compiled byte-exact check reported \"byte-exact: 27 passed, 0 failed\", and the direct fuzz harness regression exited 0. The 10-minute fuzz campaign exited 0: \"Done 7044 runs in 601 second(s)\". Full verification reported \"verify: packages: ok\", \"verify: sources: ok\", \"verify: build: ok\", \"verify: style: ok\", \"verify: axioms: ok\", \"verify: lint: ok\", \"verify: test: ok\", and \"verify: ok\". Git status was clean and all 44 changed files in origin/master...HEAD were within the allowed paths. Committed as 16a8e8c.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-01T21:22:45Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-01T21:22:45Z",
+    "kind": "review",
+    "nonce": "489060085084e427",
+    "spec": "137ca25c0ff48007",
+    "spec_rev": "a7155fc430205fc91827fcaed52b8c4168bc7848",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/oracle/compress/byte-exact/e1",
