@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 5,
+  "epoch": 6,
   "failed_at": "2026-11-17T03:04:00Z",
   "last": {
     "agent": {
@@ -25,7 +25,16 @@
     "summary": "Committed 6ad0801: proved that link construction preserves the last column, every accepted checked inverse has the raw table length, and the oracle inverse agrees with the spec on one-byte blocks without a table-link premise. Checked the required command: \"verify: packages: ok\", \"verify: sources: ok\", \"verify: build: ok\", \"verify: style: ok\", \"verify: axioms: ok\", \"verify: lint: ok\", \"verify: test: ok\", \"verify: ok\", and \"check-task: proofs/bwt: ok\". Git status is clean; git diff --stat origin/master...HEAD lists only projects/bzip2/proofs/Bzip2/Proofs/Bwt.lean.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-01T20:36:50Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-01T20:36:50Z",
+    "kind": "work",
+    "nonce": "fb747102b054668e",
+    "spec": "188dbc05b37ff567",
+    "spec_rev": "58314308e755947e86695becfd9307f4b8e04fd0",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/proofs/bwt/e1",
