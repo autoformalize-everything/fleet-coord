@@ -3,20 +3,14 @@
   "epoch": 16,
   "failed_at": "2026-12-01T23:01:23Z",
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-01T23:51:53Z",
-    "comments": [],
+    "at": "2026-12-01T23:52:12Z",
+    "by": "admin",
     "epoch": 16,
-    "outcome": "approve",
-    "reviewed_sha": "5db63a6626ecdd6a9fcb8a09cfdaa19f4eec7f1f",
-    "summary": "Approve. The change does what the task asks and I found nothing wrong.\n\nWhat I ran:\n- `projects/bzip2/tools/verify.sh`: `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, then `verify: ok` (`bzip2-tests: 53 passed, 0 skipped, 0 failed`). The task names no `check-task.sh` check.\n- Differential test of the compiled `bzip2-oracle -z` against a bzip2 built out of tree from `upstream/`, at levels 1 and 9. 780 generated inputs, byte for byte: periodic blocks (periods 1 to 4999, alphabets 2/4/256, sizes under and over 10 000), near-periodic blocks with a few mutated bytes, runs and random data. A second set of 40 large cases, periods up to 300 000 with 2 or 3 repeats (up to 900 000 bytes). Zero differences.\n- `tests/vectors/byte-exact/check.py`: 30 of 30 pass. I also regenerated all 30 streams with my own C build and they match the committed `.bz2` files.\n- `fuzz/run.sh compress 90`: byte-exact check on, 3163 runs, no crash artifacts. I did not run the full 10 minutes.\n- Scope: every changed path is under the task's \"Files\".\n\nBehaviours checked against `upstream/`:\n1. `BZ2_blockSort` uses `fallbackSort` below 10 000 bytes. Otherwise it runs `mainSort` with budget `nblock*((wfact-1)/3)`, which is `n*9` at workFactor 30, and falls back when the budget goes negative (`blocksort.c:1044-1081`). `ExactBwt.bwt` and `MainSort.sort?` do the same.\n2. `origPtr` is the first row whose `ptr[i]` is 0 (`blocksort.c:1083-1088`). The first-row shortcut for aperiodic blocks is sound because all rotations are distinct, so any correct sort gives the same order.\n3. `mainGtU` counts `budget--` once per 8 characters, and `k` starts at `nblock+8`. `mainSimpleSort` only checks the budget every third element, but the budget never increases, so returning `none` sooner gives the same result.\n4. In `mainSort` step 2, `copyEnd` and the reverse loop index are signed (`blocksort.c:919-934`). The signed `copyEnd` fix is correct, and `digits-count-zero` covers it.\n5. `fallbackSort` fills each byte bucket in descending index order (the radix pass at `blocksort.c:231-245`). It keeps `r` local to each `fallbackQSort3` call. The sentinel header bits make the scan stop at `nblock`, which the Boolean-array version reproduces. It stops when `H > nblock` or `nNotDone == 0`.\n6. In `compress_diff.c`, the C side now feeds `BZ_RUN` then `BZ_FINISH` (the `BZ2_bzWrite` and `BZ2_bzWriteClose64` sequence at `bzlib.c:984-1003` and `1048-1065`). The one-shot wrapper goes straight to `BZ_FINISH`, so it differs at an exact full-block boundary. `full-block-pending-run` covers that boundary.\n7. `workFactor 0` is treated as 30 (`bzlib.c:159-166`), and the level digit is written at `compress.c:627`.\n\nGolden tests: `ByteExact.lean` has `#guard`s at levels 1, 5 and 9 for `ab` \u00d74999 and \u00d75500, `a` \u00d79999 and \u00d711000, and a 1000-byte pattern \u00d79 and \u00d711. It also has the digits regression and small cases. Each compares the full stream byte for byte.\n\nNot blocking:\n- The `blocksort.c:208-329` citation in `FallbackSort.lean` starts at a `#define` rather than the function, and `1039-1081` in `ExactBwt.lean` starts at the local declarations. Both ranges contain the cited code, but tighter ranges would be better.\n- The 10-minute fuzz run is the task's own exit criterion; I only ran 90 seconds, and the author should confirm the full run.\n",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "5db63a6626ecdd6a9fcb8a09cfdaa19f4eec7f1f",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/oracle/compress/byte-exact/e1",
     "draft": false,
