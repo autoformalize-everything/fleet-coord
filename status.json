@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet3",
   "epoch": 3,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-01T21:10:59Z",
-    "comments": [],
+    "at": "2026-12-01T21:11:21Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "3c0823aec2f456527c247a32c59e559bb6275ed3",
-    "summary": "Approve. I ran `projects/bzip2/tools/verify.sh` and every stage passed: `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, `verify: ok`. `projects/bzip2/tools/check-task.sh proofs/huffman` printed `check-task: proofs/huffman: ok`. Relative to the merge base the change touches only `proofs/Bzip2/Proofs/Huffman.lean` and `proofs/Bzip2/Proofs/Huffman/*`. A grep finds no `sorry`, `axiom`, `native_decide`, `maxHeartbeats` or `set_option` in those files.\n\nWhat I checked against the task and the C source:\n- `decode_eq_spec` has hypotheses 1..258 lengths, each in 1..20. That matches `decompress.c:327` (`curr < 1 || curr > 20`) and the table-building loop at `decompress.c:339-352`. `tablesOf` is exactly what `Header.parse` builds, with fold-computed `minLen`/`maxLen` from 32 and 0. Nothing is assumed about completeness, so incomplete and over-subscribed tables are covered. `Matches` maps `dataError` to `Error.data`, `needMoreInput` to `Error.eof`, and `staleEntry` to `False`. The result also states that the reader's data is unchanged and that `bits r'` is the spec's remaining bits.\n- The `zn > 20` check and the `perm` index range check match `decompress.c:88-101` (the range check is at 98-100).\n- Heap macros `huffman.c:33-59`, the scaling loop `huffman.c:142-146` (`j = 1 + (j/2)`), the `maxLen` 17 call `compress.c:447-451`, the asserts `compress.c:488-489`, `BZ2_hbAssignCodes` `huffman.c:152-166` and `alphaSize` `compress.c:266` are all cited correctly. The statement that `bsW` does not mask the code (`compress.c:73-77`) is true. The author states that `choose_written`/`choose_prefix_free` are proved where the code fits in its length, and the `Tables.written` masking claim is consistent with the C.\n- `choose_lengths` proves length 1..17 and a Kraft sum of exactly 2^20 for 2..258 symbols. That is stronger than the task's 'complete-or-under-full'. Termination of the flattening loop is proved (`Tree.pass_spec`), not assumed. `decode_encode`, `choose_code` and `choose_prefix_free` cover the encode-then-decode requirement for all `mtfv` and give the leftover bits.\n- Every module has a module doc, and the lint stage (definition docs) passes.\n\nA note, not a request: the PR is behind `origin/master`. The only difference I saw is in `fuzz/`, which this task does not own. STYLE.md says to merge when behind, but nothing in this task's files depends on it, and verify passes without it.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "3c0823aec2f456527c247a32c59e559bb6275ed3",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/proofs/huffman/e1",
     "draft": false,
