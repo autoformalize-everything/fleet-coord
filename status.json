@@ -1,40 +1,16 @@
 {
   "author": null,
   "epoch": 10,
-  "failed_at": "2026-11-17T03:04:00Z",
+  "failed_at": "2026-12-01T21:49:38Z",
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a23373-ab79-7562-8f94-b356d90833f0",
-      "turns": 1
-    },
-    "at": "2026-12-01T21:18:54Z",
-    "debug": {
-      "detail": "The current decode_bwt theorem still assumes TableMatches; the new link theorem discharges that premise only when given true cumulative counts and clear high bits. The forward prefix-doubling sort and general spec round trip remain unproved.",
-      "kind": "task",
-      "verify_log": "verify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nPASS compress/text/level1\nPASS compress/text/level9\nbzip2-tests: 53 passed, 0 skipped, 0 failed\nverify: ok\nBzip2.Proofs.Bwt.decode_eq_spec : \u2200 (L : List UInt8) (tt : Array UInt32) (k t : \u2115),\n  0 < L.length \u2192\n    Bzip2.Proofs.Bwt.TableMatches L tt \u2192 t < L.length \u2192 Bzip2.Proofs.Bwt.inverseWalk tt k t = Bzip2.Spec.Bwt.walk L k t\nBzip2.Proofs.Bwt.decode_bwt : \u2200 (L : List UInt8) (p : \u2115) (raw : Array UInt32) (c : Array \u2115),\n  Bzip2.Spec.Bwt.ValidInput L p \u2192\n    Bzip2.Proofs.Bwt.TableMatches L (Bzip2.Oracle.Decompress.Block.links raw c) \u2192\n      Bzip2.Proofs.Bwt.inverseWalk (Bzip2.Oracle.Decompress.Block.links raw c) L.length\n          ((Bzip2.Oracle.Decompress.Block.links raw c)[p]! >>> 8).toNat =\n        Bzip2.Spec.Bwt.decodeBwt L p\ncheck-task: proofs/bwt: ok\n",
-      "verify_ok": true
-    },
-    "epoch": 9,
-    "outcome": "partial",
-    "progress": "Still prove the decoder cftab and symbol counts satisfy the cumulative-count premise, the oracle forward transform and origPtr match the spec for every block, and the general inverse-after-forward identity.",
-    "summary": "Committed 72528ce: proved the oracle link loop constructs the spec inverse links from clear high bits and correct cumulative counts, and derived checked inverse agreement under those conditions. Ran the required command: \"verify: packages: ok\", \"verify: sources: ok\", \"verify: build: ok\", \"verify: style: ok\", \"verify: axioms: ok\", \"verify: lint: ok\", \"verify: test: ok\", \"verify: ok\", and \"check-task: proofs/bwt: ok\". Git status is clean; git diff --stat origin/master...HEAD lists only projects/bzip2/proofs/Bzip2/Proofs/Bwt.lean.",
+    "at": "2026-12-01T21:49:38Z",
+    "by": "admin",
+    "epoch": 10,
+    "outcome": "expired",
+    "reason": "no heartbeat",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": {
-    "claimed_at": "2026-12-01T21:18:58Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-01T21:29:03Z",
-    "kind": "work",
-    "nonce": "c4b1d0a16009f58e",
-    "spec": "188dbc05b37ff567",
-    "spec_rev": "a7155fc430205fc91827fcaed52b8c4168bc7848",
-    "worker": "imlvts/corey-sol1"
-  },
+  "lease": null,
   "need": "work",
   "pr": {
     "branch": "task/bzip2/proofs/bwt/e1",
@@ -48,7 +24,7 @@
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/25"
   },
   "rounds": 0,
-  "strikes": 1,
+  "strikes": 2,
   "task": "bzip2/proofs/bwt",
   "v": 1
 }
