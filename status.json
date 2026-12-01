@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -26,7 +26,16 @@
     "summary": "The harness builds and passes all 19 committed seeds; cross-decompression and the default-off byte comparison match the task. Required verification passed: \"verify: packages: ok\", \"verify: sources: ok\", \"verify: build: ok\", \"verify: style: ok\", \"verify: axioms: ok\", \"verify: lint: ok\", \"verify: test: ok\", \"verify: ok\". The seed run completed 20 runs with exit 0. Please add the two missing citations required by STYLE.md.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-01T20:29:45Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-01T20:29:45Z",
+    "kind": "work",
+    "nonce": "9486b283c5974144",
+    "spec": "2b8ec1d1a73008e8",
+    "spec_rev": "58314308e755947e86695becfd9307f4b8e04fd0",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/fuzz/compress-diff/e1",
