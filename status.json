@@ -4,39 +4,33 @@
   "last": {
     "agent": {
       "effort": "high",
-      "model": "claude-sonnet-5-5"
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "186cd7f3-07e4-4aad-a9de-9588e04b99fc",
+      "turns": 1
     },
-    "at": "2026-12-01T21:31:32Z",
-    "comments": [
-      {
-        "body": "`copyEnd`, `copyStart` and the `rev` counter below (and `copyEnd.modify c (\u00b7 - 1)`) are `Nat`, but the C values (`Int32`, blocksort.c step 2) can be -1: `copyEnd[ss]` is -1 when small bucket [ss,ss] is empty at the very start (ss is the smallest byte and `ss ss` never occurs, e.g. the RLE1 length byte 0). `0 - 1 = 0` in `Nat` makes the reverse scan skip position 0 and corrupts `ptr`, so origPtr is wrong and the stream may not decode. Use `Int` for `copyEnd`/`rev` (convert with `.toNat` when indexing) and add a regression test.",
-        "line": 209,
-        "path": "projects/bzip2/oracle/Bzip2/Oracle/Compress/MainSort.lean"
-      }
-    ],
-    "epoch": 10,
-    "outcome": "changes",
-    "reviewed_sha": "16a8e8c36138240f05df29a0a639bcc0671a21a6",
-    "summary": "verify.sh passes on the head (quoting `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, final `verify: ok`; `bzip2-tests: 53 passed, 0 skipped, 0 failed`). Files are all within the task's list. The golden vectors and the other tests pass, but the port is still not byte-exact. I found a case where the oracle's output is not even a valid stream.\n\n**Blocking bug: `MainSort.sort?` is not a valid sort when a bucket's end index is -1 (Nat underflow in step 2).**\nIn `mainSort` the reverse scan uses `copyEnd[j] = (ftab[(j<<8)+ss+1] & CLEARMASK) - 1` and `for (j = ...; j > copyEnd[ss]; j--)` (blocksort.c:~921-935). These are signed `Int32`, and `copyEnd[ss]` is legitimately -1 when no rotation sorts before the end of small bucket [ss,ss]. That happens when `ss` is the block's smallest byte and `ss ss` never occurs. After RLE1 this is common: the run-length byte 0x00 is such a byte. blocksort.c:1007 even allows the related `copyEnd[ss] == nblock-1` edge. In `MainSort.lean` (the `copyEnd` setup, `let mut rev := ...` and `copyEnd.modify c (\u00b7 - 1)`, around lines 209-228) these are `Nat`. `0 - 1` saturates to 0, so position 0 of the big bucket is never scanned in the reverse pass, and later `copyEnd[c]` decrements also stick at 0. The result is a corrupted `ptr` array.\n\nI reproduced this. The input is a 9998-byte file (a 4999-byte pattern over `0123` repeated twice). After RLE1 it is a 10072-byte block that contains byte 0 and no `00` pair. `bzip2 -9` (1.0.8) writes origPtr 6656 and the stream decodes. `bzip2-oracle -z -9` writes origPtr 6650, and Python's `bz2.decompress` rejects the stream as \"Invalid data stream\". I ran `MainSort.sort?` on that block with a scratch checker: the result is not a permutation of 0..n-1 and has 4 inversions. With `copyEnd` and `rev` changed to `Int` (and `.toNat` at the indexing sites), the same block gives a valid permutation with 0 inversions and row 0 = 6656, which equals the C answer. A random periodic-input differential run against system `bzip2` (1.0.8, same bytes as upstream) hit 3 mismatches in a short run, all with this shape: (period 1000, 20 reps, 20000 bytes, level 9), (period 2500, 50 reps, 12500 bytes, level 5) and (period 4999, 2 reps, 9998 bytes, level 9).\n\nExpected fix: in `MainSort.sort?`, make `copyStart` and `copyEnd` signed (`Int`) and the `rev` counter signed too. `rev` must be able to reach -1 so that the `while rev > copyEnd[ss]` loop ends as in C. Convert with `.toNat` only when indexing `p`. Please check any other `- 1` on a `count[...]` value for the same saturation. `hi := count[sb+1]! - 1` is fine because the `hi > lo` test is the same.\n\n**Missing test.** The golden vectors (abab, one byte, pattern1000, and so on) all take the fallback path or exhaust the budget, so none of them reaches this branch. Add a deterministic vector or `#guard` for a periodic block of at least 10000 bytes after RLE1 where the main sort finishes within budget and the smallest byte is not doubled. The repro above is an example: build the 4999-byte pattern, repeat it twice, and compare with the stream produced by the C bzip2. Please also add a `#guard`/vector that the oracle's output decodes (a stream whose origPtr is outside the equal-rotation class does not). Since the task requires `compress_diff.c` to run 10 minutes with the byte check on, rerun it after the fix. A periodic corpus or seed set would help, because the plain random inputs probably never trigger this.\n\n**Checked and found correct** (against upstream/blocksort.c): `fallbackSort`'s radix pass, eclass construction, bucket header handling and `fallbackQSort3` (stack order, `r` reset per call, partition and swap counts) all match the Lean fallback port. The same goes for `mainGtU`'s 12-byte prefix, the quadrant loop and the budget decrement placement, `mainSimpleSort` gaps, the `budget = nblock * ((30-1)/3)` init (blocksort.c:1053-1060), the `<10000` fallback threshold, mainQSort3's depth threshold of 14 and its three-way size ordering, and `mainSort`'s running order and quadrant update. Checking the budget after every element instead of every third in `mainSimpleSort` is fine: the budget only decreases, so the sign is the same. The `compress_diff.c` change (default `AFE_FUZZ_BYTE_EXACT 1`, BZ_RUN then BZ_FINISH sequence) reads as plausible, but I did not run the 10-minute fuzz because the oracle is currently wrong on valid inputs.\n",
+    "at": "2026-12-01T21:44:06Z",
+    "debug": {
+      "detail": "",
+      "kind": "task",
+      "verify_log": "verify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nPASS compress/text/level1\nPASS compress/text/level9\nbzip2-tests: 53 passed, 0 skipped, 0 failed\nverify: ok\n",
+      "verify_ok": true
+    },
+    "epoch": 11,
+    "outcome": "partial",
+    "progress": "The task asks for a 10-minute fuzz run; I ran 430 s (about 7 min) because of the time limit. A full 10-minute run on the head is still to be done.",
+    "summary": "Fixed the reviewer's blocking bug: in MainSort.lean (step 2 of mainSort, blocksort.c:919-934) copyEnd and the reverse-scan index `rev` are now Int (C Int32), so -1 no longer saturates to 0 and position 0 of the big bucket is scanned. Regression: new vector tests/vectors/byte-exact/digits-count-zero (4999 ASCII digits 0-3, seed 93, repeated twice; RLE1 gives a 10072-byte block with count byte 0 and no 00 pair, so mainSort runs) added to generate.py (vendored bzip2 output at levels 1/5/9), plus #guards for levels 1/5/9 in tests/Bzip2/Test/ByteExact.lean. I confirmed it is a real regression test: the previous MainSort.lean (built to /tmp) produced a different stream from vendored bzip2 -9 on this input, the fixed one is byte-identical. Checks run: `sh projects/bzip2/tools/verify.sh` -> 'verify: packages: ok, sources: ok, build: ok, style: ok, axioms: ok, lint: ok, test: ok, verify: ok', 'bzip2-tests: 53 passed, 0 skipped, 0 failed'; tests/vectors/byte-exact/check.py -> 'byte-exact: 30 passed, 0 failed'. `git diff --stat origin/master...HEAD` touches only allowed paths (oracle Compress/*, ByteExact.lean, vectors/byte-exact/*, fuzz/compress_diff.c); git status clean after commit 5db63a6. Fuzz: fuzz/run.sh compress 420 -fork=4 -ignore_crashes=1 with the byte-exact check on (default AFE_FUZZ_BYTE_EXACT 1): 'INFO: fuzzed for 430 seconds', ~16.7k execs, crash counters 0/0/0, no AFE-FUZZ lines.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "lease": {
-    "claimed_at": "2026-12-01T21:31:35Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-01T21:41:40Z",
-    "kind": "work",
-    "nonce": "9c1d56a92b0c5f9f",
-    "spec": "137ca25c0ff48007",
-    "spec_rev": "7d28d0e0b7eb0f0bdd5ba9885d009bd847272752",
-    "worker": "imlvts/corey-sonnet3"
-  },
+  "lease": null,
   "need": "work",
   "pr": {
     "branch": "task/bzip2/oracle/compress/byte-exact/e1",
-    "draft": false,
+    "draft": true,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "16a8e8c36138240f05df29a0a639bcc0671a21a6",
+    "head_sha": "5db63a6626ecdd6a9fcb8a09cfdaa19f4eec7f1f",
     "number": 24,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "137ca25c0ff48007",
