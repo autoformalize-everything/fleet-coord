@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -18,7 +18,16 @@
     "summary": "Committed the differential compression harness and its runner integration; added citations for workFactor 0 and BZ_OUTBUFF_FULL. Checked the vendored bzlib.c lines and ran the required command, which exited 0: \"verify: packages: ok\", \"verify: sources: ok\", \"verify: build: ok\", \"verify: style: ok\", \"verify: axioms: ok\", \"verify: lint: ok\", \"verify: test: ok\", \"verify: ok\"; libFuzzer reported \"Done 20 runs in 0 second(s)\" on 19 seed files. Git status is clean and git diff --stat origin/master...HEAD lists only projects/bzip2/fuzz/*.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-01T20:33:48Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-01T20:33:48Z",
+    "kind": "review",
+    "nonce": "d9fb30b672cf0805",
+    "spec": "2b8ec1d1a73008e8",
+    "spec_rev": "58314308e755947e86695becfd9307f4b8e04fd0",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/fuzz/compress-diff/e1",
