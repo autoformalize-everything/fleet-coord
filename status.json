@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 2,
+  "epoch": 3,
   "failed_at": "2026-11-17T03:03:30Z",
   "last": {
     "agent": {
@@ -18,7 +18,16 @@
     "summary": "Added Bzip2.Proofs.Rle (proofs/Bzip2/Proofs/Rle.lean) and modules under proofs/Bzip2/Proofs/Rle/, all without sorry. Headline theorems in Bzip2.Proofs.Rle: (1) rle1_decode_eq_spec: for any tt/randomised/walk, Block.unRLE writes the spec's Rle1.decodeRle1 of the block's bytes (Output.walkBytes, the bytes the walk yields) and folds them into the CRC, and fails with Error.data exactly when Rle1.Truncated; Output.output_eq gives the whole Block.output once origPtr/cftab pass (bytes = decodeRle1 of walkFrom, then the CRC check). (2) split_decode: decoding every block of Blocks.split with decodeRle1 and concatenating gives the input, for every level and oneShot; not_truncated_of_mem_split; plus SplitFacts (level >= 1): crc_eq_of_mem_split, crc_toBitVec_of_mem_split (= Spec.Crc.blockCrc of the decoded bytes), inUse_of_mem_split, size_pos_of_mem_split, size_le_of_mem_split (<= 100000*level). (3) mtf_decode_eq_spec: on the symbols nextSym reads (Symbols.Reads), up to the first at which MtfRle2.decode no longer needs more input, Symbols.decode gives the same block (tt bytes and unzftab counts) and the reader after EOB, Error.data where the spec gives dataError, and otherwise the error of the failing read (Symbols.Agrees); assumes a parse-shaped header (1 <= nInUse <= 256, alphaSize = nInUse + 2) and symbols < alphaSize. (4) mtf_encode_decode: MtfRle2.decode level (usedOf inUse) of generateMtf's symbols = ok bwt, when inUse marks every byte of bwt, size <= maxBlock level, level <= 9 (via generateMtf_syms = rle2Aux 0 (mtfIndices used bwt) ++ [EOB]; its while/repeat loops are unfolded with Lean.Loop.forIn_eq_of_monadTail). Also the spec roundtrips decodeRle1_encodeRle1, not_truncated_encodeRle1, rle1Roundtrip (Rle1.Rle1Roundtrip) and mtf_decode_encode. The oracle's Symbols.loop/runLength/moveToFront/shiftUp/pushRun and Mtf.flushRun are private and Lean 4.36 has no `open private` (and `import all` needs the module system), so Bzip2.Proofs.Rle.Private adds a small term elaborator `oraclePrivate%` used only inside proofs; no statement mentions a private declaration. Checked: `sh -c 'projects/bzip2/tools/verify.sh && projects/bzip2/tools/check-task.sh proofs/rle'` on the final commit (after merging origin/master) printed `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok` (53 passed, 0 failed), `verify: ok`, `check-task: proofs/rle: ok`. `git status` is clean; `git diff --stat origin/master...HEAD`: 9 files changed, 2821 insertions, all under projects/bzip2/proofs/Bzip2/Proofs/Rle.lean and projects/bzip2/proofs/Bzip2/Proofs/Rle/. Every C citation in the module docs was re-read at its lines (bzlib.c, compress.c, decompress.c).",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-01T21:29:03Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-01T21:29:03Z",
+    "kind": "review",
+    "nonce": "2e4c7d1868595eaf",
+    "spec": "56d7aced77149be9",
+    "spec_rev": "a7155fc430205fc91827fcaed52b8c4168bc7848",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/proofs/rle/e2",
