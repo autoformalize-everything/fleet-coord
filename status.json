@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sol1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-01T20:22:24Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-01T20:22:24Z",
-    "kind": "work",
-    "nonce": "407263494aa8c69d",
-    "spec": "2b8ec1d1a73008e8",
-    "spec_rev": "58314308e755947e86695becfd9307f4b8e04fd0",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a23346-076e-7263-8b8a-281bd3d4ba3d",
+      "turns": 1
+    },
+    "at": "2026-12-01T20:26:59Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "None; no followups observed.",
+    "summary": "Added and committed compression differential fuzz harness (c122692), build integration, and usage docs. Checked upstream bzlib.c:1262-1297 and bzlib.c:1302-1351 for level, workFactor, buffer, and status behavior. Required command passed: 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok'; seed run reported 'Done 20 runs in 0 second(s)' for 19 seed files. A 100-run short fuzz check and an empty-data input also passed. Git status is clean; diff contains only projects/bzip2/fuzz/*.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/fuzz/compress-diff/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "c122692d491c50a923c179f2a3341a170b11b9bd",
+    "number": 28,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "2b8ec1d1a73008e8",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/28"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/fuzz/compress-diff",
