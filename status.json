@@ -1,48 +1,31 @@
 {
-  "author": "imlvts/corey-sol1",
+  "author": "imlvts/corey-sol2",
   "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "model": null
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2334c-ab71-7f53-8e34-98884beb5d31",
+      "turns": 1
     },
-    "at": "2026-12-01T20:29:42Z",
-    "comments": [
-      {
-        "body": "STYLE.md requires a vendored-source citation for claims about libbz2 behavior. Cite the statement that workFactor 0 becomes 30 at `bzlib.c:1269` here.",
-        "line": 90,
-        "path": "projects/bzip2/fuzz/README.md"
-      },
-      {
-        "body": "The BZ_OUTBUFF_FULL behavior is a claim about the C wrapper. Cite `bzlib.c:1282-1293` in this comment, where the wrapper detects insufficient output space and returns that status.",
-        "line": 74,
-        "path": "projects/bzip2/fuzz/compress_diff.c"
-      }
-    ],
-    "epoch": 2,
-    "outcome": "changes",
-    "reviewed_sha": "c122692d491c50a923c179f2a3341a170b11b9bd",
-    "summary": "The harness builds and passes all 19 committed seeds; cross-decompression and the default-off byte comparison match the task. Required verification passed: \"verify: packages: ok\", \"verify: sources: ok\", \"verify: build: ok\", \"verify: style: ok\", \"verify: axioms: ok\", \"verify: lint: ok\", \"verify: test: ok\", \"verify: ok\". The seed run completed 20 runs with exit 0. Please add the two missing citations required by STYLE.md.",
+    "at": "2026-12-01T20:32:13Z",
+    "epoch": 3,
+    "outcome": "success",
+    "progress": "Nothing left. Followups: none; the seed run found no failures.",
+    "summary": "Committed the differential compression harness and its runner integration; added citations for workFactor 0 and BZ_OUTBUFF_FULL. Checked the vendored bzlib.c lines and ran the required command, which exited 0: \"verify: packages: ok\", \"verify: sources: ok\", \"verify: build: ok\", \"verify: style: ok\", \"verify: axioms: ok\", \"verify: lint: ok\", \"verify: test: ok\", \"verify: ok\"; libFuzzer reported \"Done 20 runs in 0 second(s)\" on 19 seed files. Git status is clean and git diff --stat origin/master...HEAD lists only projects/bzip2/fuzz/*.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": {
-    "claimed_at": "2026-12-01T20:29:45Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-01T20:29:45Z",
-    "kind": "work",
-    "nonce": "9486b283c5974144",
-    "spec": "2b8ec1d1a73008e8",
-    "spec_rev": "58314308e755947e86695becfd9307f4b8e04fd0",
-    "worker": "imlvts/corey-sol2"
-  },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/fuzz/compress-diff/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "c122692d491c50a923c179f2a3341a170b11b9bd",
+    "head_sha": "37f3827e167475432cd3b97808850fe100ae42a3",
     "number": 28,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "2b8ec1d1a73008e8",
