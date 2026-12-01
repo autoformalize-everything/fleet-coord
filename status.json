@@ -4,30 +4,24 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "98637045-b7f6-4643-8d0c-f00933063ddc",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-01T20:28:03Z",
-    "epoch": 5,
-    "outcome": "success",
-    "progress": "projects/bzip2/fuzz/compress_diff.c does not exist in the repo (only decompress_diff.c), so the byte-identity switch-on and 10-minute fuzz run could not be done; it is conditional in the task ('if it exists').",
-    "summary": "Addressed both review comments in tests/Bzip2/Test/ByteExact.lean. (1) The 18 large periodic #guards (ab x4999/5500, a x9999/11000, 1000-byte pattern x9/11, levels 1/5/9) now compare the full compressed bytes against the vendored bzip2 stream embedded as hex (level-9 stream from tests/vectors/byte-exact, level digit at byte 3 set per level; I checked with cmp that level1/5/9 vectors are identical after the 4-byte header). Mutation check: changing one hex digit in the patternOver golden made the build fail with #guard errors on exactly those lines; restored. (2) The fallbackSort threshold citation is now blocksort.c:1044-1046 (read: `if (nblock < 10000) fallbackSort`); the header-digit claim cites compress.c:626-627 (read). The earlier sorter work (MainSort/FallbackSort/ExactBwt) was reviewed as matching in the previous round. Checks: `sh projects/bzip2/tools/verify.sh` printed verify: packages: ok, sources: ok, build: ok, style: ok, axioms: ok, lint: ok, test: ok, 'bzip2-tests: 53 passed, 0 skipped, 0 failed', 'verify: ok'. tests/vectors/byte-exact/check.py against the built oracle: 'byte-exact: 24 passed, 0 failed'. git status clean; changed files are all under allowed paths.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-01T20:28:19Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-01T20:33:23Z",
-    "kind": "review",
-    "nonce": "e68493e5d34254ed",
-    "spec": "137ca25c0ff48007",
-    "spec_rev": "58314308e755947e86695becfd9307f4b8e04fd0",
+    "at": "2026-12-01T20:37:32Z",
+    "comments": [
+      {
+        "body": "`oldHeads := heads` shares the array with `heads`, so each `heads.set! i true` below copies all n entries: quadratic per pass. Measured with the compiled oracle: 50 000-byte `abab...` takes 37 s, a 100 000-byte period-40 block at level 9 did not finish in 100 s (C is instant). Keep `heads` uniquely referenced (e.g. write into a fresh `newHeads` and swap it in at the end of the pass, or precompute the bucket ranges first).",
+        "line": 128,
+        "path": "projects/bzip2/oracle/Bzip2/Oracle/Compress/FallbackSort.lean"
+      }
+    ],
+    "epoch": 6,
+    "outcome": "changes",
+    "reviewed_sha": "6fd602a1e21fd9735c0b25e4d73bbf60d495abc1",
+    "summary": "Review of bzip2/oracle/compress/byte-exact.\n\nWhat I checked\n- `verify.sh`: all stages pass (`verify: packages: ok`, `sources`, `build`, `style`, `axioms`, `lint`, `test: ok`, final `verify: ok`; `bzip2-tests: 53 passed, 0 failed`). The task has no `checks/` file, so `check-task.sh` has nothing to run (`check-task: no checks/bzip2/oracle/compress/byte-exact.lean`). `fuzz/compress_diff.c` does not exist, so the harness/10-minute-run clause does not apply. Changed files are all inside the task's Files list (`Stream.lean` is under `Oracle/Compress/*`).\n- FallbackSort.lean against `blocksort.c:36-59` (simple sort, 4-stride pass then 1-stride), `blocksort.c:92-181` (qsort3: r reset to 0 per call, `r*7621+1 mod 32768`, pivot choice, partition, vswap, push order), `blocksort.c:208-329` (radix pass fills descending per bucket, BH bits, eclass = bucket start of `fmap[i]-H`, stop at `H>nblock || nNotDone==0`). The `oldHeads` snapshot is equivalent to C's in-place BH bits because new bits are only set inside the bucket being scanned. I found no divergence.\n- MainSort.lean against `mainGtU` (`blocksort.c:347-469`: 12 unchecked-quadrant compares, then 8-step loop with wrap and `budget--` per 8), `mainSimpleSort` (Knuth gaps, budget test), `mainQSort3` (`blocksort.c:620-717`: `hi-lo<20 || d>14`, med3, next-size sorting), and the budget `nblock*((30-1)/3)` = 9n (`blocksort.c:1056-1075`). Checking the budget after every element instead of every third copy (`blocksort.c:552`) is harmless: the budget only decreases and any negative value abandons mainSort.\n- `origPtr` is the row of rotation 0 in the sort map (`blocksort.c:1083-1088`); the last column from the old `Bwt.bwt` is valid because equal rotations have equal preceding bytes. The `rootSize == size` shortcut is sound.\n- Differential test I ran myself: the vendored C `bzip2` (built out of tree from `upstream/`) vs the compiled `bzip2-oracle`, on 108 inputs (periodic with periods 1..5000 at 9999/10000/10001/30000/60000 bytes, near-periodic, small-alphabet periodic, 200..9000 bytes), at levels 1 and 9. Every run that finished was byte-identical, including blocks that exhaust the main-sort budget and fall back.\n\nRequested change (performance of the new sort on exactly periodic blocks)\nThe compiled oracle is quadratic on periodic blocks, which are exactly the inputs this task is about. Measured, compiled binary, level 9 or 1: `ab`x25000 (50 000 B) 37 s, 60 000-byte periodic inputs 45-50 s, and a 100 000-byte input of a 40-byte pattern repeated 2500 times did not finish in 100 s (C: milliseconds). The oracle has to run for every block up to 900 kB, so a periodic block of that size would take hours. The cause is in `FallbackSort.sort`: `let oldHeads := heads` aliases `heads`, so every `heads := heads.set! i true` inside the bucket loop copies the whole n-element array (O(n) per set, O(n^2) per pass). Please avoid the sharing, e.g. record the bucket boundaries of the pass up front (an `Array (Nat x Nat)` of `[lo, hi)` ranges built before sorting, or a separate `newHeads` array initialised from `heads` and swapped in after the pass) so `heads` stays uniquely referenced, then re-measure a 100 000-byte periodic block and a 900 000-byte one at level 9 (run compiled, not under `#guard`). Please also add a `#guard`-sized or vector regression only if cheap; the point is that the compiled run finishes in seconds.\n\nNotes (not required)\n- `tests/vectors/byte-exact/check.py` is not run by `verify.sh`/`lake test`; the `#guard`s in `ByteExact.lean` carry the checks.\n- `ExactBwt.bwt` computes `Bwt.bwt` and then a second sort for periodic blocks; fine once the sort is fast.\n",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/oracle/compress/byte-exact/e1",
     "draft": false,
@@ -39,7 +33,7 @@
     "spec": "137ca25c0ff48007",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/24"
   },
-  "rounds": 2,
+  "rounds": 3,
   "strikes": 0,
   "task": "bzip2/oracle/compress/byte-exact",
   "v": 1
