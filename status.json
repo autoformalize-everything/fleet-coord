@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 8,
+  "epoch": 9,
   "failed_at": "2026-11-17T03:04:00Z",
   "last": {
     "agent": {
@@ -25,7 +25,16 @@
     "summary": "Committed 8b413ec: proved stable ordering and permutation of the spec's BWT slots, the oracle link loop's cumulative count cursor invariant under a correct initial count table, and the 24-bit upper-link write lemma. Checked the required command on the committed tree: \"verify: packages: ok\", \"verify: sources: ok\", \"verify: build: ok\", \"verify: style: ok\", \"verify: axioms: ok\", \"verify: lint: ok\", \"verify: test: ok\", \"verify: ok\", and \"check-task: proofs/bwt: ok\". Git status is clean; git diff --stat origin/master...HEAD lists only projects/bzip2/proofs/Bzip2/Proofs/Bwt.lean.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-01T21:12:21Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-01T21:12:21Z",
+    "kind": "work",
+    "nonce": "44fc06b45d7df467",
+    "spec": "188dbc05b37ff567",
+    "spec_rev": "a7155fc430205fc91827fcaed52b8c4168bc7848",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/proofs/bwt/e1",
