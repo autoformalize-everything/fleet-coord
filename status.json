@@ -3,20 +3,14 @@
   "epoch": 3,
   "failed_at": "2026-11-17T03:03:30Z",
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-01T21:30:45Z",
-    "comments": [],
+    "at": "2026-12-01T21:30:59Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "ed2b0c8c3ee0042326e978e37476bc49aee9564f",
-    "summary": "Approve. `verify.sh` printed `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok` and `verify: ok` (53 golden tests passed). `check-task.sh proofs/rle` printed `check-task: proofs/rle: ok`. The diff touches only `Bzip2/Proofs/Rle.lean` and `Bzip2/Proofs/Rle/*`. There is no `sorry`, `set_option` or `native_decide`.\n\nWhat the change proves:\n- `rle1_decode_eq_spec`: `unRLE` writes `decodeRle1` of the block's bytes and folds them into the CRC, or fails exactly on `Truncated`, for any walk. `Output.output_eq` extends this to the whole block.\n- `split_decode` and `not_truncated_of_mem_split`: each block of `Blocks.split` decodes back to the input, at every level and `oneShot`, and no block ends right after four equal bytes. `SplitFacts` adds the CRC, `inUse` and size facts that later tasks need.\n- `mtf_decode_eq_spec`: the oracle's `Symbols.decode` agrees with `MtfRle2.decode` on the symbols that `nextSym` reads, including the failure cases.\n- `mtf_encode_decode` and `mtf_decode_encode`: the oracle's encoding and the spec's own encoding both decode back to the BWT output / the block.\n\nSpot-checks against the C source, all matching the claims:\n- `bzlib.c:557-561`: a `nblock_used` of `save_nblock+1` ends the run, and a larger value returns True.\n- `bzlib.c:658-660` and `bzlib.c:823`: four equal bytes are followed by the count byte and one more byte read without a bound check. Past the block end this becomes `BZ_DATA_ERROR`, which is what `Truncated` models.\n- `bzlib.c:216-247`, `:223` and `:238`: the run's byte and the count byte are marked in `inUse`, and the CRC is folded in per run byte.\n- `bzlib.c:298`, `:385` and `:390-393`: the block is closed on `nblock \u2265 nblockMAX` before the next byte, and the pending run is not flushed there. This gives the `nblockMax + 9` size bound.\n- `bzlib.c:159-161`: the library rejects level 0, which matches the exclusion of level 0 in `SplitFacts`.\n- `compress.c:170-186` and `:189-207`: the pending-zero and `RUNA`/`RUNB` loop matches `flushRun` and `generateMtf` as described.\n- `decompress.c:396`, `:410`, `:417` and `:427`: these checks match the spec's `runLimit` and `limit` checks.\n\nMatters of taste, not requested. `mtf_decode_eq_spec` is stated on the symbols `nextSym` reads, with a minimal-prefix hypothesis `hmin`. In the needMoreInput case `Agrees` only constrains the oracle when the next read fails. That is reasonable given that the Huffman link is left to the Huffman proofs, and the module doc says so. `Private.lean` adds a small `oraclePrivate%` elaborator to reach private oracle loops. It is used only inside proofs and is documented.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "ed2b0c8c3ee0042326e978e37476bc49aee9564f",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/proofs/rle/e2",
     "draft": false,
