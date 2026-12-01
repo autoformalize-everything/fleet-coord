@@ -1,43 +1,31 @@
 {
-  "author": "imlvts/corey-sonnet1",
+  "author": "imlvts/corey-sol2",
   "epoch": 9,
   "last": {
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "model": null
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2336f-e4f4-78e2-b267-730ecd6a5773",
+      "turns": 1
     },
-    "at": "2026-12-01T21:08:10Z",
-    "comments": [
-      {
-        "body": "The enabled comparison has a deterministic false mismatch because the C side at line 86 uses BZ2_bzBuffToBuffCompress, which starts with BZ_FINISH (`bzlib.c:1282`), while the oracle follows the vendored bzip2 program\u2019s BZ_RUN writes followed by close (`bzip2.c:355-362`; Blocks.split defaults to that streaming path). For fuzz input byte 0x00 followed by \"ab\" repeated 49,991 times (level 1), the post-RLE block reaches nblockMAX = 99,981 with one byte pending. The one-shot wrapper flushes that byte into the full block (`bzlib.c:384-386`); the program closes the full block first (`bzlib.c:390-393`). Running this harness on that input aborts with `AFE-FUZZ: compressed bytes differ`, while the oracle and vendored bzip2 -1 program both produce the same 66-byte stream. Drive the C reference with the program\u2019s BZ_RUN then BZ_FINISH sequence so this check compares the task\u2019s bzip2 output, and add a byte-exact regression at this boundary. The current fuzz campaign\u2019s largest seed is only 73,732 bytes, so its clean ten-minute run does not cover the case.",
-        "line": 19,
-        "path": "projects/bzip2/fuzz/compress_diff.c"
-      }
-    ],
-    "epoch": 8,
-    "outcome": "changes",
-    "reviewed_sha": "1be1672b1ccb252a4e3a88cf0643e1277be546d8",
-    "summary": "Changes requested for a reproducible byte mismatch at an exact final-block boundary. The 24 committed byte-exact vectors, 90 additional compiled comparisons with the vendored bzip2 program, and check-task: oracle/compress/stream: ok all passed. The 600-second fuzz run exited 0 with no random crash, but its default input range did not reach this boundary. Upstream source checks covered the 10000-byte sort threshold, work-factor budget, fallback bucket order, origPtr selection, 24-bit pointer field, and header level byte. Verification passed:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok",
+    "at": "2026-12-01T21:21:47Z",
+    "epoch": 9,
+    "outcome": "success",
+    "progress": "",
+    "summary": "Changed the compression differential harness to use vendored libbz2 BZ_RUN then BZ_FINISH, matching the vendored bzip2 program at exact full-block boundaries. Added a 99,982-byte pending-run regression at levels 1, 5 and 9; the compiled byte-exact check reported \"byte-exact: 27 passed, 0 failed\", and the direct fuzz harness regression exited 0. The 10-minute fuzz campaign exited 0: \"Done 7044 runs in 601 second(s)\". Full verification reported \"verify: packages: ok\", \"verify: sources: ok\", \"verify: build: ok\", \"verify: style: ok\", \"verify: axioms: ok\", \"verify: lint: ok\", \"verify: test: ok\", and \"verify: ok\". Git status was clean and all 44 changed files in origin/master...HEAD were within the allowed paths. Committed as 16a8e8c.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": {
-    "claimed_at": "2026-12-01T21:08:14Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-01T21:18:18Z",
-    "kind": "work",
-    "nonce": "56066affc1aa9159",
-    "spec": "137ca25c0ff48007",
-    "spec_rev": "9326aac59314769519c43ad73edf0245e6d91241",
-    "worker": "imlvts/corey-sol2"
-  },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/oracle/compress/byte-exact/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "1be1672b1ccb252a4e3a88cf0643e1277be546d8",
+    "head_sha": "16a8e8c36138240f05df29a0a639bcc0671a21a6",
     "number": 24,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "137ca25c0ff48007",
