@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "effort": "high",
@@ -20,7 +20,16 @@
     "summary": "Review of bzip2/oracle/compress/byte-exact.\n\nWhat I checked\n- `verify.sh`: all stages pass (`verify: packages: ok`, `sources`, `build`, `style`, `axioms`, `lint`, `test: ok`, final `verify: ok`; `bzip2-tests: 53 passed, 0 failed`). The task has no `checks/` file, so `check-task.sh` has nothing to run (`check-task: no checks/bzip2/oracle/compress/byte-exact.lean`). `fuzz/compress_diff.c` does not exist, so the harness/10-minute-run clause does not apply. Changed files are all inside the task's Files list (`Stream.lean` is under `Oracle/Compress/*`).\n- FallbackSort.lean against `blocksort.c:36-59` (simple sort, 4-stride pass then 1-stride), `blocksort.c:92-181` (qsort3: r reset to 0 per call, `r*7621+1 mod 32768`, pivot choice, partition, vswap, push order), `blocksort.c:208-329` (radix pass fills descending per bucket, BH bits, eclass = bucket start of `fmap[i]-H`, stop at `H>nblock || nNotDone==0`). The `oldHeads` snapshot is equivalent to C's in-place BH bits because new bits are only set inside the bucket being scanned. I found no divergence.\n- MainSort.lean against `mainGtU` (`blocksort.c:347-469`: 12 unchecked-quadrant compares, then 8-step loop with wrap and `budget--` per 8), `mainSimpleSort` (Knuth gaps, budget test), `mainQSort3` (`blocksort.c:620-717`: `hi-lo<20 || d>14`, med3, next-size sorting), and the budget `nblock*((30-1)/3)` = 9n (`blocksort.c:1056-1075`). Checking the budget after every element instead of every third copy (`blocksort.c:552`) is harmless: the budget only decreases and any negative value abandons mainSort.\n- `origPtr` is the row of rotation 0 in the sort map (`blocksort.c:1083-1088`); the last column from the old `Bwt.bwt` is valid because equal rotations have equal preceding bytes. The `rootSize == size` shortcut is sound.\n- Differential test I ran myself: the vendored C `bzip2` (built out of tree from `upstream/`) vs the compiled `bzip2-oracle`, on 108 inputs (periodic with periods 1..5000 at 9999/10000/10001/30000/60000 bytes, near-periodic, small-alphabet periodic, 200..9000 bytes), at levels 1 and 9. Every run that finished was byte-identical, including blocks that exhaust the main-sort budget and fall back.\n\nRequested change (performance of the new sort on exactly periodic blocks)\nThe compiled oracle is quadratic on periodic blocks, which are exactly the inputs this task is about. Measured, compiled binary, level 9 or 1: `ab`x25000 (50 000 B) 37 s, 60 000-byte periodic inputs 45-50 s, and a 100 000-byte input of a 40-byte pattern repeated 2500 times did not finish in 100 s (C: milliseconds). The oracle has to run for every block up to 900 kB, so a periodic block of that size would take hours. The cause is in `FallbackSort.sort`: `let oldHeads := heads` aliases `heads`, so every `heads := heads.set! i true` inside the bucket loop copies the whole n-element array (O(n) per set, O(n^2) per pass). Please avoid the sharing, e.g. record the bucket boundaries of the pass up front (an `Array (Nat x Nat)` of `[lo, hi)` ranges built before sorting, or a separate `newHeads` array initialised from `heads` and swapped in after the pass) so `heads` stays uniquely referenced, then re-measure a 100 000-byte periodic block and a 900 000-byte one at level 9 (run compiled, not under `#guard`). Please also add a `#guard`-sized or vector regression only if cheap; the point is that the compiled run finishes in seconds.\n\nNotes (not required)\n- `tests/vectors/byte-exact/check.py` is not run by `verify.sh`/`lake test`; the `#guard`s in `ByteExact.lean` carry the checks.\n- `ExactBwt.bwt` computes `Bwt.bwt` and then a second sort for periodic blocks; fine once the sort is fast.\n",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-01T20:37:35Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-01T20:37:35Z",
+    "kind": "work",
+    "nonce": "151e2b82094d9be2",
+    "spec": "137ca25c0ff48007",
+    "spec_rev": "9326aac59314769519c43ad73edf0245e6d91241",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/oracle/compress/byte-exact/e1",
