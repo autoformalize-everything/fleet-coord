@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -23,7 +23,16 @@
     "summary": "PRELIMINARY (work in progress). Proved and committed: Bzip2.Proofs.Huffman.decode_eq_spec (the oracle's decoding tables decode exactly as Spec.Huffman.decodeSym on every stream table: 1..258 lengths in 1..20, complete or not; incl. Error.data/Error.eof correspondence and the proof that staleEntry never occurs); the spec's DecodeAssigned for every table (Canonical.decodeAssigned, decodeSym_codeword for any legal Kraft<=1 table, sequence round trip decodeSyms_encodeSyms); Codes.assignCodes_eq_spec (the compressor's assignCodes computes the spec's code). verify.sh and check-task.sh proofs/huffman pass at this commit.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-01T20:22:23Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-01T20:22:23Z",
+    "kind": "work",
+    "nonce": "ecee99d6719dd912",
+    "spec": "3b79d80bc5e1eb6d",
+    "spec_rev": "58314308e755947e86695becfd9307f4b8e04fd0",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/proofs/huffman/e1",
