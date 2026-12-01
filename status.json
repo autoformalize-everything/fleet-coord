@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 13,
+  "epoch": 14,
   "failed_at": "2026-12-01T22:26:49Z",
   "last": {
     "at": "2026-12-01T22:26:49Z",
@@ -10,7 +10,16 @@
     "reason": "no heartbeat",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-01T22:47:21Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-01T22:47:21Z",
+    "kind": "work",
+    "nonce": "623e3a726278979f",
+    "spec": "137ca25c0ff48007",
+    "spec_rev": "7d28d0e0b7eb0f0bdd5ba9885d009bd847272752",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/oracle/compress/byte-exact/e1",
