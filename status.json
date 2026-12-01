@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 8,
+  "epoch": 9,
   "last": {
     "agent": {
       "cli": "codex",
@@ -21,7 +21,16 @@
     "summary": "Changes requested for a reproducible byte mismatch at an exact final-block boundary. The 24 committed byte-exact vectors, 90 additional compiled comparisons with the vendored bzip2 program, and check-task: oracle/compress/stream: ok all passed. The 600-second fuzz run exited 0 with no random crash, but its default input range did not reach this boundary. Upstream source checks covered the 10000-byte sort threshold, work-factor budget, fallback bucket order, origPtr selection, 24-bit pointer field, and header level byte. Verification passed:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-01T21:08:14Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-01T21:08:14Z",
+    "kind": "work",
+    "nonce": "56066affc1aa9159",
+    "spec": "137ca25c0ff48007",
+    "spec_rev": "9326aac59314769519c43ad73edf0245e6d91241",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/oracle/compress/byte-exact/e1",
