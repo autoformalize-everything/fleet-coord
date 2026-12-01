@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 12,
+  "epoch": 13,
   "failed_at": "2026-12-01T21:56:26Z",
   "last": {
     "agent": {
@@ -23,7 +23,16 @@
     "summary": "No code change this round; the earlier work (exact mainSort/fallbackSort port in oracle Compress/{MainSort,FallbackSort,ExactBwt}.lean, signed copyEnd fix at blocksort.c:919-934, byte-exact golden #guards and vectors at levels 1/5/9 incl. periodic inputs under/over 10000 bytes, byte-identity check on in fuzz/compress_diff.c) was re-verified on head 5db63a6. Checks: `sh projects/bzip2/tools/verify.sh` -> 'verify: packages: ok, sources: ok, build: ok, style: ok, axioms: ok, lint: ok, test: ok, verify: ok' with 'bzip2-tests: 53 passed, 0 skipped, 0 failed'. The outstanding 10-minute fuzz run was done: `fuzz/run.sh compress 600 -fork=4 -ignore_crashes=1` with the byte-exact check on (default) -> 'INFO: fuzzed for 608 seconds', ~28.3k execs, every counter line 'oom/timeout/crash: 0/0/0', zero AFE-FUZZ/ERROR/crash- lines in the log. git status is clean; `git diff --stat origin/master...HEAD` shows 48 files, all under oracle/Bzip2/Oracle/Compress/, tests/Bzip2/Test/ByteExact.lean, tests/vectors/byte-exact/, fuzz/compress_diff.c.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-01T22:06:32Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-01T22:06:32Z",
+    "kind": "work",
+    "nonce": "183d3dff8dc1e40d",
+    "spec": "137ca25c0ff48007",
+    "spec_rev": "7d28d0e0b7eb0f0bdd5ba9885d009bd847272752",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/oracle/compress/byte-exact/e1",
