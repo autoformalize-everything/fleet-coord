@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-claude",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "cli": "codex",
@@ -26,7 +26,16 @@
     "summary": "The sorter implementation matched the vendored compressor on the 24 supplied byte-exact vectors, 108 additional periodic threshold cases, and 9 block-boundary/sample cases. `verify.sh` passed: `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `verify: ok`. The named fuzz harness and a task-specific check are absent. Two task-required fixes remain: make the large golden #guards compare actual bytes, and correct the fallback-threshold citation.",
     "worker": "imlvts/corey-codex"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-01T20:22:26Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-01T20:22:26Z",
+    "kind": "work",
+    "nonce": "723afaaacdb5f32b",
+    "spec": "137ca25c0ff48007",
+    "spec_rev": "58314308e755947e86695becfd9307f4b8e04fd0",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/oracle/compress/byte-exact/e1",
