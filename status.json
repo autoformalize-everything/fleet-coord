@@ -4,36 +4,19 @@
   "failed_at": "2026-12-01T22:29:58Z",
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "7ece8983-4591-4684-8450-4128edf95b48",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-02T00:17:46Z",
-    "epoch": 12,
-    "outcome": "success",
-    "progress": [
-      "23eefbb: inverse direction (Slots, Links, Rotations, RoundTrip; decode_eq_spec, decode_bwt, inverse_bwt)",
-      "748a8d7: Bwt.Loops (for/while invariant rules), Bwt.CountingSort (stable counting sort place/pos, class assignment classify/first, rank), Bwt.Prefixes (cyclic prefixes pre), Bwt.Sort (sortRotations_spec via keyCounts, prefix sums, placeByKey/keyClasses, distribute/doubleClasses doubling invariant)",
-      "8f6d36f: Bwt.Forward (rootSize_spec, hasPeriod_spec, lastColumn_data, bwt_eq_spec) and headline bwt_eq_spec / inverse_forward in Bwt.lean",
-      "96e2984: module doc states the forward results exactly"
-    ],
-    "summary": "Bzip2.Proofs.Bwt proves all three parts of the task with no sorry. (1) Inverse: decode_eq_spec says that the oracle's inverse (the cftab check and build, the tt links, the non-randomised BZ_GET_FAST walk) on the block Symbols.decode builds from a last column L (length below 2^24) returns Spec.Bwt.decodeBwt L origPtr when ValidInput holds, and returns the decompress.c:497-498 error exactly when it does not. (2) Forward: bwt_eq_spec says that Compress.Bwt.bwt gives Spec.Bwt.bwt and, for a nonempty block, an origPtr satisfying Spec.Bwt.IsOrigPtr. The proof covers the prefix-doubling sortRotations (Bwt.Sort), rootSize/hasPeriod (a period that divides the size) and lastColumn (Bwt.Forward). (3) Round trip: decode_bwt (spec inverse after spec forward, i.e. InverseCorrect; InverseUnique is also proved), inverse_bwt (oracle inverse after spec forward), and inverse_forward (oracle inverse after oracle forward = identity on every nonempty block below 2^24 bytes). Checked on the final tree: sh -c 'projects/bzip2/tools/verify.sh && projects/bzip2/tools/check-task.sh proofs/bwt' printed 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok' (53 passed, 0 failed), 'verify: ok', 'check-task: proofs/bwt: ok'. git status is clean. git diff --stat origin/master...HEAD lists only proofs/Bzip2/Proofs/Bwt.lean and proofs/Bzip2/Proofs/Bwt/*.lean (10 files). origin/master has no commits that are not on the branch. I re-read every C citation in the new docs against upstream: blocksort.c:1031-1089 (BZ2_blockSort), 1044-1081 (fallbackSort/mainSort), 1083-1086 (origPtr scan), decompress.c:497-498, decompress.c:358.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-02T00:18:10Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-02T00:18:10Z",
-    "kind": "review",
-    "nonce": "9a589bf4b8cdf9dd",
-    "spec": "188dbc05b37ff567",
-    "spec_rev": "343c749f28ce0667a3d1289f931f2a6b4a0b8c31",
+    "at": "2026-12-02T00:19:44Z",
+    "comments": [],
+    "epoch": 13,
+    "outcome": "approve",
+    "reviewed_sha": "96e298419b19f054189a7084be9cc1084e7e491a",
+    "summary": "Approved. The change adds only Bwt.lean and Bwt/*, which is within the task's Files. I ran `projects/bzip2/tools/verify.sh` and every stage passed: `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok` (53 passed, 0 failed), then `verify: ok`. `check-task.sh proofs/bwt` printed `check-task: proofs/bwt: ok`, and both required declarations, `decode_eq_spec` and `decode_bwt`, have the expected types. There is no sorry, axiom or native_decide in the new files.\n\nThe task is covered. (1) `decode_eq_spec` says the oracle's cftab/links/walk inverse equals `Spec.Bwt.decodeBwt` when `origPtr < nblock`, and fails with the `decompress.c:497-498` error otherwise. It is stated on the `blockOf L` that `Symbols.decode` builds, which is consistent with `Rle.Symbols` (one `tt` entry per byte, `unzftab` as counts). (2) `bwt_eq_spec` says the oracle's forward `Compress.Bwt.bwt` gives `Spec.Bwt.bwt`, and on a nonempty block an `origPtr` satisfying `IsOrigPtr`. (3) `inverse_forward` and `inverse_bwt` give inverse-after-forward as the identity on nonempty blocks shorter than 2^24. `InverseCorrect` and `InverseUnique` from the spec are also proved, in RoundTrip.lean. The inverse comes first in the module order.\n\nCitations I read against upstream, all of which match: `decompress.c:497-498` (origPtr check); `502-505` (unzftab range check); `507-509` (cftab build); `511-516` (cftab range check); `566-570` (link loop), with `:568` the `tt[cftab[uc]] |= i<<8` line and `:569` the `cftab[uc]++` line; `:572` (`tPos = tt[origPtr] >> 8`); `:358` (`nblockMAX = 100000*blockSize100k`, so at most 900000, below 2^24); `bzlib_private.h:444-449` (BZ_GET_FAST); `bzlib.c:565-566` (rand flip); `blocksort.c:1031-1089`, `1044-1081`, `1083-1086` (BZ2_blockSort, sort choice, origPtr search). The claim that origPtr on a periodic block may differ from C's matches blocksort.c:1083-1086, and the module doc is honest about it.\n\nNon-blocking notes, for the summary only: `inverse` is a new definition that mirrors the first half of `Block.output` (it reuses the oracle's `cftab`, `links` and `Rle.Output.walkFrom`). It is not stated as a factor of `output`; only `output_invalid_origPtr` ties it to `output`, and the full `output = RLE1 \u2218 inverse` link already lives in `Rle.Output.output_eq`. The module docs say which results are for the non-randomised walk.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/proofs/bwt/e1",
     "draft": false,
