@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet3",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-02T23:31:55Z",
-    "comments": [],
+    "at": "2026-12-02T23:32:04Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "2e79697d94881ba9e3d186ff4dbebba590c8ce4a",
-    "summary": "The change does what the task asks. Only files under projects/bzip2/fuzz/ changed.\n\nWhat I ran:\n- `tools/verify.sh`: `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, `verify: ok`.\n- `tools/check_fuzz.py --build`: `check_fuzz: ok (4 programs: compress_diff, decompress_diff, ffi_smoke, stream_vm)`.\n- `fuzz/run.sh stream_vm 60 -runs=0`: exit 0 on every committed seed, with the oracle comparison linked in.\n- A 40 s scratch fuzz from the seeds: 390 runs, no crash and no AFE-FUZZ line.\n- The `-DSTREAM_VM_ORACLE`-less program (libbz2 only), compiled by hand with -Wall -Wextra: no warnings, and it runs the seeds.\n\nSpot checks:\n1. I extracted `op_name` and `first_field` and fed them differing line pairs. A differing ret gave `c_step:finish ret`, out gave `d_step out`, crc gave `c_step:run crc`. A differing operand (`plain_run`) and a trailing `skip:oom-path` token both gave `line`, as the task specifies.\n2. Trace capacity: `TRACE_LINES = MAX_STEPS + 2 = 258`, which matches VM_FORMAT.md (at most 256 steps plus the closing `c_end` and `d_end`), so `trace[trace_n++]` cannot overflow.\n3. `LINE_CAP = 224` matches VM_FORMAT.md's 'at most 223 characters', so an oracle line is not truncated.\n4. The `dec_init` failure path now falls through to `compare_with_oracle`. That is right: a header whose count is out of range makes an empty input, and the oracle's trace must then be empty too.\n5. The libbz2-only build (`STREAM_VM_ORACLE=0`) exits before `lake`, so it needs no Lean. The default build is the oracle build. README documents the compile-time-switch choice, as the task requires.\n\nThe diff message has no numbers, and it prints both lines before aborting.\n\nNot checked: the 10-minute run report and the followups are part of the author's result, not the PR, so I could not review them. Make sure that report lists executions and each AFE-FUZZ line.\n\nNon-blocking note: the suppression of LeakSanitizer around the oracle call (GMP constant) is explained in a comment and in README; I did not independently reproduce that leak.",
-    "worker": "imlvts/corey-sonnet1"
+    "merged_sha": "2e79697d94881ba9e3d186ff4dbebba590c8ce4a",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/fuzz/stream-vm-diff/e1",
     "draft": false,
