@@ -3,32 +3,19 @@
   "epoch": 2,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "f517a452-2f9c-4b2b-9206-bc9dedd96e2d",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-02T21:48:16Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing left for this task.",
-    "spec": "69623eb8d1c2f8db",
-    "summary": "Format.decode now takes a Quirks. decode, Decodes and ValidCompression take (q : Quirks := .upstream) last, so every statement written without it keeps its meaning (checked by rfl in checks/spec/quirks.lean). The parsers readSelectors, readTables, readBlock, discardPadding, readBlocks, readStream and decodeAll take q explicitly as their first argument. Each strict rule is one added require (rule || q.field), and nothing else in the parse changes: (1) count <= 18002, right after the count is read and C's own count >= 1 check (decompress.c:289-290); (2) per table, after its lengths: 2^20 <= kraftSum (allowIncompleteHuffman) and kraftSum <= 2^20 (allowOversubscribedHuffman); kraftSum lens is the Kraft sum in units of 2^-20, and Huffman.Complete is kraftSum = 2^20 (an Iff.rfl example pins this); (3) every RLE1 count byte <= 251 on the derandomised bytes, before decodeRle1. countBytes reads the count bytes off Rle1.decStep's state, i.e. the byte read after a run of 4; (4) padding == 0 in discardPadding; (5) decodeAll keeps trailing garbage only if completed && q.allowTrailingGarbage. Format's module doc has a 'The quirks' section that points to docs/DEVIATIONS.md and states the choices (why q comes first in the parsers, the Kraft-sum units, the count-byte definition, the order of errors). Proof repairs: .upstream at call sites in Decompress/{Header,Block,Consume,Stream,Concat} and Compress/{Selectors,Lengths,Block,StreamBits}. Lemmas that restate a parser body (specHeader/sim_parse, sim_tables, readBlock_eq, spec_discardPadding, readBlocks_succ, readStream_eq) drop the new requires with Quirks.upstream_* simp lemmas, Bool.or_true and spec_require_true (or a new Compress.Parse.require_true). Reads/Consumes proofs take one more require step. No pinned theorem statement changed, and nothing was generalised to take q. The oracle is untouched. New tests/Bzip2/Test/Quirks.lean (#guards, about 4 s): each strict check at its edge (18002 vs 18003 selectors; complete, incomplete and oversubscribed tables, each allowed only by its own field; a complete table using length 20; count bytes; padding bits; trailing garbage after vs before a complete stream, and EOF there). It also checks that the five short witnesses decode with every leniency off but their own (they break exactly one rule), and that the oracle's compress output (empty input, text, runs of 255 and 300 bytes, i.e. count byte 251, and 0..255) decodes under .strict. Checked: final commit bcf8349, sh -c 'projects/bzip2/tools/verify.sh && for t in spec/quirks spec/format proofs/compress proofs/decompress; do projects/bzip2/tools/check-task.sh $t || exit 1; done' exits 0 with: 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok' (bzip2-tests: 53 passed, 0 skipped, 0 failed), 'verify: ok', 'check-task: spec/quirks: ok', 'check-task: spec/format: ok', 'check-task: proofs/compress: ok', 'check-task: proofs/decompress: ok'. Every checks/*.lean whose modules exist passes. The six that fail (oracle/stream-vm, oracle/stream/compress, oracle/stream/decompress, proofs/compress-strict, proofs/quirks, proofs/stream-invariance) import modules that are absent on origin/master too. I built the vendored C bzip2 out of tree (/tmp) and confirmed the upstream-mode expectations in the tests: padding-bit flips accepted; the CRC bit above them gives 'Data integrity error'; a newline or BZh0 after a complete stream gives 'trailing garbage after EOF ignored' and success; BZh there gives 'Compressed file ends unexpectedly'; garbage first gives 'not a bzip2 file'. I re-read every citation I wrote (bzlib_private.h:125, decompress.c:289-290, 290, 323-335, bzlib.c:275-276, compress.c:46-54, 519-524, 531-539, bzip2.c:533-543) at those lines. I also tightened Format's older bzip2.c:531-543 to 533-543, because 531-532 is the BZ_UNEXPECTED_EOF case. git diff --stat origin/master...HEAD lists 12 files, all within the task's paths; nothing is untracked.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-02T21:48:43Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-02T21:48:43Z",
-    "kind": "review",
-    "nonce": "abfbdefcc5c8ae60",
-    "spec": "69623eb8d1c2f8db",
-    "spec_rev": "c74baf0d8ca9c4c43468948f42bc95876039bd37",
+    "at": "2026-12-02T21:50:59Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "bcf8349c12834a5c9da2285cbb034d8e8544185c",
+    "summary": "The change does what the task asks. I found nothing that needs changing.\n\nChecks I ran:\n- `projects/bzip2/tools/verify.sh`: `verify: packages/sources/build/style/axioms/lint/test: ok`, then `verify: ok`. The test stage reports 53 passed, 0 failed.\n- `check-task.sh` for `spec/quirks`, `spec/format`, `proofs/compress` and `proofs/decompress`: all `ok`.\n- Files changed since the merge base (9641bed) are all in the task's \"Files\" list: `Spec/Format.lean`, `Proofs/Compress/*`, `Proofs/Decompress/*` and `tests/Bzip2/Test/Quirks.lean`. `Quirks.lean`, the oracle, `checks/`, `tools/` and `upstream/` are untouched.\n\nInterface and shape:\n- `decode`, `Decodes` and `ValidCompression` take `(q : Quirks := .upstream)` last. The parsers (`readSelectors`, `readTables`, `readBlock`, `discardPadding`, `readBlocks`, `readStream`, `decodeAll`) take `q` explicitly.\n- Each strict rule is a single `require (rule || q.field)`, so strict mode only rejects more.\n- The `Format` module doc says it takes the quirks and points to `docs/DEVIATIONS.md`.\n- Theorem statements are kept. The proofs only add `.upstream` and prove the new `require`s away with the `Quirks.upstream_*` simp lemmas and a small `require_true` lemma.\n\nBehaviours I checked against the C source:\n1. `BZ_MAX_SELECTORS = 2 + 900000/50 = 18002` (`bzlib_private.h:122,125`). C's `nSelectors < 1` check comes before the loop, and the clamp comes after the loop (`decompress.c:289-306`). The new `count \u2264 18002` check is placed after `0 < count`, as the doc says.\n2. Code lengths are checked to be in 1..20 at the top of each symbol's loop (`decompress.c:326-328`) and C has no Kraft check (`decompress.c:323-335`). So `kraftSum` in units of `2^-20` is well defined, `Huffman.Complete` is `= 2^20` (the `Iff.rfl` example holds), and `<` and `>` map to the two fields.\n3. The RLE1 count is `k1 + 4` for any byte (`bzlib.c:584`, 754, 799), so 252..255 are accepted by C. `countBytes` follows `Rle1.decStep`: the count byte may equal the run's byte, and the byte after a count starts a new run. The unit tests and the `example` cover this.\n4. The writer ends a run at 255 (`bzlib.c:275-276`), so the maximum count byte is 251. Padding comes from `bsFinishWrite` (`compress.c:46-54`), and C never reads the bits after the end marker's CRC.\n5. For trailing garbage, `bzip2.c:533-543` is the `BZ_DATA_ERROR_MAGIC` case: `streamNo == 1` returns False, otherwise it warns and returns True. `decodeAll` matches this with `completed && q.allowTrailingGarbage`, and EOF and data errors stay errors. The earlier citation `531-543` is now exact.\n\nThe tests (`Test/Quirks.lean`) are `#guard`s at the edge of each rule: 18002 vs 18003 selectors, Kraft below 1 and above 1, a complete table with a length-20 code, count bytes 251 vs 252, padding bits vs CRC bits, and trailing garbage vs an incomplete header. They also cover each witness with exactly one field off, and strict round trips through the oracle's compressor. They pass.\n\nNot required, so only a note: `countBytes` goes through `Rle1.decStep`, whose `out ++ ...` is quadratic if evaluated on a 900k-byte block. That is fine for a specification, and `decodeRle1` already works this way.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/spec/quirks/e1",
     "draft": false,
