@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-02T20:55:18Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-02T21:45:33Z",
-    "kind": "work",
-    "nonce": "af7149408e29f919",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "12fad372-281d-4037-904a-22bf41f0aa59",
+      "turns": 1
+    },
+    "at": "2026-12-02T21:48:39Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing left in scope: all of the task's done-when conditions hold. Not done, by design: nothing outside the three allowed paths was touched (see followups).",
     "spec": "c1d1b6bfc9d573c2",
-    "spec_rev": "c46946afc2a00dcf6828a650524ce2f574e19be9",
+    "summary": "Implemented `Bzip2.Oracle.Stream.Decompress`: libbz2's resumable decompressor call for call (status, input consumed, output reported, live allocations), for `small` 0 and 1. API as fixed by checks/oracle/stream/decompress.lean: `State`, `init`, `step`, `close` and the driver `run` (plus `stepAt`, which takes the input as a window of the caller's buffer so a call offered the rest of a long input does not copy it; `step` is `stepAt` on a whole `ByteArray`, so the stream VM's API is unchanged). Four files under oracle/Bzip2/Oracle/Stream/: Decompress.lean (the loop of BZ2_bzDecompress: block CRC, combined CRC, several blocks per call, allocations, `run`), Decompress/Machine.lean (the state, the 41 labels of BZ2_decompress, BZ_X_MAGIC_1 to BZ_X_CCRC_4, GET_BITS), Decompress/Parser.lean (the arms of the `switch`, checks in the C order, so errors come after the same consumed count), Decompress/Output.lean (the four unRLE_obuf_to_output loops as two: the small shape and plain fast, with their different handling of corrupt data and of `avail_out` 0). One-shot parts reused: Huffman tables, Crc, Block.cftab/links/Walk/emit, Rand. After BZ_DATA_ERROR/_MAGIC/BZ_MEM_ERROR the state is `Stage.halted` and `step` repeats the status (libbz2 is undefined there; `run` never calls again).\n\nChecked:\n- `sh -c 'projects/bzip2/tools/verify.sh && projects/bzip2/tools/check-task.sh oracle/stream/decompress'` on the final committed tree (after merging origin/master): verify: packages: ok; verify: sources: ok; verify: build: ok; verify: style: ok; verify: axioms: ok; verify: lint: ok; verify: test: ok (bzip2-tests: 53 passed, 0 skipped, 0 failed); verify: ok; check-task: oracle/stream/decompress: ok.\n- Differential test against the vendored libbz2 (upstream/ built out of tree, counting allocator; a C harness and a natively compiled Lean harness running `Decompress.run`, both in /tmp, not in the repo): about 45,000 (stream, chunking, mode, failAt) cases, every status/consumed/reported-bytes/live-allocs line identical. Streams: libbz2-compressed data of many shapes (empty, runs of 1..1000, low entropy, random, multi-block level 1 up to 400 kB), the same with bit flips/truncation/insertions/trailing junk, hand-built streams (randomised blocks, runs cut off at a block's end, wrong CRCs, bad origPtr, two or three blocks), raw blocks with arbitrary symbols and Huffman tables (up to 6 groups, more than 18002 selectors, RUNA/RUNB runs past the 2M and nblockMAX limits, blocks of 99998..100002 bytes at level 1). Requests: byte at a time, everything at once, windows of 0..3 bytes of room, random sizes, zero-size calls, calls after the end; allocation failure at 0..3.\n- Cost (compiled): a 244 kB stream holding one 880 kB block, a byte at a time: 0.37 s, and with 1-byte output windows (1.13 M calls) 0.7 s, in both modes; 400,000 calls each offered 150 kB of input but with 1 byte of room: 0.35 s.\n- Unit tests tests/Bzip2/Test/StreamDecompress.lean (about 4 s interpreted, run on every build): 21 golden call sequences made on libbz2 (chunked in/out, no room, two blocks in one call, alloc failures at each position, bad magic/level, wrong block/combined CRC, bytes after the stream, a run cut off at the end of a block in both modes, a randomised block of 1400 bytes where bytes 617 and 1337 are masked, long runs); the verdict of one call on every single-bit flip of two streams in both modes (digest strings from libbz2); seeded pseudo-random chunkings of 7 small streams in both modes, in two shapes (70 random calls; 20 random calls then calls with all the room), where each run keeps the invariants (never consumes more than offered, output is a prefix, End frees everything, later calls refused after the end) and every run that reaches BZ_STREAM_END reports decompressStream's output and consumed count (and all 20 runs per stream of the second shape do reach it); a `stepAt`/`step` agreement test; the halted state. I broke several expected values on purpose to see the guards fail.\n- Every C citation in the four modules was re-read against upstream/ and tools/check_citations.py passes. Found and fixed: DState is bzlib_private.h:345-438 (I had 225-438, which is the compression-side struct), decompress.c:532-561 (not 536-561), bzlib_private.h:475-479, added bzlib.c:550-551 for the randomised fast loop, replaced an over-broad decompress.c range, and reworded the run-length check (C checks nblockMAX before each stored byte, decompress.c:410/417; the model checks nblock+es > nblockMAX up front, which fails in exactly the same cases and at the same input position).\n\nFollowups (outside this task):\n1. checks/proofs/stream-invariance.lean: `decompress_small_agrees` is false as stated (and so is its docstring, \"only BZ_DATA_ERROR tells them apart\"). Its hypothesis only excludes `.dataError` from the small run, but fast mode finds a cut-off run as soon as its last byte is written, even with no room left, whereas small mode needs a further call with room. Counterexample, confirmed on libbz2 itself and on this model: input = hex 425a6831314159265359454f53920000020480200000602000218060680705dc914e14241153d4e480 (one block `xyAAAA`, the run has no count byte), requests = [(1000000, 126)]: small mode answers BZ_OK, consumed 31, 126 bytes; fast mode answers BZ_DATA_ERROR, consumed 31, no bytes. The hypothesis would have to be about the fast run (no `.dataError` there; a sweep on libbz2 of 5,880 sequences of three room sizes over two cut-off streams had 4,855 runs where fast mode reported no DATA_ERROR, and in all of them fast and small agreed on status, consumed and output at every call; fast finds the error at the same call as small or earlier), or about both.\n2. `uv` is not installed in the task container, so the throw-away scripts I used for fuzzing (stdlib only, in /tmp/scratch) ran under python3; nothing was pip-installed.\n",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/oracle/stream/decompress/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "e372ef9727e6bfdf1b8415f4d8e45601ce7d5033",
+    "number": 40,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "c1d1b6bfc9d573c2",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/40"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/oracle/stream/decompress",
