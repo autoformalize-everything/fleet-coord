@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "failed_at": "2026-12-02T01:13:42Z",
   "last": {
     "agent": {
@@ -23,7 +23,16 @@
     "summary": "",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-02T01:23:51Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-02T01:23:51Z",
+    "kind": "work",
+    "nonce": "51f21f473448f56e",
+    "spec": "fcf574a1334cd1b0",
+    "spec_rev": "fab2f01c0778c9435b84bf8dba1fdf48d14db393",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/proofs/decompress/e1",
