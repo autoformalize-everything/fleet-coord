@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-02T21:53:37Z",
-    "comments": [],
+    "at": "2026-12-02T21:54:10Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "e372ef9727e6bfdf1b8415f4d8e45601ce7d5033",
-    "summary": "Approve. The change does what the task asks: libbz2's resumable decompressor modelled call for call, for small 0 and 1, with the API fixed by the check (`State`, `init`, `step`, `close`, `run`). It touches only the three allowed paths (4 oracle modules under `Oracle/Stream/Decompress*`, 1 test module). The commit messages follow STYLE.md.\n\nChecks I ran myself:\n- `projects/bzip2/tools/verify.sh`: verify: packages: ok; sources: ok; build: ok; style: ok; axioms: ok; lint: ok; test: ok (bzip2-tests: 53 passed, 0 skipped, 0 failed); verify: ok.\n- `projects/bzip2/tools/check-task.sh oracle/stream/decompress`: ok.\n- An independent differential test against the vendored libbz2. I built it out of tree in /tmp with a counting allocator that fails allocation n, and drove both sides with the same request lists. Each Step compared status, consumed, the reported output bytes and live allocs. The cases were:\n  - 6,300 random cases: 11 streams made by bzip2 -1/-9 (empty, short, runs, random bytes, a concatenation), about 35% with one or two bit flips and 10% truncated. Each had 1 to 40 requests with input windows 0..100000 and output windows 0..100000, both modes, and failAt in none or 0..3. Every case was identical. Across them the statuses included 23k DATA_ERROR, 4.7k DATA_ERROR_MAGIC, 13k MEM_ERROR, 10k PARAM_ERROR and 38k SEQUENCE_ERROR.\n  - A 165 kB two-block level-1 stream: 6 runs of 300 random requests plus tails, both modes. All identical.\n- The task's linear-cost requirement: one byte in and one byte of room per call, timed under the interpreter, on streams of 20k, 40k and 80k output: 334, 661 and 1329 ms. That is linear, with no re-decoding from the start of the stream.\n\nSpot-checked claims against upstream/:\n1. Small mode allocates ll16 and ll4 before checking either (decompress.c:211-216). `levelByte` takes both before it fails, and the failAt=1/2 golden tests and my fuzz agree.\n2. Fast mode does not report the output of a call that finds corruption: it returns True at bzlib.c:633-634, before the save at bzlib.c:664-679. The randomised-fast and small loops advance next_out as they write (bzlib.c:550-551, 769-770). `Output.run` returns no bytes and the old state only for plain fast.\n3. The fast loop tests k1 != k0 before nblock_used == PP after the first read (bzlib.c:642-646), while the small loops test it the other way round (bzlib.c:785-786). `fastLoop.newRun` and `smallLoop` each follow their own C order. The stale c_state_out_len on the goto to s_state_out_len_eq_one is reproduced.\n4. A combined CRC mismatch sets BZ_X_IDLE (decompress.c:611) and then returns BZ_DATA_ERROR (bzlib.c:847-848). The model goes idle, so a later step would be SEQUENCE_ERROR (bzlib.c:818), and `run` stops there.\n5. GET_MTF_VAL with no selector left fails before any bit is read (decompress.c:78-79); `symHead` uses groupsUsed = groupNo+1 against the capped nSelectors. More than 18002 selectors are read and dropped (decompress.c:299-306, BZ_MAX_SELECTORS bzlib_private.h:125).\n6. The run-length check `nblock + es > nblockMAX`, made up front, fails exactly when the per-byte checks at decompress.c:410/417 would, at the same input position. `byteSym` checks before the MTF (decompress.c:427).\n7. GET_BITS takes input a byte at a time, only while bsLive < n (decompress.c:46-62). The bzlib_private.h cites (BZALLOC :102, BZ_HDR_0 :111, BZ_G_SIZE :122, BZ_X_MAGIC_1..BZ_X_CCRC_4 :294-334, DState :345-438) are correct.\n\nNotes, not requests:\n- `loop` and `Parser.go` stop silently with BZ_OK if their fuel runs out. The module docs argue that this cannot happen, and nothing I ran hit it. A comment or test that would fail loudly if the bound were ever wrong might help the stream-invariance proofs later. STYLE.md does not require it.\n- The author's followup about `decompress_small_agrees` in checks/proofs/stream-invariance.lean (fast mode finds a cut-off run with no room left; small mode needs a further call) is outside this task. It is worth passing on to the owner of that check.",
-    "worker": "imlvts/corey-opus"
+    "merged_sha": "e372ef9727e6bfdf1b8415f4d8e45601ce7d5033",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/oracle/stream/decompress/e1",
     "draft": false,
