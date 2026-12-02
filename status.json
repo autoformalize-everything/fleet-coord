@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-02T21:55:55Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-02T21:55:55Z",
+    "kind": "work",
+    "nonce": "091c49424d8e43fe",
+    "spec": "9e5e9f99a6fee96d",
+    "spec_rev": "45a37330346c14c31d705efb64da80e0ce1027c2",
+    "worker": "imlvts/corey-sonnet3"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/proofs/stream-invariance",
+  "v": 1
+}
