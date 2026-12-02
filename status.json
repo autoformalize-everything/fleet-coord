@@ -3,32 +3,19 @@
   "epoch": 2,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "363e3e6b-d7e9-4b79-a222-d09f3629fe8e",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-02T22:22:16Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing left for this task: both theorems are proved, verify.sh and check-task.sh pass, and the work is committed on branch afe/afe/bzip2_proofs_compress-strict/e1 in three commits (2674560, cf11901, d6eb089). Not pushed and no pull request, as instructed.",
-    "spec": "eba0cbe14e2c8478",
-    "summary": "Proved `valid_strict` and `decodes_strict` in `Bzip2.Proofs.Compress.Strict`, as stated in `checks/proofs/compress-strict.lean`, for every level and input with no hypothesis (as `Compress.valid` has none). Five new files, all in the allowed paths: `Compress/Strict.lean` (the two theorems, `good_of_mem_split_of_sorts`, and `decodes_of_valid` for any quirks) and `Compress/Strict/{Counts,Fields,ReadBlock,ReadStream}.lean`.\n\nWhere each strict condition comes from:\n- Kraft sum exactly 1: this was already proved of the oracle's construction, rescaling loop included, by the earlier Huffman task (`Bzip2.Proofs.Huffman`: `Tree.pass_spec`, `Outer.makeCodeLengths_spec`, `Tables.table_lengths`, `choose_lengths`; `Block.table_legal` carries `Complete`). I did not re-prove it, since that would copy it. I restated it in the strict reader's units, `Strict.Fields.kraftSum_makeCodeLengths` and `kraftSum_choose` (`kraftSum = 2 ^ 20`), with `kraft_checks` (a complete table passes both strict checks), and use it in the strict table reader `Strict.Fields.reads_readTables`. If the task's 'core of the task' is read as requiring a fresh proof of the rescaling loop, this is the part to look at.\n- At most 18002 selectors: existing `Block.selector_size_bounds`, used by `Strict.Fields.reads_readSelectors`.\n- RLE1 count bytes at most 251: new, `Strict.Counts.countsOk_of_mem_split`. It is an invariant `LoopOk` on the loop of `Blocks.split`, carried together with the existing `Rle.Split.Inv`, built on `countBytes_append` and `countBytes_pair` (a run of n in 1..255 has no count byte for n < 4, and the byte n - 4 <= 251 otherwise). C: `bzlib.c:216-247`, `275-283`, `390-393`.\n- Zero padding and nothing after the stream: existing `StreamBits.bits_compress` (fewer than 8 zero bits after the CRC) with `Strict.ReadStream.reads_discardPadding` and `readStream_compress` (the strict reader leaves no bits). `decodes_strict` follows from `valid_strict` by `decodes_of_valid`.\n\nReuse, stated plainly: `Compress/{Selectors,Lengths,Block,StreamBits}.lean` state their `reads_*` lemmas for `Quirks.upstream` only, so `Strict.Fields`, `Strict.ReadBlock` and `Strict.ReadStream` are strict-reader variants of them (the task allows 'a variant in your own modules'); their proofs follow the same steps with the added strict check. Everything about the writer (transform, symbols, CRC, bits) is used by name from the existing modules, not copied. `Fields.mapM_const_congr` is a copy of a private lemma of `Lengths`/`Selectors`.\n\nWhat I checked, from the worktree root on the committed tree (HEAD d6eb089, `git status --short` empty): `sh -c 'projects/bzip2/tools/verify.sh && projects/bzip2/tools/check-task.sh proofs/compress-strict'` printed:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nPASS compress/text/level1\nPASS compress/text/level9\nbzip2-tests: 53 passed, 0 skipped, 0 failed\nverify: ok\ncheck-task: proofs/compress-strict: ok\n`git diff --stat origin/master...HEAD`: 5 files changed, 681 insertions(+), exactly the five allowed paths; nothing untracked. I re-read the cited C at its lines: `bzlib.c:216-247`, `237-243`, `275-283` (the 255 test is on 275-276), `390-393`, `159-161`; `compress.c:46-54`, `456-458`, `648`; `huffman.c:63-148`, `79-80`, `114-123`, `142-146`; `bzlib_private.h:125`. The existing lemmas my docs name resolve under `#check` (`Block.selector_size_bounds`, `Outer.makeCodeLengths_spec`, `Tables.table_lengths`, `choose_lengths`, `Tree.pass_spec`, `StreamBits.bits_compress`, `Block.decode_bwt_column`, `reads_expect`, `headerBits_eq`, `Rle.Split.inv_close`, and the `reads_*` lemmas I vary). As a sanity run (interpreted `#eval`, scratch outside the repo) I ran the oracle on runs of 255, 256, 259 and 1000 equal bytes, an empty input and mixed inputs: each stream decodes back to the input under both `.strict` and `.upstream`, and every block's RLE1 counts are at most 251 (259 equal bytes give the counts [251, 0]).\n\nOut-of-scope matters are under `followups`.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-02T22:22:17Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-02T22:22:17Z",
-    "kind": "review",
-    "nonce": "30942d16d07c7a32",
-    "spec": "eba0cbe14e2c8478",
-    "spec_rev": "5405c4ef1c0fcec392a607804a777bd9d6432d71",
+    "at": "2026-12-02T22:24:59Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "d6eb0890e6e8e1d6bfd07e899d2e08e116a0b40a",
+    "summary": "The change does what the task asks. `valid_strict` and `decodes_strict` are proved in `Bzip2.Proofs.Compress.Strict` with no hypotheses, matching `checks/proofs/compress-strict.lean`. Only the five allowed files are touched (`Compress/Strict.lean`, `Compress/Strict/{Counts,Fields,ReadBlock,ReadStream}.lean`).\n\nChecks I ran myself: `projects/bzip2/tools/verify.sh` gave `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, `verify: ok`. `tools/check-task.sh proofs/compress-strict` gave `check-task: proofs/compress-strict: ok`.\n\nHow each strict condition is covered. Because the theorem is stated against `Spec.Format.readStream .strict`, the build itself shows that every `require (... || q.field)` check is discharged. I compared them against `Quirks.strict` and `Format.lean:142,182-183,295,306,345`.\n- Kraft sum exactly 1: `Fields.kraftSum_makeCodeLengths` and `kraftSum_choose` state it about the oracle's `makeCodeLengths` and `choose`. They are proved from `Huffman.Tables.table_lengths` and `choose_lengths`, which are already on master and build on `Outer.makeCodeLengths_spec` (the rescaling loop) and `Tree.pass_spec`. The task says to build on existing lemmas and not copy them, so reusing these rather than re-proving the loop is right. The module doc says so plainly.\n- At most 18002 selectors: `Block.selector_size_bounds`.\n- RLE1 counts at most 251: new and well done. `Counts.countsOk_of_mem_split` carries an invariant `LoopOk` alongside `Rle.Split.Inv` through the split loop, the block close and `flushLast`.\n- Zero padding and nothing trailing: `bits_compress` plus `reads_discardPadding` for `.strict`. `readStream_compress` leaves `[]`, and the `allowTrailingGarbage` case is handled by `decodes_of_valid`.\n\nThe reader-side variants (`reads_readSelectors`, `reads_readTables`, `reads_readBlock`, `reads_readBlocks`, `reads_readStream`) repeat proofs from `Compress/*`. That is permitted: the originals are stated only for `.upstream`, and `mapM_const_congr` is private in `Lengths` and `Selectors`. The task explicitly allows variants in those cases.\n\nCitations I read against `upstream/`, all accurate:\n- `bzlib.c:275-276`: the run ends when `state_in_len == 255`.\n- `bzlib.c:237-243`: four bytes, then the count byte `state_in_len-4`.\n- `bzlib.c:216-247`: `add_pair_to_block`.\n- `bzlib.c:390-393`: a block closes on `nblock >= nblockMAX` with no `flush_RL`, so the pending run goes to the next block.\n- `bzlib.c:159-161`: `blockSize100k` must be 1..9.\n- `huffman.c:63-148`: `BZ2_hbMakeCodeLengths`.\n- `huffman.c:79-80`: weight `(freq==0 ? 1 : freq) << 8`.\n- `huffman.c:114-123`: the `tooLong` check.\n- `huffman.c:142-146`: `j = 1 + (j/2)`, which matches the doc's '1 + c / 2'.\n- `compress.c:46-54`: `bsFinishWrite` pads with zero bits.\n- `compress.c:456-458`: asserts `nSelectors <= BZ_MAX_SELECTORS`.\n- `compress.c:648`: the randomised bit is written as 0.\n- `bzlib_private.h:125`: `BZ_MAX_SELECTORS = 2 + 900000/50 = 18002`.\n\nNo changes requested.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/proofs/compress-strict/e1",
     "draft": false,
