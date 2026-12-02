@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet3",
   "epoch": 3,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-02T23:01:48Z",
-    "comments": [],
+    "at": "2026-12-02T23:02:11Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "7841788cda996e94386a2da1fd8fcb20f83c8324",
-    "summary": "Approve. The change does what the task asks, and I found nothing wrong by the task's terms or by STYLE.md.\n\nScope: `git diff --stat origin/master...HEAD` lists only the five allowed files: oracle/Bzip2/Oracle/StreamVM.lean, StreamVM/{Crc32,Program}.lean, and tests/Bzip2/Test/StreamVM{,Trace}.lean.\n\nVerify (run by me at 7841788): `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok` (bzip2-tests: 53 passed, 0 skipped, 0 failed), `verify: ok`, then `check-task: oracle/stream-vm: ok`.\n\nDifferential checks (C VM built out of tree from fuzz/stream_vm.c and the vendored upstream/*.c with a small main that calls LLVMFuzzerInitialize/TestOneInput once; Lean `trace` run with `lake env lean --run` on a scratch main in /tmp):\n- All 11 seeds in fuzz/corpus/stream_vm-seed/, including the large ones (two-blocks, full-block-run/finish, flush, byte-at-a-time): the C and Lean traces are byte-identical.\n- The 8 golden programs in StreamVMTrace.lean (reinit, flipEmpty, afterError, oomPath, quirk, unknownOp, legacy, cutOff): the C VM prints exactly the lines the #guards expect, with its self-checks passing. So the golden lines really are the C VM's.\n- 300 random programs of my own (some with the header, counts 12/13/20, some cut short), all passing the C self-checks: 300/300 identical. They covered skip:oom-path (20), skip:after-error (24), skip:reinit, skip:empty, skip:unknown-op, BZ_MEM_ERROR, BZ_DATA_ERROR_MAGIC, comp flips, the plain capacity (total=262144) and the step-256 closing lines. quirk:unreported-output came up only in the unit test, which matches the C VM.\n\nClaims I checked against the C code:\n- bzlib.c citations in the module doc: 203 and 511 set `strm->state` only after the allocations; 413, 473, 814 and 867 are the `s == NULL` -> BZ_PARAM_ERROR checks; 481 and 875 clear the state at End; 633-634 is the fast-mode `return True` on corrupt data. All are correct.\n- Decoder (dec_init/dec_u8/dec_modn/dec_size/dec_slice, stream_vm.c:69-127): the header count must be in 1..256 or nothing runs; slice length is modn(max+1); the program ends on a short slice; size classes 4 (2^min(low,20)) and 5 (99970+low) and 6/7 = ALL. Program.lean matches all of these.\n- The `oom` count belongs to the lane: vm_alloc (stream_vm.c:146-158) counts down and clears it on failure, and only `oom` and reset set it. The Lean `Alloc` is kept across c_end/d_end/Init, and `injected` (some -> none) matches `oom_hit`.\n- skip:after-error is keyed on MEM_ERROR/DATA_ERROR/DATA_ERROR_MAGIC (stream_vm.c:523), kept through d_end and cleared only by a d_init that makes its calls. That is `Status.stopsDecompress`, as the task asks.\n- flip leaves out the stream c is writing (`c_writing ? c_comp0 : comp_len`, set only on a BZ_OK Init, cleared on STREAM_END or c_end). cInit, cStep and cEnd do the same.\n- Line length: the widest line works out to 180 characters with `in` bounded by COMP_CAP, as the doc says, which is under LINE_CAP 224.\n- CRC-32 is IEEE reflected with init and final xor 0xFFFFFFFF (crc32_of), and the test vector 0xCBF43926 holds.\n\nNotes, no change needed: the branch merges origin/master instead of rebasing. STYLE.md ('When your branch is behind origin/master, merge it') allows this, and the result is on current master with the fixed check. The PR's result should still report how the large seeds were checked, as the task asks. The previous summary did that (all 11 seeds compared to the C VM), and my run confirms it.",
-    "worker": "imlvts/corey-opus"
+    "merged_sha": "7841788cda996e94386a2da1fd8fcb20f83c8324",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/oracle/stream-vm/e1",
     "draft": false,
