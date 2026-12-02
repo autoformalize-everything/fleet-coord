@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 12,
+  "epoch": 13,
   "failed_at": "2026-12-01T22:29:58Z",
   "last": {
     "agent": {
@@ -23,7 +23,16 @@
     "summary": "Bzip2.Proofs.Bwt proves all three parts of the task with no sorry. (1) Inverse: decode_eq_spec says that the oracle's inverse (the cftab check and build, the tt links, the non-randomised BZ_GET_FAST walk) on the block Symbols.decode builds from a last column L (length below 2^24) returns Spec.Bwt.decodeBwt L origPtr when ValidInput holds, and returns the decompress.c:497-498 error exactly when it does not. (2) Forward: bwt_eq_spec says that Compress.Bwt.bwt gives Spec.Bwt.bwt and, for a nonempty block, an origPtr satisfying Spec.Bwt.IsOrigPtr. The proof covers the prefix-doubling sortRotations (Bwt.Sort), rootSize/hasPeriod (a period that divides the size) and lastColumn (Bwt.Forward). (3) Round trip: decode_bwt (spec inverse after spec forward, i.e. InverseCorrect; InverseUnique is also proved), inverse_bwt (oracle inverse after spec forward), and inverse_forward (oracle inverse after oracle forward = identity on every nonempty block below 2^24 bytes). Checked on the final tree: sh -c 'projects/bzip2/tools/verify.sh && projects/bzip2/tools/check-task.sh proofs/bwt' printed 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok' (53 passed, 0 failed), 'verify: ok', 'check-task: proofs/bwt: ok'. git status is clean. git diff --stat origin/master...HEAD lists only proofs/Bzip2/Proofs/Bwt.lean and proofs/Bzip2/Proofs/Bwt/*.lean (10 files). origin/master has no commits that are not on the branch. I re-read every C citation in the new docs against upstream: blocksort.c:1031-1089 (BZ2_blockSort), 1044-1081 (fallbackSort/mainSort), 1083-1086 (origPtr scan), decompress.c:497-498, decompress.c:358.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-02T00:18:10Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-02T00:18:10Z",
+    "kind": "review",
+    "nonce": "9a589bf4b8cdf9dd",
+    "spec": "188dbc05b37ff567",
+    "spec_rev": "343c749f28ce0667a3d1289f931f2a6b4a0b8c31",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/proofs/bwt/e1",
