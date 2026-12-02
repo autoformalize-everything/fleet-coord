@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet3",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-02T23:03:12Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-02T23:23:18Z",
-    "kind": "work",
-    "nonce": "810f554b62b68cfe",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "a3466a40-e5ed-475e-b076-82d86260c889",
+      "turns": 1
+    },
+    "at": "2026-12-02T23:24:35Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "nothing left in this task. The campaign for stream_vm is to be added to tasks/bzip2/fuzz.toml after this task.",
     "spec": "630e6ca4f8d3a079",
-    "spec_rev": "c202e111ba218767ea4b4382664269f2ddfe4e61",
+    "summary": "stream_vm.c now compares its own fingerprint lines with Bzip2.Oracle.StreamVM.trace. FFI: Bzip2.Ffi.Oracle.streamVm (@[export bzip2_oracle_lean_stream_vm]) and bzip2_oracle_stream_vm in ffi/bzip2_oracle.{c,h} (program bytes in, newline-ended lines out). stream_vm.c keeps every line (258 slots, was a 48-line ring), and after its own checks pass compares line by line; at the first difference it prints both lines ('stream_vm: libbz2: ...', 'stream_vm: oracle: ...') and 'AFE-FUZZ: stream VM: <op> differs from the oracle (<field>)' (field = first differing token if ret/in/out/crc/allocs, else line; no numbers). Switch is compile-time: build.sh builds build/stream_vm with -DSTREAM_VM_ORACLE by default (so run.sh stream_vm runs the comparing program); STREAM_VM_ORACLE=0 builds the libbz2-only stream_vm without Lean and stops. Documented in fuzz/README.md. LeakSanitizer is disabled around the oracle call only: Lean leaves a 16-byte GMP allocation live on runs that compress/decompress. CHECKED: the full verify command exits 0: 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check_fuzz: ok (4 programs: compress_diff, decompress_diff, ffi_smoke, stream_vm)', 'Done 786 runs in 101 second(s)' (run.sh stream_vm 60 -runs=0, on the 11 seeds plus the corpus the 10-minute run grew; I removed that corpus afterwards, uncommitted). The mismatch path was exercised by temporarily corrupting one C line: it printed both lines and 'AFE-FUZZ: stream VM: c_init differs from the oracle (crc)' (hack reverted). STREAM_VM_ORACLE=0 build.sh: rc 0, no bzip2_oracle symbols in the binary, 12 runs on the seeds pass. git status clean; git diff --stat origin/master...HEAD lists only projects/bzip2/fuzz/{README.md,build.sh,ffi/Bzip2/Ffi/Oracle.lean,ffi/bzip2_oracle.c,ffi/bzip2_oracle.h,stream_vm.c}. 10-MINUTE RUN: run.sh stream_vm 600 -fork=1 -ignore_crashes=1 (single worker, corpus seeded from stream_vm-seed): 16141 executions in 613 s, crash/oom/timeout 0/0/0, and zero AFE-FUZZ lines (log grep count 0): the oracle and libbz2 traces agreed on every input.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/fuzz/stream-vm-diff/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "2e79697d94881ba9e3d186ff4dbebba590c8ce4a",
+    "number": 45,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "630e6ca4f8d3a079",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/45"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/fuzz/stream-vm-diff",
