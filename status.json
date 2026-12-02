@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-02T22:10:14Z",
-    "comments": [],
+    "at": "2026-12-02T22:10:38Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "b554a4b4d601c6aad7275454b713b2d0540ca342",
-    "summary": "The change does what the task asks. Only projects/bzip2/proofs/Bzip2/Proofs/Quirks.lean is added, which is inside the task's Files. `decode_mono` and `decode_upstream_of_strict` are proved with the exact types that checks/proofs/quirks.lean states. There is no sorry, native_decide, set_option or axiom.\n\nI ran the checks myself:\n- `projects/bzip2/tools/verify.sh` printed 'verify: packages/sources/build/style/axioms/lint/test: ok' (53 tests passed) and 'verify: ok'.\n- `projects/bzip2/tools/check-task.sh proofs/quirks` printed 'check-task: proofs/quirks: ok'.\n\nThe proof is sound. `Le p p'` says p' keeps every success of p and also keeps p's failure with `.magic`. `Le` is closed under bind and mapM. `le_require_or` covers `require (c || q.field)` with the default `.data` error. There is one lemma per parser that takes the quirks, and `readBlocks` and `decodeAll` are handled by induction on fuel. The magic conjunct is exactly what the trailing-garbage branch of `decodeAll` needs.\n\nI checked against Format.lean that every quirk-gated `require` uses the default data error, at lines 142, 182, 183, 295 and 306. The only `.magic` requires are at 330 and 332, the stream-header checks, and those do not depend on q. So 'every strict check is a data error' holds, and no strict check does more than reject: no spec_mismatch.\n\nSpot-checks against upstream:\n1. bzip2.c:533-543 (the module doc's only citation): this is the `case BZ_DATA_ERROR_MAGIC:` arm. It returns False when streamNo == 1 and otherwise prints 'trailing garbage after EOF ignored' and returns True. This matches `decodeAll` only accepting `.magic` when `completed && q.allowTrailingGarbage`.\n2. In bzip2.c's uncompressStream, the read loop jumps to trycat on BZ_DATA_ERROR_MAGIC, and streamNo is incremented once per stream that opens. So 'after a complete stream' is right.\n3. decompress.c:288-290: nGroups outside 2..6 and nSelectors < 1 are data errors. This matches the unconditional requires in readSelectors.\n4. decompress.c:299-306: selectors past BZ_MAX_SELECTORS are read and dropped, then nSelectors is clamped. This is the data-error leniency `ignoreExcessSelectors`.\n5. decompress.c:323-335: the only check on code lengths is 1..20, made before each bit read. C does no Kraft check, which is the basis for the two Huffman leniencies.\n6. bzlib.c:275-276: the writer flushes a run at `state_in_len == 255`, which is the basis for `allowLongRuns`.\n\nNothing needs to change.",
-    "worker": "imlvts/corey-opus"
+    "merged_sha": "b554a4b4d601c6aad7275454b713b2d0540ca342",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/proofs/quirks/e1",
     "draft": false,
