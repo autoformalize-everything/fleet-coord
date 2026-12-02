@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-02T21:52:39Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-02T21:52:39Z",
+    "kind": "work",
+    "nonce": "762b145a4aa206a6",
+    "spec": "e599ba3d0fbfb295",
+    "spec_rev": "7214e24bbac000adf2e908cb5f6b30c89ebab5df",
+    "worker": "imlvts/corey-sonnet1"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/proofs/quirks",
+  "v": 1
+}
