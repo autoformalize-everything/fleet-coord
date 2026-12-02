@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet3",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-02T21:47:37Z",
-    "comments": [],
+    "at": "2026-12-02T21:47:51Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "6ce8fcfd94cada347d2c97099fe29f0404738a42",
-    "summary": "Approve. `projects/bzip2/tools/verify.sh` passes: `verify: packages/sources/build/style/axioms/lint/test: ok`, `bzip2-tests: 53 passed, 0 skipped, 0 failed`, `verify: ok`. `tools/check-task.sh oracle/stream/compress` prints `check-task: oracle/stream/compress: ok`. Only files listed under the task's \"Files\" changed.\n\nI compared the Lean code with `bzlib.c`/`compress.c`/`blocksort.c` line by line and also against a libbz2 I built out of tree from `upstream/`:\n1. Work factor: `budgetPerByte` = `(clamp(wf,1,100)-1)/3` matches `blocksort.c:1063-1066`. libbz2 gives origPtr 8139/8130 for the 1000-byte-pattern block at wf 1/30 and 8039/8020 for the 500-byte pattern at wf 30/31, exactly the values the tests `#guard`.\n2. Full block: 99982 offered bytes at level 1 under BZ_RUN gives (RUN_OK, 99982, 21897 bytes, same hash) and under BZ_FINISH (STREAM_END, 99982, 21905 bytes, same hash), so the pending run goes into the block only under FINISH. Both match libbz2 byte for byte. 99981 bytes under RUN gives RUN_OK with no output, and under FINISH (STREAM_END, 99981, 21908 bytes), also identical.\n3. A 250000-byte multi-call sequence (RUN with small `avail_out`, FLUSH, FLUSH_OK/RUN_OK, FINISH with 1 byte of room and then a sequence error) has identical status, consumed, produced size and output hash on every call, across several block closings.\n4. Block closing: the bits held back (`released = (bitLen - lastBits)/8`) match the lazy `bsNEEDW` flushing in `compress.c:58-78`. This includes the empty-stream flush giving 3 bytes (`compress.c:612-618`) and the `blockNo>1` empty block.\n5. Init/End and mode logic: allocation order and frees (`bzlib.c:168-187`), the 0 to 30 work factor replacement (`bzlib.c:164`), the PARAM/SEQUENCE error table and the `goto preswitch` (`bzlib.c:407-464`), and FINISH with no progress giving SEQUENCE_ERROR (`bzlib.c:456`). All agree with the code. The cited line numbers I read are accurate.\n\n`compress` is unchanged: the new work-factor arguments default to 30, and the oracle tests still pass. Per-call cost is proportional to the bytes consumed and reported plus the blocks closed. The 250000-byte run took about 10 s in the interpreter.\n\nNotes (no change requested): the unit tests do not cross a block boundary, because the interpreter is slow at filling a block. The summary says so and leaves that to the differential fuzzer; I covered it by hand above.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "6ce8fcfd94cada347d2c97099fe29f0404738a42",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/oracle/stream/compress/e1",
     "draft": false,
