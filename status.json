@@ -8,40 +8,31 @@
       "exit": 1,
       "model": "claude-sonnet-5-5",
       "reason": "exit",
-      "session": "c8a4e1c3-542b-49db-8bb5-515dfc7b1864",
-      "turns": 4
+      "session": "501a0ff7-4a4b-46f2-a174-9069aa497ac7",
+      "turns": 3
     },
-    "at": "2026-12-02T23:58:29Z",
+    "at": "2026-12-02T23:58:49Z",
     "debug": {
       "detail": null,
       "kind": "task",
       "verify_log": "verify: packages: ok\nsorry/admit/axiom:\nproofs/Bzip2/Proofs/StreamInvariance/Symbols.lean:40: sorry\nproofs/Bzip2/Proofs/StreamInvariance/Symbols.lean:51: sorry\nproofs/Bzip2/Proofs/StreamInvariance/Roundtrip.lean:31: sorry\nproofs/Bzip2/Proofs/StreamInvariance/Resume.lean:22: sorry\nproofs/Bzip2/Proofs/StreamInvariance/Resume.lean:27: sorry\nproofs/Bzip2/Proofs/StreamInvariance/Resume.lean:32: sorry\nproofs/Bzip2/Proofs/StreamInvariance/Resume.lean:38: sorry\nproofs/Bzip2/Proofs/StreamInvariance/Resume.lean:46: sorry\nproofs/Bzip2/Proofs/StreamInvariance/Resume.lean:56: sorry\nproofs/Bzip2/Proofs/StreamInvariance/Resume.lean:63: sorry\nproofs/Bzip2/Proofs/StreamInvariance/Chunks.lean:32: sorry\nproofs/Bzip2/Proofs/StreamInvariance/Output.lean:41: sorry\nproofs/Bzip2/Proofs/StreamInvariance/Output.lean:47: sorry\nproofs/Bzip2/Proofs/StreamInvariance/Output.lean:52: sorry\nproofs/Bzip2/Proofs/StreamInvariance/Output.lean:63: sorry\nproofs/Bzip2/Proofs/StreamInvariance/RunChunks.lean:30: sorry\nproofs/Bzip2/Proofs/StreamInvariance/Header.lean:85: sorry\nproofs/Bzip2/Proofs/StreamInvariance/Header.lean:97: sorry\nproofs/Bzip2/Proofs/StreamInvariance/Header.lean:107: sorry\nverify: sources: FAILED (sh -c tools/check-sources.sh && python3 tools/check_citations.py && python3 tools/check_fuzz.py && python3 tools/check_deviations.py)\n",
       "verify_ok": false
     },
-    "epoch": 2,
+    "epoch": 3,
     "outcome": "partial",
     "progress": null,
     "spec": "575d9bf8a89f396a",
     "summary": "",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": {
-    "claimed_at": "2026-12-02T23:58:32Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-02T23:58:32Z",
-    "kind": "work",
-    "nonce": "2b758a481b3e06d5",
-    "spec": "575d9bf8a89f396a",
-    "spec_rev": "4ba1124efa1bfd28c50db067180f991afcf0c028",
-    "worker": "imlvts/corey-sonnet2"
-  },
+  "lease": null,
   "need": "work",
   "pr": {
     "branch": "task/bzip2/proofs/stream-invariance/e2",
     "draft": true,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "4704f51bc47f4af7a844fb9092b948c045e85463",
+    "head_sha": "3e0f5bf8951df5485fd3f50c9cc3224796bd0046",
     "number": 46,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "575d9bf8a89f396a",
