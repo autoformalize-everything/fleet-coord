@@ -2,20 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-02T21:50:59Z",
-    "comments": [],
+    "at": "2026-12-02T21:51:24Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "bcf8349c12834a5c9da2285cbb034d8e8544185c",
-    "summary": "The change does what the task asks. I found nothing that needs changing.\n\nChecks I ran:\n- `projects/bzip2/tools/verify.sh`: `verify: packages/sources/build/style/axioms/lint/test: ok`, then `verify: ok`. The test stage reports 53 passed, 0 failed.\n- `check-task.sh` for `spec/quirks`, `spec/format`, `proofs/compress` and `proofs/decompress`: all `ok`.\n- Files changed since the merge base (9641bed) are all in the task's \"Files\" list: `Spec/Format.lean`, `Proofs/Compress/*`, `Proofs/Decompress/*` and `tests/Bzip2/Test/Quirks.lean`. `Quirks.lean`, the oracle, `checks/`, `tools/` and `upstream/` are untouched.\n\nInterface and shape:\n- `decode`, `Decodes` and `ValidCompression` take `(q : Quirks := .upstream)` last. The parsers (`readSelectors`, `readTables`, `readBlock`, `discardPadding`, `readBlocks`, `readStream`, `decodeAll`) take `q` explicitly.\n- Each strict rule is a single `require (rule || q.field)`, so strict mode only rejects more.\n- The `Format` module doc says it takes the quirks and points to `docs/DEVIATIONS.md`.\n- Theorem statements are kept. The proofs only add `.upstream` and prove the new `require`s away with the `Quirks.upstream_*` simp lemmas and a small `require_true` lemma.\n\nBehaviours I checked against the C source:\n1. `BZ_MAX_SELECTORS = 2 + 900000/50 = 18002` (`bzlib_private.h:122,125`). C's `nSelectors < 1` check comes before the loop, and the clamp comes after the loop (`decompress.c:289-306`). The new `count \u2264 18002` check is placed after `0 < count`, as the doc says.\n2. Code lengths are checked to be in 1..20 at the top of each symbol's loop (`decompress.c:326-328`) and C has no Kraft check (`decompress.c:323-335`). So `kraftSum` in units of `2^-20` is well defined, `Huffman.Complete` is `= 2^20` (the `Iff.rfl` example holds), and `<` and `>` map to the two fields.\n3. The RLE1 count is `k1 + 4` for any byte (`bzlib.c:584`, 754, 799), so 252..255 are accepted by C. `countBytes` follows `Rle1.decStep`: the count byte may equal the run's byte, and the byte after a count starts a new run. The unit tests and the `example` cover this.\n4. The writer ends a run at 255 (`bzlib.c:275-276`), so the maximum count byte is 251. Padding comes from `bsFinishWrite` (`compress.c:46-54`), and C never reads the bits after the end marker's CRC.\n5. For trailing garbage, `bzip2.c:533-543` is the `BZ_DATA_ERROR_MAGIC` case: `streamNo == 1` returns False, otherwise it warns and returns True. `decodeAll` matches this with `completed && q.allowTrailingGarbage`, and EOF and data errors stay errors. The earlier citation `531-543` is now exact.\n\nThe tests (`Test/Quirks.lean`) are `#guard`s at the edge of each rule: 18002 vs 18003 selectors, Kraft below 1 and above 1, a complete table with a length-20 code, count bytes 251 vs 252, padding bits vs CRC bits, and trailing garbage vs an incomplete header. They also cover each witness with exactly one field off, and strict round trips through the oracle's compressor. They pass.\n\nNot required, so only a note: `countBytes` goes through `Rle1.decStep`, whose `out ++ ...` is quadratic if evaluated on a 900k-byte block. That is fine for a specification, and `decodeRle1` already works this way.",
-    "worker": "imlvts/corey-sonnet1"
+    "merged_sha": "bcf8349c12834a5c9da2285cbb034d8e8544185c",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/spec/quirks/e1",
     "draft": false,
