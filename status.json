@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 5,
+  "epoch": 6,
   "failed_at": "2026-12-02T01:47:18Z",
   "last": {
     "agent": {
@@ -18,7 +18,16 @@
     "summary": "Bzip2.Proofs.Decompress (projects/bzip2/proofs/Bzip2/Proofs/Decompress.lean) now proves the three end results for the whole oracle decompressor Oracle.decompress (every concatenated stream of a ByteArray, not only a single block or stream), with no sorry/admit/axiom/native_decide. The statements take x.data.toList for the specification's input and output. `sound`: Oracle.decompress x = .ok y -> Spec.Format.Decodes x.data.toList y.data.toList. `complete`: Spec.Format.Decodes x.data.toList y.data.toList -> Oracle.decompress x = .ok y. `failure`: when Oracle.decompress x = .error e, Spec.Format.decode x.data.toList is .error of the same class (magic -> .magic, data _ -> .data, eof -> .eof) and the oracle's param/unimplemented errors are impossible (False). The converse `failure_of_spec` is proved as well (spec .magic -> oracle .magic, spec .data -> oracle .data for some detail, spec .eof -> oracle .eof). All four are short case analyses on Concat.agree_decompress. That is built from two new modules: Decompress/Stream.lean (Stream.sim_decode: one stream, header magic bytes and level byte, the loop over blocks via Block.sim_decodeBlock, end-of-stream magic, combined CRC, padding to the byte, with fuel-sufficiency invariants and the fact that a stream takes at least one byte) and Decompress/Concat.lean (agree_decompressFrom / agree_decompress: the program's loop over streams, bzip2.c:454-482, trailing garbage after the first stream, fuel input.size + 1). The block-level modules from the earlier attempt (Read, Header, Symbols, Output, Block, Consume) are unchanged in content; I gave them real module docs and corrected C line citations that were wrong (map and selector loops in Header, the GET_MTF_VAL range in Symbols). Checked: after the last commit (84d2b06) I ran `sh -c 'cd <work> && projects/bzip2/tools/verify.sh && projects/bzip2/tools/check-task.sh proofs/decompress'` and it printed `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok` (`bzip2-tests: 53 passed, 0 skipped, 0 failed`), `verify: ok`, then the #check output for Bzip2.Proofs.Decompress.sound and .complete and `check-task: proofs/decompress: ok` (exit 0, no warnings or errors in the log). `git status --short` is empty and `git ls-files --others --exclude-standard` lists nothing; `git diff --stat origin/master...HEAD` shows 9 files, 2940 insertions: Decompress.lean and Decompress/{Block,Concat,Consume,Header,Output,Read,Stream,Symbols}.lean, all allowed paths (upstream/, tools/, checks/ and the root modules are untouched). I extracted every `file.c:LINE[-LINE]` citation in those nine files (79) with a script and compared the first and last cited source line with what the doc claims (decompress.c, bzlib.c, bzip2.c, randtable.c in upstream/), and re-read the module docs of Decompress.lean, Stream.lean and Concat.lean against decompress.c:195-236 and 586-612, bzlib.c:820-850 and 1330-1346, bzip2.c:450-486 and 524-546, and the oracle's own docs; every citation matches its claim.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-02T02:58:31Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-02T02:58:31Z",
+    "kind": "review",
+    "nonce": "dd9a1f1bd1c8dbba",
+    "spec": "fcf574a1334cd1b0",
+    "spec_rev": "fab2f01c0778c9435b84bf8dba1fdf48d14db393",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/proofs/decompress/e1",
