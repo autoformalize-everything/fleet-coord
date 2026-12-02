@@ -4,31 +4,19 @@
   "failed_at": "2026-12-02T06:34:38Z",
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "6eb1030f-414c-438e-9025-1c0624fcf253",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-02T11:27:52Z",
-    "epoch": 10,
-    "outcome": "success",
-    "progress": "Nothing is left for this task. Optional followups, outside its scope: (1) MainSort.Partition repeats the proofs of Fallback.Partition with Int indices, a key function and the main sort's swap. Generalising the fallback's partition over the key, the swap and the index type would let both sorts share one proof. (2) valid_small and valid_aperiodic are now special cases of valid. They are kept because their proofs do not need the main sort.",
-    "summary": "Bzip2.Proofs.Compress.valid : Oracle.compress level input = .ok z \u2192 Spec.Format.ValidCompression level input.toList z.toList and decodes : ... \u2192 Spec.Format.Decodes z.toList input.toList are proved with no hypothesis and no sorry. check-task prints `Bzip2.Proofs.Compress.valid : \u2200 (level : \u2115) (input z : ByteArray), Bzip2.Oracle.compress level input = Except.ok z \u2192 Bzip2.Spec.Format.ValidCompression level input.toList z.toList`. This attempt proved the last parts of the main sort (mainSort, blocksort.c:751-1011). Commit d2a349a: the loop over the big buckets (MainSort.Sort.mainSortSorts_of_parts). Commit a5d10ea: step 2 (blocksort.c:918-935; MainSort.Step2Sim, MainSort.Step2.step2_spec). Commit 6ff4546: the Shell sort mainSimpleSort (blocksort.c:484-555; MainSort.Shell.simpleSort_spec). Commit cf87aa7: the quicksort mainQSort3 (blocksort.c:620-717; MainSort.Partition for the three-way partition and the block swaps, MainSort.Quick.quickSort_spec for the loop). Its termination measure is the sum over the stack of (size^2 + 1) * (16 - depth), because a range whose entries all share the pivot byte is pushed again one byte deeper. cf87aa7 then drops the hypothesis hQ from valid and decodes and updates the module docs of Compress, MainSort.Basic and MainSort.Sort. Checked at cf87aa7: verify.sh and check-task.sh print verify: packages: ok, verify: sources: ok, verify: build: ok, verify: style: ok, verify: axioms: ok, verify: lint: ok, verify: test: ok, verify: ok, check-task: proofs/compress: ok. quickSort_spec depends only on propext, Classical.choice and Quot.sound. git status is clean. git diff --stat origin/master...HEAD touches only projects/bzip2/proofs/Bzip2/Proofs/Compress.lean and files under projects/bzip2/proofs/Bzip2/Proofs/Compress/. The branch is not behind origin/master.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-02T11:28:33Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-02T11:28:33Z",
-    "kind": "review",
-    "nonce": "57c427c6498f29bb",
-    "spec": "6a920ebba802a9fe",
-    "spec_rev": "b693e748be96a441cdaf4ae7e57ebd09e1d3dc6b",
+    "at": "2026-12-02T11:30:39Z",
+    "comments": [],
+    "epoch": 11,
+    "outcome": "approve",
+    "reviewed_sha": "cf87aa75779a653e78f6fa09c1ef93b72ccee037",
+    "summary": "Approve. I ran projects/bzip2/tools/verify.sh on the PR head and it printed: verify: packages: ok, sources: ok, build: ok, style: ok, axioms: ok, lint: ok, test: ok, then 'verify: ok' (bzip2-tests: 53 passed, 0 failed). `tools/check-task.sh proofs/compress` printed 'check-task: proofs/compress: ok', and `#check @Bzip2.Proofs.Compress.valid` has the type `Oracle.compress level input = .ok z -> Spec.Format.ValidCompression level input.toList z.toList`. All 42 changed files are under Compress.lean or Compress/*, as the task's Files section allows. There is no sorry, axiom, native_decide or maxHeartbeats.\n\nThe theorem is complete for any number of blocks, not just the single-block case, and has no hypothesis. `valid` (Compress.lean) ends with `decodes` (Spec.Format.Decodes). The pointer hypothesis in `valid_of_pointers` is discharged by `Exact.pointsAtBlock_of_sorts`, which needs `SortsRotations block (order block)`. That follows from `Fallback.Sort.fallbackSortSorts` and `MainSort.Sort.mainSortSorts_of_parts` with `Quick.quickSort_spec` and `Step2.step2_spec`, so no gap is left. `Exact.order` is proved by `rfl` to be what `ExactBwt.bwt` searches: fallbackSort below 10000 bytes, otherwise mainSort, with fallbackSort again when mainSort runs out of budget. That matches blocksort.c:1044-1045, 1068 and 1075-1088. `MainSortSorts` is restricted to blocks of 10000 to 900000 bytes for which `sort?` returns `some`, which is the right scope: a block has at most 100000*level bytes, and the `none` case falls back. `ValidCompression` in spec/Format.lean has the level check and `readStream (bits output) = .ok ((level, input), [])`, so the statement is not vacuous.\n\nCitations spot-checked against upstream (all read and correct): bzlib.c:159-162 and 1262-1267 (level range check); compress.c:630 (`if (s->nblock > 0)`); blocksort.c:1044-1045, 1068, 1075-1080 and 1083-1088 (sort choice, budget fallback, origPtr search); blocksort.c:620-717 (mainQSort3), 918-935 (step 2 scans), 845-858 (Shell sort of runningOrder), 504-554 and 514-521 (mainSimpleSort), 696-697 (mainQSort3 block swaps), 164-178 (fallbackQSort3 after the partition); compress.c:519-520, 531-539, 449-451, 488-489, 583-587 (selector, length and symbol writing); decompress.c:77-79, 297, 323-335 and 327 (reader checks: curr in 1..20, unary selector limit). All match the claims in the docs.\n\nMatters of taste, not requested: the library is large (14k lines); some module docs could be shorter.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/proofs/compress/e1",
     "draft": false,
