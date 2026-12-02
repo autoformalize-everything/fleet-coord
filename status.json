@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 5,
+  "epoch": 6,
   "failed_at": "2026-12-02T01:45:45Z",
   "last": {
     "agent": {
@@ -24,7 +24,16 @@
     "summary": "Partial: the end result is proved for every input whose blocks are not a repetition of a shorter block, and for the rest under one named hypothesis. `Bzip2.Proofs.Compress.valid` proves `Oracle.compress level input = .ok z -> Spec.Format.ValidCompression level input.toList z.toList` for any number of blocks (the header, each block field by field: map, selectors, code lengths, symbols; the end marker, the combined CRC, the zero padding), with the hypothesis `hptr`: for each block of `Blocks.split` that repeats a shorter block (`Bwt.rootSize b.data != b.data.size`) the pointer of `ExactBwt.bwt` points at the block (`Exact.PointsAtBlock`). `valid_aperiodic` has no hypothesis (inputs none of whose blocks repeats a shorter one, e.g. the empty input); `decodes` gives `Spec.Format.Decodes z input.toList`. This session, 3 commits on top of 1c49735: (1) `Exact.pointsAtBlock_of_sorts` reduces `hptr` to `Exact.SortsRotations` of the order C's sorts leave (`Exact.order`); `Exact.FallbackSortSorts` and `Exact.MainSortSorts` state that `FallbackSort.sort` and `MainSort.sort?` sort the rotations, `Exact.sortsRotations_order` combines them, and `valid_of_sorts` / `decodes_of_sorts` give the end result for every input from those two statements, so the remaining work is exactly those two lemmas. (2) Audited all 142 `file.c:LINE` citation sites of the 15 files against upstream with three independent readers, and re-read every reported finding in the C source myself: fixed citations that named where a value is read or stored instead of computed (EOB `compress.c:155`, nInUse `compress.c:109-114`, RUNA/RUNB `bzlib_private.h:118-119`, the combined CRC's start `bzlib.c:192`), added citations for C claims that had none (the selector bound check `compress.c:455-458`, `bzlib.c:194/298/314`, `compress.c:166-167`, `compress.c:630`, the check in `BZ2_bzCompressInit` named as the library's with the wrapper's `bzlib.c:1262-1267`), and corrected two overstatements (the decoder reads back every legal table that is not over-subscribed, not only complete ones; the length range check `decompress.c:327` precedes each step, not each bit). What I checked: (a) `sh -c 'projects/bzip2/tools/verify.sh && projects/bzip2/tools/check-task.sh proofs/compress'` at 3037faf printed `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `bzip2-tests: 53 passed, 0 skipped, 0 failed`, `verify: ok`, `check-task: proofs/compress: ok`. (b) `git status` is clean; `git diff --stat origin/master...HEAD` is 15 files, 3442 insertions, all under Compress.lean and Compress/; the branch is not behind origin/master; no sorry, admit, native_decide or set_option in those files; line length, tabs and trailing whitespace re-checked per character. (c) Ran the oracle: on periodic blocks `ExactBwt.bwt`'s pointer is a valid origPtr (decided against `Spec.Bwt.IsOrigPtr` for blocks of 4, 21, 50 and 120 bytes; for blocks of 6003, 10000, 10002 and 12008 bytes it lies in the group of rows that start at the verified transform's pointer), and `MainSort.sort?` returns an order, it does not fall back, for a byte repeated 10000 times and for `a b^5000 a b^5000`.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-02T02:49:06Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-02T02:49:06Z",
+    "kind": "work",
+    "nonce": "e3095e6e143d1ed1",
+    "spec": "6a920ebba802a9fe",
+    "spec_rev": "fab2f01c0778c9435b84bf8dba1fdf48d14db393",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/proofs/compress/e1",
