@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet3",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-02T20:55:14Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-02T21:35:26Z",
-    "kind": "work",
-    "nonce": "7e4ecde148fbb10f",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "067c16ca-2d6b-4127-a8b5-72441c54ee58",
+      "turns": 1
+    },
+    "at": "2026-12-02T21:39:41Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Complete: every point of 'Done when' is met. The compressor, the work-factor parameter and both test files are written, committed (2 commits) and verified on the final tree.",
     "spec": "7aaf43d005dc951e",
-    "spec_rev": "c46946afc2a00dcf6828a650524ce2f574e19be9",
+    "summary": "Models libbz2's resumable compressor call for call as Bzip2.Oracle.Stream.Compress (oracle/Bzip2/Oracle/Stream/Compress.lean: State, init, step, close, run), with block closing in Stream/Compress/Block.lean, and gives MainSort.sort? and ExactBwt.bwt a trailing `workFactor : Nat := 30` (present signatures, behaviour at 30 and the proofs are unchanged). The model follows bzlib.c line by line: modes idle/running/flushing/finishing and which action each allows (bzlib.c:407-464), avail_in_expect, the handle_compress loop (flush/finish test before the full-block test, nblockMAX checked before each byte so a block can end up to 4 bytes over, progress rules, output copied as avail_out allows), Init's four allocations and their release, End. Block closing reuses the oracle's block compressor and models the bit buffer: a closing releases only the bytes bsW has moved out (compress.c:58-78), so the bits of the closing's last bsW call and the bits below a byte before them (fewer than 32 in all, e.g. the stream header's 4th byte) come out with the next closing; closings of empty blocks, the header at blockNo 1 and the trailer are handled as compress.c:602-667 does. Tests: tests/Bzip2/Test/StreamCompress.lean (answers produced by running the same calls against libbz2 built from upstream/ with a counting allocator: bit-buffer carry-over, flush/finish with little or no room, sequence errors, allocation failure at each place in Init, work-factor-dependent BWT pointers 8139 vs 8130 and 8039 vs 8020, the nblockMAX boundary) and tests/Bzip2/Test/StreamCompressChunks.lean (random chunkings of small inputs: BZ_FINISH only gives compress's stream; any mix of BZ_RUN/BZ_FLUSH/BZ_FINISH gives a stream decompressStream decodes to exactly the input consumed).\n\nChecked, on the final committed tree, with `sh -c 'projects/bzip2/tools/verify.sh && projects/bzip2/tools/check-task.sh oracle/stream/compress'`:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nbzip2-tests: 53 passed, 0 skipped, 0 failed\nverify: ok\ncheck-task: oracle/stream/compress: ok\n\ngit status is clean; `git diff --stat origin/master...HEAD` lists 6 files (875 insertions, 11 deletions), all allowed by the task: oracle/.../Compress/ExactBwt.lean, oracle/.../Compress/MainSort.lean, oracle/.../Stream/Compress.lean, oracle/.../Stream/Compress/Block.lean, tests/.../StreamCompress.lean, tests/.../StreamCompressChunks.lean. Two commits, each ending with the Co-Authored-By line; nothing pushed.\n\nCitations: every file:line in the new and edited docs was re-read at the cited lines (bzlib.c:116-126, 148-211, 216-256, 289-356, 360-403, 407-484; compress.c:46-78, 548-593, 602-667; bzlib_private.h:178-184; blocksort.c:1031-1089; bzip2.c:1812) and check_citations.py passes (part of `verify: sources: ok`). That pass found and fixed: the end-of-block citation (compress.c:583-587 covers only the slow path; now 548-593), the copy_output_until_stop range (334-356), `BZ_FINISH` as the name for the mode test at bzlib.c:386 (it is BZ_M_FINISHING), an over-wide claim about which callers use work factor 30 (now bzip2.c:1812 and bzlib.c:164), and the wording of the bit-buffer bound (fewer than 32 bits, since bsBuff has 32).\n\nDifferential check against real libbz2 (scratch harness outside the repo: a C driver on upstream/ with a counting allocator, and a compiled Lean driver linked with the static oracle library; same call sequences; compared per call: status, input consumed, bytes reported (length and hash), live allocations). Before the last doc-only edits: seeds 1-9 (about 12,000 small cases covering every status -3..4, allocation failure at each of the four places), 600 large cases (multi-block, exactly-full blocks, periodic blocks, varied work factors) and work-factor scans over periodic blocks, including blocks whose stream depends on the factor: all identical. Re-run on the oracle static library built from the final sources (`lake build Bzip2Oracle:static`, which needed no relink after the last doc-comment edits, as those do not change the generated code): seeds 21-23 (1500 small and 12 large cases each; 43,866 / 45,080 / 44,915 output lines) and two work-factor scans (seeds 31 and 32; 2,040 and 25,500 lines): all identical. Cost per call, compiled: 200,000 one-byte BZ_RUN calls into one block took 0.57 s for the whole driver run (libbz2: 0.11 s), 225,000 calls with one byte of output room each took 0.59 s, both with output identical to libbz2's; so a call costs the work it does.\n\nFollowups (out of scope here): see the followups field.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/oracle/stream/compress/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "6ce8fcfd94cada347d2c97099fe29f0404738a42",
+    "number": 38,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "7aaf43d005dc951e",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/38"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/oracle/stream/compress",
