@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "a3466a40-e5ed-475e-b076-82d86260c889",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-02T23:24:35Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "nothing left in this task. The campaign for stream_vm is to be added to tasks/bzip2/fuzz.toml after this task.",
-    "spec": "630e6ca4f8d3a079",
-    "summary": "stream_vm.c now compares its own fingerprint lines with Bzip2.Oracle.StreamVM.trace. FFI: Bzip2.Ffi.Oracle.streamVm (@[export bzip2_oracle_lean_stream_vm]) and bzip2_oracle_stream_vm in ffi/bzip2_oracle.{c,h} (program bytes in, newline-ended lines out). stream_vm.c keeps every line (258 slots, was a 48-line ring), and after its own checks pass compares line by line; at the first difference it prints both lines ('stream_vm: libbz2: ...', 'stream_vm: oracle: ...') and 'AFE-FUZZ: stream VM: <op> differs from the oracle (<field>)' (field = first differing token if ret/in/out/crc/allocs, else line; no numbers). Switch is compile-time: build.sh builds build/stream_vm with -DSTREAM_VM_ORACLE by default (so run.sh stream_vm runs the comparing program); STREAM_VM_ORACLE=0 builds the libbz2-only stream_vm without Lean and stops. Documented in fuzz/README.md. LeakSanitizer is disabled around the oracle call only: Lean leaves a 16-byte GMP allocation live on runs that compress/decompress. CHECKED: the full verify command exits 0: 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check_fuzz: ok (4 programs: compress_diff, decompress_diff, ffi_smoke, stream_vm)', 'Done 786 runs in 101 second(s)' (run.sh stream_vm 60 -runs=0, on the 11 seeds plus the corpus the 10-minute run grew; I removed that corpus afterwards, uncommitted). The mismatch path was exercised by temporarily corrupting one C line: it printed both lines and 'AFE-FUZZ: stream VM: c_init differs from the oracle (crc)' (hack reverted). STREAM_VM_ORACLE=0 build.sh: rc 0, no bzip2_oracle symbols in the binary, 12 runs on the seeds pass. git status clean; git diff --stat origin/master...HEAD lists only projects/bzip2/fuzz/{README.md,build.sh,ffi/Bzip2/Ffi/Oracle.lean,ffi/bzip2_oracle.c,ffi/bzip2_oracle.h,stream_vm.c}. 10-MINUTE RUN: run.sh stream_vm 600 -fork=1 -ignore_crashes=1 (single worker, corpus seeded from stream_vm-seed): 16141 executions in 613 s, crash/oom/timeout 0/0/0, and zero AFE-FUZZ lines (log grep count 0): the oracle and libbz2 traces agreed on every input.",
-    "worker": "imlvts/corey-sonnet3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-02T23:25:53Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-02T23:30:57Z",
-    "kind": "review",
-    "nonce": "5c478ab8a3849a9c",
-    "spec": "630e6ca4f8d3a079",
-    "spec_rev": "c202e111ba218767ea4b4382664269f2ddfe4e61",
+    "at": "2026-12-02T23:31:55Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "2e79697d94881ba9e3d186ff4dbebba590c8ce4a",
+    "summary": "The change does what the task asks. Only files under projects/bzip2/fuzz/ changed.\n\nWhat I ran:\n- `tools/verify.sh`: `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, `verify: ok`.\n- `tools/check_fuzz.py --build`: `check_fuzz: ok (4 programs: compress_diff, decompress_diff, ffi_smoke, stream_vm)`.\n- `fuzz/run.sh stream_vm 60 -runs=0`: exit 0 on every committed seed, with the oracle comparison linked in.\n- A 40 s scratch fuzz from the seeds: 390 runs, no crash and no AFE-FUZZ line.\n- The `-DSTREAM_VM_ORACLE`-less program (libbz2 only), compiled by hand with -Wall -Wextra: no warnings, and it runs the seeds.\n\nSpot checks:\n1. I extracted `op_name` and `first_field` and fed them differing line pairs. A differing ret gave `c_step:finish ret`, out gave `d_step out`, crc gave `c_step:run crc`. A differing operand (`plain_run`) and a trailing `skip:oom-path` token both gave `line`, as the task specifies.\n2. Trace capacity: `TRACE_LINES = MAX_STEPS + 2 = 258`, which matches VM_FORMAT.md (at most 256 steps plus the closing `c_end` and `d_end`), so `trace[trace_n++]` cannot overflow.\n3. `LINE_CAP = 224` matches VM_FORMAT.md's 'at most 223 characters', so an oracle line is not truncated.\n4. The `dec_init` failure path now falls through to `compare_with_oracle`. That is right: a header whose count is out of range makes an empty input, and the oracle's trace must then be empty too.\n5. The libbz2-only build (`STREAM_VM_ORACLE=0`) exits before `lake`, so it needs no Lean. The default build is the oracle build. README documents the compile-time-switch choice, as the task requires.\n\nThe diff message has no numbers, and it prints both lines before aborting.\n\nNot checked: the 10-minute run report and the followups are part of the author's result, not the PR, so I could not review them. Make sure that report lists executions and each AFE-FUZZ line.\n\nNon-blocking note: the suppression of LeakSanitizer around the oracle call (GMP constant) is explained in a comment and in README; I did not independently reproduce that leak.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/fuzz/stream-vm-diff/e1",
     "draft": false,
