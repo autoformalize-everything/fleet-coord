@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-02T21:52:39Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-02T21:57:45Z",
-    "kind": "work",
-    "nonce": "762b145a4aa206a6",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "3365a794-dbd7-4af9-ba7c-5de7ab81c012",
+      "turns": 1
+    },
+    "at": "2026-12-02T21:59:38Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "e599ba3d0fbfb295",
-    "spec_rev": "7214e24bbac000adf2e908cb5f6b30c89ebab5df",
+    "summary": "Added projects/bzip2/proofs/Bzip2/Proofs/Quirks.lean (only file changed, committed, nothing untracked). It proves Bzip2.Proofs.Quirks.decode_mono and decode_upstream_of_strict with the signatures checks/proofs/quirks.lean states. Method: a relation Le p p' on Format parsers (p' succeeds with whatever p succeeds with from the same bits, and fails with Error.magic where p does), closed under bind (le_bind) and List.mapM (le_mapM); le_require covers require b e below require b' e when b implies b' and e is not magic; one lemma per quirks-taking parser (readSelectors_le, readTables_le, readBlock_le, discardPadding_le, readBlocks_le by induction on fuel, readStream_le, decodeAll_le by induction on fuel). The magic conjunct is what makes decodeAll's trailing-garbage branch work: a readStream that failed with .magic under q fails the same way under q', since every strict check is a data error; the branch then needs q.allowTrailingGarbage -> q'.allowTrailingGarbage. decode_upstream_of_strict is decode_mono with strict <= upstream (by decide). No counterexample: every statement holds of Format as written. Checked: `verify.sh && check-task.sh proofs/quirks` gives 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check-task: proofs/quirks: ok'. git status clean after commit; `git diff --stat origin/master...HEAD` lists only Quirks.lean (200 insertions). No sorry/native_decide/maxHeartbeats. Re-read bzip2.c:531-543 (BZ_DATA_ERROR_MAGIC after stream 1 returns True with 'trailing garbage after EOF ignored'), the one C citation in my module doc.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/proofs/quirks/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "b554a4b4d601c6aad7275454b713b2d0540ca342",
+    "number": 41,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "e599ba3d0fbfb295",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/41"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/proofs/quirks",
