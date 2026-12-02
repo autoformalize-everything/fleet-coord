@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 10,
+  "epoch": 11,
   "failed_at": "2026-12-02T06:34:38Z",
   "last": {
     "agent": {
@@ -18,7 +18,16 @@
     "summary": "Bzip2.Proofs.Compress.valid : Oracle.compress level input = .ok z \u2192 Spec.Format.ValidCompression level input.toList z.toList and decodes : ... \u2192 Spec.Format.Decodes z.toList input.toList are proved with no hypothesis and no sorry. check-task prints `Bzip2.Proofs.Compress.valid : \u2200 (level : \u2115) (input z : ByteArray), Bzip2.Oracle.compress level input = Except.ok z \u2192 Bzip2.Spec.Format.ValidCompression level input.toList z.toList`. This attempt proved the last parts of the main sort (mainSort, blocksort.c:751-1011). Commit d2a349a: the loop over the big buckets (MainSort.Sort.mainSortSorts_of_parts). Commit a5d10ea: step 2 (blocksort.c:918-935; MainSort.Step2Sim, MainSort.Step2.step2_spec). Commit 6ff4546: the Shell sort mainSimpleSort (blocksort.c:484-555; MainSort.Shell.simpleSort_spec). Commit cf87aa7: the quicksort mainQSort3 (blocksort.c:620-717; MainSort.Partition for the three-way partition and the block swaps, MainSort.Quick.quickSort_spec for the loop). Its termination measure is the sum over the stack of (size^2 + 1) * (16 - depth), because a range whose entries all share the pivot byte is pushed again one byte deeper. cf87aa7 then drops the hypothesis hQ from valid and decodes and updates the module docs of Compress, MainSort.Basic and MainSort.Sort. Checked at cf87aa7: verify.sh and check-task.sh print verify: packages: ok, verify: sources: ok, verify: build: ok, verify: style: ok, verify: axioms: ok, verify: lint: ok, verify: test: ok, verify: ok, check-task: proofs/compress: ok. quickSort_spec depends only on propext, Classical.choice and Quot.sound. git status is clean. git diff --stat origin/master...HEAD touches only projects/bzip2/proofs/Bzip2/Proofs/Compress.lean and files under projects/bzip2/proofs/Bzip2/Proofs/Compress/. The branch is not behind origin/master.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-02T11:28:33Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-02T11:28:33Z",
+    "kind": "review",
+    "nonce": "57c427c6498f29bb",
+    "spec": "6a920ebba802a9fe",
+    "spec_rev": "b693e748be96a441cdaf4ae7e57ebd09e1d3dc6b",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/proofs/compress/e1",
