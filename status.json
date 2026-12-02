@@ -3,20 +3,14 @@
   "epoch": 11,
   "failed_at": "2026-12-02T06:34:38Z",
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-02T11:30:39Z",
-    "comments": [],
+    "at": "2026-12-02T11:30:50Z",
+    "by": "admin",
     "epoch": 11,
-    "outcome": "approve",
-    "reviewed_sha": "cf87aa75779a653e78f6fa09c1ef93b72ccee037",
-    "summary": "Approve. I ran projects/bzip2/tools/verify.sh on the PR head and it printed: verify: packages: ok, sources: ok, build: ok, style: ok, axioms: ok, lint: ok, test: ok, then 'verify: ok' (bzip2-tests: 53 passed, 0 failed). `tools/check-task.sh proofs/compress` printed 'check-task: proofs/compress: ok', and `#check @Bzip2.Proofs.Compress.valid` has the type `Oracle.compress level input = .ok z -> Spec.Format.ValidCompression level input.toList z.toList`. All 42 changed files are under Compress.lean or Compress/*, as the task's Files section allows. There is no sorry, axiom, native_decide or maxHeartbeats.\n\nThe theorem is complete for any number of blocks, not just the single-block case, and has no hypothesis. `valid` (Compress.lean) ends with `decodes` (Spec.Format.Decodes). The pointer hypothesis in `valid_of_pointers` is discharged by `Exact.pointsAtBlock_of_sorts`, which needs `SortsRotations block (order block)`. That follows from `Fallback.Sort.fallbackSortSorts` and `MainSort.Sort.mainSortSorts_of_parts` with `Quick.quickSort_spec` and `Step2.step2_spec`, so no gap is left. `Exact.order` is proved by `rfl` to be what `ExactBwt.bwt` searches: fallbackSort below 10000 bytes, otherwise mainSort, with fallbackSort again when mainSort runs out of budget. That matches blocksort.c:1044-1045, 1068 and 1075-1088. `MainSortSorts` is restricted to blocks of 10000 to 900000 bytes for which `sort?` returns `some`, which is the right scope: a block has at most 100000*level bytes, and the `none` case falls back. `ValidCompression` in spec/Format.lean has the level check and `readStream (bits output) = .ok ((level, input), [])`, so the statement is not vacuous.\n\nCitations spot-checked against upstream (all read and correct): bzlib.c:159-162 and 1262-1267 (level range check); compress.c:630 (`if (s->nblock > 0)`); blocksort.c:1044-1045, 1068, 1075-1080 and 1083-1088 (sort choice, budget fallback, origPtr search); blocksort.c:620-717 (mainQSort3), 918-935 (step 2 scans), 845-858 (Shell sort of runningOrder), 504-554 and 514-521 (mainSimpleSort), 696-697 (mainQSort3 block swaps), 164-178 (fallbackQSort3 after the partition); compress.c:519-520, 531-539, 449-451, 488-489, 583-587 (selector, length and symbol writing); decompress.c:77-79, 297, 323-335 and 327 (reader checks: curr in 1..20, unary selector limit). All match the claims in the docs.\n\nMatters of taste, not requested: the library is large (14k lines); some module docs could be shorter.",
-    "worker": "imlvts/corey-sonnet3"
+    "merged_sha": "cf87aa75779a653e78f6fa09c1ef93b72ccee037",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/proofs/compress/e1",
     "draft": false,
