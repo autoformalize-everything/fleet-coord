@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -29,7 +29,16 @@
     "summary": "Implemented Bzip2.Oracle.StreamVM.trace : ByteArray -> Array String (commit baff340). Three modules: oracle/Bzip2/Oracle/StreamVM/Program.lean decodes the wire format (header/legacy, sizes, slices, a cut-off program, unknown ids, at most 256 operations) into an Array Op; StreamVM/Crc32.lean is the reflected IEEE CRC-32 used for crc=; StreamVM.lean is the machine. It runs the twelve operations on Stream.Compress and Stream.Decompress, keeping one Alloc per lane for its whole life, so the oom count carries across End and the next Init. It also covers flip leaving out the stream c is writing, skip:after-error keyed on Status.stopsDecompress and kept through d_end until the next d_init, lockstep / skip:oom-path / quirk:unreported-output, and the closing step 256. Tests: tests/Bzip2/Test/StreamVM.lean has #guards for the decoder (every size class at its edges, clamp and ALL, header count 0/257/cut short, legacy input and magic prefixes, slices mod 256 and cut short, cut mid-operation, unknown ids, the 256-step limit) and for the CRC. tests/Bzip2/Test/StreamVMTrace.lean has eight programs whose expected lines come from the C VM: reinit, empty, after-error (including after d_end), oom-path (oom count across c_end/c_init and d_end/d_init), quirk:unreported-output, unknown-op, legacy, and a program cut off. How I checked: I built fuzz/stream_vm.c out of tree (gcc, plain main driver, /tmp/scratch) and a native Lean driver linked against Bzip2Oracle:static. The compiled trace equals the C VM's AFE_VM_TRACE=1 output byte for byte on all 11 seeds in fuzz/corpus/stream_vm-seed, including the large ones the check leaves out (two-blocks, full-block-run, full-block-finish, flush). All 11 take 2.3 s in total. Over 1000 random mutations of the seeds (C self-checks passed on all of them) gave 1000 identical traces, 0 differences. `projects/bzip2/tools/verify.sh` on the committed tree: 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok'. `tools/check-task.sh oracle/stream-vm`: 'check-task: oracle/stream-vm: FAILED', from parse errors in the check file itself (see spec_issue). With only its seven `/-- -/` comments turned into `/- -/`, a copy of it at /tmp/scratch/check-fixed.lean elaborates against this branch with exit 0 in 1.5 s, all seven #guards holding. git status is clean. `git diff --stat origin/master...HEAD` shows only the five allowed files.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-02T22:50:38Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-02T22:50:38Z",
+    "kind": "work",
+    "nonce": "27b153a1841341de",
+    "spec": "42d12a590e739372",
+    "spec_rev": "3249d7dbdb2da604c67997a91a753143085d4f3f",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/oracle/stream-vm/e1",
