@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 6,
+  "epoch": 7,
   "failed_at": "2026-12-02T01:45:45Z",
   "last": {
     "agent": {
@@ -24,7 +24,16 @@
     "summary": "Proved that the oracle's fallback sort sorts the rotations: `Bzip2.Proofs.Compress.Fallback.Sort.fallbackSortSorts : Exact.FallbackSortSorts`, i.e. `FallbackSort.sort` (port of `fallbackSort`, blocksort.c:212-329) lists every start index once, in the order of the rotations (`Spec.Bwt.le`), for every nonempty block. New modules in proofs/Bzip2/Proofs/Compress/Fallback/: Arrays, Insertion, Partition, Quick (fallbackSimpleSort / fallbackQSort3, blocksort.c:32-180), Radix (one-byte radix pass, blocksort.c:231-245), Eclass (class fill of a round, 266-271), Marks (group scan and head marking, 278-304), Groups (a round takes `Good h` to `Good (h+h)`, 261-313), Sort (loop over the rounds; `sort_eq` shows by `rfl` that the oracle's `sort` is the model; `fallbackSortSorts`). In Compress.lean the end result is narrowed: `Compress.valid` now takes `hM : Exact.MainSortSorts` instead of the old per-block pointer hypothesis `hptr` (`valid_of_pointers` keeps the old worker), `decodes` likewise; added `valid_small` (no hypothesis at all when every block of the split has fewer than 10000 bytes, which C sorts with fallbackSort alone, blocksort.c:1044-1045); `valid_aperiodic` kept; `valid_of_sorts`/`decodes_of_sorts` removed as superseded. Exact.lean: module doc updated, `sortsRotations_order_of_lt` added. Checked on the final commit b5efabc: `sh -c 'projects/bzip2/tools/verify.sh && projects/bzip2/tools/check-task.sh proofs/compress'` printed `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `bzip2-tests: 53 passed, 0 skipped, 0 failed`, `verify: ok`, then `Bzip2.Proofs.Compress.valid : \u2200 (level : \u2115) (input z : ByteArray), Bzip2.Proofs.Compress.Exact.MainSortSorts \u2192 Bzip2.Oracle.compress level input = Except.ok z \u2192 Bzip2.Spec.Format.ValidCompression level input.toList z.toList` and `check-task: proofs/compress: ok` (exit 0). `git status` is clean; `git diff --stat origin/master...HEAD` touches only projects/bzip2/proofs/Bzip2/Proofs/Compress.lean and projects/bzip2/proofs/Bzip2/Proofs/Compress/** (24 files). No sorry, no native_decide, no set_option; fallbackSortSorts depends on propext, Classical.choice, Quot.sound only. Every blocksort.c citation in the new docs was read against upstream/blocksort.c (e.g. 231-245 radix pass, 261-313 log N loop, 266-271 class fill, 273-306 group loop, 311-312 exit test, 1044-1045 / 1068 / 1075-1080 / 1083-1088 in BZ2_blockSort). Sanity runs, not part of the proof: the oracle's `MainSort.sort?` on random blocks of 10000-12000 bytes (alphabets 2, 3, 5, 256) returns a permutation that is sorted, and it returns some order for a byte repeated 10000 times and for a b^5000 a b^5000, as the Exact.lean doc says.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-02T04:19:59Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-02T04:19:59Z",
+    "kind": "work",
+    "nonce": "75ebcc47c8d01c06",
+    "spec": "6a920ebba802a9fe",
+    "spec_rev": "b693e748be96a441cdaf4ae7e57ebd09e1d3dc6b",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/proofs/compress/e1",
