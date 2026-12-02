@@ -3,20 +3,14 @@
   "epoch": 13,
   "failed_at": "2026-12-01T22:29:58Z",
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-02T00:19:44Z",
-    "comments": [],
+    "at": "2026-12-02T00:20:14Z",
+    "by": "admin",
     "epoch": 13,
-    "outcome": "approve",
-    "reviewed_sha": "96e298419b19f054189a7084be9cc1084e7e491a",
-    "summary": "Approved. The change adds only Bwt.lean and Bwt/*, which is within the task's Files. I ran `projects/bzip2/tools/verify.sh` and every stage passed: `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok` (53 passed, 0 failed), then `verify: ok`. `check-task.sh proofs/bwt` printed `check-task: proofs/bwt: ok`, and both required declarations, `decode_eq_spec` and `decode_bwt`, have the expected types. There is no sorry, axiom or native_decide in the new files.\n\nThe task is covered. (1) `decode_eq_spec` says the oracle's cftab/links/walk inverse equals `Spec.Bwt.decodeBwt` when `origPtr < nblock`, and fails with the `decompress.c:497-498` error otherwise. It is stated on the `blockOf L` that `Symbols.decode` builds, which is consistent with `Rle.Symbols` (one `tt` entry per byte, `unzftab` as counts). (2) `bwt_eq_spec` says the oracle's forward `Compress.Bwt.bwt` gives `Spec.Bwt.bwt`, and on a nonempty block an `origPtr` satisfying `IsOrigPtr`. (3) `inverse_forward` and `inverse_bwt` give inverse-after-forward as the identity on nonempty blocks shorter than 2^24. `InverseCorrect` and `InverseUnique` from the spec are also proved, in RoundTrip.lean. The inverse comes first in the module order.\n\nCitations I read against upstream, all of which match: `decompress.c:497-498` (origPtr check); `502-505` (unzftab range check); `507-509` (cftab build); `511-516` (cftab range check); `566-570` (link loop), with `:568` the `tt[cftab[uc]] |= i<<8` line and `:569` the `cftab[uc]++` line; `:572` (`tPos = tt[origPtr] >> 8`); `:358` (`nblockMAX = 100000*blockSize100k`, so at most 900000, below 2^24); `bzlib_private.h:444-449` (BZ_GET_FAST); `bzlib.c:565-566` (rand flip); `blocksort.c:1031-1089`, `1044-1081`, `1083-1086` (BZ2_blockSort, sort choice, origPtr search). The claim that origPtr on a periodic block may differ from C's matches blocksort.c:1083-1086, and the module doc is honest about it.\n\nNon-blocking notes, for the summary only: `inverse` is a new definition that mirrors the first half of `Block.output` (it reuses the oracle's `cftab`, `links` and `Rle.Output.walkFrom`). It is not stated as a factor of `output`; only `output_invalid_origPtr` ties it to `output`, and the full `output = RLE1 \u2218 inverse` link already lives in `Rle.Output.output_eq`. The module docs say which results are for the non-randomised walk.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "96e298419b19f054189a7084be9cc1084e7e491a",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/proofs/bwt/e1",
     "draft": false,
