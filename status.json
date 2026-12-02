@@ -1,19 +1,41 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-02T00:21:24Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-02T01:01:35Z",
-    "kind": "work",
-    "nonce": "ac3e1c9872ffc87d",
-    "spec": "6a920ebba802a9fe",
-    "spec_rev": "fab2f01c0778c9435b84bf8dba1fdf48d14db393",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "029012f7-3a30-4a97-a68d-06ce575fc9b2",
+      "turns": 1
+    },
+    "at": "2026-12-02T01:03:24Z",
+    "debug": {
+      "detail": "Design: Writer.Writes f bits says a writer function appends `bits` to `view` (bytes then pending bits) and keeps WF; Parse.Reads p s a s' says p.run s = .ok (a, s'). Per-field lemmas pair a Writes lemma with a Reads lemma over the same bit list (mapBits, selBits, tablesBits, symBits). Block.Good bundles what Rle.SplitFacts gives plus `ptr : Exact.PointsAtBlock`. StreamBits.compress_eq unfolds Stream.compress (a for-loop carrying (BitWriter, UInt32)) to streamWriter via Rle.Split.forIn_eq_foldl and foldl_pair. Gotchas met: `exact h1.comp h2` against a concrete goal times out in whnf (use `have h := h1.comp h2` first, or a small def like streamWriter); `obtain \u27e8hl, rfl\u27e9` substituting z := Stream.compress also timed out (use rw [hz]); `lake env lean` needs the imported modules built with `lake build <Module>` first; the shell's `cd` sometimes does not take effect in compound commands, use `git -C <abs>`. Empirical sanity check (not a proof): Exact.PointsAtBlock holds by `decide` on a few periodic blocks below 10000 bytes (aaa, abab, (abc)^7, (ab)^100, (banana)^3, a^300); the MainSort path (>= 10000 bytes) was not tried (decide on IsOrigPtr is too slow there). Scratch files are in /tmp/scratch (not in the repo).",
+      "kind": "task",
+      "verify_log": "verify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nPASS compress/text/level1\nPASS compress/text/level9\nbzip2-tests: 53 passed, 0 skipped, 0 failed\nverify: ok\nBzip2.Proofs.Compress.valid : \u2200 (level : \u2115) (input z : ByteArray),\n  (\u2200 b \u2208 Bzip2.Oracle.Compress.Blocks.split level input,\n      Bzip2.Oracle.Compress.Bwt.rootSize b.data \u2260 b.data.size \u2192 Bzip2.Proofs.Compress.Exact.PointsAtBlock b.data) \u2192\n    Bzip2.Oracle.compress level input = Except.ok z \u2192 Bzip2.Spec.Format.ValidCompression level input.toList z.toList\ncheck-task: proofs/compress: ok\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "Done: all modules proved, no sorry, committed in 5 commits (framework + transform facts; block fields; block/stream/headline; two doc commits). Files: Compress.lean (good_of_mem_split, compress_ok, valid, valid_aperiodic, decodes_of_valid, decodes) and Compress/{Writer,Parse,Exact,MtfSize,MtfFacts,Map,Selectors,WriteSelectors,Lengths,WriteLengths,Symbols,WriteSymbols,Block,StreamBits}.lean. Not done: the sort-correctness proofs for periodic blocks (the hypothesis hptr), the final composition with proofs/decompress.",
+    "summary": "Partial result: Bzip2.Proofs.Compress.valid is proved with no sorry, for any number of blocks, but it carries one hypothesis `hptr` (the pointer of the exact BWT points at the block) for blocks of the split that are a repetition of a shorter block (Compress.Bwt.rootSize < size). Statement: `valid (level) (input z : ByteArray) (hptr : forall b in Blocks.split level input, Bwt.rootSize b.data != b.data.size -> Exact.PointsAtBlock b.data) (h : Oracle.compress level input = .ok z) : Spec.Format.ValidCompression level input.toList z.toList`. Corollaries: `valid_aperiodic` (no hypothesis when no block is such a repetition, e.g. inputs whose blocks are primitive words), `decodes` / `decodes_of_valid` (Spec.Format.Decodes z input). Why the hypothesis: for such a block ExactBwt.bwt takes origPtr from the row where the oracle's copies of C's sorts (FallbackSort.sort, MainSort.sort?) put rotation 0; that this row holds the block needs those sorts proved to sort the rotations, which is a separate large proof (followup). Everything else is proved: Writer/Parse framework, each block field written and read back (map, selectors, code lengths, symbols), one block (Block.writes_writeBlock, Block.reads_readBlock), the whole stream with header, any number of blocks, trailer, combined CRC and padding (StreamBits.readStream_compress), and the split facts (Rle.SplitFacts, Rle.split_decode, Crc.combine_eq_spec).\n\nChecked on the final committed tree (git status clean): `sh -c 'projects/bzip2/tools/verify.sh && projects/bzip2/tools/check-task.sh proofs/compress'` printed\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\ncheck-task: proofs/compress: ok\n(bzip2-tests: 53 passed, 0 skipped, 0 failed). `#print axioms` of valid, valid_aperiodic, decodes: propext, Classical.choice, Quot.sound only. `git diff --stat origin/master...HEAD`: 15 files, 3310 insertions, all under projects/bzip2/proofs/Bzip2/Proofs/Compress.lean and Compress/*; nothing untracked, nothing outside the task's Files. Every module was also compiled alone with the project's linter options (no warning), because verify.sh's style stage only reads warnings of modules rebuilt in that run. Every C citation in the new files was re-read against upstream/; wrong ranges corrected (e.g. block magic is compress.c:632-634, level check bzlib.c:159-162, fallbackSort blocksort.c:212-329, mainSort blocksort.c:751-1011).\n\nFollowups (outside this task's scope): (1) prove that FallbackSort.sort (fallbackSort, blocksort.c:212-329) and MainSort.sort? (mainSort, blocksort.c:751-1011) return the rotations in sorted order; that gives Exact.PointsAtBlock for every block and makes `valid` unconditional, i.e. exactly `Oracle.compress l x = .ok z -> Spec.ValidCompression l x z`. (2) With proofs/decompress (`sound`/`complete`), derive Oracle.decompress (compress l x) = .ok x; not done here since that task's theorems are not in this branch.",
     "worker": "imlvts/corey-sonnet2"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/proofs/compress/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "1c49735c4c8c66fc24b4a589a93174b34de4e898",
+    "number": 30,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "6a920ebba802a9fe",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/30"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/proofs/compress",
