@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "Proved `valid_strict` and `decodes_strict` in `Bzip2.Proofs.Compress.Strict`, as stated in `checks/proofs/compress-strict.lean`, for every level and input with no hypothesis (as `Compress.valid` has none). Five new files, all in the allowed paths: `Compress/Strict.lean` (the two theorems, `good_of_mem_split_of_sorts`, and `decodes_of_valid` for any quirks) and `Compress/Strict/{Counts,Fields,ReadBlock,ReadStream}.lean`.\n\nWhere each strict condition comes from:\n- Kraft sum exactly 1: this was already proved of the oracle's construction, rescaling loop included, by the earlier Huffman task (`Bzip2.Proofs.Huffman`: `Tree.pass_spec`, `Outer.makeCodeLengths_spec`, `Tables.table_lengths`, `choose_lengths`; `Block.table_legal` carries `Complete`). I did not re-prove it, since that would copy it. I restated it in the strict reader's units, `Strict.Fields.kraftSum_makeCodeLengths` and `kraftSum_choose` (`kraftSum = 2 ^ 20`), with `kraft_checks` (a complete table passes both strict checks), and use it in the strict table reader `Strict.Fields.reads_readTables`. If the task's 'core of the task' is read as requiring a fresh proof of the rescaling loop, this is the part to look at.\n- At most 18002 selectors: existing `Block.selector_size_bounds`, used by `Strict.Fields.reads_readSelectors`.\n- RLE1 count bytes at most 251: new, `Strict.Counts.countsOk_of_mem_split`. It is an invariant `LoopOk` on the loop of `Blocks.split`, carried together with the existing `Rle.Split.Inv`, built on `countBytes_append` and `countBytes_pair` (a run of n in 1..255 has no count byte for n < 4, and the byte n - 4 <= 251 otherwise). C: `bzlib.c:216-247`, `275-283`, `390-393`.\n- Zero padding and nothing after the stream: existing `StreamBits.bits_compress` (fewer than 8 zero bits after the CRC) with `Strict.ReadStream.reads_discardPadding` and `readStream_compress` (the strict reader leaves no bits). `decodes_strict` follows from `valid_strict` by `decodes_of_valid`.\n\nReuse, stated plainly: `Compress/{Selectors,Lengths,Block,StreamBits}.lean` state their `reads_*` lemmas for `Quirks.upstream` only, so `Strict.Fields`, `Strict.ReadBlock` and `Strict.ReadStream` are strict-reader variants of them (the task allows 'a variant in your own modules'); their proofs follow the same steps with the added strict check. Everything about the writer (transform, symbols, CRC, bits) is used by name from the existing modules, not copied. `Fields.mapM_const_congr` is a copy of a private lemma of `Lengths`/`Selectors`.\n\nWhat I checked, from the worktree root on the committed tree (HEAD d6eb089, `git status --short` empty): `sh -c 'projects/bzip2/tools/verify.sh && projects/bzip2/tools/check-task.sh proofs/compress-strict'` printed:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nPASS compress/text/level1\nPASS compress/text/level9\nbzip2-tests: 53 passed, 0 skipped, 0 failed\nverify: ok\ncheck-task: proofs/compress-strict: ok\n`git diff --stat origin/master...HEAD`: 5 files changed, 681 insertions(+), exactly the five allowed paths; nothing untracked. I re-read the cited C at its lines: `bzlib.c:216-247`, `237-243`, `275-283` (the 255 test is on 275-276), `390-393`, `159-161`; `compress.c:46-54`, `456-458`, `648`; `huffman.c:63-148`, `79-80`, `114-123`, `142-146`; `bzlib_private.h:125`. The existing lemmas my docs name resolve under `#check` (`Block.selector_size_bounds`, `Outer.makeCodeLengths_spec`, `Tables.table_lengths`, `choose_lengths`, `Tree.pass_spec`, `StreamBits.bits_compress`, `Block.decode_bwt_column`, `reads_expect`, `headerBits_eq`, `Rle.Split.inv_close`, and the `reads_*` lemmas I vary). As a sanity run (interpreted `#eval`, scratch outside the repo) I ran the oracle on runs of 255, 256, 259 and 1000 equal bytes, an empty input and mixed inputs: each stream decodes back to the input under both `.strict` and `.upstream`, and every block's RLE1 counts are at most 251 (259 equal bytes give the counts [251, 0]).\n\nOut-of-scope matters are under `followups`.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-02T22:22:17Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-02T22:22:17Z",
+    "kind": "review",
+    "nonce": "30942d16d07c7a32",
+    "spec": "eba0cbe14e2c8478",
+    "spec_rev": "5405c4ef1c0fcec392a607804a777bd9d6432d71",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/proofs/compress-strict/e1",
