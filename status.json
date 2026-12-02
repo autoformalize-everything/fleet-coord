@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet3",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "The branch already held the previous attempt's work (commit baff340: StreamVM.lean, StreamVM/Crc32.lean, StreamVM/Program.lean, tests StreamVM.lean and StreamVMTrace.lean), now rebased/merged on current master, where checks/oracle/stream-vm.lean parses. I made no code change. Checked: `sh -c 'projects/bzip2/tools/verify.sh && projects/bzip2/tools/check-task.sh oracle/stream-vm'` exits 0: 'verify: packages: ok', 'sources: ok', 'build: ok', 'style: ok', 'axioms: ok', 'lint: ok', 'test: ok', 'tests: 53 passed, 0 skipped, 0 failed', 'verify: ok', 'check-task: oracle/stream-vm: ok'. Large seeds: I built stream_vm.c out of tree (/tmp, clang, ASan/UBSan/libFuzzer, vendored upstream), ran it with AFE_VM_TRACE=1 on all 11 seeds in fuzz/corpus/stream_vm-seed/ (libFuzzer runs a file twice, so I kept the first half of the lines), and ran the Lean `trace` (`lake env lean --run` on a scratch main outside the repo) on the same files: `cmp` says all 11 outputs are byte-identical to the C VM's, including full-block-finish (12 s), full-block-run (23 s) and two-blocks (12 s) in the interpreter. Tests: 44 #guards in tests/Bzip2/Test/StreamVM.lean (decoder: sizes, slices, truncation, unknown op, header, legacy) and 9 in StreamVMTrace.lean covering skip:after-error, skip:empty, skip:oom-path, skip:reinit, skip:unknown-op and quirk:unreported-output. Spot-checked the bzlib.c citations in the module doc (203, 413, 473, 481, 511, 633-634, 814, 867, 875) against the source. `git status` is clean; `git diff --stat origin/master...HEAD` lists only the five allowed files (900 insertions). I found no disagreement between VM_FORMAT.md and stream_vm.c.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-02T22:55:24Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-02T22:55:24Z",
+    "kind": "review",
+    "nonce": "1705ba6a79a36aab",
+    "spec": "42d12a590e739372",
+    "spec_rev": "3249d7dbdb2da604c67997a91a753143085d4f3f",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/oracle/stream-vm/e1",
