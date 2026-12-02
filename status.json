@@ -1,19 +1,41 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-02T00:21:29Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-02T01:11:39Z",
-    "kind": "work",
-    "nonce": "c07a1b51382b195c",
-    "spec": "fcf574a1334cd1b0",
-    "spec_rev": "fab2f01c0778c9435b84bf8dba1fdf48d14db393",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 1,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "1b215f8b-3ff8-4dfa-a032-f181a38f4938",
+      "turns": 3
+    },
+    "at": "2026-12-02T01:12:00Z",
+    "debug": {
+      "detail": null,
+      "kind": "task",
+      "verify_log": "verify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nPASS compress/text/level1\nPASS compress/text/level9\nbzip2-tests: 53 passed, 0 skipped, 0 failed\nverify: ok\nchecks/proofs/decompress.lean:1:0: error: object file '/home/null/.local/share/afe-fleet/fleets/afe/attempts/bzip2_proofs_decompress-e1/work/projects/bzip2/.lake/build/lib/lean/Bzip2/Proofs/Decompress.olean' of module Bzip2.Proofs.Decompress does not exist\ncheck-task: proofs/decompress: FAILED (see checks/proofs/decompress.lean for what the task must provide)\n",
+      "verify_ok": false
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": null,
+    "summary": "",
     "worker": "imlvts/corey-opus"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/proofs/decompress/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "1440ebfc9be6f2e8846494fc3d89c21d9511a163",
+    "number": 31,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "fcf574a1334cd1b0",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/31"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/proofs/decompress",
