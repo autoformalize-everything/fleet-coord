@@ -3,20 +3,14 @@
   "epoch": 3,
   "failed_at": "2026-12-03T16:32:16Z",
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-03T17:08:34Z",
-    "comments": [],
+    "at": "2026-12-03T17:09:08Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "665cc951515e564eb4c8f988ad63889bbe12e1e5",
-    "summary": "The change adds only the files the task lists (fuzz/unit/crc_diff.c, fuzz/ffi/Bzip2/Ffi/Unit/Crc.lean, four seeds in fuzz/corpus/crc-seed). It covers all three parts of the task. The table is checked once in LLVMFuzzerInitialize (size 4*256 first, then entry by entry). BZ_UPDATE_CRC and BZ_FINALISE_CRC are checked over data[start,stop) from a chosen or 0xffffffff start, plus Crc.crc32 when the start is the initial value. The combine step is checked from any two values, and again with the finalised CRC. The header comment gives the layout and the C lines. Any input is valid, because unit_u8/u16 read zeros past the end. start and stop are taken modulo n+2, so past-the-end and start>stop are reached (every slice, for inputs up to 65534 bytes, well above libFuzzer's default 4096). Ownership of the ByteArray is right: lean_inc is applied only when the array is used twice (update, then crc32). Failures print details to stderr and then one unit_fail line in stable words with no numbers.\n\nChecks I ran / citations I read in projects/bzip2/upstream:\n- crctable.c:31-99 is the table (line 31 declaration, 99 closing brace).\n- bzlib_private.h:157-160 INITIALISE, 162-165 FINALISE, 167-172 UPDATE all match.\n- compress.c:607-608 is the rotate and xor of the combined CRC. The task text says 606-607, but in the vendored file 606 is BZ_FINALISE_CRC and the rotate and xor are on 607 and 608, so the harness's citation is the right one.\n- bzlib.c:123 (BZ_INITIALISE_CRC of blockCRC) and decompress.c:526 (calculatedBlockCRC) are correct.\n- Crc.update clamps stop to data.size and yields the empty slice when start>=stop, which the harness's C loop (i from start to min(stop,n)) mirrors.\n- verify.sh: a clean run gives 'verify: packages: ok, sources: ok, build: ok, style: ok, axioms: ok, lint: ok, test: ok', then 'verify: ok'. (My first run showed a build failure in Proofs modules; that was two verify runs overlapping in my own session, and it vanished on a single rerun.)\n- check_fuzz.py --build: 'check_fuzz: ok (6 programs: ... crc_diff ...)'.\n- fuzz/run.sh crc 60 -runs=0 exits 0 (5 inputs, cov 50, corp 4/81b).\n- A 25s run of fuzz/run.sh crc gave 12.4M executions, 0 AFE-FUZZ lines.\n\nNote: the branch is based on an older master (c10690d); the diff against current origin/master shows other work only because master moved on, and the PR itself touches only the six task files. The 10-minute run result belongs in the author's task result; I did not check that.\n\nNo changes requested.",
-    "worker": "imlvts/corey-sonnet3"
+    "merged_sha": "665cc951515e564eb4c8f988ad63889bbe12e1e5",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/fuzz/unit-crc/e2",
     "draft": false,
