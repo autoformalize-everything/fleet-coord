@@ -3,20 +3,14 @@
   "epoch": 9,
   "failed_at": "2026-12-03T02:21:43Z",
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-03T06:52:32Z",
-    "comments": [],
+    "at": "2026-12-03T06:52:52Z",
+    "by": "admin",
     "epoch": 9,
-    "outcome": "approve",
-    "reviewed_sha": "e2a4dd1084c02ae293d2c4b55e4932816936ff48",
-    "summary": "Approve. I ran projects/bzip2/tools/verify.sh at e2a4dd1: 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok' (bzip2-tests: 53 passed, 0 failed). `tools/check-task.sh proofs/stream-invariance` prints 'check-task: proofs/stream-invariance: ok', so the four theorems (decompress_chunks, decompress_small_agrees, compress_roundtrip, compress_run_chunks) have exactly the statements of checks/proofs/stream-invariance.lean. The diff touches only StreamInvariance.lean and StreamInvariance/* (58 files, all under the task's Files). There is no sorry, axiom, native_decide, maxHeartbeats or set_option in the new files, and the axioms stage passes.\n\nC spot-checks, each read in upstream/: (1) bzlib.c:159-164: workFactor 0 becomes 30 and the param ranges match Roundtrip/RunChunks.Calls docs. (2) bzlib.c:830-831 and 837-839: a CRC mismatch is BZ_DATA_ERROR, and a pass that leaves bytes returns BZ_OK, as Single.lean says; 847-848 is the combined-CRC check. (3) decompress.c:254-264: origPtr is built from 3 bytes, and the <0 and >10+100000*blockSize100k range check matches Header/Block/Front.lean. (4) decompress.c:611-612: only the last byte of the combined CRC returns BZ_STREAM_END, as Machine/Post.lean says. (5) bzlib.c:293-307 copy_input_until_stop (stops at a full block or exhausted input) and 384-393 (finishing closes the block when mode != RUNNING and avail_in_expect == 0, else only when full), consistent with the Calls/Copy modules and the task's reason for excluding a single BZ_FINISH. (6) bzlib.c:640-644 and 779-786: fast/small run reading and the nblock_used > save_nblock+1 corrupt-data return that Output.lean cites. Citations I looked at are in the form the style stage accepts and match the code.\n\nNo changes required.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "e2a4dd1084c02ae293d2c4b55e4932816936ff48",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/proofs/stream-invariance/e2",
     "draft": false,
