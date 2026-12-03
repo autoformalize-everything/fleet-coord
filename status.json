@@ -5,31 +5,39 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "7f21da5b-b41e-46c7-ad95-8f72d3121c40",
-      "turns": 1
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-03T22:58:51Z",
-    "epoch": 2,
-    "outcome": "success",
-    "progress": "",
-    "spec": "8ed2b6fd32b8f9d4",
-    "summary": "Classified as harness_bug (confirmed epoch 1's diagnosis against upstream): fast mode returns BZ_DATA_ERROR for a run cut off by the block end in the call that writes its last byte (upstream/bzlib.c:633-634, return True), even with avail_out 0; small mode tests avail_out first (bzlib.c:715, 764) and reaches the cut-off check only on the next call with room (bzlib.c:730-731, 779-780). The oracle's trace already agreed with C. Changes: stream_vm.c op_d_step now accepts ret[0]==BZ_DATA_ERROR && ret[1]==BZ_OK on a non-skipped call (consumed counts still equal, out[0]<=out[1], bytes agree on out[0]), header comments updated; VM_FORMAT.md lockstep row, quirk:unreported-output row and fingerprint paragraph updated; StreamVM.lean comment updated; #guard earlyDataError added in tests/Bzip2/Test/StreamVMTrace.lean from input.bin. Checked: after rebuilding, `AFE_VM_TRACE=1 build/stream_vm input.bin` exits 0 and the C and oracle traces match (step=12 ret=BZ_DATA_ERROR/BZ_OK in=0/0 out=0/6 ... quirk:unreported-output); `sh projects/bzip2/tools/verify.sh` ends 'verify: ok' (all stages ok, bzip2-tests: 53 passed, 0 failed); git status clean, diff touches only the four allowed files.",
-    "worker": "imlvts/corey-sonnet1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-03T23:00:15Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-03T23:05:20Z",
-    "kind": "review",
-    "nonce": "76b96014875c2490",
-    "spec": "8ed2b6fd32b8f9d4",
-    "spec_rev": "e7139f771d72432ab4cf40cfaf54d861abdc9f28",
+    "at": "2026-12-03T23:05:34Z",
+    "comments": [
+      {
+        "body": "`!skipped` lets the early call pass, but it leaves the state that follows uncovered. On a later `d_step` with no output room, d0 is skipped (BZ_DATA_ERROR) and d1 legitimately returns BZ_OK (bzlib.c:764 -> 838). The check at line 558 then fails with 'statuses differ'. To reproduce, append bytes `6, 0, 0` to input.bin: step=13 shows `ret=BZ_DATA_ERROR/BZ_OK in=0/0 out=0/0`, and the oracle prints the same line. Please track a pending early error in d1 (set here, reset at d_init, cleared once d1 returns something other than BZ_OK). While it is set, accept a skipped call with ret[1] == BZ_OK and in[1] == out[1] == 0.",
+        "line": 557,
+        "path": "projects/bzip2/fuzz/stream_vm.c"
+      },
+      {
+        "body": "\"d1 returns BZ_DATA_ERROR on its next call\" is true only of its next call with room. Every call before that with avail_out 0 returns BZ_OK (bzlib.c:764, 838). Please reword.",
+        "line": 45,
+        "path": "projects/bzip2/fuzz/stream_vm.c"
+      },
+      {
+        "body": "\"Not for a call that is a skip:after-error on either lane: there the statuses and counts must agree\" is false after the early error: d0 is skipped with BZ_DATA_ERROR, and d1 returns BZ_OK with 0/0 in every call that has no room, until it finds the cut-off run. Please document that exception (and make the C check accept it).",
+        "line": 169,
+        "path": "projects/bzip2/fuzz/VM_FORMAT.md"
+      },
+      {
+        "body": "Please add a second guard: this program with `6, 0, 0` appended (optionally then `6, 0, 6`). It covers the skipped d0 / BZ_OK d1 step that comes after the early error.",
+        "line": 182,
+        "path": "projects/bzip2/tests/Bzip2/Test/StreamVMTrace.lean"
+      }
+    ],
+    "epoch": 3,
+    "outcome": "changes",
+    "reviewed_sha": "b638c7e76acc237a8bedd4fe41c80b020bbe7e5f",
+    "summary": "Classification: harness_bug. I agree, and checked it against upstream. Fast mode writes the run's last byte at s_state_out_len_eq_one (bzlib.c:621-630) and then falls through to the corruption test (bzlib.c:633-634), so it returns True even after avail_out has reached 0. Small mode returns False when avail_out == 0 (bzlib.c:715 / 764) before its corruption test (bzlib.c:730-731 / 779-780). BZ2_bzDecompress turns those into BZ_DATA_ERROR (bzlib.c:823) and BZ_OK (bzlib.c:838). The oracle already printed the C trace. The guard's bytes are input.bin byte for byte. The diff touches only paths the task allows. I ran these checks:\n- After a rebuild, `stream_vm input.bin` exits 0.\n- `tools/verify.sh` ends `verify: ok` (bzip2-tests 53/0/0).\n- The task names no check-task.\n\nWhat's wrong: the fix lets the VM reach a new state, d0 failed and d1 not yet, and the lockstep check still rejects a correct libbz2 answer in that state. Take input.bin and append one more `d_step` with in 0 and out 0 (bytes `6, 0, 0`). The program then fails at step 13:\n\n  step=13 op=d_step:skip:after-error lane=d ret=BZ_DATA_ERROR/BZ_OK in=0/0 out=0/0 ... quirk:unreported-output\n  AFE-FUZZ: lockstep small=0/1: statuses differ\n\nlibbz2 is right here. d1 still has no room, so bzlib.c:764 returns False and BZ2_bzDecompress returns BZ_OK (bzlib.c:838). I evaluated `StreamVM.trace` on the same program, and it prints this exact step=13 line. So the oracle is fine, and only the `ret[0] != ret[1]` check at stream_vm.c:557-558 is wrong. It excludes skipped calls. The fuzzer will hit this one mutation away, as a new finding of the same harness bug. Appending `6, 0, 6` instead gives BZ_DATA_ERROR/BZ_DATA_ERROR and passes.\n\nTwo comments also make claims the C code contradicts:\n- stream_vm.c:45 says \"d1 returns BZ_DATA_ERROR on its next call\". That is only true of its next call *with room*; any call with avail_out 0 before then returns BZ_OK.\n- VM_FORMAT.md:169 says \"Not for a call that is a skip:after-error on either lane: there the statuses and counts must agree\". That is false for this case.\n\nFix I expect:\n1. In stream_vm.c, record that d0 failed early. For example, set a per-d_init flag (reset in d_init) when the `early` case fires.\n2. While that flag is set, accept a `skip:after-error` call where d0 is skipped with BZ_DATA_ERROR, d1 ran and returned BZ_OK, and in[1] == out[1] == 0. Out cannot be nonzero, since d1 only gets here with no room. Clear the flag once d1 returns anything other than BZ_OK.\n3. Fix the comment at stream_vm.c:41-45 and the VM_FORMAT.md lockstep row to say this.\n4. Add the extended program (input.bin + `6, 0, 0`, optionally then `6, 0, 6` to show d1's BZ_DATA_ERROR) as a #guard in tests/Bzip2/Test/StreamVMTrace.lean. Its lines come from the fixed C VM, and the oracle already prints them.\n\nEverything else looks right: the StreamVM.lean docstring, the quirk-row wording, the output-prefix and memcmp checks (out[0] = 0 on the early call), and the citations, which I read: 633-634, 715, 730-731, 764, 779-780.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/fuzz-findings/stream_vm/fd87a3945d95/e2",
     "draft": false,
@@ -41,7 +49,7 @@
     "spec": "8ed2b6fd32b8f9d4",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/54"
   },
-  "rounds": 0,
+  "rounds": 1,
   "strikes": 1,
   "task": "bzip2/fuzz-findings/stream_vm/fd87a3945d95",
   "v": 1
