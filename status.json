@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 2,
+  "epoch": 3,
   "failed_at": "2026-12-03T20:18:32Z",
   "last": {
     "agent": {
@@ -19,7 +19,16 @@
     "summary": "Classified as harness_bug (confirmed epoch 1's diagnosis against upstream): fast mode returns BZ_DATA_ERROR for a run cut off by the block end in the call that writes its last byte (upstream/bzlib.c:633-634, return True), even with avail_out 0; small mode tests avail_out first (bzlib.c:715, 764) and reaches the cut-off check only on the next call with room (bzlib.c:730-731, 779-780). The oracle's trace already agreed with C. Changes: stream_vm.c op_d_step now accepts ret[0]==BZ_DATA_ERROR && ret[1]==BZ_OK on a non-skipped call (consumed counts still equal, out[0]<=out[1], bytes agree on out[0]), header comments updated; VM_FORMAT.md lockstep row, quirk:unreported-output row and fingerprint paragraph updated; StreamVM.lean comment updated; #guard earlyDataError added in tests/Bzip2/Test/StreamVMTrace.lean from input.bin. Checked: after rebuilding, `AFE_VM_TRACE=1 build/stream_vm input.bin` exits 0 and the C and oracle traces match (step=12 ret=BZ_DATA_ERROR/BZ_OK in=0/0 out=0/6 ... quirk:unreported-output); `sh projects/bzip2/tools/verify.sh` ends 'verify: ok' (all stages ok, bzip2-tests: 53 passed, 0 failed); git status clean, diff touches only the four allowed files.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-03T23:00:15Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-03T23:00:15Z",
+    "kind": "review",
+    "nonce": "76b96014875c2490",
+    "spec": "8ed2b6fd32b8f9d4",
+    "spec_rev": "e7139f771d72432ab4cf40cfaf54d861abdc9f28",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/fuzz-findings/stream_vm/fd87a3945d95/e2",
