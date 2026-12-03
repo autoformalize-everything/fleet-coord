@@ -2,20 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-03T16:48:20Z",
-    "comments": [],
+    "at": "2026-12-03T16:48:35Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "bc89baa4c1af570e9b2eb56e4c3712d515de50ce",
-    "summary": "Approved. Ran projects/bzip2/tools/verify.sh: every stage passed (verify: packages ok, sources ok, build ok, style ok, axioms ok, ... 'bzip2-tests: 53 passed, 0 skipped, 0 failed', 'verify: ok'). `python3 tools/check_fuzz.py --build` printed 'check_fuzz: ok (6 programs: ... mtf_diff ...)' and `fuzz/run.sh mtf 60 -runs=0` exited 0. A 40 s fuzz run of my own (cov 248, ft 1216, 2059 execs under a loaded machine, ~50-60 exec/s) found no AFE-FUZZ line and no ASan error. Only files listed under 'Files' changed (mtf_diff.c, Ffi/Unit/Mtf.lean, 10 seeds under corpus/mtf-seed).\n\nSpot-checks against upstream: (1) EState set-up matches bzlib.c:176-177 and 198-201 (block = arr2, mtfv and ptr both = arr1), and the harness really aliases them, with arr1 exactly nblock words and arr2 exactly nblock bytes so ASan sees overruns; nblock+1 UInt16 symbols always fit in nblock words for nblock >= 1. (2) j = ptr[i]-1 wrapping to nblock-1 is compress.c:166 and the harness builds the oracle's last column the same way; the all-zero header gives ptr[i]=i and so exercises the wrap. (3) generateMTFValues is only called for nblock > 0 (compress.c:630), matching the nblock >= 1 precondition. (4) inUse is marked for block bytes and for state_in_len-4 (bzlib.c:223, 238); the extra map covers bytes that never occur, and the harness compares unseqToSeq only on bytes in use, since makeMaps_e leaves others unset (compress.c:106-115) while the oracle writes 0. (5) mtfFreq is zeroed for 0..EOB (compress.c:157) and compared over nInUse+2 entries, equal to the oracle's eob+1; RUNA/RUNB digit loops at compress.c:170-188 and 212-226 match flushRun, and the 900000-byte single-byte runs reach them. (6) The stride loop terminates and gives a permutation (stride%n==0 becomes 1; n==1 is fine). The oracle size/consistency checks avoid reading past the ByteArray. Failure lines are stable words with details on a separate stderr line, as in huffman_diff.c.\n\nNot required, for the author: the 10-minute run (executions, coverage, AFE-FUZZ lines) must be reported in the result, which I could not check from the diff; and the two followups in the previous result (.gitignore for corpus/mtf-seed, check_fuzz running mtf_diff on corpus/mtf_diff-seed) are reasonable to keep as followups.",
-    "worker": "imlvts/corey-sonnet1"
+    "merged_sha": "bc89baa4c1af570e9b2eb56e4c3712d515de50ce",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/fuzz/unit-mtf/e1",
     "draft": false,
