@@ -1,46 +1,32 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet1",
   "epoch": 8,
   "failed_at": "2026-12-03T02:21:43Z",
   "last": {
     "agent": {
       "effort": "max",
-      "exit": 1,
+      "exit": 0,
       "model": "claude-sonnet-5-5",
       "reason": "exit",
-      "session": "c52172f4-2e34-41fd-88a6-37aaf932676c",
-      "turns": 3
+      "session": "de621c2e-40e3-4ace-a46d-ceaa50a8daa2",
+      "turns": 1
     },
-    "at": "2026-12-03T02:21:43Z",
-    "debug": {
-      "detail": "agent ended: exit",
-      "kind": "task",
-      "transcript_tail": "p_source_v1\",\"sdk_mcp_tools_list_changed\",\"sdk_mcp_manifests\",\"mcp_read_resource_v1\",\"mcp_tool_ui_meta_v1\",\"ui_surface_v1\",\"mcp_call_result_not_for_model_v1\",\"mcp_call_soft_error_result_v1\",\"mcp_call_check_permissions_v1\",\"voice_call_talk_line_v1\",\"withdrawn_files_note_v2\",\"withdrawn_tools_v1\",\"ui_pane_widget_v1\",\"reload_plugins_refuse_if_busy_v1\",\"get_usage_detached_v1\",\"silent_resend_files_v1\",\"lifecycle_idle_v1\",\"comment_images_v1\"],\"analytics_disabled\":false,\"product_feedback_disabled\":false,\"served_by_anthropic\":true,\"uuid\":\"e95ea232-547a-489b-a328-d1e42d607802\",\"sandbox_enabled\":false,\"memory_paths\":{\"auto\":\"/home/null/.claude/projects/-home-null--local-share-afe-fleet-repos-afe-oss-3d350416a184-git/memory/\"},\"original_cwd\":\"/home/null/.local/share/afe-fleet/fleets/afe/attempts/bzip2_proofs_stream-invariance-e7/work\",\"additional_directories\":[],\"messaging_socket_path\":\"/run/user/1000/cc-socks/3294653.sock\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"per_turn_effort_active\":true,\"ultrathink_available\":false,\"ultrathink_typed_raises\":false,\"view_mode\":\"default\",\"written_at\":\"2026-12-03T02:21:41.676Z\"}\n{\"type\":\"assistant\",\"message\":{\"diagnostics\":null,\"id\":\"c09bc64f-6744-4285-8ebc-a879ed255f77\",\"container\":null,\"model\":\"<synthetic>\",\"role\":\"assistant\",\"stop_details\":null,\"stop_reason\":\"stop_sequence\",\"stop_sequence\":\"\",\"type\":\"message\",\"usage\":{\"output_tokens_details\":null,\"input_tokens\":0,\"output_tokens\":0,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":null,\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":null,\"iterations\":null,\"speed\":null,\"fallback_credit\":null},\"content\":[{\"type\":\"text\",\"text\":\"You've hit your 5-hour limit \u00b7 resets 3:10am (UTC)\"}],\"context_management\":null},\"parent_tool_use_id\":null,\"session_id\":\"c52172f4-2e34-41fd-88a6-37aaf932676c\",\"uuid\":\"46b038ac-5dfb-4665-9e2b-097e11c84215\",\"timestamp\":\"2026-12-03T02:21:41.903Z\",\"error\":\"rate_limit\",\"request_id\":\"req_011ChdzeWoWKG8vn6ZZavLq2\",\"is_api_error_message\":true,\"api_error_status\":429,\"api_error\":\"usage_limit_reached\",\"api_error_params\":{\"rate_limit_info\":{\"status\":\"rejected\",\"resetsAt\":1796267400,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"org_level_disabled\",\"isUsingOverage\":false},\"plan_limit_line\":\"You've hit your 5-hour limit \u00b7 resets 3:10am (UTC)\"},\"api_error_type\":\"rate_limit_error\",\"api_error_origin\":\"first_party\"}\n{\"duration_api_ms\":0,\"stop_reason\":\"stop_sequence\",\"session_id\":\"c52172f4-2e34-41fd-88a6-37aaf932676c\",\"total_cost_usd\":0,\"usage\":{\"output_tokens_details\":{\"thinking_tokens\":0},\"input_tokens\":0,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":0,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"\",\"iterations\":[],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{},\"permission_denials\":[],\"terminal_reason\":\"api_error\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":true,\"num_turns\":1,\"subtype\":\"success\",\"api_error_status\":429,\"api_error_type\":\"rate_limit_error\",\"api_error_origin\":\"first_party\",\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your 5-hour limit \u00b7 resets 3:10am (UTC)\",\"type\":\"result\",\"duration_ms\":248,\"uuid\":\"ed6fdfd4-f0d3-4328-9a0c-5d1d40a6d2c9\",\"queued_turn_count\":0,\"result_index\":2,\"model_usage_since_last_result\":{},\"credential_expires_at\":\"2026-12-18T13:12:05.258Z\",\"written_at\":\"2026-12-03T02:21:41.907Z\"}\n"
-    },
-    "epoch": 7,
-    "outcome": "failure",
-    "progress": null,
+    "at": "2026-12-03T06:48:35Z",
+    "epoch": 8,
+    "outcome": "success",
+    "progress": "Nothing left for this task: the four statements are proved and verify.sh plus check-task.sh pass. The history keeps 18 merge commits of the forks and 14 early fork commits without the Co-Authored-By trailer (their subjects follow the bzip2/proofs/stream-invariance: format); nothing was pushed.",
     "spec": "575d9bf8a89f396a",
-    "summary": "",
+    "summary": "All four theorems of checks/proofs/stream-invariance.lean are proved in projects/bzip2/proofs/Bzip2/Proofs/StreamInvariance.lean and StreamInvariance/*, with no sorry, no new axiom and no linter or style warning. decompress_chunks = Chunks.chunks_ref (a chunked run that reaches BZ_STREAM_END is Decompress.loop on Whole.whole, via Chunks.{Relation,Pass,Loop,Call,Run} and the parser lemmas Resume.{Ok,Cont,Call,Run}: ParserOk, run_extend, run_resume, run_core) followed by Single.single_ref (that loop is decompressStream, via Header.{Ends,Block.*}, Symbols, Output). decompress_small_agrees = Small.small_agrees. compress_roundtrip = Roundtrip.compress_roundtrip (induction over Compress.run from Roundtrip.Step.step_spec; Roundtrip.Calls). compress_run_chunks = RunChunks.compress_run_chunks (RunChunks.{Step,Calls,Handle,Core,...}). Work was done by splitting the remaining proofs over seven worktree forks with disjoint files and frozen statements, merged into this branch; I merged them one by one and rebuilt after each.\nWhat I checked, and the results. `sh -c 'projects/bzip2/tools/verify.sh && projects/bzip2/tools/check-task.sh proofs/stream-invariance'` on the final commit e2a4dd1 printed: 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok' (bzip2-tests: 53 passed, 0 skipped, 0 failed), 'verify: ok', 'check-task: proofs/stream-invariance: ok'. #print axioms of decompress_chunks, decompress_small_agrees, compress_roundtrip, compress_run_chunks, Single.single_ref and Chunks.chunks_ref: each depends only on [propext, Classical.choice, Quot.sound]. git status is clean; `git diff --stat origin/master...HEAD` shows 58 files changed, 14142 insertions, every path under projects/bzip2/proofs/Bzip2/Proofs/StreamInvariance(.lean|/); nothing outside that set, nothing untracked (tools/__pycache__ removed). Claims and citations: tools/check_citations.py passes inside verify.sources; I also ran a script that checks every backticked identifier in the module docs of StreamInvariance/* against the declarations of the project; the unmatched ones were C names (BZ2_bzDecompress, copy_input_until_stop, ...), Lean keywords, bound variables, or macros/private names that I looked up (cont_sim0, cont_simp, Symbols.loop.runLength, budgetInit); I re-read upstream/decompress.c:206-220 and the allocation block is at 211-220 as the oracle docs say. No '(STUB)' wording and no sorry/TODO is left in StreamInvariance*. Two internal stubs I had written turned out wrong and were fixed, neither is a fault of the task statement: Output.unRLE_of_rem was false (replaced by unRLE_of_rem_of_one_le, which needs 1 <= w.used) and Header.block_header was false for parser states whose inUse16 has fewer than 16 flags (the mapping1 arm's set! is then a no-op); it now has the hypothesis inUse16.size = 16, proved to hold in every reached state by Header.Block.Size (every arm, halt and run of arms keeps the size) and carried through Single.boundary and single_ref from Whole.whole. Small cleanups: dropped two unused hypotheses of Resume.run_extend/run_resume and the 'have _ :=' workaround for them, wrapped over-long lines in Resume.Read and Output, rewrote the module docs that still said STUB.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": {
-    "claimed_at": "2026-12-03T05:02:42Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-03T06:47:54Z",
-    "kind": "work",
-    "nonce": "07aa1e9b762b3c90",
-    "spec": "575d9bf8a89f396a",
-    "spec_rev": "4ba1124efa1bfd28c50db067180f991afcf0c028",
-    "worker": "imlvts/corey-sonnet1"
-  },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/proofs/stream-invariance/e2",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "3e0f5bf8951df5485fd3f50c9cc3224796bd0046",
+    "head_sha": "e2a4dd1084c02ae293d2c4b55e4932816936ff48",
     "number": 46,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "575d9bf8a89f396a",
