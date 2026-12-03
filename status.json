@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 5,
+  "epoch": 6,
   "failed_at": "2026-12-03T00:19:31Z",
   "last": {
     "agent": {
@@ -24,7 +24,16 @@
     "summary": "",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-03T01:01:05Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-03T01:01:05Z",
+    "kind": "work",
+    "nonce": "550f1ce7b9a6d7e9",
+    "spec": "575d9bf8a89f396a",
+    "spec_rev": "4ba1124efa1bfd28c50db067180f991afcf0c028",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/proofs/stream-invariance/e2",
