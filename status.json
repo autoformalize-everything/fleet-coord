@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "6c4c6dba-7264-4036-9a95-a0a6c1caf330",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-03T16:43:16Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "b2f0f72a06b64d05",
-    "summary": "Added fuzz/unit/bwt_diff.c, fuzz/ffi/Bzip2/Ffi/Unit/Bwt.lean and 9 seeds in fuzz/corpus/bwt-seed/ (force-added: .gitignore:12 ignores fuzz/corpus/*/ except seed and stream_vm-seed).\nHarness: sets up an EState as BZ2_bzCompressInit does (arr1, arr2 + BZ_N_OVERSHOOT words and ftab allocated separately for the smallest level that holds the block, block=arr2, ptr=arr1, verbosity 0). Work factor 0..250 from the input (0 -> 30; half the inputs give 1..3). Blocks of 1..75535 bytes, built from segments (literal, run, copy-back/periodic, single-byte change) so small inputs make long runs and periodic data. Checks: (1) the main sort run alone via an included copy of blocksort.c (BZ2_blockSort renamed) runs out of budget exactly when MainSort.sort? gives none; (2) BZ2_blockSort's s->ptr[0..nblock) and origPtr against FallbackSort.sort (<10000) or MainSort.sort? / FallbackSort.sort on none; (3) last column block[(ptr[i]-1) mod n] and origPtr against ExactBwt.bwt. Citations were re-read against blocksort.c, bzlib.c and compress.c (corrected after the first draft: bzlib.c:194, blocksort.c:1044-1045, 751-1010, 1052-1068).\nChecked: the task's verify command passes: 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check_fuzz: ok (6 programs: bwt_diff, ...)', and 'fuzz/run.sh bwt 60 -runs=0' exit 0 ('Done 461 runs in 29 second(s)'; 179 small, 183 main within budget, 99 main out of budget). git status is clean; git diff --stat origin/master...HEAD lists only the three allowed paths (11 files).\n10-minute run (fuzz/run.sh bwt 600, exit 0, no AFE-FUZZ line): 14767 executions in 602 s (24/s), final cov 1908, ft 11943, corpus 457 inputs; paths: 6447 blocks below 10000 bytes (fallback sort), 6908 main sorts within budget, 1412 main sorts out of budget (then the fallback sort). That run used the binary before I corrected citations in comments (no code change since).\nFindings: none, the C library and the oracle agreed on every input.",
-    "worker": "imlvts/corey-sonnet1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-03T16:46:34Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-03T16:51:39Z",
-    "kind": "review",
-    "nonce": "2096eb9d72922a43",
-    "spec": "b2f0f72a06b64d05",
-    "spec_rev": "6c28ee2ae8171afda4f0a6df43e2f03e8e4b1a4c",
+    "at": "2026-12-03T16:54:37Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "8773f0b06a80f7dd86df851e3ad8635087a2edac",
+    "summary": "Approve. The change touches only the three allowed paths (bwt_diff.c, Ffi/Unit/Bwt.lean, 9 seeds under corpus/bwt-seed/).\n\nChecks I ran:\n- projects/bzip2/tools/verify.sh: 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', rc 0.\n- check_fuzz.py --build: 'check_fuzz: ok (6 programs: bwt_diff, ...)'.\n- fuzz/run.sh bwt 60 -runs=0: rc 0. A further 45 s real fuzz run: rc 0, no AFE-FUZZ line, 401 small / 384 main-in-budget / 147 main-out-of-budget. The 9 seeds each take the path their names say, except main-wf2-run (see below).\n\nClaims spot-checked against upstream/:\n1. BZ2_blockSort branches on nblock < 10000 and clamps wfact to 1..100 with budgetInit = nblock*((wfact-1)/3) (blocksort.c:1044-1066); the fallback follows when budget < 0 (1075-1080). Matches the harness's three paths and the oracle's budgetPerByte.\n2. origPtr is the first i with ptr[i] == 0 (blocksort.c:1083-1088). The harness recomputes it.\n3. BZ2_bzCompressInit: workFactor 0..250, 0 -> 30 (bzlib.c:161-164); nblockMAX = 100000*level - 19 (bzlib.c:194); arr1 n words, arr2 n+BZ_N_OVERSHOOT words, ftab 65537 words (bzlib.c:177-179); block = arr2, ptr = arr1 (bzlib.c:198-201). The harness mirrors this, with separate allocations so ASan can see overruns.\n4. The quadrant placement i = nblock + BZ_N_OVERSHOOT, rounded up to even (blocksort.c:1052-1054), is copied correctly for the budget-only mainSort call. mainSort is `static` in this upstream (blocksort.c:749-751), so including a renamed copy of the file does not clash with libbz2's symbols. mainSort writes the overshoot bytes itself (blocksort.c:795-798), so the block needs no preparation. The block is restored by memcpy before BZ2_blockSort.\n5. Last column j = ptr[i]-1, plus nblock if negative (compress.c:166), is the one the harness uses for the ExactBwt comparison.\n6. Citation form and placement follow STYLE.md: fallbackSort 208-329, mainSort 751-1010, BZ2_blockSort 1031-1089 are all within the 5-line tolerance of the real definitions.\n\nTask requirements: the work factor is drawn from the whole 0..250 range with half the inputs at 1..3; nblock is below 10000 or from 10000 up to 75535; segments (literal / run / copy / change) make long and periodic blocks from small inputs; any input is valid (unit_input reads zeros past the end); the failure messages are stable words with no numbers, and the numbers go to a separate stderr line; the three path counts print at exit. Check 1, the budget run alone, is a useful extra.\n\nNotes, not requested changes:\n- The header comment says that at wfact 1..3 'its first unit of work runs it out'. The seed main-wf2-run shows a pure run of one byte stays within a budget of 0 (counted as 'main within budget'), because that path never charges the budget. The comment is slightly too general; the harness's behaviour is correct, since check 1 agrees with the oracle there.\n- Seeds had to be force-added because .gitignore ignores fuzz/corpus/*/ except seed and stream_vm-seed. That is fine for this task; a later campaign task may want to widen the ignore rule.\n",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/fuzz/unit-bwt/e1",
     "draft": false,
