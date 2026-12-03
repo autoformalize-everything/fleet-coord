@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-03T16:21:18Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-03T16:41:25Z",
-    "kind": "work",
-    "nonce": "1a706da495fceb38",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "6c4c6dba-7264-4036-9a95-a0a6c1caf330",
+      "turns": 1
+    },
+    "at": "2026-12-03T16:43:16Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "b2f0f72a06b64d05",
-    "spec_rev": "d6ff8800582c52cd2b77931264f8824066ad4c03",
+    "summary": "Added fuzz/unit/bwt_diff.c, fuzz/ffi/Bzip2/Ffi/Unit/Bwt.lean and 9 seeds in fuzz/corpus/bwt-seed/ (force-added: .gitignore:12 ignores fuzz/corpus/*/ except seed and stream_vm-seed).\nHarness: sets up an EState as BZ2_bzCompressInit does (arr1, arr2 + BZ_N_OVERSHOOT words and ftab allocated separately for the smallest level that holds the block, block=arr2, ptr=arr1, verbosity 0). Work factor 0..250 from the input (0 -> 30; half the inputs give 1..3). Blocks of 1..75535 bytes, built from segments (literal, run, copy-back/periodic, single-byte change) so small inputs make long runs and periodic data. Checks: (1) the main sort run alone via an included copy of blocksort.c (BZ2_blockSort renamed) runs out of budget exactly when MainSort.sort? gives none; (2) BZ2_blockSort's s->ptr[0..nblock) and origPtr against FallbackSort.sort (<10000) or MainSort.sort? / FallbackSort.sort on none; (3) last column block[(ptr[i]-1) mod n] and origPtr against ExactBwt.bwt. Citations were re-read against blocksort.c, bzlib.c and compress.c (corrected after the first draft: bzlib.c:194, blocksort.c:1044-1045, 751-1010, 1052-1068).\nChecked: the task's verify command passes: 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check_fuzz: ok (6 programs: bwt_diff, ...)', and 'fuzz/run.sh bwt 60 -runs=0' exit 0 ('Done 461 runs in 29 second(s)'; 179 small, 183 main within budget, 99 main out of budget). git status is clean; git diff --stat origin/master...HEAD lists only the three allowed paths (11 files).\n10-minute run (fuzz/run.sh bwt 600, exit 0, no AFE-FUZZ line): 14767 executions in 602 s (24/s), final cov 1908, ft 11943, corpus 457 inputs; paths: 6447 blocks below 10000 bytes (fallback sort), 6908 main sorts within budget, 1412 main sorts out of budget (then the fallback sort). That run used the binary before I corrected citations in comments (no code change since).\nFindings: none, the C library and the oracle agreed on every input.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/fuzz/unit-bwt/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "8773f0b06a80f7dd86df851e3ad8635087a2edac",
+    "number": 50,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "b2f0f72a06b64d05",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/50"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/fuzz/unit-bwt",
