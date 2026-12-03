@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-opus",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-03T16:21:19Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-03T16:41:29Z",
-    "kind": "work",
-    "nonce": "a46a1a59d2b83631",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "d0dfccc6-bee9-4214-90ee-c3926a75f8e5",
+      "turns": 1
+    },
+    "at": "2026-12-03T16:42:49Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing left for this task. Followups, out of scope: (1) .gitignore ignores /projects/bzip2/fuzz/corpus/*/ and whitelists only seed/ and stream_vm-seed/, so I added corpus/mtf-seed/ with `git add -f`. Tracked files stay tracked, but a later edit or regeneration needs -f again. Suggest adding `!/projects/bzip2/fuzz/corpus/mtf-seed/` to .gitignore. (2) tools/check_fuzz.py --build runs a unit harness on corpus/<prog>-seed, which for mtf_diff is corpus/mtf_diff-seed, while run.sh uses corpus/<target>-seed (corpus/mtf-seed). So check_fuzz runs mtf_diff on corpus/seed/ (bzip2 streams, which are valid input here, since any input is) rather than on its own seeds. The same applies to huffman.",
     "spec": "6956130b1c8c5d62",
-    "spec_rev": "d6ff8800582c52cd2b77931264f8824066ad4c03",
+    "summary": "Added the unit harness `mtf`. fuzz/unit/mtf_diff.c includes compress.c (the build's copy) and calls generateMTFValues, which runs makeMaps_e, on an EState with block = arr2 and with mtfv and ptr both set to arr1, as bzlib.c:198-201 sets them, so the symbols are written over the sort map while it is still being read. arr1 holds exactly nblock words and arr2 exactly nblock bytes, so ASan reports any access past them. Input layout (given in the header comment): a 32-byte extra inUse bitmap (bytes marked in use that never occur), a flags byte, 3-byte stride, offset and nblock fields, then a body: plain bytes, or with flag bit 1 (byte, u16 count) runs. The block is the body repeated or cut to nblock, which is at most 900000. With flag bit 2, nblock = 1 + ((v % 900000) >> k), with k taken from the flag bits 3-7 modulo 20. k = 0 gives full-size blocks from a 43-byte input, and other values of k keep most executions small. ptr[i] = (offset + stride*i) % nblock with stride made coprime to nblock, so ptr is a permutation. The all-zero header gives ptr[i] = i, which exercises the j = -1 wrap at compress.c:166. The oracle gets the last column block[ptr[i]-1] (wrapping), computed before the C overwrites ptr, and the same inUse. The harness compares nInUse, unseqToSeq for every byte in use, each mtfv symbol up to and including EOB, nMTF, and mtfFreq[0..nInUse+1]. Each disagreement prints its details and then a stable `AFE-FUZZ: mtf: ...` line. fuzz/ffi/Bzip2/Ffi/Unit/Mtf.lean exports makeMaps (nInUse followed by 256 unseqToSeq words) and generateMtf (nInUse, nMTF, the symbols, then the frequencies, all as words). corpus/mtf-seed/ holds 10 hand-made seeds: one zero byte, text, runs of 900000 and 899981 bytes, varied runs (up to 65536), strided runs, all 256 bytes forward and in a strided order, unused bytes marked in the map, and a 300000-byte repeated pattern. Checks run: all seeds pass. A scratch copy of the harness that flips one C symbol or frequency printed `mtfv[2] (nblock 72, nInUse 22): libbz2 8, oracle 9` / `AFE-FUZZ: mtf: generate_mtf: symbols differ` and `AFE-FUZZ: mtf: generate_mtf: mtfFreq differs`, so the comparisons do fire. The task's verify command `sh -c 'projects/bzip2/tools/verify.sh && python3 projects/bzip2/tools/check_fuzz.py --build && projects/bzip2/fuzz/run.sh mtf 60 -runs=0'` exited 0, printing `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `verify: ok`, with run.sh reporting `stat::number_of_executed_units: 173`. 10-minute run (`fuzz/run.sh mtf 600`, after the nblock-scale change): `Done 45098 runs in 601 second(s)`, average 75 exec/s, cov: 248, ft: 1241, corpus 70 units, 124 new units added, peak RSS 372 MB, exit 0. It printed no AFE-FUZZ lines and left no artifacts: libbz2 and the oracle's Compress.Mtf agreed on every input. git status is clean. Changed files are only fuzz/unit/mtf_diff.c, fuzz/ffi/Bzip2/Ffi/Unit/Mtf.lean and fuzz/corpus/mtf-seed/* (12 files).",
     "worker": "imlvts/corey-opus"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/fuzz/unit-mtf/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "bc89baa4c1af570e9b2eb56e4c3712d515de50ce",
+    "number": 49,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "6956130b1c8c5d62",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/49"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/fuzz/unit-mtf",
