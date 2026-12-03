@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-03T16:33:47Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-03T17:03:55Z",
-    "kind": "work",
-    "nonce": "09fe586dd1133709",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "daaf32d5-4319-4fa9-97c5-8a417f2ac29d",
+      "turns": 1
+    },
+    "at": "2026-12-03T17:05:21Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "0c05e4f8c66cd787",
-    "spec_rev": "6c28ee2ae8171afda4f0a6df43e2f03e8e4b1a4c",
+    "summary": "fix_crcs in projects/bzip2/fuzz/decompress_diff.c now repairs every block CRC and the combined CRC. Method (said in the header comment): libbz2's own progress, no bit scan. fix_crcs writes a placeholder into the first block's CRC field (bit 80), lets BZ2_bzDecompress decode the stream once into the 16 MiB buffer and stop at each CRC error (BZ_DATA_ERROR in BZ_X_OUTPUT with nblock_used == save_nblock+1 and state_out_len == 0, bzlib.c:824-831), writes calculatedBlockCRC into the field, pokes storedBlockCRC/calculatedBlockCRC so the decoder accepts the block and continues, reads the next magic position from the decoder (input position minus bsLive), and arms the next block's CRC field with the placeholder if a block magic is there. At the end-of-stream magic, a combined-CRC mismatch (BZ_DATA_ERROR in BZ_X_IDLE, decompress.c:611, bzlib.c:846-847) gets calculatedCombinedCRC (bzlib.c:832-835). A magic inside a block's data cannot fool it, because positions come from where the decoder finished the previous block, never from a scan. On any other stop (broken block, missing magic, EOF, output full) the armed field gets its old bits back, so only CRC fields change and the rest is left alone. Work is one decode, bounded by the 16 MiB buffer. test_fix_crcs.sh (builds decompress_diff.c with -DFIX_CRCS_TEST, ~3 s) damages every CRC of made-two-blocks.bz2 and of a 3-block stream made with the vendored bzip2 (blocks at bit offsets not multiples of 8), repairs, requires the original bytes back and libbz2 ok; changes a byte in block 2 (24 variants) and requires no CRC error and that only block 2's CRC and the combined CRC differ (22 of 24 repaired streams decode); a stream with block 3's magic zeroed is repaired for blocks 1-2 only; all valid seeds are unchanged. README 'Differential decompression' and the layout list updated. CHECKED: the task's verify command ran to rc=0: 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check_fuzz: ok (5 programs: compress_diff, decompress_diff, ffi_smoke, huffman_diff, stream_vm)', 'test_fix_crcs: ok', and 'run.sh decompress 60 -runs=0' (20 runs, rc=0). After my last comment-only commit I reran 'verify.sh sources': ok. git status clean; git diff --stat origin/master...HEAD lists only the three allowed files. EXECS/S on corpus/seed (30 s runs from an empty corpus + seed, -seed=1 and 2, same machine, 2 runs each, load was high and noisy): before 79 and 60 exec/s, after 82 and 74 exec/s, so no drop (the oracle and ASan dominate the cost). 10-MINUTE RUN (fuzz/run.sh decompress 600): 51753 executions, 86 exec/s, cov 3331, ft 14039, corpus 279 units / 1439 Kb, 652 new units, rc=0, no AFE-FUZZ line.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/fuzz/multiblock-mutator/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "577ab1a00e5b85bfccb4794b3874f73ac1c17fdd",
+    "number": 53,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "0c05e4f8c66cd787",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/53"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/fuzz/multiblock-mutator",
