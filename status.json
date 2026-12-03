@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-03T17:24:09Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-03T17:24:09Z",
+    "kind": "review",
+    "nonce": "39db38a3f9ecb3ed",
+    "spec": "0c05e4f8c66cd787",
+    "spec_rev": "61b954efdb1d2457b68a7f07bd5832c6b2b0b62c",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/fuzz/multiblock-mutator/e1",
