@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 2,
+  "epoch": 3,
   "failed_at": "2026-12-03T16:32:16Z",
   "last": {
     "agent": {
@@ -19,7 +19,16 @@
     "summary": "Added the unit harness `crc`: projects/bzip2/fuzz/unit/crc_diff.c, with its Lean module Bzip2.Ffi.Unit.Crc (fuzz/ffi/Bzip2/Ffi/Unit/Crc.lean), and 4 seeds in fuzz/corpus/crc-seed/. The harness checks BZ2_crc32Table (crctable.c:31-99) against Crc.table once in LLVMFuzzerInitialize: the size (1024 bytes = 256 words) and then each entry. Per input it reads a flags byte (bit 0: start from BZ_INITIALISE_CRC, bzlib_private.h:157-160; otherwise from an arbitrary 32-bit starting state taken from the input), start/stop as u16 modulo n+2 (so every slice is reachable, including stop past the end and start past stop), the combined and block CRCs, then the data. It compares the state after BZ_UPDATE_CRC over the slice with Crc.update, then BZ_FINALISE_CRC with Crc.finalise (bzlib_private.h:162-172), plus Crc.crc32 when starting from init. It also compares the step at compress.c:607-608 with Crc.combine, both for the input's (combined, blockCRC) and for (combined, the computed CRC). Each disagreement prints its details, then a stable `AFE-FUZZ: crc: ...` line. Sanity check: a scratch mutant (outside the repo) that flips byte 3 in the C update aborts on the 123456789 seed with `AFE-FUZZ: crc: update: states differ`. The oracle's unfinalised state there is 0x0376e6e7, i.e. CRC 0xFC891918, the CRC-32/BZIP2 check value. Checks: `sh -c 'projects/bzip2/tools/verify.sh && python3 projects/bzip2/tools/check_fuzz.py --build && projects/bzip2/fuzz/run.sh crc 60 -runs=0'` exits 0. It prints verify: packages: ok, verify: sources: ok, verify: build: ok, verify: style: ok, verify: axioms: ok, verify: lint: ok, verify: test: ok, verify: ok, `check_fuzz: ok (6 programs: compress_diff, crc_diff, decompress_diff, ffi_smoke, huffman_diff, stream_vm)` and `#30 DONE cov: 50 ft: 109`. 10-minute run (`fuzz/run.sh crc 600`): `Done 264693261 runs in 601 second(s)`, 440421 exec/s, cov: 50, ft: 110, corpus 20 inputs/443 bytes, 53 new units, peak RSS 515 MB (it levels off: no leak). No AFE-FUZZ line: it found no disagreement, and build/artifacts/crc/ is empty. git status is clean. The diff against origin/master touches only the 6 allowed files.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-03T17:02:27Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-03T17:02:27Z",
+    "kind": "review",
+    "nonce": "bbd7ef4b5e80c41d",
+    "spec": "d03a03685ac4c7ec",
+    "spec_rev": "d38cb0cecf8fea66b5906417f8d7b3d745ffb60d",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/fuzz/unit-crc/e2",
