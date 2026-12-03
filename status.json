@@ -3,20 +3,14 @@
   "epoch": 5,
   "failed_at": "2026-12-03T20:18:32Z",
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-03T23:20:47Z",
-    "comments": [],
+    "at": "2026-12-03T23:25:46Z",
+    "by": "admin",
     "epoch": 5,
-    "outcome": "approve",
-    "reviewed_sha": "721345f0f290e5646ddef02589a6a923e1e7097f",
-    "summary": "Approve. Classification: harness_bug, which I checked against the C source. Fast mode falls through to its corruption test (bzlib.c:633-634) right after writing a cut-off run's last byte, even with avail_out == 0. Small mode returns False on avail_out == 0 first (bzlib.c:715, 764), so it reaches its own test (bzlib.c:730-731, 779-780) only on a call with room. BZ2_bzDecompress turns those into BZ_DATA_ERROR (bzlib.c:823) and BZ_OK (bzlib.c:838). The oracle's trace already matched C; the change touches only StreamVM.lean's docstring.\n\nChecks I ran:\n- `sh projects/bzip2/tools/verify.sh`: every stage ok, 53 passed, 0 failed. (One earlier run of mine failed on missing .olean files because I had two lake builds running at once; the clean rerun is fine.)\n- `sh fuzz/build.sh` (with the oracle) then `build/stream_vm input.bin`: exit 0.\n- input.bin plus extra d_step tails (6,0,0; 6,0,6,6,0,6; 6,0,0,6,0,0,6,0,3; 6,1,1,6,0,0): all exit 0. These exercise the d1_pending path and the C-vs-oracle line comparison.\n- Cited lines re-read: 633-634, 715, 730-731, 764, 779-780, 823, 838 all say what the comments and VM_FORMAT.md claim.\n- The diff is confined to the task's paths (stream_vm.c, VM_FORMAT.md, oracle/StreamVM.lean, tests/StreamVMTrace.lean).\n- The lockstep row and the quirk:unreported-output row in VM_FORMAT.md are updated. The new #guards cover input.bin and the skip:after-error follow-up.\n\nNot blocking: the lockstep row says \"with or without room left\". With room left small mode also returns BZ_DATA_ERROR in the same call, so the BZ_DATA_ERROR/BZ_OK case only arises when the call ends with no room. That is a wording point only.",
-    "worker": "imlvts/corey-sonnet3"
+    "merged_sha": "721345f0f290e5646ddef02589a6a923e1e7097f",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/fuzz-findings/stream_vm/fd87a3945d95/e2",
     "draft": false,
