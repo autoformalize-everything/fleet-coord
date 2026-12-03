@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 8,
+  "epoch": 9,
   "failed_at": "2026-12-03T02:21:43Z",
   "last": {
     "agent": {
@@ -19,7 +19,16 @@
     "summary": "All four theorems of checks/proofs/stream-invariance.lean are proved in projects/bzip2/proofs/Bzip2/Proofs/StreamInvariance.lean and StreamInvariance/*, with no sorry, no new axiom and no linter or style warning. decompress_chunks = Chunks.chunks_ref (a chunked run that reaches BZ_STREAM_END is Decompress.loop on Whole.whole, via Chunks.{Relation,Pass,Loop,Call,Run} and the parser lemmas Resume.{Ok,Cont,Call,Run}: ParserOk, run_extend, run_resume, run_core) followed by Single.single_ref (that loop is decompressStream, via Header.{Ends,Block.*}, Symbols, Output). decompress_small_agrees = Small.small_agrees. compress_roundtrip = Roundtrip.compress_roundtrip (induction over Compress.run from Roundtrip.Step.step_spec; Roundtrip.Calls). compress_run_chunks = RunChunks.compress_run_chunks (RunChunks.{Step,Calls,Handle,Core,...}). Work was done by splitting the remaining proofs over seven worktree forks with disjoint files and frozen statements, merged into this branch; I merged them one by one and rebuilt after each.\nWhat I checked, and the results. `sh -c 'projects/bzip2/tools/verify.sh && projects/bzip2/tools/check-task.sh proofs/stream-invariance'` on the final commit e2a4dd1 printed: 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok' (bzip2-tests: 53 passed, 0 skipped, 0 failed), 'verify: ok', 'check-task: proofs/stream-invariance: ok'. #print axioms of decompress_chunks, decompress_small_agrees, compress_roundtrip, compress_run_chunks, Single.single_ref and Chunks.chunks_ref: each depends only on [propext, Classical.choice, Quot.sound]. git status is clean; `git diff --stat origin/master...HEAD` shows 58 files changed, 14142 insertions, every path under projects/bzip2/proofs/Bzip2/Proofs/StreamInvariance(.lean|/); nothing outside that set, nothing untracked (tools/__pycache__ removed). Claims and citations: tools/check_citations.py passes inside verify.sources; I also ran a script that checks every backticked identifier in the module docs of StreamInvariance/* against the declarations of the project; the unmatched ones were C names (BZ2_bzDecompress, copy_input_until_stop, ...), Lean keywords, bound variables, or macros/private names that I looked up (cont_sim0, cont_simp, Symbols.loop.runLength, budgetInit); I re-read upstream/decompress.c:206-220 and the allocation block is at 211-220 as the oracle docs say. No '(STUB)' wording and no sorry/TODO is left in StreamInvariance*. Two internal stubs I had written turned out wrong and were fixed, neither is a fault of the task statement: Output.unRLE_of_rem was false (replaced by unRLE_of_rem_of_one_le, which needs 1 <= w.used) and Header.block_header was false for parser states whose inUse16 has fewer than 16 flags (the mapping1 arm's set! is then a no-op); it now has the hypothesis inUse16.size = 16, proved to hold in every reached state by Header.Block.Size (every arm, halt and run of arms keeps the size) and carried through Single.boundary and single_ref from Whole.whole. Small cleanups: dropped two unused hypotheses of Resume.run_extend/run_resume and the 'have _ :=' workaround for them, wrapped over-long lines in Resume.Read and Output, rewrote the module docs that still said STUB.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-03T06:49:37Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-03T06:49:37Z",
+    "kind": "review",
+    "nonce": "af6030d8692555c5",
+    "spec": "575d9bf8a89f396a",
+    "spec_rev": "4ba1124efa1bfd28c50db067180f991afcf0c028",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/proofs/stream-invariance/e2",
