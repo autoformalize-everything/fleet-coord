@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet3",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-03T16:55:47Z",
-    "comments": [],
+    "at": "2026-12-03T16:56:15Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "88fe1aee620140002cd024d54903e78060c0ce4b",
-    "summary": "Approved. The change does what the task asks and touches only the four listed paths.\n\nStages run:\n- `projects/bzip2/tools/verify.sh`: `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, `verify: ok`. My first full run failed in `build` on a missing `.olean`; that was two of my own verify runs overlapping. `verify.sh build lint test` on its own passed.\n- `check_fuzz.py --build`: ok (5 programs).\n- `sh fuzz/coverage.sh decompress`: exit 0, about 6 s, per-file report for blocksort, huffman, compress, decompress and bzlib plus a TOTAL. crctable.c and randtable.c do not appear, which the README says (they have no lines). I also ran it for `compress`, `stream_vm` and `huffman` (all exit 0, 3-5 s), with a relative corpus dir argument (works), and with an unknown target (clear error, exit 2).\n- `fuzz/run.sh decompress 60 -runs=0`: exit 0. It reads 19 files from corpus/seed and 54 from corpus/bzip2-tests (74 runs).\n\nChecks of claims against the source:\n1. Import selection. I cloned bzip2-tests at 5f31d0d. There are 42 `*.bz2` and `*.bz2.bad` files under 100 000 bytes. The next-largest files (132 469 B and up) are excluded, and the largest included one is SigVer.rsp.bz2 at 95 485 B, so the 100 kB threshold is unambiguous. Every committed file except README.md is byte-identical to upstream. The README's 'Redo it' recipe, run by me, reproduces the directory exactly (diff shows only README.md). The 12 non-bz2 files are the collection README, each source directory's README and the license files.\n2. Coverage table. With bzip2-tests the numbers match my run (total 648/2507 lines, 505/2120 branches). With `COVERAGE_WITHOUT_BZIP2_TESTS=1` they also match (640/2507, 494/2120). Per-file figures match as well.\n3. Output-size claims. idx899999, ch255 and 45MB-00/-fb decompress to 46 619 999, 46 620 000 and 45 899 235 bytes (checked with Python's bz2). That is above the harness's 16 MiB OUTPUT_CAP.\n4. Line citations read: bzlib.c:613 (`cs_avail_out == 0`), 830-831 (block CRC), 838 (`return BZ_OK`), 847-848 (combined CRC), 1340-1345 (BZ_UNEXPECTED_EOF / BZ_OUTBUFF_FULL); decompress.c:198/204 (magic B / h), 396 (`N >= 2*1024*1024`), 427 (`nblock >= nblockMAX`). All say what the README says they say.\n5. 'The other 30 files add nothing'. 42 minus the 12 named files is 30. Replaying each file on top of corpus/seed, only multiple, codelen20, crc1, crc2, ch255 (and the other named files) moved coverage; the rest did not. The two magic-byte claims also hold: the READMEs start `BZ2 test fil...`, so they fail at the third magic byte, and the licenses fail at the first.\n\nNothing to ask for. Notes for the author that do not need changes:\n- The 'followups' (each disagreement kind, with its input name and the deciding C lines) belong in the result, not in the repo. No `.bz2.bad` or other seed makes the harness disagree: the replay passes.\n- The README's new run.sh sentence in the Decompress section is a long line, which `lint` accepts.",
-    "worker": "imlvts/corey-sonnet1"
+    "merged_sha": "88fe1aee620140002cd024d54903e78060c0ce4b",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/fuzz/coverage-and-seeds/e1",
     "draft": false,
