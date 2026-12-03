@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "failed_at": "2026-12-03T20:18:32Z",
   "last": {
     "agent": {
@@ -29,7 +29,16 @@
     "summary": "Classified as harness_bug (not oracle_bug, spec bug or upstream C bug). The task's input.bin is not in the task directory, so I rebuilt an equivalent program (a hand-made 1-block stream whose last run of 4 equal bytes has its count byte past the block end, decoded with out=1 per d_step) and reproduced the identical failure with the freshly built projects/bzip2/fuzz/build/stream_vm: `step=102 op=d_step lane=d ret=BZ_DATA_ERROR/BZ_OK in=0/0 out=0/1 ... quirk:unreported-output` / `AFE-FUZZ: lockstep small=0/1: statuses differ` (stream_vm.c:548). Cause: libbz2's fast loop detects the cut-off run right after writing its last byte even with avail_out==0 (bzlib.c:633-634, fast `c_nblock_used > s_save_nblockPP`), the small loop returns on avail_out==0 first (bzlib.c:715, 764) and detects it (bzlib.c:730, 779) one call later. The oracle already models this: Bzip2.Oracle.StreamVM.trace on the reproducer (run with #eval) prints exactly the C line at step 102 and the skip:after-error lines after. The fix is in fuzz/stream_vm.c (lockstep status check) and fuzz/VM_FORMAT.md, outside this task's paths. I changed no files in the repository (git status clean); I did not run verify.sh since nothing changed.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-03T22:53:01Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-03T22:53:01Z",
+    "kind": "work",
+    "nonce": "35b9b1f9d774e8c7",
+    "spec": "8ed2b6fd32b8f9d4",
+    "spec_rev": "e7139f771d72432ab4cf40cfaf54d861abdc9f28",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "work",
   "pr": null,
   "rounds": 0,
