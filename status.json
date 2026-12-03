@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet3",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-03T16:36:36Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-03T16:41:41Z",
-    "kind": "work",
-    "nonce": "23a4a6d8b9b84c57",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "e494a6aa-f8a9-46b4-984b-6dcdd32fa6fe",
+      "turns": 1
+    },
+    "at": "2026-12-03T16:46:30Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "f59412f4a4f8a725",
-    "spec_rev": "6c28ee2ae8171afda4f0a6df43e2f03e8e4b1a4c",
+    "summary": "Added fuzz/coverage.sh, imported the bzip2-tests seeds, made run.sh read them for decompress, and documented all three in fuzz/README.md.\n\ncoverage.sh TARGET [CORPUS_DIR...]: builds libbz2 from upstream/*.c with -fprofile-instr-generate -fcoverage-mapping (-O0) under fuzz/build/coverage/, links the harness uninstrumented against it (clang 14), replays the target's seeds plus the given dirs once (-runs=0), merges with llvm-profdata and prints llvm-cov report for the 5 libbz2 files that have code (crctable.c and randtable.c are tables only and llvm-cov omits them). It takes about 11 s for decompress. It also worked for compress, stream_vm and huffman; a bad target or directory exits 2. COVERAGE_WITHOUT_BZIP2_TESTS=1 drops corpus/bzip2-tests so the import can be measured.\n\ncorpus/bzip2-tests/: 42 .bz2/.bz2.bad files below 100000 bytes at commit 5f31d0d2ef548f5232e1806796817f8e342ff63f, kept in their source directories, with each directory's README/LICENSE/COPYING/NOTICE files and the collection's top README (53 files from the collection), plus our README.md (source, commit, selection rule, redo recipe). I re-ran the recipe in a scratch dir and diffed it against the committed tree: only README.md differs. The files are in the commit via `git add -f`, because the root .gitignore ignores fuzz/corpus/*/ (see followups).\n\nrun.sh: for target decompress, passes corpus/bzip2-tests as a third directory after corpus/decompress and the seed directory.\n\nCoverage of `coverage.sh decompress`, covered/total:\n| File | Lines, seed | Lines, +bzip2-tests | Branches, seed | Branches, +bzip2-tests |\n| blocksort.c | 0/585 (0.00%) | 0/585 (0.00%) | 0/358 (0.00%) | 0/358 (0.00%) |\n| huffman.c | 19/77 (24.68%) | 19/77 (24.68%) | 18/68 (26.47%) | 18/68 (26.47%) |\n| compress.c | 0/410 (0.00%) | 0/410 (0.00%) | 0/202 (0.00%) | 0/202 (0.00%) |\n| decompress.c | 402/446 (90.13%) | 402/446 (90.13%) | 384/594 (64.65%) | 388/594 (65.32%) |\n| bzlib.c | 219/989 (22.14%) | 227/989 (22.95%) | 92/898 (10.24%) | 99/898 (11.02%) |\n| TOTAL | 640/2507 (25.53%) | 648/2507 (25.85%) | 494/2120 (23.30%) | 505/2120 (23.82%) |\nThe import adds 8 lines and 11 branches: BZ_OUTBUFF_FULL (bzlib.c:613, 838, 1340-1345; idx899999, ch255, pyflate/45MB-*, which decompress to more than the 16 MiB buffer, and the harness skips that verdict), a block ending in a run (bzlib.c:645-650), a wrong block CRC and a wrong combined CRC (bzlib.c:830-831 and 847-848: crc2.bz2.bad and crc1.bz2.bad), run length >= 2 Mi (decompress.c:396: cve*.bz2.bad), nblock overrun (decompress.c:427: overrun2.bz2.bad), and magic bytes (decompress.c:198, 204: the text README/license files). The 30 other .bz2/.bz2.bad files individually add no line or branch over corpus/seed; they are named in the README and kept. I checked that attribution by running each file on top of the seeds, and the cited lines by reading them.\n\nVerify, the task's whole command: it exited 0 with \"verify: packages: ok; sources: ok; build: ok; style: ok; axioms: ok; lint: ok; test: ok; verify: ok\", then \"check_fuzz: ok (5 programs: compress_diff, decompress_diff, ffi_smoke, huffman_diff, stream_vm)\", then the decompress coverage report, then `run.sh decompress 60 -runs=0` (\"Done 74 runs\", exit 0). The new seeds raise no disagreement and no crash. git status is clean. `git diff --stat origin/master...HEAD` lists 58 files: fuzz/coverage.sh, fuzz/run.sh, fuzz/README.md and 55 under fuzz/corpus/bzip2-tests/ (the 54 from the collection plus its README.md).",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/fuzz/coverage-and-seeds/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "88fe1aee620140002cd024d54903e78060c0ce4b",
+    "number": 51,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "f59412f4a4f8a725",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/51"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/fuzz/coverage-and-seeds",
