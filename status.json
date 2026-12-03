@@ -1,21 +1,19 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-03T16:21:21Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-03T16:31:30Z",
-    "kind": "work",
-    "nonce": "698108e9f1a73fd4",
-    "spec": "1e0b2e7c00fc74e4",
-    "spec_rev": "d6ff8800582c52cd2b77931264f8824066ad4c03",
-    "worker": "imlvts/corey-sonnet3"
+  "failed_at": "2026-12-03T16:32:16Z",
+  "last": {
+    "at": "2026-12-03T16:32:16Z",
+    "by": "admin",
+    "epoch": 1,
+    "outcome": "expired",
+    "reason": "spec-changed"
   },
+  "lease": null,
   "need": "work",
   "pr": null,
   "rounds": 0,
-  "strikes": 0,
+  "strikes": 1,
   "task": "bzip2/fuzz/unit-crc",
   "v": 1
 }
