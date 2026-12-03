@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 4,
+  "epoch": 5,
   "failed_at": "2026-12-03T20:18:32Z",
   "last": {
     "agent": {
@@ -19,7 +19,16 @@
     "summary": "Classification: harness_bug. This agrees with epochs 1-3 and the review, and I checked it against upstream. When fast mode writes a cut-off run's last byte, it falls through to its corruption test (bzlib.c:633-634) even with avail_out 0. Small mode returns False when avail_out == 0 (bzlib.c:715/764) before it reaches its test (bzlib.c:730-731/779-780). BZ2_bzDecompress turns those into BZ_DATA_ERROR (bzlib.c:823) and BZ_OK (bzlib.c:838). The oracle already matched C.\n\nThis round answers the review. Once d0 has failed early, d0 is skipped (skip:after-error) and returns BZ_DATA_ERROR. On every later call with no room, d1 returns BZ_OK with in=out=0 (bzlib.c:764, 838). On its first call with room it returns BZ_DATA_ERROR (bzlib.c:779-780, 823).\n\nChanges:\n- stream_vm.c: a vm.d1_pending flag. It is set on the early call, reset in op_d_init, and cleared once d1 returns anything but BZ_OK. While it is set, op_d_step accepts a call where d0 is skipped with BZ_DATA_ERROR and d1 returns BZ_OK with in[1] == out[1] == 0.\n- The header comment now says d1 fails on its first call with room, not its next call. The VM_FORMAT.md lockstep row documents the exception.\n- The quirk:unreported-output row in VM_FORMAT.md and the StreamVM.lean docstring now say 'in an earlier call than small mode' instead of 'one call before'.\n- New #guard earlyDataErrorPending in tests/Bzip2/Test/StreamVMTrace.lean: input.bin + 6,0,0 + 6,0,6. Step 13 is BZ_DATA_ERROR/BZ_OK 0/0 skip:after-error and step 14 is BZ_DATA_ERROR/BZ_DATA_ERROR. These lines are the fixed C VM's own AFE_VM_TRACE output.\n\nChecks:\n- After `sh projects/bzip2/fuzz/build.sh` (rc=0), stream_vm exits 0 on input.bin, on input.bin+6,0,0, and on input.bin+6,0,0,6,0,6. The build includes the oracle, so it compares lines against StreamVM.trace.\n- `sh projects/bzip2/tools/verify.sh` ends 'bzip2-tests: 53 passed, 0 skipped, 0 failed' / 'verify: ok'.\n- I reread the cited lines: bzlib.c:764 avail_out==0 return False, 779-780 return True, 823 if (corrupt) return BZ_DATA_ERROR, 838 return BZ_OK.\n- git status is clean. The diff vs origin/master touches only fuzz/VM_FORMAT.md, fuzz/stream_vm.c, oracle/Bzip2/Oracle/StreamVM.lean and tests/Bzip2/Test/StreamVMTrace.lean.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-03T23:14:41Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-03T23:14:41Z",
+    "kind": "review",
+    "nonce": "4e5dc801e21e6e6f",
+    "spec": "8ed2b6fd32b8f9d4",
+    "spec_rev": "e7139f771d72432ab4cf40cfaf54d861abdc9f28",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/fuzz-findings/stream_vm/fd87a3945d95/e2",
