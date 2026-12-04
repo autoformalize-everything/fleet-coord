@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet3",
-  "epoch": 2,
+  "epoch": 3,
   "failed_at": "2026-12-04T03:01:15Z",
   "last": {
     "agent": {
@@ -19,7 +19,16 @@
     "summary": "Wrote projects/libpng/docs/surface-area/types.md (1491 lines, the only file changed): sections 0-10 covering every public type and macro of png.h/pngconf.h/pnglibconf.h (scalar and callback typedefs, structures, png_image and png_control field by field, macro families with values, function-like macros with exact expansion and overflow analysis, linkage macros, pnglibconf.h settings and all 186 PNG_*_SUPPORTED options with default-build set/unset and what unsetting removes), the private png_struct (148 fields) and png_info (71 fields) with type, setter and reader functions, mode/flags/transformations bit tables, the read_chunks pos_before/pos_after logic, a Discrepancies section (code vs png.h) and an Open items section. Checked: ran `cd projects/libpng && python3 tools/check_citations.py && python3 tools/check_surface_doc.py types --only-docs`; output: 'citations: ok (1807 checked, 1220 against the name they cite)' and 'check_surface_doc: types: ok (415 of 415 names documented)'. git status is clean with nothing untracked; `git diff --stat origin/master...HEAD` shows only projects/libpng/docs/surface-area/types.md (1491 insertions). I re-read against the source the claims I wrote or changed in this session (6.11 macros, 6.12 attribute macros, section 7 settings, mode/flags/transformations tables, discrepancies), fixing wrong line numbers, a mis-attributed PNG_FUNCTION function name in the generated tables, the png.c:350 struct copy, the CRC flag set lines, and clears being listed as sets. Earlier sections (1-6.10) were checked by the citation tool and a 22-citation random spot check, not re-read line by line a second time. Not verified: the 'removes' column of the option table is derived from #ifdef guards and the dfa (rows marked uncertain were not traced); the Set by/Read by tables are text scans (documented caveats in section 8); hardware-optimisation options were only considered for the default PNG_HARDWARE_OPTIMIZATIONS=OFF build.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T03:44:26Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T03:44:26Z",
+    "kind": "review",
+    "nonce": "95a39ef04fbd8722",
+    "spec": "57beff36077fba8f",
+    "spec_rev": "f54ff0e9864a11b2c3bb8d04c6f3fe171ae81b72",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/surface-area/types/e2",
