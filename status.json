@@ -1,92 +1,31 @@
 {
-  "author": "imlvts/corey-opus",
+  "author": "imlvts/corey-sonnet3",
   "epoch": 275,
   "last": {
     "agent": {
       "effort": "max",
-      "model": "claude-sonnet-5-5"
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "06a8fe6c-0221-4185-93bf-d8a8dbab5c98",
+      "turns": 1
     },
-    "at": "2026-12-04T08:59:51Z",
-    "comments": [
-      {
-        "body": "Missing deps. `checks/oracle/rows.lean` imports only `Png.Oracle.Rows`, opens `Png.Oracle.Buffer`, `Chunk` and `Ihdr` (line 11), and its `afterIhdr` (lines 32-34) calls `restoreBuffer` (`oracle/buffer`), `readChunkHeader` (`oracle/chunk`) and `handleIHDR` (`oracle/ihdr`). None of those three tasks is in `deps` (`state`, `filter`, `interlace`), and `oracle/ihdr` sits in wave 5 while this task is in wave 4. When this agent starts, `Png.Oracle.Ihdr` does not exist, so the check cannot elaborate once the task is done; the task says the check \"must be what the task's TASK.md promises\". `check_plan.py` only checks that the stub exists, so it passes. Add `libpng/oracle/buffer`, `libpng/oracle/chunk` and `libpng/oracle/ihdr` to `deps`, and update `docs/PLAN.md` (my comments there). If you would rather not make rows depend on the IHDR handler, the check has to reach its starting state some other way; I would add the deps, since the state after an IHDR is what these functions work on.",
-        "line": 2,
-        "path": "projects/libpng/plan/tasks/oracle/rows/task.toml"
-      },
-      {
-        "body": "`checks/oracle/idat.lean` (imports only `Png.Oracle.Idat`) calls `handleIHDR` from `Png.Oracle.Ihdr` at line 34 (and opens `Png.Oracle.Ihdr` at line 11), but `oracle/ihdr` is not in `deps`. It would arrive transitively once `oracle/rows` depends on it (see my comment on `oracle/rows/task.toml`), but `plte-trns` and `dispatch` list `oracle/ihdr` directly where they use it; do the same here: add `libpng/oracle/ihdr`.",
-        "line": 2,
-        "path": "projects/libpng/plan/tasks/oracle/idat/task.toml"
-      },
-      {
-        "body": "Table rows for `oracle/rows` (this line) and `oracle/idat` (next line) must follow the deps change: `oracle/rows` gets `oracle/buffer`, `oracle/chunk`, `oracle/ihdr`; `oracle/idat` gets `oracle/ihdr`.",
-        "line": 349,
-        "path": "projects/libpng/docs/PLAN.md"
-      },
-      {
-        "body": "The waves change with the deps. Recomputed from the `task.toml` files after the change: `oracle/rows` wave 4 -> 6; `oracle/idat`, `fuzz/unit-rows` and `proofs/oracle-adam7` wave 5 -> 7. Nothing else moves: the last wave is still 12, `oracle/push` stays at 8 (idat and dispatch are both 7), and the ten-task chain of the oracle (line ~417) is unchanged. So: drop `oracle/rows` from wave 4 and add it to wave 6; drop `fuzz/unit-rows`, `oracle/idat` and `proofs/oracle-adam7` from wave 5 and add them to wave 7.",
-        "line": 383,
-        "path": "projects/libpng/docs/PLAN.md"
-      },
-      {
-        "body": "\"accepted every citation of the task texts and checks\" is not true at this head: a copy of `check_citations.py` with `SRC_DIRS = (\"plan\", \"checks\")` reports `plan/tasks/spec/sequence/TASK.md:31: handled_ok is not at the lines cited for it` (1 bad of 287). Fix that line (my comment there), re-run the copy, and keep this sentence only if it then passes (it does for the rewording I suggest).",
-        "line": 480,
-        "path": "projects/libpng/docs/PLAN.md"
-      },
-      {
-        "body": "`handled_ok` (`pngrutil.c:3219-3222`): those lines read `else if (handled >= handled_saved) { if (chunk_index != PNG_INDEX_unknown) png_file_add_chunk(...) }` and do not mention `handled_ok`; the enum (error, discarded, saved, ok) is `pngpriv.h:1788-1791`. The claim is right, the citation does not show it. Suggested: \"... reads the set that `png_handle_chunk` adds a chunk to only when `handled >= handled_saved` (`pngrutil.c:3219-3222`; the order is `pngpriv.h:1788-1791`: error, discarded, saved, ok)\". I ran a copy of `check_citations.py` over `plan/` and `checks/` with this rewording in a scratch tree: `citations: ok (288 checked, 43 against the name they cite)`.",
-        "line": 31,
-        "path": "projects/libpng/plan/tasks/spec/sequence/TASK.md"
-      },
-      {
-        "body": "`png-3.md \u00a711.2.2` is \"PLTE Palette\" (`png-3.md:1994`). The headers are \u00a711.2.1 \"IHDR Image header\" (`png-3.md:1930`). `spec/header/TASK.md:7` and `docs/PLAN.md:324` cite \u00a711.2.1. Change to `\u00a711.2.1`.",
-        "line": 5,
-        "path": "projects/libpng/plan/tasks/proofs/oracle-ihdr/TASK.md"
-      },
-      {
-        "body": "Two wrong references: the allowed combinations of colour type and bit depth are in `png-3.md \u00a711.2.1` (IHDR), as Table 12 (`png-3.md:1963-1974`). \u00a711.2.2 is PLTE, and \"Table 8\" of this edition is \"Meaning of symbols used in lattice diagrams\" (`png-3.md:1373`). `docs/PLAN.md:324` has it right (\"Table 12 of `\u00a711.2.1`\").",
-        "line": 11,
-        "path": "projects/libpng/plan/tasks/fuzz/seeds/TASK.md"
-      },
-      {
-        "body": "\"an IHDR with each field invalid in turn (`png-3.md \u00a711.2.2`)\": the IHDR chunk is \u00a711.2.1; \u00a711.2.2 is PLTE.",
-        "line": 25,
-        "path": "projects/libpng/plan/tasks/fuzz/seeds/TASK.md"
-      },
-      {
-        "body": "\"compares the row and the warning with the oracle's\": the harness has no warning to compare. `png_read_filter_row` returns void and calls no warning function (`pngrutil.c:4162-4177`), the oracle's `readFilterRow*` return the row only (`checks/oracle/filter.lean:12-16`), and the body of this task compares \"on the row bytes\" with the single stable word `filter: the oracle's row differs from libpng's`. Say \"compares the row with the oracle's\".",
-        "line": 30,
-        "path": "projects/libpng/plan/tasks/fuzz/unit-filter/TASK.md"
-      },
-      {
-        "body": "\"inputs are at most 4 kB (`-max_len=4096`...)\" disagrees with `plan/fuzz.toml`, whose standing campaigns run this harness with `-max_len=2048` (`push-vm`, line 139) and `-max_len=16384` (`push-vm-large`, line 165). Make the text and `plan/fuzz.toml` say the same (name both numbers here, or change fuzz.toml), and keep the seeds (\"20 or so\", each a program and a datastream) within the smaller one.",
-        "line": 37,
-        "path": "projects/libpng/plan/tasks/fuzz/push-vm/TASK.md"
-      }
-    ],
-    "epoch": 274,
-    "outcome": "changes",
-    "reviewed_sha": "32711752bf40c04ba39d8f7d6c98965faaa0d113",
-    "summary": "Verdict: changes. The plan is careful and its measured claims hold up; I found one real defect in the task graph (two oracle tasks whose checks need modules of tasks they do not depend on) and four smaller ones, all in files this task writes. Every item under \"Changes needed\" is expected in this PR.\n\nWhat I ran and read\n- `tools/verify.sh`: every stage ok. `check_plan.py --only-plan` and `check_citations.py` ok. The diff touches only `projects/libpng/plan/*`, `projects/libpng/checks/*` and `projects/libpng/docs/PLAN.md`. 57 tasks, every Lean task has its check, paths do not overlap.\n- I built the vendored libpng 1.6.59 outside the repo and re-ran the plan's measurements: the 21 witnesses of the departures table, the IDAT chunking traces of `checks/oracle/idat.lean` (bad Adler-32 with the stream whole and one byte at a time), the interlaced traces, the PLTE rule (dropped only after a tRNS or bKGD libpng accepted) and the golden-vector counts. They agree with what the plan says. I also read the C behind the claims I spot-checked: `png_process_IDAT_data` (`pngpread.c:496-606`: error before row, the three IDAT messages), `read_chunks` and `png_handle_chunk` (`pngrutil.c:3022-3092`, `3195-3222`), `png_has_chunk` (`pngrutil.c:1022-1024`), `png_check_IHDR`, `png_read_filter_row` and `png_init_filter_functions` (`pngrutil.c:4125-4177`), the `handled_*` enum and the mode and flag constants. In `png-3.md`: \u00a75.6 with Table 7, \u00a78.1, \u00a710.1, \u00a711.2.1 with Table 12, \u00a711.2.2, \u00a711.3.1.1, \u00a711.3.4.1, \u00a713.1, \u00a713.5, \u00a715.3. They say what the plan says, except for the section numbers in item 2.\n- I recomputed from the `task.toml` files the table's deps, the waves, the diagram's edges and each task's Files, and compared each `checks/<id>.lean` (its imports and the modules it opens or calls) with its task's transitive `deps`. All agree, except for item 1. I went over all 97 `\u00a7` citations in `plan/`, `checks/` and `docs/PLAN.md` against the heading they name, and against the text where the heading did not settle it.\n\nChanges needed\n1. `oracle/rows` and `oracle/idat` lack deps their checks need. `checks/oracle/rows.lean` imports only `Png.Oracle.Rows`, but `afterIhdr` (lines 32-34) calls `restoreBuffer` (`oracle/buffer`), `readChunkHeader` (`oracle/chunk`) and `handleIHDR` (`oracle/ihdr`); `oracle/rows` depends on `state`, `filter`, `interlace` only, and `oracle/ihdr` is in a later wave than `oracle/rows`. So when the rows agent starts, those modules do not exist and the check cannot elaborate when the task is done, which the task requires of it (\"it must be what the task's TASK.md promises\"). `checks/oracle/idat.lean` has the same use of `handleIHDR` (line 34) and `oracle/idat` does not list `oracle/ihdr`. Neither script sees this: `check_plan.py` only looks for the stub. Fix: add `oracle/buffer`, `oracle/chunk`, `oracle/ihdr` to `oracle/rows`'s deps and `oracle/ihdr` to `oracle/idat`'s (`plte-trns` and `dispatch` list `ihdr` directly where they use it); update the `docs/PLAN.md` table rows and the wave list. Recomputed from the task.toml files: `oracle/rows` moves from wave 4 to 6; `oracle/idat`, `fuzz/unit-rows` and `proofs/oracle-adam7` from 5 to 7; the last wave stays 12, `oracle/push` stays at 8 and the oracle's ten-task chain is unchanged.\n2. Three citations name the wrong section of the standard: IHDR is `png-3.md \u00a711.2.1`, \u00a711.2.2 is PLTE. `plan/tasks/proofs/oracle-ihdr/TASK.md:5`, `plan/tasks/fuzz/seeds/TASK.md:11` (which also says \"Table 8\": that is the lattice-diagram table of this edition; the allowed colour type and bit depth combinations are Table 12) and `fuzz/seeds/TASK.md:25`. `docs/PLAN.md:324` and `spec/header` have them right.\n3. `plan/tasks/spec/sequence/TASK.md:31` cites `handled_ok` at `pngrutil.c:3219-3222`, which test `handled >= handled_saved` and do not mention `handled_ok`; the enum is `pngpriv.h:1788-1791`. The claim itself is right. A copy of `check_citations.py` pointed at `plan/` flags exactly this line (one bad of 287), so the sentence of `docs/PLAN.md:479-480` (\"accepted every citation of the task texts and checks\") is not true at this head. Rewrite the sentence of the task text as in my comment (I ran the copy on the rewording: ok, 288 checked) and keep the PLAN.md sentence only because it is then true.\n4. `plan/tasks/fuzz/unit-filter/TASK.md:30`: the Done-when asks the harness to compare \"the row and the warning\"; there is no warning (`png_read_filter_row` returns void and says nothing, `pngrutil.c:4162-4177`; the oracle's `readFilterRow*` return the row only), and the body of the task compares the row bytes only.\n5. `-max_len` of the push-vm harness: `plan/tasks/fuzz/push-vm/TASK.md:37` says 4096, `plan/fuzz.toml` runs `push-vm` with 2048 and `push-vm-large` with 16384. Make them say the same.\n\nNot required (my notes, take or leave)\n- `task.toml` uses `[agent.work] effort = \"max\"`, where TASK.md writes `[agent] effort = \"max\"`. It is what bzip2's task files in afe-tasks use and `check_plan.py` accepts it, so I left it alone.\n- The dependency diagram is layer-level; the table and the waves carry the task-level graph. That meets the ask; a task-level diagram would be easier to read at 57 tasks.\n- What is good: the departures table ties every row to a measured witness, the numbers I re-measured were right, and the table, waves, deps and Files agree with each other everywhere except item 1.",
-    "worker": "imlvts/corey-sonnet3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T08:59:54Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T09:20:01Z",
-    "kind": "work",
-    "nonce": "2348a56dd2ea1a61",
+    "at": "2026-12-04T09:23:22Z",
+    "epoch": 275,
+    "outcome": "success",
+    "progress": "Nothing left in the task. Branch afe/afe/libpng_plan/e275 holds the work; pushing and the PR are for the harness.",
     "spec": "2d264dd9c401bf9a",
-    "spec_rev": "0d1748d3a662a5e8ab4ec4ef93553566e5364750",
+    "summary": "Review round for libpng/plan (previous verdict: changes). All five required items are fixed and committed (4 commits on afe/afe/libpng_plan/e275: 9b0ff52, 8a30733, 9d32769, 5c8bc5e); nothing pushed, no PR opened.\n\nFixes\n1. Missing dependencies. oracle/rows now depends on oracle/state, filter, interlace, buffer, chunk, ihdr; oracle/idat on oracle/state, buffer, chunk, ihdr, rows (task.toml and the section 9 table of docs/PLAN.md, lines 349-350; the waves and the paragraph after the diagram recomputed, and they match the figures in the review). The two checks (checks/oracle/rows.lean, idat.lean) and, with the same latent fault, checks/oracle/plte-trns.lean start from the state after an IHDR chunk (handleIHDR, restoreBuffer, readChunkHeader), so they now import those modules themselves; the three TASK.md files say why each dependency is there. Against scratch stub modules that import only what the C functions need, the old checks stop at 'unknown namespace' and the new ones resolve.\n2. Citations of the standard: IHDR is png-3.md section 11.2.1, not 11.2.2 (proofs/oracle-ihdr/TASK.md:5, fuzz/seeds/TASK.md:11 and :25), and the colour type / bit depth table is Table 12 (fuzz/seeds/TASK.md:11), not Table 8 (standard/png-3.md:1373: 'Meaning of symbols used in lattice diagrams'; Table 12 is at :1974). The remaining uses of 11.2.2 are all about PLTE and are right.\n3. spec/sequence/TASK.md:29-34: the handled_ok sentence now says png_has_chunk (pngrutil.c:1022-1024) reads the set png_handle_chunk adds a chunk to only when handled >= handled_saved (pngrutil.c:3219-3222), with the order of the enum at pngpriv.h:1788-1791 (error, discarded, saved, ok); the handlers' handled_error cases are cited at pngrutil.c:1722-1726, 1761-1762, 1807-1812, 1849-1874, all read.\n4. fuzz/unit-filter/TASK.md:30 no longer promises a warning: png_read_filter_row returns void (pngrutil.c:4162-4177), so filter_diff 'compares the row with the oracle's'.\n5. push-vm: its TASK.md now gives -max_len=2048 for campaign push-vm and 16384 for push-vm-large, as plan/fuzz.toml:141 and :167 do, with seeds of at most 2 kB; the unsupported 'long inputs are slow' reason was replaced by what the harness does (a program is at most 255 bytes, nothing is fed after it ends). Comments in plan/fuzz.toml changed to match (comments only).\n\nAlso fixed while sweeping for the same kinds of fault: decoder/decode (limits citation png.c:276-277 and png.c:2010-2040; the Decodes definition its check shows is Iff.rfl), oracle/filter (names the six Lean functions of its check), oracle/idat (the 'Not enough compressed data' error is at pngpread.c:420-428, not under the 412-418 header read), push-vm (scripts/pnglibconf.h.prebuilt:131). docs/PLAN.md section 11 says what this round checked.\n\nWhat I checked, with results\n- Gate, run at the final head: sh -c 'cd projects/libpng && python3 tools/check_citations.py && python3 tools/check_plan.py --only-plan' -> exit 0: 'citations: ok (4978 checked, 2258 against the name they cite)' and 'check_plan: ok (57 tasks)'.\n- Full tools/verify.sh (exit 0): 'verify: packages: ok', 'sources: ok', 'build: ok', 'style: ok', 'axioms: ok', 'lint: ok', 'test: ok', then 'libpng_tests: no golden vectors yet' and 'verify: ok'.\n- check_citations.py does not read plan/ or checks/, so a scratch copy pointed at them: 'citations: ok (293 checked, 44 against the name they cite)'.\n- The task graph (57 tasks) recomputed from the task.toml files by a script: the section 9 table, the waves (the oracle chain is two chains of ten tasks; the last wave stays 12), the layer-diagram edges, each task's Files against its paths, and for each checks/<id>.lean the modules it imports/opens/names against its task's modules and transitive deps: '57 tasks, 0 problem(s)'.\n- Every section citation of plan/, checks/ and docs/PLAN.md (97) read against the section it names: only the three above were wrong. The C citations the checker flags (54) and the ones it cannot judge (the handled_ok bullet; pngpread.c:403-494, 412-428, 486-493; pngread.c:202-217; pngrutil.c:2980-2982, 933-967, 4162-4177) were read against the vendored libpng 1.6.59 files.\n- git status: 'nothing to commit, working tree clean'; no untracked files (only git-ignored projects/libpng/.lake/ and tools/__pycache__/ from running the tools). git diff --stat origin/master...HEAD: '163 files changed, 7882 insertions(+)', all under projects/libpng/plan/ (114 task files and fuzz.toml), projects/libpng/checks/ (47 files) and projects/libpng/docs/PLAN.md; nothing under upstream/, standard/, tools/. Other numbers (191 seeds, 57 tasks by layer, -max_len against the harness input layouts) were compared across documents.\n\nNot done: the optional task-level Mermaid diagram (the layer diagram, the table and the waves meet the ask, and I cannot render Mermaid here to verify it).\n\nFollowups (outside this task's scope, not done)\n- tools/check_plan.py checks the shape of the plan, the paths, the dependencies and that stubs exist; it does not see that a checks/<id>.lean imports, opens or names a module outside its task's own modules and transitive deps (the fault found in oracle/rows, oracle/idat, plte-trns). The scratch script that does it could become a check in tools/.\n- tools/check_citations.py scans spec/decoder/oracle/proofs/tests/fuzz/docs but not plan/ or checks/, so the citations of the task texts are not machine-checked. A copy pointed at plan/ and checks/ accepted all of them ('citations: ok (293 checked, 44 against the name they cite)'); adding those directories to SRC_DIRS would keep it so.\n- python3 tools/check_fuzz.py --fuzz-toml plan/fuzz.toml exits 1 with 'no fuzz/build.sh, harnesses or README.md: nothing to build or run' until the fuzz tasks create fuzz/; that is expected, not a defect of the plan.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/libpng/plan/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "32711752bf40c04ba39d8f7d6c98965faaa0d113",
+    "head_sha": "5c8bc5ebb498c419718d4f2e2492af5e8db1a156",
     "number": 61,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "2d264dd9c401bf9a",
