@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet3",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Addressed the review comment (Dispatch.lean module doc, chunk-cache bullet). Read pngrutil.c:1575-1591 (sPLT), 2394-2410 (tEXt), 2465-2478 (zTXt), 2581-2594 (iTXt): with user_chunk_cache_max==1 the chunk is skipped silently (png_crc_finish, handled_error); otherwise on decrementing to 1 it is skipped with benign error 'no space in chunk cache' (tEXt, zTXt, iTXt) or png_warning 'No space in chunk cache for sPLT' (sPLT, stays a warning). Doc now says this per chunk with each chunk's own lines, and that the default limit is PNG_USER_CHUNK_CACHE_MAX 1000 (pnglibconf.h.prebuilt:221, Config.chunkCacheMax), which the oracle does not mirror. Ran `verify.sh && check-task.sh oracle/dispatch`: 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check-task: oracle/dispatch: ok'. Only Dispatch.lean changed in this round; git status clean.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T21:01:02Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T21:01:02Z",
+    "kind": "review",
+    "nonce": "dc9363797e1e656b",
+    "spec": "c27824bd29a63696",
+    "spec_rev": "3a36a0b1f55d17fe7f71a72100ba085d50a9a0ba",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/oracle/dispatch/e1",
