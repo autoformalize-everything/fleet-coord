@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "dd79695f-f910-4b29-ad6e-f461f92aa3e2",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T20:57:06Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": "",
-    "spec": "c27824bd29a63696",
-    "summary": "Addressed the review comment (Dispatch.lean module doc, chunk-cache bullet). Read pngrutil.c:1575-1591 (sPLT), 2394-2410 (tEXt), 2465-2478 (zTXt), 2581-2594 (iTXt): with user_chunk_cache_max==1 the chunk is skipped silently (png_crc_finish, handled_error); otherwise on decrementing to 1 it is skipped with benign error 'no space in chunk cache' (tEXt, zTXt, iTXt) or png_warning 'No space in chunk cache for sPLT' (sPLT, stays a warning). Doc now says this per chunk with each chunk's own lines, and that the default limit is PNG_USER_CHUNK_CACHE_MAX 1000 (pnglibconf.h.prebuilt:221, Config.chunkCacheMax), which the oracle does not mirror. Ran `verify.sh && check-task.sh oracle/dispatch`: 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check-task: oracle/dispatch: ok'. Only Dispatch.lean changed in this round; git status clean.",
-    "worker": "imlvts/corey-sonnet3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T21:01:02Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T21:01:02Z",
-    "kind": "review",
-    "nonce": "dc9363797e1e656b",
-    "spec": "c27824bd29a63696",
-    "spec_rev": "3a36a0b1f55d17fe7f71a72100ba085d50a9a0ba",
+    "at": "2026-12-04T21:02:19Z",
+    "comments": [],
+    "epoch": 4,
+    "outcome": "approve",
+    "reviewed_sha": "79b9c26c04d556809520cebb85d732b39e202cea",
+    "summary": "Approve. I ran `projects/libpng/tools/verify.sh`: `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, `verify: ok`. `tools/check-task.sh oracle/dispatch` printed `check-task: oracle/dispatch: ok`. The change touches only `oracle/Png/Oracle/Dispatch.lean` and `tests/Png/Test/OracleDispatch.lean`, both listed under the task's Files.\n\nI read the C and compared it with the Lean:\n1. `chunkTable` against `read_chunks` (`pngrutil.c:2995-3092`). All 28 entries are in the order of `PNG_KNOWN_CHUNKS` (`pngpriv.h:965-990`), and every CD macro value matches, including `LKMin` = 3+11 = 14 (`pngrutil.c:23`), the `hCOL` sets, `fcTL` 25/26, and `hIST` needing PLTE. `supported` is false for exactly IDAT, acTL, fcTL and fdAT, matching `#define png_handle_X NULL` at `pngrutil.c:1089` and `pngrutil.c:2980-2982`. `PlteTrns.indexBKGD` = 5 and `indexTRNS` = 26 agree with the table.\n2. `handleChunk` against `png_handle_chunk` (`pngrutil.c:3115-3226`). The order of checks is the same: unknown or unsupported goes to `handleUnknown`, then `missing IHDR`, position, duplicate, too short, then `Limit` against `chunkMax` or `too long`. The error handling matches, including critical = `chunkError`, ancillary = `crcFinish` then benign error, and marking the chunk seen only with no errmsg and `handled >= saved`. `HandleResult.toNat` keeps the C enum order (`pngpriv.h:1788-1791`).\n3. `handleIEND` against `pngrutil.c:1091-1105`: the mode bits, benign `invalid`, and `png_crc_finish_critical(..., 1)` with its result ignored.\n4. `handleUnknown` against `pngrutil.c:2769-2969`. The default path (`png_crc_finish`, `handled_discarded`, `unhandled critical chunk` at 2964-2966) is mirrored, and the callback and keep paths are stated as not mirrored in the module doc.\n5. The module doc's claims about what the real handlers do beyond `handleSkipped`. I read the cited lines and they say what the doc says: gAMA `pngrutil.c:1118-1125`, sBIT `bad length` at 1170-1172, sRGB `invalid` at 1307, hIST at 2072, tIME `PNG_AFTER_IDAT` at 2358-2359, the `user_chunk_cache_max` logic for tEXt (2394-2410), zTXt (2465-2478), iTXt (2581-2594) and sPLT (1575-1591), where sPLT is a plain `png_warning`, and `PNG_USER_CHUNK_CACHE_MAX` 1000 at `pnglibconf.h.prebuilt:221`. The `pngpread.c` citations (246, 252, 259, 284, 232-238) are also right, and so are the `PNG_READ_*_SUPPORTED` defines at `pnglibconf.h.prebuilt:89-109`. The module doc lists the 19 `handleSkipped` chunks correctly.\n\nThe tests are 133 `#guard`s, and all of them run in the build.\n\nThings I noticed that I am not asking you to change: `chunkMax` cites `pngpriv.h:1126` where the task gives 1126-1135, which is harmless. `handleUnknown` discards the `crcFinish` result as the C does.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/oracle/dispatch/e1",
     "draft": false,
