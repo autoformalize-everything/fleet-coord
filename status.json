@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "e9a41c49-4c82-42f9-b3c9-e7758b12e2b7",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T16:15:53Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "eb645d80946a4b14",
-    "summary": "Added projects/libpng/oracle/Png/Oracle/Zlib.lean (module Png.Oracle.Zlib) with Code (all nine zlib codes, Code.toInt, deriving DecidableEq, Repr), Step (code, used, out, msg), Impl (State, init, reset, inflate) and stored : Impl. stored follows zlib 1.2.13's inflate() one mode at a time (HEAD, DICTID, DICT, TYPE, STORED, COPY, CHECK, DONE, BAD), keeping zlib's bit buffer hold/bits as state. It consumes input eagerly, keeps the bytes of an incomplete field in hold, and applies inf_leave's Z_BUF_ERROR rule. It gives zlib's messages for a bad header, CM, CINFO, stored lengths, block type 11 and Adler-32, needDict for FDICT, and errno with 'compressed block: not supported by the reference' for BTYPE 01/10. The loop is total: termination_by (input.size - next)*512 + bits*8 + rank, proved with omega. The module doc cites png_inflate_claim (pngrutil.c:462-475, 482-501, 503-507), png_zlib_inflate (pngrutil.c:530-545), PNG_INFLATE (pngpriv.h:1729), png_process_IDAT_data (pngpread.c:515-598) and png_inflate (pngrutil.c:642-643). I read each of those ranges, and check_citations.py passes. Unit tests are in projects/libpng/tests/Png/Test/OracleZlib.lean: 17 #guards, each expected value measured with a C program on the container's zlib 1.2.13 (byte-by-byte feeding, zero room then Z_BUF_ERROR, an empty stored block, invalid block type, unknown compression method, CINFO 0, one-byte input, repeated calls after the end, after an error and at FDICT, a compressed block, reset). I also ran a differential check against the real zlib 1.2.13 (inflateInit2(s,0), Z_SYNC_FLUSH) outside the repository: 4500 random call sequences over stored-block streams with mutations (bit flips, truncation, trailing bytes, bad, FDICT and CM=9 headers, BTYPE 01/10/11), random chunking and output room. Every sequence gave the same code, used, output bytes and msg on every call, except compressed-block streams. In those, every call before the reference's errno also matched. Results: `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `verify: ok`, `check-task: oracle/zlib: ok`. These were run after merging origin/master (2 commits, unrelated spec files). git diff --stat origin/master...HEAD shows only the two allowed files, and git status is clean.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T16:15:56Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T16:15:56Z",
-    "kind": "review",
-    "nonce": "e020a2c2aa7a70cf",
-    "spec": "eb645d80946a4b14",
-    "spec_rev": "bb719316ad8bc327b52fcee7a97fb070090f0a02",
+    "at": "2026-12-04T16:17:15Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "f32f2683a2cee9ed7bddd4b899da3b8f9026684e",
+    "summary": "Approved. I ran `projects/libpng/tools/verify.sh` (packages, sources, build, style, axioms, lint and test stages all ok, final line `verify: ok`) and `tools/check-task.sh oracle/zlib` (`check-task: oracle/zlib: ok`, so every #guard and #check of checks/oracle/zlib.lean holds). Only Png/Oracle/Zlib.lean and Test/OracleZlib.lean changed, both within the task's Files. The module imports nothing but Lean core, and no DEFLATE is written.\n\nWhat I checked against the C source and the task:\n- Citations: PNG_INFLATE at pngpriv.h:1729; window_bits 0 or 15 at pngrutil.c:462-475; inflateReset2 / inflateInit2 at 482-501; the PNG_DISABLE_ADLER32_CHECK block at 503-507; png_zlib_inflate's \"invalid window size (libpng)\" at 530-545; and Z_SYNC_FLUSH at pngpread.c:541 within 515-598. All match what the module doc says.\n- The doc correctly says the libpng-side first-byte check belongs to the caller, not the Impl.\n- Code, Code.toInt (0, 1, 2, -1 to -6), Step, Impl and the `stored` Impl have the shapes the task asks for. The reference follows zlib's inflate modes: header check order (header check, then CM, then CINFO), FDICT leading to needDict on every call, stored LEN/NLEN, Adler-32 compared big-endian, streamEnd with no trailing bytes consumed, and bufError only when nothing was read or written and the code would be ok. Compressed blocks give errno with the required message.\n- The unit tests cover the byte-by-byte, no-room, two-call, reset and repeated-call behaviour, and the module's own tests pass.\n\nNon-blocking notes: the module doc says png_inflate passes `Z_NO_FLUSH` or `Z_FINISH`; per pngrutil.c:642-643 it also passes `Z_SYNC_FLUSH` when avail_out is 0 and it is not finishing. This does not affect the interface. I did not re-measure the 17 unit-test values against a real zlib myself; the check file's ten measured cases pass.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/oracle/zlib/e1",
     "draft": false,
