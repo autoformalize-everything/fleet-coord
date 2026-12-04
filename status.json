@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/oracle/Png/Oracle/Push.lean (Png.Oracle.Push: processData, processDataLoop, processSomeData, pushReadSig, pushReadChunk, handleAsUnknown = false with a comment why) and tests/Png/Test/OraclePush.lean (#guards: pieces of 1/3/5/13 bytes give the same events, signature messages incl. the wrapped num_to_check - 4 one byte at a time, chunk header across calls, IHDR length, Missing IHDR/PLTE before IDAT, empty IDAT in a run, Too many IDATs, data thrown away after IEND). Every C line cited was re-read against upstream/pngpread.c and png.c; the citation checker accepts them. Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/push'` exit 0, with 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok', 'check-task: oracle/push: ok'. git status clean after commit; git diff --stat origin/master...HEAD lists only Push.lean and OraclePush.lean. Choices (in the module doc): info_ptr->signature is a local 8-byte array since PngStruct has no field and png_sig_cmp reads only the bytes just written; processData's while loop is a partial tail-recursive function.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T21:24:35Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T21:24:35Z",
+    "kind": "review",
+    "nonce": "34d88d9ad21dc1ee",
+    "spec": "9a0966ea54d8bab5",
+    "spec_rev": "bd5b40178108a35b11b004dd9580fd4261e6f993",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/oracle/push/e1",
