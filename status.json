@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet3",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/spec/Png/Spec/Outcome.lean (Png.Spec.Outcome: structure Image with the specified fields, deriving DecidableEq, Repr; be32, be16, encodePalette, encodeTrns, encode : Option Image -> List UInt8; small theorems encode_none, encode_some_head, length_flatMap_be16) and tests/Png/Test/SpecOutcome.lean (#guards: error, 2x2 grey with and without tRNS, palette image with and without tRNS, plus a 16-bit interlaced image and a width over 255). The module imports nothing, since it needs only Lean core (importing Mathlib gave a module-system warning). Checked: verify.sh printed 'verify: packages: ok' through 'verify: test: ok' and 'verify: ok'; 'check-task: spec/outcome: ok'. git diff --stat origin/master...HEAD lists only the two allowed files; git status is clean. The only standard sections cited (png-3.md \u00a711.2.2 PLTE, \u00a711.3.1.1 tRNS) were read; no C lines are cited. The doc's claim about dimension limits cites docs/PLAN.md section 1 (user limits 1,000,000), not the standard.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:09:54Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:09:54Z",
+    "kind": "review",
+    "nonce": "f03e9e240da88415",
+    "spec": "24efc4f74a2d7c12",
+    "spec_rev": "4b11461f1849a08693ec6bf8767e4441d9d0fca3",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/spec/outcome/e1",
