@@ -4,69 +4,34 @@
   "last": {
     "agent": {
       "effort": "max",
-      "model": "claude-sonnet-5-5"
+      "exit": 1,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "6abbda1f-521c-40ad-82bb-898f5a3ce56d",
+      "turns": 1
     },
-    "at": "2026-12-04T17:03:54Z",
-    "comments": [
-      {
-        "body": "Not true for iCCP. `png_handle_iCCP` ignores the status of `png_crc_finish` (`pngrutil.c:1466`), stores the profile and returns `handled_ok`; with an iCCP chunk of CRC 0 libpng 1.6.59 prints \"iCCP: CRC error\", `png_get_iCCP` returns the profile, and a second iCCP is \"iCCP: duplicate\". All the other known ancillary handlers drop the chunk on a CRC error (the `**C:**` sentence at lines 186-189 has the same generalisation: \"the handlers of the known ancillary chunks then return `handled_error`\"). Please name iCCP as the exception, with the citation, in the `**C:**` and `**C behaviour:**` parts. The profile is not in the outcome, so the field and its witness are unaffected.",
-        "line": 193,
-        "path": "projects/libpng/docs/DEVIATIONS.md"
-      },
-      {
-        "body": "Same point as in the ledger: \"the chunk is dropped as if it were absent\" is false for iCCP (`png_handle_iCCP` keeps the profile after the warning, `pngrutil.c:1466`). Say so in this doc string (\"except iCCP, which is kept\" and the citation).",
-        "line": 91,
-        "path": "projects/libpng/spec/Png/Spec/Quirks.lean"
-      },
-      {
-        "body": "\"Every later chunk, and every chunk before the first IDAT, is checked\" is false. The unchecked header is the one `png_push_read_IDAT` reads at the end of every IDAT chunk, so with a late IDAT the chunk between the two IDAT runs and the chunk after the late IDAT are unchecked too. Ran on libpng 1.6.59: IDAT, `tEst`, IDAT, IEND passes (only \"Too many IDATs found\" and \"Extra compression data in IDAT\"); IDAT, tEXt, IDAT, `tEst`, IEND passes; IDAT, tEXt, `tEst`, IEND is fatal \"bad header (invalid type)\". Please state the rule as the code has it: the type of a chunk that directly follows an IDAT chunk is never checked.",
-        "line": 96,
-        "path": "projects/libpng/docs/DEVIATIONS.md"
-      },
-      {
-        "body": "\"The type of the chunk right after the last IDAT chunk\" is narrower than the code: `png_push_read_IDAT` reads (and leaves unchecked) the header after every IDAT chunk, so with `ignoreLateIdat` on (as in `Quirks.libpng`) the chunk after the first run of IDAT chunks is unchecked as well (IDAT, `tEst`, IDAT, IEND passes in libpng). A decoder written from this sentence would reject that stream. Please say \"directly after an IDAT chunk\" (and what that means with a late IDAT).",
-        "line": 69,
-        "path": "projects/libpng/spec/Png/Spec/Quirks.lean"
-      },
-      {
-        "body": "\"whatever the colour type\" is false: for colour types 0 and 4 `png_handle_PLTE` reaches \"ignored in grayscale PNG\" (`pngrutil.c:1005-1006`) before `png_set_PLTE`, so a zero-length PLTE in a greyscale image is a warning and the image decodes (ran it). It is fatal \"Invalid palette\" for colour types 2, 3 and 6 (ran both). Please restrict the sentence to those and say the grey case is `ignorePlteInGrey`'s. (The seed, format.md section 6 item 8(a), has the same slip.)",
-        "line": 311,
-        "path": "projects/libpng/docs/DEVIATIONS.md"
-      },
-      {
-        "body": "Same overstatement: an empty PLTE is not \"the same outcome\" in a greyscale image (libpng ignores it with a warning, `Quirks.strict` rejects it: that is `ignorePlteInGrey`). Say \"an empty PLTE chunk in an image of colour type 2, 3 or 6\". The same words are in DEVIATIONS.md \"What is not a field\" (lines 486-488).",
-        "line": 40,
-        "path": "projects/libpng/spec/Png/Spec/Quirks.lean"
-      },
-      {
-        "body": "\"libpng ... does not mask\" is not what the code does. `png_do_expand` masks the sample to the bit depth when the application asks for expansion (`pngrtran.c:4544`, `4572`, `4597`, `4632`, `4686-4688`): with `png_set_tRNS_to_alpha`, tRNS 0x0105 in an 8-bit image makes the pixels of value 5 transparent, as 0x0005 does. What stays unmasked is the value `png_set_tRNS` stores and `png_get_tRNS` reports (gray=261), and `png_do_compose` (`pngrtran.c:3341`, comparisons at 3374-3722) compares the stored value as it is: with `png_set_background`, tRNS 0x0005 replaces the pixels of value 5 by the background and 0x0105 leaves them (ran both). Please write that instead: what is reported unmasked, where libpng masks and where it does not. The class (`suspected_bug`) can stay; that inconsistency is what supports it, and someone reading this entry to report upstream needs it right.",
-        "line": 375,
-        "path": "projects/libpng/docs/DEVIATIONS.md"
-      }
-    ],
-    "epoch": 2,
-    "outcome": "changes",
-    "reviewed_sha": "637942345a5028db1b8187caab796d20188148b5",
-    "summary": "Verdict: changes. The structure is what the task asks and every mechanical check passes, but four statements about libpng's behaviour in the ledger and in the field doc strings do not match the C code. I reproduced each on a libpng 1.6.59 built from upstream/, and each fix is a text edit.\n\nWhat I ran\n- projects/libpng/tools/verify.sh: \"verify: packages: ok\", \"verify: sources: ok\", \"verify: build: ok\", \"verify: style: ok\", \"verify: axioms: ok\", \"verify: lint: ok\", \"verify: test: ok\", \"verify: ok\". tools/check-task.sh spec/quirks: \"check-task: spec/quirks: ok\". tools/check_deviations.py: \"ok (21 quirks, 21 ledger entries)\". tools/check_citations.py: ok. The diff adds only the three allowed files, and the tree is clean after the runs.\n- libpng 1.6.59 compiled from upstream/ outside the repository (scripts/pnglibconf.h.prebuilt, system zlib) with a progressive harness (one png_process_data call, the callbacks of docs/PLAN.md section 3) and a sequential one (png_init_io, png_read_info, png_read_row, png_read_end). All 21 witnesses give the warnings, errors, info-callback counts (2 for wIgnoreLateIdat) and PLTE/tRNS values that the ledger quotes; I also dumped the witnesses' chunks to check each Witness description (CRC 0 where it says 0, 'junk', 'JUNK', 0x0105, the stored block of 8 bytes, ...). About 45 further datastreams (empty PLTE by colour type, eXIf after IDAT, reserved bit after the last IDAT and after a tEXt, length above 2^31-1, bad CRC in IHDR/IDAT, bKGD or tRNS then PLTE, repeated IHDR, tRNS in grey+alpha, a second PLTE, a PLTE with 2-bit depth and 5 entries, a 257-entry PLTE, ...) agree with the ledger except for the four points below. The module doc's claims about the sequential reader hold (type check of the chunk after IDAT, \"Read palette index exceeding num_palette\" at png_read_end, \"Read Error\" on a truncated stream, no error in the progressive reader).\n- Every cited C range was read against its claim: the line numbers and the function names are right, the three citation corrections are right (check_chunk_name ends at 177; 3207-3216 is the whole errmsg block; 3157-3161), and so are PNG_U32's argument order (157-161: bit 5 is folded away on bytes 1, 2 and 4 only), the position/duplicate table, the zlib error paths and the \"not counted as seen\" rule. Table 7 is lost in png-3.md, so I checked its rows against png-3.html (the same Recommendation): they say what the Rule parts quote. Of 50 quoted phrases in the Rule parts, 48 are verbatim; the two that are not are listed under \"Not required\". The section numbers and item numbers (15.3.1 items 2, 3, 5, 7; 15.3.3 items 4, 7) are right.\n- The two class changes (rejectReservedBit to suspected_bug, ignoreIendData to spec_ambiguity) follow from the ledger's own class definitions and the quoted sentences (png-3.md 15.3.3 item 7 is a conformance condition and libpng contradicts it; 13.1 names \"an invalid IEND chunk\"), and the task allows correcting a class; I accept them.\n\nChanges requested (each is a statement that is false against the C code)\n\n1. ignoreAncillaryCrc: \"the chunk is dropped as if it were absent\" and \"the handlers of the known ancillary chunks then return handled_error\" are false for iCCP. png_handle_iCCP ignores the status of png_crc_finish at pngrutil.c:1466, stores the profile and returns handled_ok. A datastream with an iCCP chunk of CRC 0 gives \"iCCP: CRC error\", png_get_iCCP returns the profile, and a second iCCP after it is \"iCCP: duplicate\" (so the chunk was counted as seen). Every other known ancillary handler checks the status and drops the chunk (gAMA 1118, sBIT 1178, cHRM 1244, sRGB 1297, sPLT 1608, tRNS 1765, bKGD 1816, cICP 1900, cLLI 1939, mDCV 1963, eXIf 2025, hIST 2084, pHYs 2106, oFFs 2132, pCAL 2176, sCAL 2295, tIME 2363, tEXt 2423, zTXt 2497, iTXt 2609). Fix: name iCCP as the exception, with the citation, in the ledger's **C:** and **C behaviour:** and in the field's doc string. The profile is not in the outcome, so the field and its witness are unaffected.\n\n2. skipTypeCheckAfterIdat: the header that is not checked is the one png_push_read_IDAT reads at the end of every IDAT chunk (pngpread.c:412-418), so the unchecked chunk is the first chunk after each run of IDAT chunks, not only after the last. Ran: IDAT, tEst (reserved bit set), IDAT (late), IEND gives only \"IDAT: Too many IDATs found\" and \"Extra compression data in IDAT\" and an image; IDAT, tEXt, IDAT (late), tEst, IEND likewise; but IDAT, tEXt, tEst, IEND is fatal \"tEst: bad header (invalid type)\". So DEVIATIONS.md's \"Every later chunk, and every chunk before the first IDAT, is checked\" is false, and the doc string's \"right after the last IDAT chunk\" does not describe the first case. Under Quirks.libpng (ignoreLateIdat is on) a decoder written from the doc string will disagree with libpng there. Fix: state the rule as the code has it (the type of a chunk that directly follows an IDAT chunk is never checked; with a late IDAT that includes the chunk between the two runs and the chunk after the late IDAT) in both places, and drop the sentence about every later chunk.\n\n3. Empty PLTE: \"(An empty PLTE is the fatal \"Invalid palette\" in png_set_PLTE (pngset.c:777-785), whatever the colour type: an error under both readings.)\" is false for colour types 0 and 4. png_handle_PLTE reaches \"ignored in grayscale PNG\" (pngrutil.c:1005-1006) before png_set_PLTE, so a zero-length PLTE in a greyscale image is a warning and the image decodes (ran it). It is fatal for colour types 2, 3 and 6 (ran both). The same overstatement is in the \"same outcome\" lists: Quirks.lean module doc (lines 40-42) and DEVIATIONS.md \"What is not a field\" (lines 486-488). The seed text (format.md section 6, item 8(a)) has the same slip; the task asked for each C line to be read. Fix: say \"in an image of colour type 2, 3 or 6\" and that in greyscale it is ignorePlteInGrey's case, in all three places.\n\n4. keepUnmaskedTrns, the Classification rationale \"libpng names the condition in a warning and does not mask\" (DEVIATIONS.md:375-376) is not what the C code does. png_do_expand masks the sample to the bit depth when the application asks for expansion (pngrtran.c:4544, 4572, 4597, 4632, 4686-4688; format.md section 3.5 says so): with png_set_tRNS_to_alpha, a tRNS grey 0x0105 in an 8-bit image makes the pixels of value 5 transparent, as 0x0005 does. What stays unmasked is the value png_set_tRNS stores and png_get_tRNS reports (gray=261), and png_do_compose (pngrtran.c:3341, comparisons at 3374-3722) compares the stored value as it is: with png_set_background, tRNS 0x0005 replaces the pixels of value 5 by the background and tRNS 0x0105 leaves them (ran both). That inconsistency, not \"does not mask\", is what supports suspected_bug, and a person who reads the entry to report upstream needs it. Fix: say what is reported unmasked, where libpng masks (png_do_expand) and where it does not (png_do_compose). The class itself is the task's and can stay.\n\nNot required (for the author)\n- allowMisplacedAncillary: PLAN.md section 6 sends departure 13 (eXIf after the IDAT chunks) to this field; the ledger says libpng reads such an eXIf silently (pngrutil.c:3066), but the field's doc string describes only the \"out of place\" skip. One sentence there would make the field self-contained.\n- ignoreZlibErrorAfterImage's Rule puts \"a check value\" in quotation marks; png-3.md 10.1 says \"Check value\" (table) and \"The check value stored at the end\". Quote it as it is or drop the quotation marks. ('Multiple allowed: No' in allowDuplicateAncillary is Table 7's column and cell, which is fine.)\n- The tests pin the field count and order and the two modes; that is enough for this task.\n",
-    "worker": "imlvts/corey-sonnet3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T17:03:58Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T17:03:58Z",
-    "kind": "work",
-    "nonce": "1037569049b48211",
+    "at": "2026-12-04T17:08:00Z",
+    "debug": {
+      "detail": null,
+      "kind": "task",
+      "verify_log": "verify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: no golden vectors yet\nverify: ok\nQuirks.strict : Quirks\nQuirks.libpng : Quirks\ncheck-task: spec/quirks: ok\n",
+      "verify_ok": true
+    },
+    "epoch": 3,
+    "outcome": "partial",
+    "progress": null,
     "spec": "490dd7da3637efb5",
-    "spec_rev": "ad9a99a13ed4b8e7e7c3353f04c78f46c5191e9f",
+    "summary": "",
     "worker": "imlvts/corey-sonnet3"
   },
+  "lease": null,
   "need": "work",
   "pr": {
     "branch": "task/libpng/spec/quirks/e1",
-    "draft": false,
+    "draft": true,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "637942345a5028db1b8187caab796d20188148b5",
+    "head_sha": "0af86096bd19cf899fdf176a5852800de0200c35",
     "number": 79,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "490dd7da3637efb5",
