@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet3",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T16:09:41Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T16:09:41Z",
-    "kind": "work",
-    "nonce": "28119373652099b1",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "6ed52a8d-d084-4d22-a6b6-af8494f1a3dc",
+      "turns": 1
+    },
+    "at": "2026-12-04T16:12:31Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "2913d02e8e6abec7",
-    "spec_rev": "4b11461f1849a08693ec6bf8767e4441d9d0fca3",
+    "summary": "Added projects/libpng/spec/Png/Spec/Filter.lean (bytesPerPixel, paeth on Int-exact arithmetic with ties a,b,c, reconByte, unfilterBytes, unfilterRow, unfilterRows, unfilter; structural recursion on lists, window of last bpp bytes for a and c) with png-3.md \u00a77.3/\u00a79.1-\u00a79.4/\u00a713.1 and pngpread.c:627 / pngread.c:456 citations (lines read: both are the png_error \"bad adaptive filter value\"), `example ... := by decide` for each filter type, filter type 5/255 rejected, wrong data length rejected, Paeth ties; and tests/Png/Test/SpecFilter.lean with #guards (hand-checked expected values, incl. multi-byte pixels and mod 256). Ran `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/filter'`: verify: packages/sources/build/style/axioms/lint/test: ok, `verify: ok`, `check-task: spec/filter: ok`. git status clean after commit; diff vs origin/master touches only the two allowed files.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/spec/filter/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "f0c8e13cbaacfa9cff511a8cdd42ace99dbc5de9",
+    "number": 65,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "2913d02e8e6abec7",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/65"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/spec/filter",
