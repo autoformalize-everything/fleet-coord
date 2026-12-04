@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "failed_at": "2026-12-04T03:01:45Z",
   "last": {
     "agent": {
@@ -24,7 +24,16 @@
     "summary": "",
     "worker": "imlvts/corey-sonnet3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T03:28:04Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T03:28:04Z",
+    "kind": "work",
+    "nonce": "c1e4f3a3624dba12",
+    "spec": "50a400fad47840a7",
+    "spec_rev": "81dc3716eba1146ac675a74547581be5e72b546b",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "work",
   "pr": null,
   "rounds": 0,
