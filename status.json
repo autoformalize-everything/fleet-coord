@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T16:59:01Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T17:04:07Z",
-    "kind": "work",
-    "nonce": "e662ee2e9f1c9b9f",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "7e98af48-e01b-4e70-886a-8024f61c871a",
+      "turns": 1
+    },
+    "at": "2026-12-04T17:05:19Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "efba2a5d4c53c6a6",
-    "spec_rev": "ad9a99a13ed4b8e7e7c3353f04c78f46c5191e9f",
+    "summary": "Added projects/libpng/oracle/Png/Oracle/PlteTrns.lean (handlePLTE, handletRNS, handlebKGD, setPLTE, settRNS, plus getUint16 and chunkFlagFromIndex/hasChunk for png_has_chunk) and tests/Png/Test/OraclePlteTrns.lean (about 150 #guards: every errmsg of PLTE, the tRNS/bKGD-before-PLTE test via PngStruct.chunks, CRC handling for palette and non-palette images, length and out-of-place cases of tRNS and bKGD, the setters' limits and clamps, benign errors with the warn flag off). I read pngrutil.c:987-1084, 1695-1885, 3116-3226, pngset.c:749-831, 1181-1271, png.c:519-526 and 654-660 and pngget.c:1212-1254 before citing them; the citation checker caught two wrong ones (png_get_uint_16 is a macro, now cited as PNG_get_uint_16 at png.h:2831-2833), fixed. Ran `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/plte-trns'`: exit 0, 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check-task: oracle/plte-trns: ok'. git status is clean and git diff --stat origin/master...HEAD lists only the two files above (642 insertions). Choices documented in the module doc: palette/transAlpha are the 256-entry calloc/0xff-padded buffers of C, numPalette/numTrans give the count; free_me is not kept, so setters clear unconditionally (argued unobservable); readbuf is zero bytes for grey/RGB (uninitialised in C, unobservable via png_get_tRNS); handlebKGD does not set PNG_INFO_bKGD (State has no bit) and no handler marks its chunk seen (png_handle_chunk does, pngrutil.c:3219-3223).",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/oracle/plte-trns/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "4896ec42b2cfb703a4c2c20dd6c64fdbae480f58",
+    "number": 81,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "efba2a5d4c53c6a6",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/81"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/oracle/plte-trns",
