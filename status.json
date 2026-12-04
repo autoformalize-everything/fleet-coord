@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/decoder/Png/Decoder/Crc.lean (Png.Decoder.Crc: polynomial, crcBit, crcBits (structural recursion), crcTable (Array.ofFn of crcBits 8 n, a constant), crcByte (one table lookup), crcUpdate (List.foldl), crc32, chunkCrc, same names/types as Png.Spec.Crc; module doc explains how the table entries are the bitwise recurrence and how the proof is an induction on the list, cites png-3.md \u00a75.3, \u00a75.5, \u00a7D) and tests/Png/Test/DecoderCrc.lean (#guards: 123456789, empty, IEND, IHDR, table entries, agreement with Png.Spec.Crc on all single bytes and a 300-byte run). Ran `verify.sh && check-task.sh decoder/crc`: 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check-task: decoder/crc: ok'. git status clean after commit; diff vs origin/master touches only the two allowed files.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:18:49Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:18:49Z",
+    "kind": "review",
+    "nonce": "7ccb047a5f151231",
+    "spec": "ea2d122b85dec70d",
+    "spec_rev": "21fb5451e225b8ff34be101ead0d70b01117ab9d",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/decoder/crc/e1",
