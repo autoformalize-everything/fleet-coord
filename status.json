@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet3",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/oracle/Png/Oracle/Interlace.lean (passStart/passInc/passYStart/passYInc, doReadInterlace for depths 1, 2, 4 and whole bytes with the PNG_PACKSWAP branch, setInterlaceHandling) and tests/Png/Test/OracleInterlace.lean (#guards for each depth, packswap, empty row, 8-byte pixels, bytes behind the row untouched, setInterlaceHandling). The 1/2/4-bit cases share two tail-recursive helpers (writeRepeated, expandPacked) parameterised by the C constants, stated in the module doc. Out-of-buffer reads give 0 and writes are dropped, so the function is total (module doc). Checked: sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/interlace' gives 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check-task: oracle/interlace: ok'. git status is clean (two commits); git diff --stat origin/master...HEAD lists only Interlace.lean (183 lines) and OracleInterlace.lean (72 lines). Re-read the C lines (pngrutil.c:3719-3959 case/loop bounds, pngpread.c:38-44, pngrutil.c:29-35, pngtrans.c:126-138, pngpriv.h:754-757) when citing; hand-checked two of my own initial test expectations against the C (they were wrong and were fixed).",
     "worker": "imlvts/corey-sonnet3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:40:17Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:40:17Z",
+    "kind": "review",
+    "nonce": "1dd292afe3fe2a63",
+    "spec": "aaf85bae9a990a0d",
+    "spec_rev": "08aeefa4e13c10c53f27eb3dcfdb45c768e31c17",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/oracle/interlace/e1",
