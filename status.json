@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "Wrote the three files the task allows and committed them in one commit (6379423, 'libpng/spec/quirks: Png.Spec.Quirks with 21 departures, the ledger docs/DEVIATIONS.md, unit tests'). (1) projects/libpng/spec/Png/Spec/Quirks.lean: module Png.Spec.Quirks, imports nothing, namespace Png.Spec; `structure Quirks` with the 21 documented Bool fields in the table's order (each doc string says what libpng does when true; deriving DecidableEq, Repr); `Quirks.strict` (all false) and `Quirks.libpng` (all true) as `def strict : Quirks where` / `def libpng : Quirks where`, one `field := value` per line. The module doc says the fields are the progressive reader's (png_process_data) and that Quirks.libpng says nothing about the sequential reader (png_read_info: it checks the type of the chunk after the last IDAT, reports a palette index beyond the palette in png_read_end, and an early end of stream is the fatal 'Read Error'); it lists what is not a field (png_set_user_limits, png_set_crc_action, png_permit_mng_features, png_set_benign_errors; the 'should' of png-3.md section 11.2.3, where libpng and strict agree; the cases where both reject). (2) projects/libpng/docs/DEVIATIONS.md: a reading guide with the three class definitions, then `## Ledger` with exactly one `### `field`` entry per field, each with **C:**, **Rule:**, **C behaviour:**, **Classification:** and **Witness:** (starting with the fixed wName). (3) projects/libpng/tests/Png/Test/SpecQuirks.lean: #guard unit tests (21 fields in ledger order through a positional pattern, strict all false, libpng all true, strict-with-one-field-on and libpng-with-one-field-off for each field against one-hot lists, pairwise distinctness, Repr starts with the first field). Checks I ran, from the repository root: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/quirks'` printed: 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok', 'check-task: spec/quirks: ok'. `python3 tools/check_deviations.py` printed 'check_deviations: ok (21 quirks, 21 ledger entries)'; `python3 tools/check_citations.py` printed 'citations: ok (5237 checked, 2300 against the name they cite)'. `git status` is clean after the commit, and `git diff --stat origin/master...HEAD` lists only the three allowed files (822 insertions). How the claims were checked: I read every C line I cite (and re-read each of them against its claim before committing), read the standard sections I cite (Table 7 of chunk ordering from standard/png-3.html, because png-3.md has lost it as [TABLE]), and built libpng 1.6.59 from upstream/ with zlib 1.2.13 outside the repository with a progressive harness (png_process_data, the whole datastream in one call, default configuration) and a sequential one. All 21 witnesses, the unusedInFinalIdat datastream of checks/spec/decode.lean and about 40 variants (CRC cases, misplaced/duplicate PLTE, tRNS and bKGD, bad types before and after the last IDAT, eXIf after IDAT, acTL before IHDR, a second IHDR, ...) give the outcomes and warnings the ledger quotes; the sequential-reader claims of the module doc were confirmed the same way.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:47:05Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:47:05Z",
+    "kind": "review",
+    "nonce": "28b6778bf61f711c",
+    "spec": "490dd7da3637efb5",
+    "spec_rev": "00257123c82b48836d1ccaf833cbc0efd8d842ca",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/spec/quirks/e1",
