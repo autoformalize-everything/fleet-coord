@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T03:56:11Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T06:06:36Z",
-    "kind": "work",
-    "nonce": "dad1f5ae4eaaccb6",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "59bad6f0-f44d-4b61-b7dc-5cd9102d38e2",
+      "turns": 1
+    },
+    "at": "2026-12-04T06:10:24Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Done and committed (8 commits, not pushed): 57 tasks with 47 checks, plan/fuzz.toml and docs/PLAN.md; the verify command passes. For a person: review and merge, copy plan/ to afe-tasks tasks/libpng/ (plan/fuzz.toml after the harness tasks and libpng/tests/golden have merged), decide whether to vendor zlib.",
     "spec": "2d264dd9c401bf9a",
-    "spec_rev": "0d1748d3a662a5e8ab4ec4ef93553566e5364750",
+    "summary": "Planned the libpng formalization as 57 tasks (spec 12, decoder 8, oracle 15, proofs 12, fuzz 9, tests 1) under projects/libpng/plan/tasks/ (a TASK.md and a task.toml each; 13 with effort max; 176 path patterns, none shared), checks/<id>.lean for all 47 Lean tasks (checks/spec/quirks.lean carries the 19 `wName` witnesses), plan/fuzz.toml (9 campaigns: read, read-large, decoder, decoder-large, push-vm, push-vm-large, filter, rows, ihdr) and docs/PLAN.md (sections 1-11: scope of v1, the layers and how the decoder and the oracle meet, the reference application, the zlib decision and its cost, which reader, the 24 departures classified, the VM formats, the fuzzing layer, the table of all 57 tasks with waves and a mermaid diagram, risks, what was checked). 8 commits on afe/afe/libpng_plan/e1, each `libpng/plan: ...` with the Co-Authored-By trailer; nothing pushed, no PR.\n\nDecisions (reasons in docs/PLAN.md): v1 is decoding as libpng 1.6.59's progressive reader (png_process_data) delivers it in the default configuration, no transforms, critical chunks plus tRNS, the ordering and multiplicity rules of the other chunks, Adam7; writing, the sequential reader, the simplified API, transforms, ancillary content and APNG are out. zlib: option (b), the spec and the decoder over an abstract `Inflate`, the oracle over an incremental `Zlib.Impl`, real zlib only through fuzz/ffi (the image's 1.2.13, unvendored). Decoder and oracle meet in one canonical byte encoding of the outcome, compared with ==. Departures: 19 `Quirks` fields (16 from departures 1, 2, 6-11, 13, 20, 23, 24 and 3 from format.md sections 2.3 and 3.5; strict = all false, libpng = all true); libpng configuration: 4, 5, 18; application rules: the missing-IEND part of 11 and 20-22; agrees: 3 and 8a; not modelled: 12, 14-17, 19; bugs are `suspected_bug` ledger entries (2, 6, keepUnmaskedTrns) plus fuzzer findings filed as tasks and docs/upstream-bugs/.\n\nChecked, on the committed tree:\n- The task's verify, `sh -c 'cd projects/libpng && python3 tools/check_citations.py && python3 tools/check_plan.py --only-plan'`: exit 0, \"citations: ok (4964 checked, 2255 against the name they cite)\" and \"check_plan: ok (57 tasks)\". `python3 tools/lint_style.py`: \"style: ok in 5 files\".\n- Citations in plan/ and checks/, which check_citations.py does not scan: a scratch copy of it with SRC_DIRS = (\"plan\", \"checks\"), run from projects/libpng: \"citations: ok (260 checked, 40 against the name they cite)\". I also read the cited lines of the standard and of the C by hand while writing; that found and fixed \"Table 7\" cited for the IHDR combinations (it is Table 12; Table 7 is the chunk ordering table) and png_set_benign_errors cited as pngset.c:1924-1941 in one task and 1925-1943 in another.\n- git: `git status` clean, 0 untracked files; `git diff --stat origin/master...HEAD`: 163 files changed, 7111 insertions(+): plan/ 115 (57 x 2 + fuzz.toml), checks/ 47, docs/PLAN.md 1, nothing outside the three allowed paths.\n- libpng itself: libpng 1.6.59 built from upstream/ (pnglibconf.h.prebuilt) with the image's zlib 1.2.13 and driven by a small recording application; every message, event, trace and outcome that checks/oracle/*.lean states as an example was reproduced, 0 mismatches (ihdr, chunk, plte-trns, dispatch, idat whole and byte by byte, rows and interlace, push, vm traces, zlib numbers from a C program calling inflate). checks/oracle/app.lean re-run at the end: \"app.lean: 24 examples against libpng, 0 mismatches\" (5 general + the 19 witnesses). Constants that cannot be measured (HandleResult codes, flag and mode bits, the chunk table, the benign-error flags of png_set_benign_errors) were read from the C source.\n- Lean: against a scratch implementation written from png-3.md (outside the repository), checks/spec 12/12 and checks/decoder 8/8 elaborate and every #guard holds, with Quirks.libpng and with each witness's field switched off (the strict column); checks/oracle 15/15 and checks/proofs 12/12 elaborate against stub declarations of the names and types they import (type level only, #guard turned into #check).\n- tools: tools/check_deviations.py on a scratch Quirks and ledger with the 19 witnesses: ok (19 quirks, 19 ledger entries); plan/fuzz.toml parsed and cross-checked against a simulated fuzz tree (check_fuzz.py --fuzz-toml needs the real one: see followups).",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/plan/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "dcdfde237db87d71fda7d2a63f284e7bd80bd934",
+    "number": 61,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "2d264dd9c401bf9a",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/61"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/plan",
