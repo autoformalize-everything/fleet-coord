@@ -1,42 +1,31 @@
 {
-  "author": "imlvts/corey-sonnet1",
+  "author": "imlvts/corey-sonnet3",
   "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
-      "model": "claude-sonnet-5-5"
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "dd79695f-f910-4b29-ad6e-f461f92aa3e2",
+      "turns": 1
     },
-    "at": "2026-12-04T20:55:46Z",
-    "comments": [
-      {
-        "body": "The module doc says the four chunks tEXt, zTXt, iTXt and sPLT, when the cache count 'reaches 1', are 'skipped with `no space in chunk cache`'. Read against the cited lines this is inaccurate: in png_handle_tEXt (pngrutil.c:2394-2410) a count already at 1 is skipped silently (`png_crc_finish` and `handled_error`, no message), and the benign error `no space in chunk cache` is raised only on the call that decrements it to 1. png_handle_sPLT (pngrutil.c:1575-1591) is the same except that this call gives `png_warning(\"No space in chunk cache for sPLT\")`, a plain warning and not a benign error, so it stays a warning when benign errors are off. Please reword: say that the chunk is skipped (`crcFinish`, `handled_error`), name the message and its class per chunk (tEXt: benign error, sPLT: warning), and cite zTXt/iTXt's own lines (the same check in png_handle_zTXt and png_handle_iTXt) or drop them from the list of chunks whose lines you cite.",
-        "line": 62,
-        "path": "projects/libpng/oracle/Png/Oracle/Dispatch.lean"
-      }
-    ],
-    "epoch": 2,
-    "outcome": "changes",
-    "reviewed_sha": "2c50cea89769ab5e6c6469ce141325e1292e32eb",
-    "summary": "The change is in good shape: verify.sh passes every stage (packages, sources, build, style, axioms, lint, test: `verify: ok`), `check-task.sh oracle/dispatch` prints `check-task: oracle/dispatch: ok`, and only the three permitted files changed (the Crc.lean deletion in a plain diff against origin/master is just master being ahead). I spot-checked against pngrutil.c / pngpriv.h / pngpread.c: (1) all 28 entries of `chunkTable` against the `CD...` macros (lengths, `hCOL`=PLTE|IDAT, positions, `multiple`) and the PNG_KNOWN_CHUNKS order/indices, and the four-byte names decode to the right letters; (2) the order of checks in `handleChunk` (unknown/unsupported -> missing IHDR -> out of place -> duplicate -> too short -> Limit/too long -> handler; critical `chunkError` vs ancillary `crcFinish` + benign error; seen-marking only for saved/ok) matches pngrutil.c:3115-3226; (3) `handleIEND` matches pngrutil.c:1091-1105 including `crcFinishCritical length true`; (4) `handleUnknown` matches the default-config path (pngrutil.c:2886-2887, 2964-2966), and the prebuilt pnglibconf.h does define SAVE/HANDLE_AS_UNKNOWN so the cited branch is the right one; (5) the unsupported set (IDAT, acTL, fcTL, fdAT) is exactly the `#define png_handle_X NULL` ones, and the 19-chunk `handleSkipped` list is correct; (6) the doc's claims for sBIT/gAMA/sRGB/hIST/tIME and for the push reader's flag setting (pngpread.c:232-238). The tests (141 guards) are thorough, including the position/duplicate/limit/CRC-flag cases.\n\nOne change requested: a claim in the module doc does not match the C code (see the comment on Dispatch.lean:62-65). The user_chunk_cache_max handling is not the same for the chunks listed, and the message `no space in chunk cache` is only tEXt's (and, with the count read as 'when it reaches 1', is imprecise). Please state it as the C does.\n\nNot required, for the author's information: sPLT/tEXt/zTXt/iTXt's decrement of `userChunkCacheMax` is a state change the oracle does not mirror; the doc says so, which is enough for this task.",
-    "worker": "imlvts/corey-sonnet3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T20:55:49Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T20:55:49Z",
-    "kind": "work",
-    "nonce": "10a98c84d2eeb3e4",
+    "at": "2026-12-04T20:57:06Z",
+    "epoch": 3,
+    "outcome": "success",
+    "progress": "",
     "spec": "c27824bd29a63696",
-    "spec_rev": "3a36a0b1f55d17fe7f71a72100ba085d50a9a0ba",
+    "summary": "Addressed the review comment (Dispatch.lean module doc, chunk-cache bullet). Read pngrutil.c:1575-1591 (sPLT), 2394-2410 (tEXt), 2465-2478 (zTXt), 2581-2594 (iTXt): with user_chunk_cache_max==1 the chunk is skipped silently (png_crc_finish, handled_error); otherwise on decrementing to 1 it is skipped with benign error 'no space in chunk cache' (tEXt, zTXt, iTXt) or png_warning 'No space in chunk cache for sPLT' (sPLT, stays a warning). Doc now says this per chunk with each chunk's own lines, and that the default limit is PNG_USER_CHUNK_CACHE_MAX 1000 (pnglibconf.h.prebuilt:221, Config.chunkCacheMax), which the oracle does not mirror. Ran `verify.sh && check-task.sh oracle/dispatch`: 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check-task: oracle/dispatch: ok'. Only Dispatch.lean changed in this round; git status clean.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/libpng/oracle/dispatch/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "2c50cea89769ab5e6c6469ce141325e1292e32eb",
+    "head_sha": "79b9c26c04d556809520cebb85d732b39e202cea",
     "number": 85,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "c27824bd29a63696",
