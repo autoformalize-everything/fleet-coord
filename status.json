@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added decoder/Png/Decoder/Header.lean (Header, parse, Header.channels/bitsPerPixel/rowBytes), decoder/Png/Decoder/Palette.lean (Rgb, Disposition, plte, trns, bkgd with the six quirks truncatePalette, ignorePlteInGrey, ignoreInvalidPlteInRgb, ignoreInvalidTrns, keepUnmaskedTrns, ignoreUnmaskedBkgd) and tests/Png/Test/DecoderHeader.lean (#guards covering Table 12, dimension limits, chunk length, and each quirk both ways). Checked: `verify.sh` printed 'verify: packages: ok', 'sources: ok', 'build: ok', 'style: ok', 'axioms: ok', 'lint: ok', 'test: ok', 'verify: ok'; `check-task.sh decoder/header` printed 'check-task: decoder/header: ok'. git status clean after commit; `git diff --stat origin/master...HEAD` lists only the 3 files above, all within the task's Files. Cited standard sections (\u00a77.1, \u00a77.2, \u00a711.2.1, \u00a711.2.2, \u00a711.3.1.1, \u00a711.3.4.1, \u00a713.1) and pngrutil.c/pngset.c lines were read before citing (pngrutil.c:1005-1009, 1028-1041, 1068-1077, 1807-1812, 1849-1874; pngset.c:777-785, 1240-1258); the citation check passed in the sources stage. Note: Png.Spec.Header/Palette were not on master yet, so types were taken from the plan TASK.md and checks/spec/*.lean.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T21:33:26Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T21:33:26Z",
+    "kind": "review",
+    "nonce": "5ab6871f29bd971e",
+    "spec": "47fc6961d313e752",
+    "spec_rev": "b632b7a64e5924348d263e061e161361700e2be3",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/decoder/header/e1",
