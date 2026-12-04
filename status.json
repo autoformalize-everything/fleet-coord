@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "abbd625c-88c0-4cf0-90e5-06e557236fd8",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T21:43:35Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "a05d382e4b952895",
-    "summary": "Added Png.Decoder.Adam7 (passParams, passWidth, passHeight, position, deinterlace) and Png.Decoder.Scanline (passSizes, dataSize, unpackRow, plus helpers unpackBits/unpackBytes) with the names and types of the checks, and tests Png.Test.DecoderAdam7 / DecoderScanline. deinterlace is linear: it builds height Arrays of width default and writes each pass pixel in place at `position`, reading only passHeight/passWidth rows/pixels, so it agrees with the spec's pixelAt (tests cross-check it against Png.Spec.Adam7 for all sizes up to 20x20, including short and over-long passes). Verified: `verify: packages/sources/build/style/axioms/lint/test: ok`, `verify: ok`, `check-task: decoder/adam7: ok`. git status clean, diff touches only the 4 module files and 2 test files allowed by the task.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T21:43:47Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T21:43:47Z",
-    "kind": "review",
-    "nonce": "319359b4990ef912",
-    "spec": "a05d382e4b952895",
-    "spec_rev": "6b106fcbc5787531a321b0ac29f4954c32d55f3a",
+    "at": "2026-12-04T21:45:22Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "e74dd35bd1b59c5294f298e59a462c77df52f114",
+    "summary": "Approve. Both stages pass when I run them myself: `verify: packages/sources/build/style/axioms/lint/test: ok` and `verify: ok`, and `check-task: decoder/adam7: ok`. Only the four allowed files are added (Decoder/Adam7.lean, Decoder/Scanline.lean, Test/DecoderAdam7.lean, Test/DecoderScanline.lean). The `git diff` against the current origin/master also shows Spec/Zlib.lean and SpecZlib.lean as deleted; that is only because origin/master gained #91 after this branch's base (2cf1b73). The branch itself does not touch them.\n\nSpot checks:\n- png-3.md \u00a78.1 (read): the pattern, 'pass 2 contains pixels 4, 12, 20 of scanlines 0, 8, 16', the 16x16 third pass of 2 rows x 4 pixels, and 'fewer than five columns or rows -> some passes empty'. All match `passParams`, `passWidth` and `passHeight`, and the tests reproduce them.\n- png-3.md \u00a77.2 (read): leftmost sample in the high-order bits, 16-bit samples MSB first, unused low bits unspecified. `unpackBits` and `unpackBytes` implement exactly this and never read the padding. The tests cover every byte value at depths 1, 2 and 4, and padding-bit invariance.\n- Each pass is padded to a byte boundary on its own (\u00a78.1 pointing to \u00a77.2). `dataSize` uses `rowBytes` of the pass width, and the tests include the 9x1 1-bit interlaced case giving 8.\n- Empty passes carry no filter byte (\u00a79.1 line 1711, \u00a713.10): `passSizes` drops passes where width or height is 0, matching the `checks/` guards.\n- Linear time: I ran `deinterlace` on n x n images of n = 400, 800 and 1600; it took 60, 220 and 860 ms, about 4x per doubling of n, so linear in pixel count. The in-place `Array.modify`/`set!` path is not quadratic.\n- Behaviour agrees with `Png.Spec.Adam7` over every size up to 20x20 and on pass numbers 0-9. Short or oversized passes are covered, and the positions of each size partition the image exactly once.\n\nCitations are to png-3.md sections that say what is claimed. No C code is cited, which is right as there is no `Quirks` argument. The decoder imports only Decoder modules (the tests also import `Png.Spec.Adam7`, which is allowed there and passed `sources`). The decoder proves nothing.\n\nNote, not a change request: `Png.Spec.Scanline` is not in this checkout (only `checks/spec/scanline.lean`), so I could not compare `passSizes`, `dataSize` and `unpackRow` against the spec's definitions. They satisfy the task's `checks/` guards and the standard. The scanline tests do not cross-check against the spec; that can come with `libpng/proofs/adam7`.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/decoder/adam7/e1",
     "draft": false,
