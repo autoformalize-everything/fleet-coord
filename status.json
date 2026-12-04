@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-04T16:56:17Z",
-    "comments": [],
+    "at": "2026-12-04T16:57:04Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "6e8f89b3f7114fba1066028a6eb18a82418c018a",
-    "summary": "Approved. `projects/libpng/tools/verify.sh` gives `verify: packages/sources/build/style/axioms/lint/test: ok` and `verify: ok`. `tools/check-task.sh oracle/ihdr` gives `check-task: oracle/ihdr: ok`. Only the two allowed files changed: `oracle/Png/Oracle/Ihdr.lean` and `tests/Png/Test/OracleIhdr.lean`.\n\nI read the C and checked these against it:\n- `checkIHDR` (`png.c:1960-2122`): all messages appear in the C's order. The row-size test does `width + 7` in `UInt32` and wraps like C, then masks in `UInt64`. The limit is `(SIZE_MAX-48-1)/8-1`. The user limits come from the `png_struct`. `color_type < 0` is dropped, and the module doc explains why (`UInt8`). The MNG branch matches `png.c:2089-2108` with `mng_features_permitted = 0` and no `PNG_HAVE_PNG_SIGNATURE`. A filter method other than 0 gives only `Unknown filter method in IHDR`. I confirmed that `png_push_read_sig` (`pngpread.c:148-176`) never sets the flag and that only `pngrutil.c:144` does.\n- `setIHDR` (`pngset.c:434-472`): the info fields are stored first, then the check, then channels, pixel depth and row bytes. After a failed check the computed fields stay unset, and the tests cover that.\n- `handleIHDR` (`pngrutil.c:907-980`): the order is `PNG_HAVE_IHDR`, `crcRead 13`, `crcFinish 0`, `getUint31` for width then height, then storing the fields. The default channels case, the `png_byte` pixel depth wrap, and the `size_t` rowbytes match. The length is unused (the caller checks it, `pngpread.c:240-243`). It returns `ok`.\n- Cited lines checked: `png.c:1989`, `2012`, `2034`, `2051`; `pngrutil.c:919-925`; `png.h` flag and colour constants; `PNG_ROWBYTES` in `pngpriv.h`.\n\nThe tests cover each check individually and all failing at once in order, the user limits, the `withSig` filter case, and `setIHDR` channels/rowbytes for each colour type. They also cover `handleIHDR` on real byte chunks with CRCs, bad colour type, bad CRC, and a width above 2^31-1.\n\nNotes, not changes requested:\n- The test for `Image width is too large for this architecture` cannot fire on 64-bit. The module doc says so.\n- The Lean-level tests do not run the C. The reference-application agreement is asserted by `checks/oracle/ihdr.lean`, not demonstrated here.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "6e8f89b3f7114fba1066028a6eb18a82418c018a",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/oracle/ihdr/e1",
     "draft": false,
