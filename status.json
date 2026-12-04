@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet3",
-  "epoch": 8,
+  "epoch": 9,
   "failed_at": "2026-12-04T03:00:59Z",
   "last": {
     "agent": {
@@ -19,7 +19,16 @@
     "summary": "Addressed all review comments in projects/libpng/docs/surface-area/format.md. (1) png_read_sig: removed the wrap claim; the message choice is exact (num_to_check>=5 when num_checked<4, so the second compare covers bytes num_checked..3; pngrutil.c:124-125,137-138). Added a paragraph to png_push_read_sig: there num_to_check is cut to buffer_size (pngpread.c:153-156) and the second compare is not exact: n>4 covers only n-4 bytes from num_checked, n==4 gives count 0 -> png_sig_cmp returns -1 -> always 'Not a PNG file', n<4 wraps and is clamped to 8-start, comparing unarrived (zero) bytes. Marked uncertain (read, not run). Fixed the 'sig_bytes < 3' wording (bytes sig_bytes..7, at least 6 of 8). (2) MNG filter 64 paragraph: [seq] refuses it only when libpng read the signature itself (sig_bytes<3); with png_set_sig_bytes>=3 plus PNG_FLAG_MNG_FILTER_64 it accepts and undoes intrapixel differencing (pngread.c:468-472). (3) Departure 4 now lists [seq] and [prog] with opt-in conditions and the decode difference; [simple] never permits MNG features (grep: no png_permit_mng_features/png_set_sig_bytes in pngread.c besides a comment). Also fixed the two minor imprecisions (cHRM cite 1256-1259; empty-pass skipping depends on PNG_INTERLACE, pngrutil.c:4389-4399, pngread.c:361-436). Checked: `check_citations.py` -> 'citations: ok (1239 checked, 225 against the name they cite)'; `check_surface_doc.py format --only-docs` -> 'ok'; git status clean; git diff --stat origin/master...HEAD touches only docs/surface-area/format.md. Cited lines re-read against the code (png.c:84-95, 385; pngrutil.c:121-145; pngpread.c:148-181; png.c:2086-2110).",
     "worker": "imlvts/corey-sonnet3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T03:49:24Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T03:49:24Z",
+    "kind": "review",
+    "nonce": "a5454bc9da2005c1",
+    "spec": "52d3a98bcce4890c",
+    "spec_rev": "f9842687556a43fff06338445fc4e419d876b883",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/surface-area/format/e2",
