@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-04T20:46:18Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T20:46:18Z",
+    "kind": "work",
+    "nonce": "7ca10a99a4682897",
+    "spec": "c27824bd29a63696",
+    "spec_rev": "fc05abac254b8027f6ae609be61c7709490d6638",
+    "worker": "imlvts/corey-sonnet1"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "libpng/oracle/dispatch",
+  "v": 1
+}
