@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-opus",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T16:21:13Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T16:26:20Z",
-    "kind": "work",
-    "nonce": "d01acf7759885904",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "46a5f2d1-4fab-4277-9d39-a0d2cbbebd60",
+      "turns": 1
+    },
+    "at": "2026-12-04T16:29:19Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing left for this task.",
     "spec": "abe60a67e36e5ec1",
-    "spec_rev": "b72d687357f5732543691905b928c3088ab9ead9",
+    "summary": "Added projects/libpng/proofs/Png/Proofs/Filter.lean (module Png.Proofs.Filter, namespace Png.Proofs.Filter), importing only Png.Spec.Filter and Png.Decoder.Filter. It proves the three theorems of checks/proofs/filter.lean with exactly those statements: decoder_paeth_eq_spec (rfl: the two paeth definitions are identical), decoder_unfilter_row_eq_spec (every filter type byte, the none for a type above 4 included) and decoder_unfilter_eq_spec. The proofs go by induction on the decoder's two loops. decoder_unfilter_loop_eq_spec is the row-loop invariant the task describes: by induction on the row, generalizing the carried neighbours aw, cw, prior and the accumulator, unfilterLoop ft aw cw prior row acc = acc.reverse ++ Spec.unfilterBytes bpp ft aw cw prior row. decoder_unfilter_rows_eq_spec does the same for the rows loop, by induction on rows generalizing prior, data and acc: Decoder.unfilterRows ... acc = (Spec.unfilterRows ...).map (acc.reverse ++ .). decoder_recon_byte_eq_spec is a helper. The two modules share all their types (Nat, UInt8, List UInt8, Option), so no toSpec map is needed; the module doc says so. The doc also lists the edge cases the theorems cover with no hypotheses (bpp = 0, prior shorter or longer than the row, any filter byte, rowBytes = 0, rows = 0 with isEmpty vs = [], data of the wrong length). It cites png-3.md \u00a79.1-\u00a79.4 and \u00a713.1, and points to libpng's png_read_filter_row (pngrutil.c:4163-4177) and the bad-filter checks in png_push_process_row (pngpread.c:621-628) and png_read_row (pngread.c:450-457), all re-read at those lines. Checks run on the final commit: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/filter'` printed `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `verify: ok`, `check-task: proofs/filter: ok` (exit 0). `#print axioms` (scratch file outside the repo): decoder_paeth_eq_spec depends on no axioms, decoder_unfilter_row_eq_spec on [propext], decoder_unfilter_eq_spec on [propext, Quot.sound]. The build log has no warnings from proofs/. `git diff --stat origin/master...HEAD` shows only projects/libpng/proofs/Png/Proofs/Filter.lean (111 insertions) and `git status` is clean.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/proofs/filter/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "0e18f775d5125f19828b0c09be9cc65eab9c16dd",
+    "number": 74,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "abe60a67e36e5ec1",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/74"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/proofs/filter",
