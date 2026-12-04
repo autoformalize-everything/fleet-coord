@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 4,
+  "epoch": 5,
   "failed_at": "2026-12-04T03:01:09Z",
   "last": {
     "agent": {
@@ -19,7 +19,16 @@
     "summary": "Fixed the png_sig_cmp entry in docs/surface-area/core.md per review: it now says it compares sig[start .. start+n) with signature bytes start .. start+n), n = min(num_to_check, 8, 8-start), memcmp at png.c:96, -1 when num_to_check == 0 or start > 7 (png.c:83-94, 86-91). Also added the reviewer's suggested note in section 5: png_calculate_crc keys on the chunk name (png.c:156) while png_crc_error honours handle_as_ancillary (pngrutil.c:271), so a non-palette PLTE under PNG_CRC_QUIET_USE (ancillary only) is accumulated but not compared; I re-read png.c:151-200 and pngrutil.c:262-290 for it. Checks after the merge: 'citations: ok (1542 checked, 379 against the name they cite)' and 'check_surface_doc: core: ok (226 of 226 names documented)'. git status clean; the branch diff against origin/master touches only projects/libpng/docs/surface-area/core.md.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T03:44:04Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T03:44:04Z",
+    "kind": "review",
+    "nonce": "6fdcbd43f5aaa6d3",
+    "spec": "52268e0dfe040323",
+    "spec_rev": "f54ff0e9864a11b2c3bb8d04c6f3fe171ae81b72",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/surface-area/core/e2",
