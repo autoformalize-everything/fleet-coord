@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -14,7 +14,16 @@
     "summary": "review ended without a verdict (cancelled)",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:47:07Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:47:07Z",
+    "kind": "review",
+    "nonce": "667daa03f97311b4",
+    "spec": "e762d6360ef1bce9",
+    "spec_rev": "00257123c82b48836d1ccaf833cbc0efd8d842ca",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/oracle/chunk/e1",
