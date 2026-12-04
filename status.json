@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/spec/Png/Spec/Chunk.lean (namespace Png.Spec.Chunk): `signature` (png-3.md \u00a75.2), `structure Chunk` {type, data, crcOk} deriving DecidableEq, Repr, and `parse q bytes`. Helpers: getUint32 (png-3.md \u00a77.1), uint31Max, isLetter, reservedBit, checkChunkName (libpng's check_chunk_name, pngrutil.c:152-177), readChunk (frames one chunk; returns none when a field runs past the end, a length is above 2^31-1, or, when its type is checked, the type fails checkChunkName), readChunk_length_lt, and chunks (well-founded recursion on the input length; it carries whether the previous chunk was IDAT, for skipTypeCheckAfterIdat). The CRC is only recorded, in crcOk = (stored CRC == Png.Spec.Crc.chunkCrc type data). The module doc says which C lines each quirk follows (pngpread.c:412-418, pngpread.c:194-199, pngrutil.c:213-215, pngpread.c:254, pngpread.c:133-137), why the length limit is not a quirk (png_get_uint_31, pngrutil.c:45-46, pngpread.c:414), and why I chose well-founded recursion over fuel. Added projects/libpng/tests/Png/Test/SpecChunk.lean with #guards: the 74-byte datastream (types, data, CRCs; strict == libpng), every wrong signature byte, every proper prefix (truncation), missing IEND, a length above 2^31-1 (also right after IDAT under libpng), a wrong CRC recorded and not judged, bytes that are not letters, every letter accepted, and each of rejectReservedBit, skipTypeCheckAfterIdat (only the first chunk after an IDAT run, also after a late IDAT) and ignoreTrailingData in both directions. I re-read every cited line in the C source and every cited section of png-3.md. Ran `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/chunk'`, exit 0: `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `verify: ok`, `check-task: spec/chunk: ok`. Merged origin/master (#88) with no conflicts. `git diff --stat origin/master...HEAD` lists only the two allowed files, and `git status` is clean.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T21:36:23Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T21:36:23Z",
+    "kind": "review",
+    "nonce": "b3af74f45e9c56c3",
+    "spec": "8dd1960de5211c13",
+    "spec_rev": "b632b7a64e5924348d263e061e161361700e2be3",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/spec/chunk/e1",
