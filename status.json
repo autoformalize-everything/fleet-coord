@@ -1,41 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet1",
   "epoch": 2,
   "failed_at": "2026-12-04T03:00:59Z",
   "last": {
     "agent": {
       "effort": "high",
-      "exit": null,
+      "exit": 0,
       "model": "claude-sonnet-5-5",
-      "reason": "error",
-      "session": null,
-      "turns": 0
+      "reason": "exit",
+      "session": "375dd194-7693-4661-a22b-3bdb6d8a531c",
+      "turns": 1
     },
-    "at": "2026-12-04T03:00:59Z",
-    "debug": {
-      "detail": "cannot start the attempt: prepare failed (exit 2): sh: 0: cannot open projects/libpng/tools/use-image-packages.sh: No such file",
-      "kind": "infra",
-      "transcript_tail": ""
-    },
-    "epoch": 1,
-    "outcome": "failure",
-    "progress": null,
+    "at": "2026-12-04T03:28:01Z",
+    "epoch": 2,
+    "outcome": "success",
+    "progress": "Doc written, citations mechanically checked and manually re-read against upstream sources, committed locally (not pushed).",
     "spec": "52d3a98bcce4890c",
-    "summary": "",
+    "summary": "Wrote and committed projects/libpng/docs/surface-area/format.md (930 lines, commit 0d6f047): conventions/readers/build config, signature+chunk header+CRC, ordering table (standard vs libpng, DIFF marked), IHDR/PLTE/IDAT/IEND/tRNS, image data (zlib, filters, Adam7, short/long/trailing/early-ending data, [seq]/[prog]/[simple]), one paragraph per ancillary chunk (cICP, cLLI, mDCV; acTL/fcTL/fdAT as unknown), 25 numbered Departures with png-3.md and file:line citations, uncertain items marked. Checks run: `cd projects/libpng && python3 tools/check_citations.py && python3 tools/check_surface_doc.py format --only-docs` -> rc=0, 'citations: ok (584 checked, 112 against the name they cite)', 'check_surface_doc: format: ok (0 of 0 names documented)'. git status clean; git diff --stat origin/master...HEAD shows only format.md (930 insertions). I re-read the cited source lines for the doc by printing each cited range and corrected many wrong line numbers; behaviours I could only derive by reading (progressive reader early-ending zlib stream, zlib trailer consumption, simplified-API ordering) are marked uncertain and were not run.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": {
-    "claimed_at": "2026-12-04T03:11:13Z",
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/surface-area/format/e2",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T03:26:20Z",
-    "kind": "work",
-    "nonce": "ca275cba51eb89ed",
+    "head_sha": "0d6f0471fa79611309aa5bb5dc0e97ddb60fb762",
+    "number": 56,
+    "repo": "autoformalize-everything/afe-oss",
     "spec": "52d3a98bcce4890c",
-    "spec_rev": "81dc3716eba1146ac675a74547581be5e72b546b",
-    "worker": "imlvts/corey-sonnet1"
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/56"
   },
-  "need": "work",
-  "pr": null,
   "rounds": 0,
   "strikes": 1,
   "task": "libpng/surface-area/format",
