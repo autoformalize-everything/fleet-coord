@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet3",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-04T16:16:56Z",
-    "comments": [],
+    "at": "2026-12-04T16:17:23Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "885c19eb3941b9300cf9bd14ccb9b5cdc7822a6a",
-    "summary": "Approve. The change adds only projects/libpng/oracle/Png/Oracle/Outcome.lean and tests/Png/Test/OracleOutcome.lean, both listed under the task's Files.\n\nChecks run:\n- `tools/verify.sh` passes at every stage: packages, sources, build, style, axioms, lint and test all report ok, ending in `verify: ok`.\n- `tools/check-task.sh oracle/outcome` reports `check-task: oracle/outcome: ok`.\n- Image fields and derived instances (`DecidableEq, Repr`) are the same as `Png.Spec.Outcome.Image`.\n- A scratch differential, outside the repo, compared `Png.Oracle.Outcome.encode` with `Png.Spec.Outcome.encode` on 300 generated images. It included widths of 2^32 or more, large samples, empty and non-empty palettes and tRNS, and both interlace values. All 300 encodings were equal.\n- The byte layout matches the canonical encoding in docs/PLAN.md, 'How the decoder and the oracle meet'. The 25-byte grey example, the tRNS example and the palette example are all in the tests.\n- The citations resolve. `png-3.md \u00a711.2.2` is PLTE and `\u00a711.3.1.1` is tRNS. The 1,000,000 by 1,000,000 user limits are in docs/PLAN.md section 1 (line 14) and `PNG_USER_WIDTH_MAX`/`PNG_USER_HEIGHT_MAX` in pnglibconf.h.prebuilt. The module doc says it mirrors no C function, which is true for an Image/encode copy.\n- The oracle imports nothing from Spec, Decoder or Proofs, and the new code has no sorry or axioms. The encoder uses a `ByteArray` with tail-recursive loops, as STYLE.md asks of oracle code.\n- Tests cover the error byte, grey, grey with tRNS, palette with and without tRNS, an interlaced 16-bit sample, and the low-byte truncation of widths and samples. All are `#guard`s with `/- -/` comments.\n\nNon-blocking note: `pushTrns` uses `List.foldl ByteArray.push`, which is tail-recursive and fine as it stands.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "885c19eb3941b9300cf9bd14ccb9b5cdc7822a6a",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/oracle/outcome/e1",
     "draft": false,
