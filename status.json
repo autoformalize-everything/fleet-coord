@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/oracle/Png/Oracle/Chunk.lean (namespace Png.Oracle.Chunk). It mirrors png_get_uint_32 (pngrutil.c:62-72, and the PNG_get_uint_32 macro, png.h:2822-2826), png_get_uint_31 (pngrutil.c:40-49), png_sig_cmp (png.c:79-97), check_chunk_name (pngrutil.c:152-177, the same bit arithmetic on a UInt32), zlib's crc32 (the oracle's own table-driven version, png-3.md \u00a75.5/\u00a7D; it imports nothing outside Png.Oracle), png_reset_crc (png.c:139-144), png_calculate_crc (png.c:151-200, with the CRC_ANCILLARY_USE|NOWARN and CRC_CRITICAL_IGNORE skips), png_read_chunk_header (pngrutil.c:182-222: chunk_name is stored before the checks, and the dead 'bad header (invalid length)' test is kept in C order), png_crc_read, png_crc_error, png_crc_finish_critical (the skip loop is a well-founded recursion in PNG_INFLATE_BUF_SIZE pieces, plus the reset of handle_as_ancillary at pngrutil.c:336-338) and png_crc_finish. It also adds PNG_CHUNK_ANCILLARY (pngpriv.h:941), PNG_UINT_31_MAX and PNG_INFLATE_BUF_SIZE. The module doc records the choices: a byte past the end of the array reads as 0, png_calculate_crc's 4 GiB split becomes one chained crc32 call, sigCmp gives the difference of the first differing bytes, and io_state is left out. Added tests/Png/Test/OracleChunk.lean with #guards covering CRC vectors (checked against Python zlib.crc32), getUint31 bounds, sigCmp clamping, valid and invalid chunk names, a header split across the save and current buffers, skipping data over 1024 bytes, and every flag combination of the critical/ancillary/handle-as-ancillary CRC paths. I also merged origin/master (c9969ec). I checked my line citations by reading the cited lines and corrected four of them before committing. Checks: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/chunk'` exits 0 with: verify: packages: ok / verify: sources: ok / verify: build: ok / verify: style: ok / verify: axioms: ok / verify: lint: ok / verify: test: ok / verify: ok / check-task: oracle/chunk: ok. git status is clean, and git diff --stat origin/master...HEAD lists only projects/libpng/oracle/Png/Oracle/Chunk.lean and projects/libpng/tests/Png/Test/OracleChunk.lean.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:45:40Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:45:40Z",
+    "kind": "review",
+    "nonce": "7f5d793e5d43b57e",
+    "spec": "e762d6360ef1bce9",
+    "spec_rev": "00257123c82b48836d1ccaf833cbc0efd8d842ca",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/oracle/chunk/e1",
