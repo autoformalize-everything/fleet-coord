@@ -6,25 +6,16 @@
       "effort": "high",
       "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T16:46:34Z",
+    "at": "2026-12-04T16:48:28Z",
     "comments": [],
-    "epoch": 2,
-    "outcome": "abstain",
+    "epoch": 3,
+    "outcome": "approve",
     "reviewed_sha": "7cba88d8a9a6514695a151ffcd4c28a14eb3610f",
-    "summary": "review ended without a verdict (cancelled)",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T16:47:07Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T16:47:07Z",
-    "kind": "review",
-    "nonce": "667daa03f97311b4",
-    "spec": "e762d6360ef1bce9",
-    "spec_rev": "00257123c82b48836d1ccaf833cbc0efd8d842ca",
+    "summary": "Approved. `projects/libpng/tools/verify.sh` passes (`verify: packages/sources/build/style/axioms/lint/test: ok`, `verify: ok`) and `tools/check-task.sh oracle/chunk` prints `check-task: oracle/chunk: ok`. Only `oracle/Png/Oracle/Chunk.lean` and `tests/Png/Test/OracleChunk.lean` changed, both within the task's Files. The module imports only `Png.Oracle.Buffer`.\n\nI checked against the C source, not from memory:\n- Every cited line range matches the vendored code: pngrutil.c 41-49, 63-72, 153-177, 183-222, 226-233, 239-299, 312-357 and 360-363; png.c 80-97, 140-144 and 152-200; pngpread.c:197 and 412-418; png.h 2822-2826; pngpriv.h 923 and 941; PNG_INFLATE_BUF_SIZE 1024 in pnglibconf.h.prebuilt.\n- `readChunkHeader` has the C order: `readData 8`, `getUint31` (a plain `error`, with no chunk-name prefix, before `chunkName` is stored), `chunkName` stored, `resetCrc`, `calculateCrc` over the type, the dead `buf[0] >= 0x80` test, then `checkChunkName`. The `getUint31` failure case is not prefixed with a chunk name, as in C.\n- `checkChunkName` follows the C arithmetic bit for bit. The Lean operator precedence of `&&&`, `|||` and `==` gives the intended `(flags &&& mask) == (use ||| nowarn)`.\n- I ran the flag matrix through `crcFinishCritical` and every case matches the C branch structure: ancillary USE|NOWARN gives no compare; ancillary NOWARN alone gives a `CRC error` chunk error; critical USE gives a warning; critical IGNORE gives no compare; `handleAsAncillary` with default flags gives a warning; with ancillary USE|NOWARN no compare; with critical IGNORE `handleAsAncillary` is cancelled (pngrutil.c:336-338), so no compare.\n- `sigCmp` clamping is correct: `start` 4 with a count of 100 gives 0; start above 7 or a count below 1 gives -1.\n- The 1024-byte skip loop is equivalent to the C one (it subtracts after the read rather than before, which makes no observable difference), and termination is proved. Chaining `crc32` makes the single call in `calculateCrc` equal to the C `uInt` loop, as the module doc explains. `crc32` gives the standard 0xCBF43926 check value.\n\nNot required by the task, so only a suggestion: the tests have no `#guard` for the flag-dependent branches of `crcFinishCritical` (NOWARN, critical USE/IGNORE, `handleAsAncillary`). They behave correctly when run by hand.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/oracle/chunk/e1",
     "draft": false,
