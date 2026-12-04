@@ -4,31 +4,24 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "1d70f574-6bd4-4820-8bbe-31964a9980a1",
-      "turns": 1
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-04T21:00:59Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "ddbb87d4dfba15c5",
-    "summary": "Added projects/libpng/oracle/Png/Oracle/Idat.lean (processIDATData = png_process_IDAT_data pngpread.c:496-606, pushReadIDAT = png_push_read_IDAT pngpread.c:403-494, plus helpers nextOutOffset, rowsDone and the partial loop processIDATLoop) and tests/Png/Test/OracleIdat.lean (#guards: whole chunk, CRC error, two chunks, header/CRC split over calls, data in pieces, saved-bytes pass, non-IDAT chunk with and without ended stream, length >2^31-1, empty input, Z_DATA_ERROR benign warning/error, other zlib failure, truncation warning, extra compression data). All messages of pngpread.c:403-606 appear with C's conditions. C citations were re-read against pngpread.c and corrected line by line. Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/idat'` gave verify: packages/sources/build/style/axioms/lint/test: ok, `verify: ok`, `check-task: oracle/idat: ok`, exit 0. git status clean after commit; git diff --stat origin/master...HEAD lists only Idat.lean (200 lines) and OracleIdat.lean (183 lines).",
-    "worker": "imlvts/corey-sonnet1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T21:11:06Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T21:11:06Z",
-    "kind": "review",
-    "nonce": "bfe842bf8eca23c2",
-    "spec": "ddbb87d4dfba15c5",
-    "spec_rev": "05e6d9f816f798d54897aa2d804a9a0a260ec245",
+    "at": "2026-12-04T21:13:23Z",
+    "comments": [
+      {
+        "body": "Nit, not blocking: the counter updates are at `pngpread.c:454-457` and `pngpread.c:480-483`. Lines 453 and 479 are blank.",
+        "line": 110,
+        "path": "projects/libpng/tests/Png/Test/OracleIdat.lean"
+      }
+    ],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "e7b82abb2cf6bb2e41c9693ba7113da7e3e24e9b",
+    "summary": "The change does what the task asks. `processIDATData` and `pushReadIDAT` follow `pngpread.c:496-606` and `pngpread.c:403-494` line for line. The diff touches only `oracle/Png/Oracle/Idat.lean` and `tests/Png/Test/OracleIdat.lean`, both inside the task's Files.\n\nRan:\n- `projects/libpng/tools/verify.sh`: `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, `verify: ok` (exit 0).\n- `projects/libpng/tools/check-task.sh oracle/idat`: `check-task: oracle/idat: ok` (exit 0). So every `#guard` of `checks/oracle/idat.lean` holds, including the measured zBad traces: all at once gives row0 then the benign warning; one byte at a time gives both rows then the truncation warning.\n\nSpot-checked against the C:\n1. Chunk header in `pngpread.c:412-418`. `PNG_PUSH_SAVE_BUFFER_IF_LT(8)` (`pngpread.c:30-32`) runs first, then `png_get_uint_31`, then `png_reset_crc` *after* the length and before `png_crc_read` of the tag. There is no name check. The Lean has the same order. A non-IDAT name sets `PNG_READ_CHUNK_MODE` before the `ZSTREAM_ENDED` test and the \"Not enough compressed data\" error, as at `pngpread.c:420-428`.\n2. Inflate failure path (`pngpread.c:544-566`). `ZSTREAM_ENDED` and `zowner = 0` are set before the message. The truncation warning comes under `row_number >= num_rows || pass > 6`. Otherwise `Z_DATA_ERROR` raises `png_benign_error` and anything else `png_error`. Then it returns and skips both the row and the check on unprocessed input. All of this matches. `benignError` in `Png.Oracle.State` matches `pngerror.c:308-330`: it puts the chunk name in front only when `PNG_IS_READ_STRUCT` is set and `chunk_name != 0`. That accounts for the `IDAT: IDAT: ...` text in the traces.\n3. `next_out != row_buf` (`pngpread.c:570`) is modelled as `nextOutOffset != 0`. This uses the `avail_out` representation from the Rows module's Choices section. It is consistent with the refill at `pngpread.c:525-532`: right after a refill the offset is 0, a partial row from an earlier call counts as output, and a complete row (`avail_out == 0`) gives `pushProcessRow`. \"Extra compressed data in IDAT\" sets `ZSTREAM_ENDED` and `zowner = 0` and returns before the `avail_in` check, as at `pngpread.c:576-587`.\n4. The two passes in `pngpread.c:433-484`. The `idat_size < save_size` selection, `png_calculate_crc` over exactly the bytes passed to `png_process_IDAT_data`, and the four counter updates all match. So do the end of the chunk with `PNG_PUSH_SAVE_BUFFER_IF_LT(4)`, `png_crc_finish(png_ptr, 0)`, the mode bits and `zowner = 0` (`pngpread.c:486-493`).\n5. `png_crc_finish_critical` (`pngrutil.c:311-357`, cited by the CRC-error test) raises `png_chunk_error` for a critical chunk without `CRC_CRITICAL_USE`. The test expects \"IDAT: CRC error\" after both rows, which matches.\n6. `(uInt)buffer_length` (`pngpread.c:510`) is mirrored as `buffer.size.toUInt32`. `zlibInflateOn` limits the window to `availIn`, so the truncation behaves as described.\n\nAll six messages of `pngpread.c:403-606` are in the module under the C's conditions and listed in the module doc with correct line numbers. Each one was read: 425, 501-502, 553-555, 559-560/562, 576-587, 604-605. The module doc names the reader and the configuration and states the choices it made (`partial` loop, `next_in`/`next_out` representation, the `buffer == NULL` half).\n\nNon-blocking notes:\n- In the test file, the comment `pngpread.c:453-456` / `pngpread.c:479-482` (line 110-111) is one line early. The counter updates are at `pngpread.c:454-457` and `pngpread.c:480-483`. The ranges still include the `idat_size -=` lines, so this is imprecise rather than wrong.\n- `import Png.Oracle.Interlace` and the matching `open` look unused by the module. The build has no warnings about it.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/oracle/idat/e1",
     "draft": false,
