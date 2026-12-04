@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 2,
+  "epoch": 3,
   "failed_at": "2026-12-04T03:01:09Z",
   "last": {
     "agent": {
@@ -19,7 +19,16 @@
     "summary": "Wrote projects/libpng/docs/surface-area/core.md (2941 lines), committed as 272f255 on afe/afe/libpng_surface-area_core/e2 (not pushed, no PR). It covers png.c, pngget.c, pngset.c, pngmem.c, pngerror.c, pngtrans.c: all 226 public functions and exported internals, each with exact signature, behaviour, parameters/ownership, returns, errors, preconditions, fields touched, side effects and guard macro; prose sections on lifetimes/png_free_data, errors/longjmp/benign, memory and limits, per-chunk get/set tables, and CRC; section 7 lists 11 places where code disagrees with png.h/manual/comments; section 8 lists uncertainties. Checks: `check_citations.py` -> 'citations: ok (935 checked, 279 against the name they cite)'; `check_surface_doc.py core --only-docs` -> 'check_surface_doc: core: ok (226 of 226 names documented)'. git status clean after commit; `git diff --stat origin/master...HEAD` shows only projects/libpng/docs/surface-area/core.md (2941 insertions). Cited lines were re-read against upstream; corrections made during review are folded in.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T03:39:45Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T03:39:45Z",
+    "kind": "review",
+    "nonce": "488674f3b3afc7f8",
+    "spec": "52268e0dfe040323",
+    "spec_rev": "f54ff0e9864a11b2c3bb8d04c6f3fe171ae81b72",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/surface-area/core/e2",
