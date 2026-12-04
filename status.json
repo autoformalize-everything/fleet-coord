@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "09df7310-63d9-4a1d-9cad-f7f7ca508fd1",
-      "turns": 1
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-04T21:32:44Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "47fc6961d313e752",
-    "summary": "Added decoder/Png/Decoder/Header.lean (Header, parse, Header.channels/bitsPerPixel/rowBytes), decoder/Png/Decoder/Palette.lean (Rgb, Disposition, plte, trns, bkgd with the six quirks truncatePalette, ignorePlteInGrey, ignoreInvalidPlteInRgb, ignoreInvalidTrns, keepUnmaskedTrns, ignoreUnmaskedBkgd) and tests/Png/Test/DecoderHeader.lean (#guards covering Table 12, dimension limits, chunk length, and each quirk both ways). Checked: `verify.sh` printed 'verify: packages: ok', 'sources: ok', 'build: ok', 'style: ok', 'axioms: ok', 'lint: ok', 'test: ok', 'verify: ok'; `check-task.sh decoder/header` printed 'check-task: decoder/header: ok'. git status clean after commit; `git diff --stat origin/master...HEAD` lists only the 3 files above, all within the task's Files. Cited standard sections (\u00a77.1, \u00a77.2, \u00a711.2.1, \u00a711.2.2, \u00a711.3.1.1, \u00a711.3.4.1, \u00a713.1) and pngrutil.c/pngset.c lines were read before citing (pngrutil.c:1005-1009, 1028-1041, 1068-1077, 1807-1812, 1849-1874; pngset.c:777-785, 1240-1258); the citation check passed in the sources stage. Note: Png.Spec.Header/Palette were not on master yet, so types were taken from the plan TASK.md and checks/spec/*.lean.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T21:33:26Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T21:33:26Z",
-    "kind": "review",
-    "nonce": "5ab6871f29bd971e",
-    "spec": "47fc6961d313e752",
-    "spec_rev": "b632b7a64e5924348d263e061e161361700e2be3",
+    "at": "2026-12-04T21:35:47Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "55955e0b1df264b8c4ad94aa24e72bafeb15c54d",
+    "summary": "The change does what the task asks. It touches only `decoder/Png/Decoder/Header.lean`, `decoder/Png/Decoder/Palette.lean` and `tests/Png/Test/DecoderHeader.lean`, all of which are in the task's Files. The imports are Lean core, `Png.Spec.Quirks` and `Png.Decoder.*` only. I ran both checks myself: `verify.sh` printed `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok` and `verify: ok`, and `check-task.sh decoder/header` printed `check-task: decoder/header: ok`.\n\nSpot checks against the standard and the C source:\n(1) `png-3.md \u00a711.2.1` Table 12. `validDepth` matches it exactly. Width and height must be at least 1, and `\u00a77.1` caps four-byte integers at 2^31-1. Compression and filter must be 0 and interlace must be 0 or 1. `png_check_IHDR` (png.c) makes the same checks, apart from the 1,000,000 user limits, which the task excludes, and the architecture row-size limit, which does not apply on 64-bit. So the claim that libpng accepts the same headers holds. `png_handle_IHDR` leaves the length check to its caller.\n(2) PLTE (`pngrutil.c:999-1077`). The checks run in the order duplicate, out-of-place, grey, then length above 768 or not a multiple of 3. A grey or grey-alpha PLTE of any length, including an empty one, is therefore dropped before emptiness is examined, and the decoder tests in that same order. For colour type 3 an error is `png_chunk_error` (lines 1068-1072); otherwise it is a benign error (1074-1077). The truncation `num = max_palette_length` comes from lines 1028-1041. `png_set_PLTE` (`pngset.c:777-785`) makes an empty PLTE fatal, which matches `reject` in every mode. The `\u00a713.1` sentence about an empty PLTE in an indexed image and an invalid PLTE in a truecolour image is quoted correctly.\n(3) tRNS (`pngrutil.c:1695-1774`). It needs 2 bytes for grey and 6 for RGB. Colour type 3 needs a length from 1 up to the palette length, and colour types 4 and 6 are 'invalid with alpha channel'. Each error is benign and the chunk is dropped. `png_set_tRNS` (`pngset.c:1240-1258`) only warns and stores the unmasked value, which is `keepUnmaskedTrns`. The masking requirement is quoted correctly from `\u00a711.3.1.1`.\n(4) bKGD (`pngrutil.c:1807-1874`). The length is 1, 6 or 2 by colour type. For grey, libpng rejects `buf[0] != 0 || buf[1] >= 1<<bit_depth`. For RGB at 8 bits, which is the only depth below 16 for colour types 2 and 6, it rejects when a high byte is nonzero. Both are equivalent to `samplesInRange`, and colour type 4 goes through the grey branch, as in the decoder.\n(5) I ran extra `#guard`s in a scratch file outside the repo. All of these held: libpng truncates a 5-entry PLTE at depth 2 and strict rejects it; a 771-byte PLTE is dropped under libpng in RGB, rejected in indexed, and rejected strict in RGB; an empty PLTE in grey-alpha is drop under libpng and reject under strict; a 4-bit tRNS masks 0xff1f to 0x000f; tRNS in colour type 4 is reject under strict and drop under libpng; 16-bit RGB tRNS is kept as is; bKGD 4-bit grey 15 passes and grey-alpha [1,0] is rejected only under libpng; `rowBytes` of 16-bit RGBA with 3 pixels is 24; colour types 1 and 5 and depth 3 are rejected.\n\nNon-blocking notes:\n- `png_handle_bKGD` also drops a colour-type-3 bKGD whose index is at least `num_palette` ('invalid index', `pngrutil.c:1838-1842`). `bkgd` has no palette argument and the checks require `bkgd .libpng pal1 [7]` to be true, so the decoder cannot and need not model this. As the Quirks module notes, the keep/drop result of bKGD only shows through a later PLTE in a truecolour image. The module doc's line 'An index of colour type 3 is not judged' could say that libpng does judge it and why that does not matter.\n- A few C citations support behaviour that is the same in every mode: the bKGD length at `pngrutil.c:1807-1812`, and the indexed-PLTE `reject` at `pngrutil.c:1068-1072`. They are accurate and mark where a quirk stops applying, but the task asks for C citations only where `Quirks` changes the behaviour, so you could drop them or point to the standard instead.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/decoder/header/e1",
     "draft": false,
