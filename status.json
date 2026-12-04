@@ -3,20 +3,14 @@
   "epoch": 5,
   "failed_at": "2026-12-04T03:01:45Z",
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-04T03:54:34Z",
-    "comments": [],
+    "at": "2026-12-04T03:54:58Z",
+    "by": "admin",
     "epoch": 5,
-    "outcome": "approve",
-    "reviewed_sha": "b4bccf4f074e7e92bf4c47804d78445520c8c464",
-    "summary": "Approve. The change adds only projects/libpng/docs/surface-area/write.md (1775 lines), which is the one file the task allows. `check_surface_doc.py write --only-docs` passes (75 of 75 names documented). `check_citations.py` passes (2021 citations checked). `verify.sh` passes (all stages, final line `verify: ok`).\n\nI checked the following against pngwrite.c, pngwutil.c, pngwtran.c, pngerror.c, png.c, pngset.c and png-3.md, and against a scratch build of the upstream sources. They all match the doc:\n- Error kinds in the default build. Benign errors are fatal, because PNG_BENIGN_WRITE_ERRORS_SUPPORTED is commented out in pnglibconf.h.prebuilt:24. App warnings are warnings, because PNG_RELEASE_BUILD is true. The simplified write API's `png_set_benign_errors(0)` turns app warnings into errors.\n- `png_write_info` and `png_write_end` chunk order, the `_WR` marking of text entries, the `compression > 0` branch (the NONE test inside it is unreachable), and the in-place `trans_alpha` inversion.\n- eXIf placement. In png-3.md Figures 11-12 (the lattice SVGs) eXIf connects to IDAT, so an eXIf written by `png_write_end` after IDAT is a real departure from the standard. The doc says so.\n- `png_set_filter`: the switch result is overwritten at pngwrite.c:1176, and the `PNG_FILTER_VALUE_*` constants (0..4) are not selectors. I confirmed by running that `PNG_FILTER_VALUE_SUB` writes filter bytes 0 0 0.\n- `png_write_find_filter`: the candidate order, the tie rule, the overflow guard, and the NONE-cost-as-initial-minimum rule.\n- `png_write_row` Adam7 skip masks and width guards, and `png_write_start_row` interlace sizing.\n- Write-transform order in `png_do_write_transformations`, and the `png_write_png` transform-after-info consequence for INVERT_ALPHA.\n- The `png_deflate_claim` window shrink (minimum 9) and the never-assigned `zlib_set_*` fields.\n- Chunk-level checks and layouts: IHDR, PLTE, sBIT (maxbits), tRNS, bKGD, hIST, iCCP error order, pCAL (the units NUL only when nparams > 0), sCAL, tIME, tEXt (`text_len` ignored) and `write_unknown_chunks`.\n- Simplified API: `png_image_write_to_memory` returns 0 without setting `warning_or_error` when the buffer is too small, the 0xffffffff/png_row_stride division by zero for width 0, `png_unpremultiply` (UNP_RECIPROCAL(65407) = 32704, checked by calculation), and the `png_image_write_to_file` remove-on-failure behaviour.\n\nMatters of taste, not requested: the keyword rule in 8.27 says \"at most 79 bytes are taken\". The loop in pngset.c:1996 actually bounds the output length (after collapsing), not the input bytes read. The conclusion drawn there is right. `png_set_write_status_fn` has no entry for the macro that removes it (it has none beyond PNG_WRITE_SUPPORTED); a one-line note would match the other entries.",
-    "worker": "imlvts/corey-sonnet3"
+    "merged_sha": "b4bccf4f074e7e92bf4c47804d78445520c8c464",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/surface-area/write/e2",
     "draft": false,
