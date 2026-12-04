@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Addressed the one review comment (epoch 2) on projects/libpng/oracle/Png/Oracle/Push.lean: the module doc's 'Choices' paragraph about the local signature array no longer claims png_sig_cmp reads only the bytes just put there. It now says png_sig_cmp reads only from start = num_checked on (png.c:79-97), so earlier calls' bytes are never read; in the wrapped comparison (num_to_check - 4 for fewer than four bytes, clamped to 8 then to 8 - start, png.c:84-94) it also reads the bytes not yet arrived, which are 0 both in the local array and in the C (png_create_info_struct memsets the info struct, png.c:385), and that range starts with the mismatching new bytes, so the result does not depend on them. Checked the cited lines: png.c:79 'int PNGAPI' to png.c:97 '}', clamps at png.c:84-85 and 93-94, memset at png.c:385. No code changed. After merging origin/master, `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/push'` exits 0: 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok', 'check-task: oracle/push: ok'. git status is clean; git diff --stat origin/master...HEAD shows only Push.lean and tests/Png/Test/OraclePush.lean.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T21:28:04Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T21:28:04Z",
+    "kind": "review",
+    "nonce": "3b8f76be6750263f",
+    "spec": "9a0966ea54d8bab5",
+    "spec_rev": "af62e78eca11961bd6c9669aa5c131d31dcf5d68",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/oracle/push/e1",
