@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 2,
+  "epoch": 3,
   "failed_at": "2026-12-04T03:00:59Z",
   "last": {
     "agent": {
@@ -19,7 +19,16 @@
     "summary": "Wrote and committed projects/libpng/docs/surface-area/format.md (930 lines, commit 0d6f047): conventions/readers/build config, signature+chunk header+CRC, ordering table (standard vs libpng, DIFF marked), IHDR/PLTE/IDAT/IEND/tRNS, image data (zlib, filters, Adam7, short/long/trailing/early-ending data, [seq]/[prog]/[simple]), one paragraph per ancillary chunk (cICP, cLLI, mDCV; acTL/fcTL/fdAT as unknown), 25 numbered Departures with png-3.md and file:line citations, uncertain items marked. Checks run: `cd projects/libpng && python3 tools/check_citations.py && python3 tools/check_surface_doc.py format --only-docs` -> rc=0, 'citations: ok (584 checked, 112 against the name they cite)', 'check_surface_doc: format: ok (0 of 0 names documented)'. git status clean; git diff --stat origin/master...HEAD shows only format.md (930 insertions). I re-read the cited source lines for the doc by printing each cited range and corrected many wrong line numbers; behaviours I could only derive by reading (progressive reader early-ending zlib stream, zlib trailer consumption, simplified-API ordering) are marked uncertain and were not run.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T03:29:21Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T03:29:21Z",
+    "kind": "review",
+    "nonce": "ae36c9a75b086856",
+    "spec": "52d3a98bcce4890c",
+    "spec_rev": "81dc3716eba1146ac675a74547581be5e72b546b",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/surface-area/format/e2",
