@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T21:40:14Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T21:40:14Z",
-    "kind": "work",
-    "nonce": "bb6e8bc1800c012c",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "abbd625c-88c0-4cf0-90e5-06e557236fd8",
+      "turns": 1
+    },
+    "at": "2026-12-04T21:43:35Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "a05d382e4b952895",
-    "spec_rev": "faaa19aeff8b439531119f6bad64f552c5961b3c",
+    "summary": "Added Png.Decoder.Adam7 (passParams, passWidth, passHeight, position, deinterlace) and Png.Decoder.Scanline (passSizes, dataSize, unpackRow, plus helpers unpackBits/unpackBytes) with the names and types of the checks, and tests Png.Test.DecoderAdam7 / DecoderScanline. deinterlace is linear: it builds height Arrays of width default and writes each pass pixel in place at `position`, reading only passHeight/passWidth rows/pixels, so it agrees with the spec's pixelAt (tests cross-check it against Png.Spec.Adam7 for all sizes up to 20x20, including short and over-long passes). Verified: `verify: packages/sources/build/style/axioms/lint/test: ok`, `verify: ok`, `check-task: decoder/adam7: ok`. git status clean, diff touches only the 4 module files and 2 test files allowed by the task.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/decoder/adam7/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "e74dd35bd1b59c5294f298e59a462c77df52f114",
+    "number": 94,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "a05d382e4b952895",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/94"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/decoder/adam7",
