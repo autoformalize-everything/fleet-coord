@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "39ca5f6e-8944-42be-8b66-802cdb386db8",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T20:50:07Z",
-    "epoch": 2,
-    "outcome": "success",
-    "progress": "",
-    "spec": "25e12b3ac85fb13c",
-    "summary": "Added projects/libpng/oracle/Png/Oracle/Rows.lean (Png.Oracle.Rows: startReadImage, readStartRow, inflateClaim, zlibInflate (+ zlibInflateOn), readPushFinishRow, pushProcessRow, pushHaveInfo, pushHaveRow, pushHaveEnd, helpers pushRows/pushInterlacedRows for the case analysis of pngpread.c:663-829) and projects/libpng/tests/Png/Test/OracleRows.lean (about 90 #guards, hand-derived from the C; I confirmed a deliberately false guard fails). Every C citation in the module and test docs was re-read against upstream line numbers (and fixed where my first guesses were off). Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/rows'` printed `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, `verify: ok`, then `check-task: oracle/rows: ok`. `git status` is clean and `git diff --stat origin/master...HEAD` lists only Rows.lean (353 lines) and OracleRows.lean (244 lines), both inside the task's paths. Two design choices the task text did not settle (documented in the module doc, 'Choices'): (1) PngStruct has no field for Config, so pushHaveInfo cannot run png_set_interlace_handling itself; it appends Event.info and, on its first call only (no earlier Event.info in events), runs startReadImage. Setting PNG_INTERLACE in `transformations` before the run is observationally identical, because libpng only uses the bit under `interlaced != 0` (pngrutil.c:4423, pngpread.c:656-657, pngpread.c:846) and png_set_interlace_handling sets it only for interlaced images (pngtrans.c:126-138). (2) PngStruct has no next_in/next_out: zlibInflateOn takes the input window as an argument, zlibInflate takes it from currentBuffer at currentBufferPtr, next_out is derived as row_buf + (ROWBYTES(pixel_depth, iwidth) + 1 - avail_out), and z_stream.msg is not stored (nothing on the progressive path reads it).",
-    "worker": "imlvts/corey-sonnet3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T20:52:53Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T20:52:53Z",
-    "kind": "review",
-    "nonce": "04bb20cd824b3597",
-    "spec": "25e12b3ac85fb13c",
-    "spec_rev": "b9084d184599a176aaf923372bc7b9d5be4bf344",
+    "at": "2026-12-04T20:54:31Z",
+    "comments": [],
+    "epoch": 3,
+    "outcome": "approve",
+    "reviewed_sha": "c436dde4db92975c174a6bd2c2f7802d05f733b1",
+    "summary": "Approved. `projects/libpng/tools/verify.sh` passes (`verify: packages: ok`, `sources`, `build`, `style`, `axioms`, `lint`, `test` all ok, then `verify: ok`) and `tools/check-task.sh oracle/rows` prints `check-task: oracle/rows: ok`. The PR adds only `oracle/Png/Oracle/Rows.lean` and `tests/Png/Test/OracleRows.lean`, both inside the task's Files list.\n\nI compared each function with the cited C, line by line:\n- `readStartRow` / `startReadImage` (`pngrutil.c:4412-4688`, `pngread.c:202-217`): `num_rows` and `iwidth` for the first pass (including the `PNG_INTERLACE` case), `max_pixel_depth` (line 4444), the buffer size `PNG_ROWBYTES(depth, (w+7)&~7) + 1 + ((depth+7)>>3) + 48`, the `rowbytes > PNG_SIZE_MAX-1` error, `memset(prev_row, 0, rowbytes+1)`, the IDAT claim and `PNG_FLAG_ROW_INIT` all match. The second `startReadImage` call goes through `appError`, and the tests cover both the error case and the `appErrorsWarn` warning case.\n- `inflateClaim` / `zlibInflate` (`pngrutil.c:425-545`): the release-build `<chunk> using zstream` warning and the owner reset are right (`PNG_RELEASE_BUILD` is true for `PNG_LIBPNG_BUILD_STABLE`, `png.h:310`, `pngpriv.h:447`). Detach, then `inflateInit2` or `inflateReset2` by `PNG_FLAG_ZSTREAM_INITIALIZED`, `zstream_start = 1`. The `>> 4 > 7` window test runs only while `zstream_start && avail_in > 0` and leaves the windows untouched on `Z_DATA_ERROR`.\n- `readPushFinishRow` (`pngpread.c:838-881`): `row_number++`, the `prev_row` clear, the skip of passes 1, 3 and 5 for width < 5, 3 and 2, the clamp at 7, the early break under `PNG_INTERLACE` and the `do ... while` condition all match.\n- `pushProcessRow` (`pngpread.c:608-836`): the filter-byte test, `memcpy` into `prev_row` of `rowbytes + 1`, the `transformed_pixel_depth` checks and their order, `doReadInterlace` only for pass < 6, and all seven cases of the `switch`. The loop counts and the 'pass == N' follow-up conditions match, including `height <= 4` on the pass-4 and pass-6 skips from case 0 and the `default`/`case 6` fall-through.\n- `pushHaveRow` / `pushHaveEnd`: they match `png_get_IHDR` (`pngget.c:948-968`), `png_get_PLTE` (`pngget.c:1131-1146`) and `png_get_tRNS` (`pngget.c:1212-1250`), including the palette-image versus other-colour-type split.\n\nThe citations I opened (`pngrutil.c:4444`, `4590`, `4596-4601`, `4603-4606`, `4648-4652`, `4656`, `4670-4677`, `4684-4687`; `pngpread.c:528-531`, `656-657`, `846`; `pngtrans.c:126-138`; `png.h:310`; `pngpriv.h:930-934`) point at the code they claim.\n\nTwo notes, neither a request for changes, because both follow from `State.lean`, which is outside this task's Files:\n1. The task says `pushHaveInfo` runs `png_set_interlace_handling` itself when `Config.interlaceHandling` is set. It cannot, because `PngStruct` has no `Config` field. The author documents this in the module doc ('Choices'): the caller sets `Transformation.interlace`, and `checks/oracle/rows.lean`'s `afterIhdr` does the same with `setInterlaceHandling`. The `libpng/oracle/vm` and `libpng/oracle/app` tasks will have to call `setInterlaceHandling` before the first byte.\n2. `Step.msg` is not stored in `zlibInflate`, because `PngStruct` has no `msg` field. This is also documented in the module doc ('What is not mirrored'); nothing on the progressive path reads it.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/oracle/rows/e2",
     "draft": false,
