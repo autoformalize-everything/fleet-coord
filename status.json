@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet3",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T16:36:01Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T16:36:01Z",
-    "kind": "work",
-    "nonce": "e73f2b77d498a873",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "e141f051-8923-4c13-8a59-0deacded8711",
+      "turns": 1
+    },
+    "at": "2026-12-04T16:39:14Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "aaf85bae9a990a0d",
-    "spec_rev": "e758e1f3768aa0a3d2cb80e09c62723f96fa69ba",
+    "summary": "Added projects/libpng/oracle/Png/Oracle/Interlace.lean (passStart/passInc/passYStart/passYInc, doReadInterlace for depths 1, 2, 4 and whole bytes with the PNG_PACKSWAP branch, setInterlaceHandling) and tests/Png/Test/OracleInterlace.lean (#guards for each depth, packswap, empty row, 8-byte pixels, bytes behind the row untouched, setInterlaceHandling). The 1/2/4-bit cases share two tail-recursive helpers (writeRepeated, expandPacked) parameterised by the C constants, stated in the module doc. Out-of-buffer reads give 0 and writes are dropped, so the function is total (module doc). Checked: sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/interlace' gives 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check-task: oracle/interlace: ok'. git status is clean (two commits); git diff --stat origin/master...HEAD lists only Interlace.lean (183 lines) and OracleInterlace.lean (72 lines). Re-read the C lines (pngrutil.c:3719-3959 case/loop bounds, pngpread.c:38-44, pngrutil.c:29-35, pngtrans.c:126-138, pngpriv.h:754-757) when citing; hand-checked two of my own initial test expectations against the C (they were wrong and were fixed).",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/oracle/interlace/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "dbb6fd9a8243e8a19e64107f6ee5093fac8a1f10",
+    "number": 77,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "aaf85bae9a990a0d",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/77"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/oracle/interlace",
