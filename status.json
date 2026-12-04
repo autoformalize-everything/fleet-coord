@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 4,
+  "epoch": 5,
   "failed_at": "2026-12-04T03:01:45Z",
   "last": {
     "agent": {
@@ -19,7 +19,16 @@
     "summary": "Addressed both review comments in projects/libpng/docs/surface-area/write.md. (1) Section 8.16 no longer claims the standard allows eXIf after IDAT. It now says png-3.md \u00a75.6 (Figures 11-12) places eXIf before IDAT, like sPLT. I checked this in standard/figures/lattice-diagram-with-plte.svg: the line from IDAT goes to the bottom of the eXIf box at x=365, while tIME/zTXt/tEXt/iTXt/pHYs connect to IEND. In lattice-diagram-without-plte.svg the eXIf line (x1=935) goes to IDAT. The changelog entry at png-3.md:5614 agrees. The section also says that png_write_end writing eXIf after IDAT (pngwrite.c:477-479) produces a non-conforming datastream, a libpng departure from the standard. Section 1.3's 'tIME, text, eXIf may follow IDAT' now carries the same note. (2) The png_unpremultiply description now gives UNP_RECIPROCAL (pngwrite.c:1707) and both branches: (c*reciprocal+64)>>7 for alpha<65407, and c*255 for alpha>=65407 (pngwrite.c:1736-1745), then PNG_sRGB_FROM_LINEAR (pngwrite.c:1747). I checked the arithmetic: UNP_RECIPROCAL(65407)=32704, and PNG_DIV257 (pngpriv.h:750-751) gives 254 for 65406 and 255 for 65407. Checks: `check_citations.py` -> 'citations: ok (2021 checked, 451 against the name they cite)'; `check_surface_doc.py write --only-docs` -> 'check_surface_doc: write: ok (75 of 75 names documented)'. git status is clean, and git diff --stat origin/master...HEAD shows only projects/libpng/docs/surface-area/write.md.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T03:51:58Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T03:51:58Z",
+    "kind": "review",
+    "nonce": "6ca629d593b7e2a5",
+    "spec": "50a400fad47840a7",
+    "spec_rev": "f9842687556a43fff06338445fc4e419d876b883",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/surface-area/write/e2",
