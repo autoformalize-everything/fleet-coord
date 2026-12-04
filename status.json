@@ -1,41 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-opus",
   "epoch": 2,
   "failed_at": "2026-12-04T03:01:03Z",
   "last": {
     "agent": {
       "effort": "high",
-      "exit": null,
+      "exit": 0,
       "model": "claude-opus-5-5",
-      "reason": "error",
-      "session": null,
-      "turns": 0
+      "reason": "exit",
+      "session": "2026bd6d-6683-4591-9f7a-35aa619c1b85",
+      "turns": 1
     },
-    "at": "2026-12-04T03:01:03Z",
-    "debug": {
-      "detail": "cannot start the attempt: prepare failed (exit 2): sh: 0: cannot open projects/libpng/tools/use-image-packages.sh: No such file",
-      "kind": "infra",
-      "transcript_tail": ""
-    },
-    "epoch": 1,
-    "outcome": "failure",
-    "progress": null,
+    "at": "2026-12-04T03:34:31Z",
+    "epoch": 2,
+    "outcome": "success",
+    "progress": "Complete: read.md written, both checks pass, committed on branch afe/afe/libpng_surface-area_read/e2 (not pushed).",
     "spec": "a9453661fb364fb2",
-    "summary": "",
+    "summary": "Wrote projects/libpng/docs/surface-area/read.md (commit b2c3065, 1599 lines, the only file changed vs origin/master). It documents all 80 required names, 47 public and 33 exported internals, with signature, declaration and definition lines, parameters, returns, every error message with its kind and default behaviour, fields touched, and the guarding PNG_*_SUPPORTED macro. Prose sections: error model; the three readers and a table of how they differ on early end of input, truncated or corrupt IDAT, chunks after IDAT, bad CRCs and bytes after IEND; the mode-bit state machine; png_handle_chunk dispatch and the read_chunks rules table; every handler with its png-3.md rule; unknown chunks, keep values and criticality; row decoding (IDAT->zlib, row buffer, the 5 filters, Adam7, transform order); limits; documentation/code discrepancies; departures from the standard; uncertain items. The check command `sh -c 'cd projects/libpng && python3 tools/check_citations.py && python3 tools/check_surface_doc.py read --only-docs'` exits 0 and prints: \"citations: ok (601 checked, 100 against the name they cite)\" and \"check_surface_doc: read: ok (80 of 80 names documented)\". Before committing I re-read the cited source lines against each claim. That fixed several errors in the first draft: read_row_fn is not called for skipped interlaced rows; png_read_end skips any IDAT before the next other chunk silently; png_set_cICP leaves PNG_INFO_cICP unset for non-zero matrix coefficients; cLLI and mDCV out-of-range values are warned about and not stored. git status is clean.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": {
-    "claimed_at": "2026-12-04T03:11:20Z",
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/surface-area/read/e2",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T03:31:28Z",
-    "kind": "work",
-    "nonce": "f6e1ef6924e19599",
+    "head_sha": "b2c3065913d625fb823930ee0bb797252b3195d6",
+    "number": 58,
+    "repo": "autoformalize-everything/afe-oss",
     "spec": "a9453661fb364fb2",
-    "spec_rev": "81dc3716eba1146ac675a74547581be5e72b546b",
-    "worker": "imlvts/corey-opus"
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/58"
   },
-  "need": "work",
-  "pr": null,
   "rounds": 0,
   "strikes": 1,
   "task": "libpng/surface-area/read",
