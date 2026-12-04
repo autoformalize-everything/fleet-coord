@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/decoder/Png/Decoder/Chunk.lean (Png.Decoder.Chunk: Chunk, signature, parse, plus helpers) and tests/Png/Test/DecoderChunk.lean (#guards). parse checks the signature, then loops over chunks by tail recursion (fuel = input length, accumulator reversed once, no List.append): length > 2^31-1 rejected; type letters checked (png-3.md \u00a75.4), third letter lower case only under q.rejectReservedBit; first chunk after an IDAT run exempt from type checks under q.skipTypeCheckAfterIdat (length still checked); trailing bytes after the first IEND rejected unless q.ignoreTrailingData; crcOk = chunkCrc type data == stored CRC. A length is checked against the input with hasAtLeast (walks at most the bytes present, builds nothing) before splitAt copies the data, so a 2^31-1 claim in a 20-byte input is a truncation (tested). Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh decoder/chunk'` gives verify: packages/sources/build/style/axioms/lint/test: ok, `verify: ok`, `check-task: decoder/chunk: ok`. git status clean; git diff --stat origin/master...HEAD lists only the two files above. png-3.md citations (\u00a75.2-\u00a75.5, \u00a77.1, \u00a711.2.3, \u00a711.2.4, \u00a713.5, \u00a715.3.1) were re-read; no C code is cited, as libpng appears only in Quirks.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T21:43:38Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T21:43:38Z",
+    "kind": "review",
+    "nonce": "af4c64533895d4a1",
+    "spec": "8f22f359ceeabf88",
+    "spec_rev": "6b106fcbc5787531a321b0ac29f4954c32d55f3a",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/decoder/chunk/e1",
