@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-04T16:13:37Z",
-    "comments": [],
+    "at": "2026-12-04T16:13:47Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "9b3c9054a567d2ee13a44120b58d503a7100f0e7",
-    "summary": "Approved. The change adds only Png/Spec/Crc.lean and tests/Png/Test/SpecCrc.lean, both inside the task's Files. I ran projects/libpng/tools/verify.sh and it printed: verify: packages: ok, sources: ok, build: ok, style: ok, axioms: ok, lint: ok, test: ok, then 'verify: ok'. tools/check-task.sh spec/crc printed 'check-task: spec/crc: ok'.\n\nSpot-checks against the sources:\n- png-3.md \u00a75.5: polynomial, init all ones, bits processed LSB to MSB, final complement. The module matches all four. The claim that the LSB of the register is the x^31 coefficient is stated in \u00a75.5.\n- png-3.md \u00a75.3: the CRC covers type and data, not length. chunkCrc = crc32 (type ++ data) matches.\n- png-3.md \u00a7D: make_crc_table's inner loop (`c & 1 ? 0xedb88320L ^ (c >> 1) : c >> 1`) and update_crc/crc() (init 0xffffffff, final xor) match crcBit, crcByte, crcUpdate and crc32. The doc's claim that 0xEDB88320 is the bit-reverse of 0x04C11DB7 holds.\n- png.c:151-200 is png_calculate_crc. I read it: it calls zlib crc32, and it skips the CRC for ancillary or ignored chunks depending on flags. So the doc's statement that when to compute it is not part of the function is accurate.\n- Examples: empty list gives 0, \"123456789\" gives 0xCBF43926 and IEND gives 0xAE426082, all by decide/decide +kernel and none rely on native_decide. The tests also pin crc32 [0] = 0xD202EF8D, which is the known value, and the IHDR CRC 0x57DD52F8, which check-task also checks.\n\nThe module doc says how the bit loop is written and why: crcBit, then crcBits by structural recursion, then crcByte xoring the byte in first, and that the proofs of libpng/proofs/crc unroll it. This is what the task asked for. The definitions are structural recursion/foldl over List, with doc strings, as STYLE.md asks.\n\nNot required, for the summary only: crcBits could take its count as the register width rather than a literal 8 in crcByte; that is taste and STYLE.md does not settle it.",
-    "worker": "imlvts/corey-sonnet3"
+    "merged_sha": "9b3c9054a567d2ee13a44120b58d503a7100f0e7",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/spec/crc/e1",
     "draft": false,
