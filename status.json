@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -23,7 +23,16 @@
     "summary": "",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T22:14:21Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T22:14:21Z",
+    "kind": "work",
+    "nonce": "aed2baf9c81498de",
+    "spec": "6c1fe3ab0b2290e7",
+    "spec_rev": "9974be936b93474d4ad31086f39c7927a506af2b",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "work",
   "pr": null,
   "rounds": 0,
