@@ -4,38 +4,17 @@
   "last": {
     "agent": {
       "effort": "max",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "ba1087fe-e228-4e72-b18d-f0cc07a61cc6",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T07:34:53Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": [
-      "4461d1e zlib fed call by call: readImage, After, three after-image quirks; effort max for five proofs",
-      "c98b839 two new quirks with libpng-measured witnesses; witnesses check pins all; rowSizes; payloads to decompress; ffi/decoder-diff/seeds/golden follow",
-      "cf8b226 PLTE dropped only after an accepted tRNS/bKGD; Palette.bkgd; proofs/header states plte/trns/bkgd",
-      "b7e774c push-vm seeds dir and RESUME policy; outcome palette+tRNS guard; oracle-adam7 pinned to the oracle",
-      "978042f PLAN.md sections 2-4, 6, 7, 9-11",
-      "9a3ade7 spec/zlib corners and stored's DONE/BAD behaviour; proofs/zlib fuel remark",
-      "3271175 fuzz/mutator Adler-32 remark"
-    ],
-    "spec": "2d264dd9c401bf9a",
-    "summary": "Revised the libpng plan for every item of the PR #61 review (reviewed sha dcdfde2); 6 new commits on top of the 8 earlier ones, 57 tasks. Blocking 1 (zlib after the last row): spec/zlib, decoder/zlib and proofs/zlib now feed an abstract Inflate call by call (a state and one inflate(Z_SYNC_FLUSH) call with input and room); readImage is libpng's reading of the IDAT payloads (pngpread.c:496-606) and reports what follows the last row (After: streamEnd, trailing, extra, error, needMore). decompress keeps the image after the last row only under allowTrailingIdatData, allowExtraImageData or the new ignoreZlibErrorAfterImage. spec/scanline gives rowSizes; spec/decode and decoder/decode pass the payloads; fuzz/ffi's decoder inflate is call by call; PLAN sections 3, 4 and 6 (rows 20-22) say what libpng does. Blocking 2: Palette.bkgd (spec/palette, decoder/header, proofs/header) and the new field ignoreUnmaskedBkgd (departure 14 reclassified). spec/sequence (now depending on spec/palette) and decoder/sequence drop a truecolour PLTE only after a tRNS or bKGD that libpng accepted (pngrutil.c:1022-1024, pngrutil.c:3219-3222); both checks carry the reviewer's #guard and nine more cases measured on libpng. Both new fields have witnesses measured on libpng 1.6.59 and appear in checks/spec/quirks, spec/decode, decoder/decode and oracle/app (21 witnesses); checks/proofs/witnesses pins all (fields, lengths and CRC-32s, on/off, both outcomes). Blocking 3: push-vm seeds in fuzz/seeds/push_vm (TASK, task.toml, plan/fuzz.toml). Blocking 4: PLAN section 7 counts 19 skipped chunks; acTL, fcTL and fdAT go to png_handle_unknown. Non-blocking items: 'Three fields'; golden's decode arguments in (inflate, quirks, bytes) order; a palette+tRNS outcome guard; oracle-adam7's visited pinned to readStartRow and readPushFinishRow; RESUME leaks are the harness's misuse; cost (2) corrected (pngpread.c:555-562); effort max for proofs/crc, filter, header, zlib and oracle-ihdr. Checks: the verify command printed `citations: ok (4978 checked, 2258 against the name they cite)` and `check_plan: ok (57 tasks)`. git status is clean with nothing untracked. `git diff --stat origin/master...HEAD`: 163 files changed, 7831 insertions(+), all under projects/libpng/plan/, projects/libpng/checks/ and projects/libpng/docs/PLAN.md.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T07:36:49Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T07:46:55Z",
-    "kind": "review",
-    "nonce": "02bcc8472df75568",
-    "spec": "2d264dd9c401bf9a",
-    "spec_rev": "0d1748d3a662a5e8ab4ec4ef93553566e5364750",
+    "at": "2026-12-04T07:47:17Z",
+    "comments": [],
+    "epoch": 4,
+    "outcome": "abstain",
+    "reviewed_sha": "32711752bf40c04ba39d8f7d6c98965faaa0d113",
+    "summary": "review ended without a verdict (exit)",
     "worker": "imlvts/corey-sonnet2"
   },
+  "lease": null,
   "need": "review",
   "pr": {
     "branch": "task/libpng/plan/e1",
