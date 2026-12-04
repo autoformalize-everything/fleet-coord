@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T16:07:40Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T16:07:40Z",
-    "kind": "work",
-    "nonce": "5d5bafa1fa2e542b",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "952e6487-8995-4d8b-aac9-937cc4787960",
+      "turns": 2
+    },
+    "at": "2026-12-04T16:09:50Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "0494746c16aa498e",
-    "spec_rev": "4b11461f1849a08693ec6bf8767e4441d9d0fca3",
+    "summary": "Added projects/libpng/spec/Png/Spec/Crc.lean: crc32 (bitwise: crcBit, crcBits by structural recursion on the bit count, crcByte, crcUpdate; module doc says how and why, citing png-3.md \u00a75.5, \u00a75.3, \u00a7D and png.c:151-200), chunkCrc = crc32 (type ++ data), simp/append lemmas, and examples (empty = 0, \"123456789\" = 0xCBF43926 by decide +kernel, IEND = 0xAE426082). Added tests/Png/Test/SpecCrc.lean with #guards. The module has no imports (nothing needs Mathlib; an `import Mathlib` only added a module-system warning). Checked: `verify.sh && check-task.sh spec/crc` gave verify: packages/sources/build/style/axioms/lint/test: ok, 'verify: ok', 'check-task: spec/crc: ok'. git status clean; diff touches only the 3 allowed paths (2 files).",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/spec/crc/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "9b3c9054a567d2ee13a44120b58d503a7100f0e7",
+    "number": 64,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "0494746c16aa498e",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/64"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/spec/crc",
