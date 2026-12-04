@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "e5a942d2-acaf-4024-b851-cfd58f0cadbd",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T21:33:23Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "8dd1960de5211c13",
-    "summary": "Added projects/libpng/spec/Png/Spec/Chunk.lean (namespace Png.Spec.Chunk): `signature` (png-3.md \u00a75.2), `structure Chunk` {type, data, crcOk} deriving DecidableEq, Repr, and `parse q bytes`. Helpers: getUint32 (png-3.md \u00a77.1), uint31Max, isLetter, reservedBit, checkChunkName (libpng's check_chunk_name, pngrutil.c:152-177), readChunk (frames one chunk; returns none when a field runs past the end, a length is above 2^31-1, or, when its type is checked, the type fails checkChunkName), readChunk_length_lt, and chunks (well-founded recursion on the input length; it carries whether the previous chunk was IDAT, for skipTypeCheckAfterIdat). The CRC is only recorded, in crcOk = (stored CRC == Png.Spec.Crc.chunkCrc type data). The module doc says which C lines each quirk follows (pngpread.c:412-418, pngpread.c:194-199, pngrutil.c:213-215, pngpread.c:254, pngpread.c:133-137), why the length limit is not a quirk (png_get_uint_31, pngrutil.c:45-46, pngpread.c:414), and why I chose well-founded recursion over fuel. Added projects/libpng/tests/Png/Test/SpecChunk.lean with #guards: the 74-byte datastream (types, data, CRCs; strict == libpng), every wrong signature byte, every proper prefix (truncation), missing IEND, a length above 2^31-1 (also right after IDAT under libpng), a wrong CRC recorded and not judged, bytes that are not letters, every letter accepted, and each of rejectReservedBit, skipTypeCheckAfterIdat (only the first chunk after an IDAT run, also after a late IDAT) and ignoreTrailingData in both directions. I re-read every cited line in the C source and every cited section of png-3.md. Ran `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/chunk'`, exit 0: `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `verify: ok`, `check-task: spec/chunk: ok`. Merged origin/master (#88) with no conflicts. `git diff --stat origin/master...HEAD` lists only the two allowed files, and `git status` is clean.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T21:36:23Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T21:36:23Z",
-    "kind": "review",
-    "nonce": "b3af74f45e9c56c3",
-    "spec": "8dd1960de5211c13",
-    "spec_rev": "b632b7a64e5924348d263e061e161361700e2be3",
+    "at": "2026-12-04T21:37:49Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "05e279add40986ff03cc41e6974c3712e993f490",
+    "summary": "Approve. `projects/libpng/tools/verify.sh` passes (my output: `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, `verify: ok`). `projects/libpng/tools/check-task.sh spec/chunk` prints `check-task: spec/chunk: ok`. The diff touches only `spec/Png/Spec/Chunk.lean` and `tests/Png/Test/SpecChunk.lean`, both listed under the task's Files.\n\nClaims I checked against the sources:\n- **`rejectReservedBit`:** `check_chunk_name` is at `pngrutil.c:152-177`, and the `~PNG_U32(32,32,0,32)` mask clears the case bit on bytes 1, 2 and 4 only. So the reserved third byte must be upper case. `png_read_chunk_header` turns a failure into \"bad header (invalid type)\" at `pngrutil.c:213-215`. This matches the module's reading of both.\n- **`skipTypeCheckAfterIdat`:** `png_push_read_IDAT` reads the next header itself at `pngpread.c:412-418` and does not call `check_chunk_name`. `png_push_read_chunk` skips its own read when `PNG_HAVE_CHUNK_HEADER` is already set (`pngpread.c:194-199`). The length still goes through `png_get_uint_31` (`pngpread.c:414`, `pngrutil.c:45-46`), which is what the module says and tests (`0x80000000` and `0xFFFFFFFF` after IDAT are rejected). Passing `chunks` a flag that is `c.type = IDAT` gives exactly \"the first chunk after a run of IDATs\", and the late-IDAT case follows from it.\n- **`ignoreTrailingData`:** `pngpread.c:254` sets `PNG_READ_DONE_MODE` and `pngpread.c:133-137` is the `default` case that sets `buffer_size = 0`. The line numbers match the citations.\n- **Standard:** the section citations match the text I read in `png-3.md`: \u00a75.2 signature, \u00a75.3 length limit and letter ranges, \u00a715.3.1 items 1 and 3, \u00a715.3.3 item 7 and \u00a713.5 on the reserved bit.\n\nBehaviour checked by running the code: all `#guard`s are executed by the build. They cover every proper prefix of the 74-byte stream, every position of a bad signature, each of the three quirks on and off, the lengths above 2^31-1 and wrong CRCs recorded but not judged. `parse` agrees with the task's description in every case I read.\n\nNot required, so not a request for changes: `IDAT` and `IEND` are defs named in upper case, where STYLE.md says `lowerCamelCase` for definitions. The Oracle's `State.lean` uses the same names, and the style stage passes, so I left it.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/spec/chunk/e1",
     "draft": false,
