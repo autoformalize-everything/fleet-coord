@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "32f078ff-a643-4ac6-b67d-2d5a11eeee81",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T16:26:11Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "a825696cef599ab9",
-    "summary": "Added projects/libpng/oracle/Png/Oracle/State.lean (Png.Oracle.State) and tests/Png/Test/OracleState.lean. State.lean has Failure, Event, Config, PngStruct I with PngStruct.init (png_create_read_struct_2 plus the Config calls), M, run, error/warning/chunkError/chunkWarning/benignError/chunkBenignError/appError/appWarning, chunkNameString/formatBuffer (cut at 195 chars), RowInfo, HandleResult, and the Name/Mode/Flag/Transformation/ProcessMode (plus Info valid bits) namespaces. The module doc cites pngstruct.h:122-463, lists the kept fields and the left-out ones with reasons. Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/state'` printed 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok' and 'check-task: oracle/state: ok'. git status clean after the commit; git diff --stat origin/master...HEAD lists only State.lean (612 lines) and OracleState.lean (111 lines). I re-read the cited C lines (pngerror.c 307-335/337-361/379-420, pngset.c IHDR/PLTE/tRNS/benign/limits, pngread.c 40-80, png.c 258-362, pngpriv.h flags/modes/transformations, pngpread.c modes) and corrected citations I found off (png.c range, pngerror.c:415 for the cut).",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T16:26:32Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T16:26:32Z",
-    "kind": "review",
-    "nonce": "2c80ef543145d87a",
-    "spec": "a825696cef599ab9",
-    "spec_rev": "b72d687357f5732543691905b928c3088ab9ead9",
+    "at": "2026-12-04T16:27:44Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "7161fad11e82e7747fc204764780597e04a960ff",
+    "summary": "Approve. I ran `projects/libpng/tools/verify.sh` (packages, sources, build, style, axioms, lint and test all report ok, ending `verify: ok`) and `projects/libpng/tools/check-task.sh oracle/state` (`check-task: oracle/state: ok`). Against the merge base fc2bfc9 the change touches only `oracle/Png/Oracle/State.lean` and `tests/Png/Test/OracleState.lean`, both in the task's Files list. The `git diff origin/master` listing shows decoder files as deleted only because the branch is behind master; the change itself does not touch them.\n\nI checked these claims against the vendored C and not from memory:\n- `png_benign_error` (`pngerror.c:308-335`): chunk-named warning or error only when `PNG_IS_READ_STRUCT` is set and `chunk_name != 0`; `benignError` matches.\n- `png_chunk_benign_error` (`pngerror.c:460-470`), `png_app_warning` and `png_app_error` (`pngerror.c:338-361`): the flags tested and the fallback to `png_error` match.\n- `png_format_buffer` (`pngerror.c:373-420`): `isnonalpha` is `c<65||c>122||(c>90&&c<97)`, a bracketed uppercase-hex byte, `: ` and a cut at `PNG_MAX_ERROR_TEXT-1` = 195. Plain `png_error` does not cut, and `error` does not cut either.\n- `png_create_read_struct_2` (`pngread.c:61-69`): `BENIGN_ERRORS_WARN` is set, and `APP_WARNINGS_WARN` only under `PNG_RELEASE_BUILD`, which is 1 here because `PNG_LIBPNG_BUILD_BASE_TYPE` is `STABLE` (`png.h:310`). `APP_ERRORS_WARN` is not set. `init` agrees.\n- `png_set_benign_errors` (`pngset.c:1925-1943`): sets or clears all three flags together; matches.\n- Flag, mode, `PNG_INTERLACE`/`PNG_PACKSWAP` and process-mode values against `pngpriv.h`, `png.h:642-644` and `pngpread.c:17-25`: all correct. `PNG_INFO_PLTE`/`tRNS` at `png.h:733-734` are 0x08 and 0x10.\n- The user limits against `scripts/pnglibconf.h.prebuilt:221-224`: 1,000,000, 1,000,000, 1000, 8,000,000, as in `Config`.\n- `png_set_PLTE`/`png_set_tRNS` (`pngset.c:813-825`, `1218-1232`): independent copies for `png_struct` and `png_info`, as the module doc says. Keeping separate `info*` fields is therefore right.\n- `png_handle_IHDR` (`pngrutil.c:933-967`): `filter_type` is stored under `PNG_MNG_FEATURES_SUPPORTED`, which the prebuilt config defines. `compression`/`filter` at `pngstruct.h:232-233` are separate, unread fields, as the doc says.\n- `PngStruct`'s field types match `pngstruct.h`: `process_mode` is `int`, `size_t` fields are `UInt64`, and `user_chunk_malloc_max` is `png_alloc_size_t`.\n\nThe module doc names `pngstruct.h`, lists the kept fields and lists the left-out ones with reasons. All public definitions have doc strings.\n\nNot a blocker: the task lists the chunk-seen bits as `chunks_seen`, but the C field is `chunks` (`pngstruct.h:192`; `chunks_seen` appears only in a comment at `pngrutil.c:3130`). The author named it `chunks` and says so in the module doc. That follows the 'named as in C' rule; later oracle modules need to use `chunks`.\n\nAlso not blockers: the 195 cut counts Lean characters, and the doc states the ASCII assumption. `Config.benignErrors` has a missing comma in its doc string (`some true` sets the three flags `some false` clears them).",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/oracle/state/e1",
     "draft": false,
