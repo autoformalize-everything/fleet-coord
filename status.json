@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/decoder/Png/Decoder/Sequence.lean (Png.Decoder.Sequence.effective, one pass with a small State; Table 7 of png-3.md \u00a75.6 as the `placement` Array of Placement rows, written from standard/png-3.html id=table53; all eight quirks; PLTE after tRNS/bKGD judged with Palette.trns/Palette.bkgd) and tests/Png/Test/DecoderSequence.lean (#guards: each Table 7 row in/out of place, each quirk both ways, PLTE after tRNS/bKGD). Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh decoder/sequence'` printed 'verify: packages: ok', 'sources: ok', 'build: ok', 'style: ok', 'axioms: ok', 'lint: ok', 'test: ok', 'verify: ok' and 'check-task: decoder/sequence: ok'. git status is clean, `git diff --stat origin/master...HEAD` lists only the two files above. C citations (pngrutil.c:1022-1024, 1048-1051, 1101, 1738-1743, 1791-1796, 2980-2982, 3066, 3147-3161, 3207-3222; pngpread.c:228-229) were re-read at those lines.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T22:07:06Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T22:07:06Z",
+    "kind": "review",
+    "nonce": "7f829760cb3f1d28",
+    "spec": "5ec0e6cf235e7e61",
+    "spec_rev": "9974be936b93474d4ad31086f39c7927a506af2b",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/decoder/sequence/e1",
