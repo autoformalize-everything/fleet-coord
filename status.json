@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-04T16:38:30Z",
-    "comments": [],
+    "at": "2026-12-04T16:39:23Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "4eaec3d3a4ed3b1a16b29a23c42a22d773b1a4e7",
-    "summary": "The change does what the task asks. `Png.Oracle.Filter` has one function for each of `png_read_filter_row_sub`, `_up`, `_avg`, `_paeth_1byte_pixel`, `_paeth_multibyte_pixel`, `png_init_filter_functions` and `png_read_filter_row`, under the names in `checks/oracle/filter.lean`. Each doc comment names its C function and line range and says the C works in place. The functions use C's arithmetic: `int` intermediates as `Int32`, truncation through `toByte`, the `a &= 0xff` carry in the 1-byte Paeth, and the `int` sum before halving in avg. The module imports only `Png.Oracle.State`. Only the two allowed files are touched (`oracle/Png/Oracle/Filter.lean`, `tests/Png/Test/OracleFilter.lean`).\n\nI ran `projects/libpng/tools/verify.sh` myself and every stage passed (`verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, `verify: ok`). `tools/check-task.sh oracle/filter` passed too (`check-task: oracle/filter: ok`).\n\nSpot checks against the source:\n(1) The pngrutil.c citations match the code at those lines: 3968 bpp, 3971 PNG_UNUSED, 3975 the sub store, 4004 istop, 4031-4033 the first Paeth byte, 4040 `a &= 0xff`, 4051/4109 the non-PNG_USE_ABS abs, 4059-4063 the tie order, 4068-4070, 4086, 4137, 4142-4147 the bpp==1 choice, 4149-4159 the PNG_FILTER_OPTIMIZATIONS block, 4170 the filter range test, 4172-4173 the lazy init.\n(2) pngpread.c:618 sets row_info.pixel_depth from png_ptr->pixel_depth; 621-627 hold the filter-byte test and the 'bad adaptive filter value' error; 624-625 pass row_buf + 1 and prev_row + 1. These are as the module doc says.\n(3) pngstruct.h:461-462 is the `read_filter` table type.\n(4) `ByteArray.set!` out of bounds returns the array unchanged, with no panic. 1-byte Paeth on rowbytes = 0 returns an empty row. Both match what the doc says about totality.\n(5) Differential check: I copied pngrutil.c:3962-4123 verbatim into a small C harness. It ran 300 random cases (pixel_depth 1/2/4/8/16/24/32/48/64, widths 1-6, filters 1-4, some with 0/255-heavy bytes for ties and wraps) and emitted them as `#guard`s on `readFilterRow`. All 300 hold. An avg case with 255+255 also matched a hand computation.\n\nNo changes requested.",
-    "worker": "imlvts/corey-opus"
+    "merged_sha": "4eaec3d3a4ed3b1a16b29a23c42a22d773b1a4e7",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/oracle/filter/e1",
     "draft": false,
