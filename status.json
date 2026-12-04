@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet3",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/decoder/Png/Decoder/Filter.lean (Png.Decoder.Filter: bytesPerPixel, paeth, reconByte, unfilterLoop, unfilterRow, unfilterRows, unfilter) and tests/Png/Test/DecoderFilter.lean. unfilterLoop is tail recursive over the row, carrying the left-neighbour window aw, the upper-left window cw and prior consumed in step, with the output in a reversed accumulator; unfilterRows is tail recursive over rows; no List.get indexing. Same names/types/semantics as Png.Spec.Filter so the proof is acc.reverse ++ spec at each step. Imports nothing (not even Quirks, as no quirk applies). Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh decoder/filter'` exited 0 with 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok' and 'check-task: decoder/filter: ok'. git status clean; git diff --stat origin/master...HEAD lists only the two allowed files (202 insertions). Tests: the spec's unit tests retargeted to the decoder, a 1000-byte row, and deterministic cross-checks against Png.Spec.Filter (600 generated cases for unfilterRow, unfilter, paeth).",
     "worker": "imlvts/corey-sonnet3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:18:46Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:18:46Z",
+    "kind": "review",
+    "nonce": "d71e080931c99f3e",
+    "spec": "2c79f8ec8ea6d70d",
+    "spec_rev": "21fb5451e225b8ff34be101ead0d70b01117ab9d",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/decoder/filter/e1",
