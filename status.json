@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/spec/Png/Spec/Zlib.lean (Status, Inflated, Inflate with run/feed, adler32 as a bitwise UInt32 definition, the stored-blocks reference `stored`, After, readImage, decompress) and projects/libpng/tests/Png/Test/SpecZlib.lean (all examples of checks/spec/zlib.lean plus header checks, FDICT, block-type cases, a byte per call, split trailer, Adam7-like row sizes, every After under every split of the IDATs, and the held-byte toy inflate). readImage is a well-founded recursion (lexicographic measure: payloads left, input left, row bytes left) with no sorry; call results are clamped to the input and room so it is total for any Inflate. Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/zlib'` exit 0 with `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `verify: ok` and `check-task: spec/zlib: ok`. git status clean; `git diff --stat origin/master...HEAD` shows only the two allowed files (Zlib.lean 505 lines, SpecZlib.lean 269). pngpread.c citations (496-606, 515-516, 525-532, 544-567, 576-588, 591-592, 600-605, 420-425, 865-868) re-read against upstream/pngpread.c; png-3.md \u00a710.1, \u00a710.2 and \u00a711.2.3 re-read before quoting.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T21:39:08Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T21:39:08Z",
+    "kind": "review",
+    "nonce": "c03ba9a6144a4e1b",
+    "spec": "dc5e97237a67ee72",
+    "spec_rev": "faaa19aeff8b439531119f6bad64f552c5961b3c",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/spec/zlib/e1",
