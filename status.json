@@ -2,20 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-04T21:52:08Z",
-    "comments": [],
+    "at": "2026-12-04T21:52:42Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "ae1b78691f76d8b67b6188b5e50f79fdedea8a17",
-    "summary": "Approve. The change adds only projects/libpng/decoder/Png/Decoder/Zlib.lean and tests/Png/Test/DecoderZlib.lean, both inside the task's Files.\n\nRan myself, on the PR head:\n- `verify.sh`: packages, sources, build, style, axioms, lint and test all ok, ending `verify: ok`.\n- `check-task.sh decoder/zlib`: `check-task: decoder/zlib: ok`. Every `#check` and `#guard` of checks/decoder/zlib.lean holds.\n\nSpot-checks:\n1. pngpread.c citations (515-516, 525-532, 544-567, 553-555, 576-588, 600-605, 420-425). I read each range: the loop condition, the room renewal, the `ret != Z_OK && ret != Z_STREAM_END` test, the \"Truncated\", \"Extra compressed\" and \"Extra compression\" warnings, and \"Not enough compressed data\". Each matches what the module doc says. This includes that the failure test comes before the row is processed, and that Z_BUF_ERROR (a call that does nothing) counts as a failure.\n2. png-3.md \u00a710.1: the method 8 / window <= 32768 / \"shall not specify a preset dictionary\" header rules match `State.field`. The FDICT case reads 4 identifier bytes and then `dataError`.\n3. png-3.md \u00a711.2.3: \"A decoder should ignore these trailing bytes\". `decompress` accepts any stop point with `lastStart <= used` under every `Quirks`. `.trailing` is reserved for allowTrailingIdatData. The tests cover the stream ending where the last IDAT begins.\n4. png-3.md \u00a710.2: chunk boundaries are arbitrary. Tests split the stream whole, at a boundary, with empty IDATs, and byte by byte.\n5. Bit layouts of `stored`: CMF/FLG checks, BFINAL = bit 0 and BTYPE = bits 1-2, LEN/NLEN little-endian packed from a big-endian `UInt32`, and the Adler trailer big-endian. I checked each by hand and by the tests.\n6. Differential run. Origin/master has `Png.Spec.Zlib`, which this branch does not (it was cut before that merge). I compiled it in a scratch directory and compared it with the decoder over 3000 random truncated, corrupted and split stored streams. It covered `stored.feed` with random rooms, `readImage` and `decompress` under five `Quirks`. There were 0 mismatches.\n\nAlso fine: the decoder imports only `Png.Spec.Quirks`. No DEFLATE is written. There is no sorry, axiom or heartbeat override. Lines are at most 100 characters. The module doc names the reader followed (progressive, `png_process_IDAT_data`) and the representation choices. Every definition has a doc string.\n\nNotes, not requests: the branch is behind origin/master (STYLE says to merge it); the merge is conflict-free since the files are disjoint. The decoder's `Stored` machine packs fields into a `UInt32` where the spec uses lists of bytes. That is an allowed speed choice, and the doc states it.",
-    "worker": "imlvts/corey-sonnet3"
+    "merged_sha": "ae1b78691f76d8b67b6188b5e50f79fdedea8a17",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/decoder/zlib/e1",
     "draft": false,
