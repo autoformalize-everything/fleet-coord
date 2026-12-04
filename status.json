@@ -1,41 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet1",
   "epoch": 2,
   "failed_at": "2026-12-04T03:01:45Z",
   "last": {
     "agent": {
       "effort": "high",
-      "exit": null,
+      "exit": 0,
       "model": "claude-sonnet-5-5",
-      "reason": "error",
-      "session": null,
-      "turns": 0
+      "reason": "exit",
+      "session": "0be281c8-9c3b-41b5-b028-efcf694679dd",
+      "turns": 1
     },
-    "at": "2026-12-04T03:01:45Z",
-    "debug": {
-      "detail": "cannot start the attempt: prepare failed (exit 2): sh: 0: cannot open projects/libpng/tools/use-image-packages.sh: No such file",
-      "kind": "infra",
-      "transcript_tail": ""
-    },
-    "epoch": 1,
-    "outcome": "failure",
-    "progress": null,
+    "at": "2026-12-04T03:45:41Z",
+    "epoch": 2,
+    "outcome": "success",
+    "progress": "",
     "spec": "50a400fad47840a7",
-    "summary": "",
-    "worker": "imlvts/corey-sonnet3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T03:28:04Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T03:43:10Z",
-    "kind": "work",
-    "nonce": "c1e4f3a3624dba12",
-    "spec": "50a400fad47840a7",
-    "spec_rev": "81dc3716eba1146ac675a74547581be5e72b546b",
+    "summary": "Wrote projects/libpng/docs/surface-area/write.md (about 1765 lines, the only file changed; three commits on the branch, nothing untracked). It documents all 75 inventory names of the writer (40 public, 35 exported internals) plus the static helpers: error kinds and what the default build makes of each (benign errors are FATAL on a write struct because PNG_BENIGN_WRITE_ERRORS_SUPPORTED is off; app warnings are warnings; app errors are fatal; the simplified API clears all three flags); mode bits and the legal call order with what the code does and does not enforce; every function with signature, parameters, ownership, errors with their exact strings, preconditions and side effects; one section per chunk (IHDR, PLTE, IDAT, IEND, gAMA, sRGB, iCCP, sPLT, sBIT, cHRM, tRNS, bKGD, cICP, mDCV, cLLI, eXIf, hIST, tEXt, zTXt, iTXt, pHYs, tIME, oFFs, pCAL, sCAL, unknown chunks) with layout, checks and png-3.md citations (oFFs/pCAL/sCAL are marked as not in png-3.md); filter selection (png_set_filter, png_write_find_filter, the MSAD heuristic, tie-breaking); compression settings and png_deflate_claim; the write transforms in the order png_do_write_transformations applies them; the simplified write API. Checked: `sh -c 'cd projects/libpng && python3 tools/check_citations.py && python3 tools/check_surface_doc.py write --only-docs'` prints `citations: ok (475 checked, 71 against the name they cite)` and `check_surface_doc: write: ok (75 of 75 names documented)`; `git status --short` is empty; `git diff --stat origin/master...HEAD` shows only projects/libpng/docs/surface-area/write.md. I read every cited range in pngwrite.c, pngwutil.c, pngwtran.c and pngwio.c (and the pngerror.c, png.c, pngset.c, pngtrans.c, pngmem.c lines they depend on) before citing, and built libpng 1.6.59 in /tmp (outside the repo) to confirm by running: png_set_filter with PNG_FILTER_VALUE_* writes filter 0, PNG_NO_FILTERS before png_write_info means the default filter set, extra rows after the image produce extra IDAT streams without error, png_set_packing+png_set_packswap leaves the pixels unswapped, png_set_filter(.,.,5) is fatal, a palette index beyond num_palette makes png_write_end fail before IEND, simplified-API memory counting and undersized-buffer behaviour, chunk order of png_write_info, keyword normalisation.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/surface-area/write/e2",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "7207a05abe180d0c6fcd93064e4c2878726f9774",
+    "number": 60,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "50a400fad47840a7",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/60"
+  },
   "rounds": 0,
   "strikes": 1,
   "task": "libpng/surface-area/write",
