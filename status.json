@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet3",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/oracle/Png/Oracle/Rows.lean (Png.Oracle.Rows: startReadImage, readStartRow, inflateClaim, zlibInflate (+ zlibInflateOn), readPushFinishRow, pushProcessRow, pushHaveInfo, pushHaveRow, pushHaveEnd, helpers pushRows/pushInterlacedRows for the case analysis of pngpread.c:663-829) and projects/libpng/tests/Png/Test/OracleRows.lean (about 90 #guards, hand-derived from the C; I confirmed a deliberately false guard fails). Every C citation in the module and test docs was re-read against upstream line numbers (and fixed where my first guesses were off). Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/rows'` printed `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, `verify: ok`, then `check-task: oracle/rows: ok`. `git status` is clean and `git diff --stat origin/master...HEAD` lists only Rows.lean (353 lines) and OracleRows.lean (244 lines), both inside the task's paths. Two design choices the task text did not settle (documented in the module doc, 'Choices'): (1) PngStruct has no field for Config, so pushHaveInfo cannot run png_set_interlace_handling itself; it appends Event.info and, on its first call only (no earlier Event.info in events), runs startReadImage. Setting PNG_INTERLACE in `transformations` before the run is observationally identical, because libpng only uses the bit under `interlaced != 0` (pngrutil.c:4423, pngpread.c:656-657, pngpread.c:846) and png_set_interlace_handling sets it only for interlaced images (pngtrans.c:126-138). (2) PngStruct has no next_in/next_out: zlibInflateOn takes the input window as an argument, zlibInflate takes it from currentBuffer at currentBufferPtr, next_out is derived as row_buf + (ROWBYTES(pixel_depth, iwidth) + 1 - avail_out), and z_stream.msg is not stored (nothing on the progressive path reads it).",
     "worker": "imlvts/corey-sonnet3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T20:52:53Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T20:52:53Z",
+    "kind": "review",
+    "nonce": "04bb20cd824b3597",
+    "spec": "25e12b3ac85fb13c",
+    "spec_rev": "b9084d184599a176aaf923372bc7b9d5be4bf344",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/oracle/rows/e2",
