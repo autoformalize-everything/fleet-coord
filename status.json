@@ -5,31 +5,34 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "92e0ccc4-833d-4bdb-84b5-f5fa650a737f",
-      "turns": 1
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-04T03:41:15Z",
-    "epoch": 6,
-    "outcome": "success",
-    "progress": "",
-    "spec": "52d3a98bcce4890c",
-    "summary": "Addressed all 7 review comments in docs/surface-area/format.md. Removed gAMA departure 15 and the cLLI/mDCV/cICP departure 17 (the 2^31-1 limit is the standard's own, png-3.md \u00a77.1) and turned them into notes in section 5.1; departures renumbered (new 15 = cHRM accepts values above 2^31-1, pngrutil.c:1216-1232/1256-1259, pngset.c:39-62; new 16 = pHYs values/unit unchecked, pngrutil.c:2096-2115, pngset.c:734-746; keywords 17, memory limits 18, later ones 19-24, cross-references updated). IHDR filter-method row now cites png.c:2093-2110 with both warnings. Rewrote the NoCheck/IHDR length sentence (pngrutil.c:3050, 3209-3210). Fixed pngpread.c:181-288 in two places. Checked: check_citations.py -> 'citations: ok (1221 checked, 221 against the name they cite)'; check_surface_doc.py format --only-docs -> 'ok'; git status clean after commit; diff vs origin/master touches only format.md. Re-read cited lines in png.c, pngrutil.c, pngset.c, pngpread.c and png-3.md \u00a77.1/\u00a711.3.4.3/\u00a711.3.2.1 against the claims.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T03:41:43Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T03:41:43Z",
-    "kind": "review",
-    "nonce": "db839240b27c0c2e",
-    "spec": "52d3a98bcce4890c",
-    "spec_rev": "f54ff0e9864a11b2c3bb8d04c6f3fe171ae81b72",
+    "at": "2026-12-04T03:46:18Z",
+    "comments": [
+      {
+        "body": "This note does not match the code for `png_read_sig`. In `png_read_sig`, `num_to_check - 4` cannot wrap. The second `png_sig_cmp` is reached only when `num_checked < 4`, and then `num_to_check = 8 - num_checked >= 5` (pngrutil.c:124-125, 137-138). So it compares bytes `num_checked..3`, and the choice of message is exact.\n\nThe wrap does happen in `png_push_read_sig`. There, `num_to_check` is cut to `buffer_size` (pngpread.c:153-156). With `num_checked < 4` and fewer than 4 bytes supplied, `num_to_check - 4` wraps. `png_sig_cmp` then clamps it to `8 - start` (png.c:84-95) and compares signature bytes that have not arrived yet.\n\nFix:\n- Remove the wrap sentence from the `png_read_sig` bullet and say the message choice is exact there.\n- Add the wrap to the `png_push_read_sig` paragraph (pngpread.c:150-169).\n\nSmall wording fix on line 107: `sig_bytes < 3` means libpng read at least 6 of the 8 bytes (bytes `sig_bytes..7`). It does not mean 'the first 6 bytes'.",
+        "line": 103,
+        "path": "projects/libpng/docs/surface-area/format.md"
+      },
+      {
+        "body": "'a datastream with a PNG signature ... is refused for [seq]' is not what the code does. `PNG_HAVE_PNG_SIGNATURE` is set only when libpng itself read the signature with `sig_bytes < 3` on entry (pngrutil.c:121-122, 143-144).\n\nSuppose an application calls `png_set_sig_bytes(png_ptr, 8)`, which the manual's own example does (libpng-manual.txt:455, 2830), and permits `PNG_FLAG_MNG_FILTER_64`. Then [seq] accepts filter method 64 in IHDR (png.c:2093-2110) just as [prog] does, and `png_read_row` undoes intrapixel differencing (pngread.c:468-472).\n\nFix: say that [seq] refuses it only when libpng read the signature itself with `sig_bytes < 3`. With `png_set_sig_bytes(>= 3)` plus the opt-in, [seq] accepts it and decodes it with the inverse transform.",
+        "line": 382,
+        "path": "projects/libpng/docs/surface-area/format.md"
+      },
+      {
+        "body": "Departure 4 lists [prog] only, but the departure list is supposed to be exhaustive per reader. Add [seq]: it accepts filter method 64 when the application has called `png_set_sig_bytes` with 3 or more and has permitted `PNG_FLAG_MNG_FILTER_64` (pngrutil.c:121-122, 143-144; png.c:2093-2110).\n\nThe two readers then decode differently: [seq] undoes intrapixel differencing (pngread.c:468-472), and [prog] does not. Both points belong in the entry, along with the opt-in conditions. The png-3.md \u00a711.2.1 citation stays.",
+        "line": 840,
+        "path": "projects/libpng/docs/surface-area/format.md"
+      }
+    ],
+    "epoch": 7,
+    "outcome": "changes",
+    "reviewed_sha": "5c1ad20c25c41d372dc3b7beebe44c0b753579a6",
+    "summary": "This is a thorough document and nearly all of it holds up against the code and the standard. Two claims do not match the C code, and they need fixing before I can approve. Details and the fix I expect are in the inline comments.\n\nChecks run:\n- `check_citations.py` passes (1221 citations checked).\n- `check_surface_doc.py format --only-docs` passes.\n- `tools/verify.sh` passes every stage.\n- The diff against origin/master touches only `docs/surface-area/format.md`.\n- The task names no `check-task.sh` check, so I did not run one.\n\nClaims I checked by reading the cited lines, all of which match:\n- `check_chunk_name` rejects a lower-case third byte. I traced the bit arithmetic at pngrutil.c:153-177, including the borrow that makes the last byte subtract 26. This is departure 1 against png-3.md \u00a713.5 / \u00a75.4.\n- The `read_chunks` table (pngrutil.c:3022-3101) agrees with every row of section 2.3. I took Table 7 from png-3.html and it agrees with the 'Standard' column.\n- `png_handle_chunk` sends unknown and NULL-handler chunks to `png_handle_unknown` before the 'missing IHDR' test (departure 6). It is fatal only for critical chunks.\n- The `png_read_end` IDAT condition and the one-dot vs two-dot messages (pngread.c:725-751).\n- `png_read_IDAT_data` and `png_read_finish_IDAT`: 'Not enough image data' on a non-IDAT header, 'Extra compressed data', 'Too much image data', and benign vs fatal zlib errors in check mode.\n- The [prog] IDAT path (pngpread.c:404-605): the missing name check on the header after the last IDAT, the benign 'ADLER32 checksum mismatch', and no error when the stream ends early.\n- PLTE: the order of `errmsg`, truncation to 2^bit_depth, the fatal empty palette in `png_set_PLTE`, and the zero-filled 256-entry buffers.\n- tRNS, bKGD and sBIT checks.\n- cHRM's `png_get_int_32_checked` (departure 15) and pHYs (departure 16), against png-3.md \u00a77.1, \u00a711.3.2.1 and \u00a711.3.4.3.\n- The `user_chunk_cache_max` arithmetic (998 chunks kept).\n- `png_chunk_report` level 1 on a read struct is only a warning.\n- The Adam7 tables and the empty-pass skipping.\n- The zlib window-size check at pngrutil.c:531-546.\n\nNot required, just minor imprecisions:\n- Section 5.1 cites pngrutil.c:1255-1258 for the cHRM rejection, but the `if` is at 1256-1259 (departure 15 already has it right).\n- Section 4.1 attributes the empty-pass skipping to `png_read_finish_row`'s loop. With `png_set_interlace_handling` that loop breaks at once (pngrutil.c:4398-4399) and the skipping is done by the per-pass tests in `png_read_row` (pngread.c:361-436). The conclusion, that an empty pass has no data, still holds.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/libpng/surface-area/format/e2",
     "draft": false,
@@ -41,7 +44,7 @@
     "spec": "52d3a98bcce4890c",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/56"
   },
-  "rounds": 2,
+  "rounds": 3,
   "strikes": 1,
   "task": "libpng/surface-area/format",
   "v": 1
