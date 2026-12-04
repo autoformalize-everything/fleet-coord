@@ -1,19 +1,42 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T21:47:44Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T23:18:04Z",
-    "kind": "work",
-    "nonce": "f31515f18e187bc3",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "df4f77f5-4a3f-4147-80e4-63c69cfdf6e8",
+      "turns": 3
+    },
+    "at": "2026-12-04T23:21:07Z",
+    "debug": {
+      "detail": "The decoder's Png.Decoder.Chunk.chunks is awkward to reason about. The statements were still proved as written, but only with a workaround. Lean cannot produce its equation lemmas: `#check @Png.Decoder.Chunk.chunks.eq_def` alone was killed above 10 GB RSS after 54 s, and `simp [chunks]` and `rfl` on one step of the loop run away the same way. Scratch probes point at reducing `uint32 l0 l1 l2 l3` (`a.toNat * 16777216 + ...`) on unknown bytes, which neither the kernel nor Meta whnf finishes. The workaround is `decoder_chunks_succ_cons`. It unfolds one step through the compiled `chunks._f` / `Nat.brecOn.go` with `delta`, and replaces `uint32` and `chunkCrc` by variables before `rfl`. Because it depends on the compiler-generated shape of `chunks`, a future edit to the decoder may break this proof. If the decoder task is reopened, one fix would be to move the per-chunk step into a non-recursive function, as the spec does with readChunk. I have not tested that fix. There was no network to check whether origin has fixed the test clash since f98d4e7 (`git fetch` fails: ssh is not available).",
+      "kind": "task",
+      "verify_log": "verify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\n.lake/audit/Axioms.lean:1:0: error: import Png.Test.SpecZlib failed, environment already contains 'eagerLoop._sunfold' from Png.Test.DecoderZlib\nverify: axioms: FAILED (python3 tools/lean_audit.py axioms)\n",
+      "verify_ok": false
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "The proof work is complete: commit ec0fe60. The branch is fast-forwarded to origin/master f98d4e7, as STYLE.md asks. Commits 4cb74fc (out-of-scope test fix) and 3d22c8e (its undo) cancel out, so the branch's net change is Chunk.lean only. Nothing is pushed. All that remains is for verify's axioms and lint stages to pass, which needs the test-module fix above on origin/master.",
     "spec": "9277119be1b3822e",
-    "spec_rev": "e8fada4376169344c5e8eeccd906752c79d487f5",
+    "summary": "The proofs are complete and committed, but the full verify command still fails, for a reason this task is not allowed to fix. Done: projects/libpng/proofs/Png/Proofs/Chunk.lean (namespace Png.Proofs.Chunk, commit ec0fe60). It defines `toSpec`, which copies the three fields across, and proves `decoder_signature_eq_spec` and `decoder_parse_eq_spec (q : Quirks) (b : List UInt8) : (Png.Decoder.Chunk.parse q b).map (List.map toSpec) = Png.Spec.Chunk.parse q b`. These are exactly the statements in checks/proofs/chunk.lean, for every Quirks, with nothing weakened. There is no sorry, native_decide or new axiom: `#print axioms decoder_parse_eq_spec` gives [propext, Classical.choice, Quot.sound]. Result of `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/chunk'` from the repo root (exit 1): `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, then `.lake/audit/Axioms.lean:1:0: error: import Png.Test.SpecZlib failed, environment already contains 'eagerLoop._sunfold' from Png.Test.DecoderZlib` and `verify: axioms: FAILED (python3 tools/lean_audit.py axioms)`. The stages after it, run on their own: `verify: lint: FAILED` (same import error), `verify: test: ok`, `check-task: proofs/chunk: ok`. To audit this change anyway, I ran lean_audit.py's own axioms and lint commands from a scratch file outside the repo. It imports every library module except Png.Test.DecoderZlib, so it includes Png.Proofs.Chunk. Results: `axioms: ok (2537 declarations use only [propext, Classical.choice, Quot.sound])` and `-- All linting checks passed!` (0 errors in 1123 declarations). The previous attempt fixed the clash by putting tests/Png/Test/DecoderZlib.lean in its namespace (commit 4cb74fc), and with it the full command exited 0 with every stage ok. The scope check rejected that file, so commit 3d22c8e restores origin/master's version. git status is clean. `git diff --stat origin/master...HEAD` lists only projects/libpng/proofs/Png/Proofs/Chunk.lean (395 insertions). I re-read the citations before writing them: png-3.md \u00a75.2, \u00a75.3, \u00a75.4, \u00a75.5 and \u00a77.1. There are no C citations.",
     "worker": "imlvts/corey-opus"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/libpng/proofs/chunk/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "3d22c8e4e259aee7d866510d8d3bb7f923ddd859",
+    "number": 101,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "9277119be1b3822e",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/101"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/proofs/chunk",
