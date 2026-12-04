@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 6,
+  "epoch": 7,
   "failed_at": "2026-12-04T03:00:59Z",
   "last": {
     "agent": {
@@ -19,7 +19,16 @@
     "summary": "Addressed all 7 review comments in docs/surface-area/format.md. Removed gAMA departure 15 and the cLLI/mDCV/cICP departure 17 (the 2^31-1 limit is the standard's own, png-3.md \u00a77.1) and turned them into notes in section 5.1; departures renumbered (new 15 = cHRM accepts values above 2^31-1, pngrutil.c:1216-1232/1256-1259, pngset.c:39-62; new 16 = pHYs values/unit unchecked, pngrutil.c:2096-2115, pngset.c:734-746; keywords 17, memory limits 18, later ones 19-24, cross-references updated). IHDR filter-method row now cites png.c:2093-2110 with both warnings. Rewrote the NoCheck/IHDR length sentence (pngrutil.c:3050, 3209-3210). Fixed pngpread.c:181-288 in two places. Checked: check_citations.py -> 'citations: ok (1221 checked, 221 against the name they cite)'; check_surface_doc.py format --only-docs -> 'ok'; git status clean after commit; diff vs origin/master touches only format.md. Re-read cited lines in png.c, pngrutil.c, pngset.c, pngpread.c and png-3.md \u00a77.1/\u00a711.3.4.3/\u00a711.3.2.1 against the claims.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T03:41:43Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T03:41:43Z",
+    "kind": "review",
+    "nonce": "db839240b27c0c2e",
+    "spec": "52d3a98bcce4890c",
+    "spec_rev": "f54ff0e9864a11b2c3bb8d04c6f3fe171ae81b72",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/surface-area/format/e2",
