@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "497f5909-0974-47d7-b519-69275947ff20",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T21:27:58Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": "",
-    "spec": "9a0966ea54d8bab5",
-    "summary": "Addressed the one review comment (epoch 2) on projects/libpng/oracle/Png/Oracle/Push.lean: the module doc's 'Choices' paragraph about the local signature array no longer claims png_sig_cmp reads only the bytes just put there. It now says png_sig_cmp reads only from start = num_checked on (png.c:79-97), so earlier calls' bytes are never read; in the wrapped comparison (num_to_check - 4 for fewer than four bytes, clamped to 8 then to 8 - start, png.c:84-94) it also reads the bytes not yet arrived, which are 0 both in the local array and in the C (png_create_info_struct memsets the info struct, png.c:385), and that range starts with the mismatching new bytes, so the result does not depend on them. Checked the cited lines: png.c:79 'int PNGAPI' to png.c:97 '}', clamps at png.c:84-85 and 93-94, memset at png.c:385. No code changed. After merging origin/master, `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/push'` exits 0: 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok', 'check-task: oracle/push: ok'. git status is clean; git diff --stat origin/master...HEAD shows only Push.lean and tests/Png/Test/OraclePush.lean.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T21:28:04Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T21:28:04Z",
-    "kind": "review",
-    "nonce": "3b8f76be6750263f",
-    "spec": "9a0966ea54d8bab5",
-    "spec_rev": "af62e78eca11961bd6c9669aa5c131d31dcf5d68",
+    "at": "2026-12-04T21:29:21Z",
+    "comments": [],
+    "epoch": 4,
+    "outcome": "approve",
+    "reviewed_sha": "548e5c03685df559f28ad9719a69977ad54c0d1f",
+    "summary": "Approved. I ran `projects/libpng/tools/verify.sh` and every stage passed: `verify: packages: ok`, `sources`, `build`, `style`, `axioms`, `lint`, `test`, then `verify: ok`. `tools/check-task.sh oracle/push` printed `check-task: oracle/push: ok`, so the four `#check`s and every `#guard` of `checks/oracle/push.lean` hold. Only `oracle/Png/Oracle/Push.lean` and `tests/Png/Test/OraclePush.lean` changed, both in the task's Files list.\n\nI compared each function with `pngpread.c` line by line and found no difference:\n- `processData` and `processSomeData` match `pngpread.c:49-62` and `107-139`. The `default:` clears `bufferSize`.\n- `pushReadSig` matches `pngpread.c:147-178`. The `num_to_check - 4` wrap is kept as UInt64 arithmetic. `sigCmp` mirrors `png.c:79-97`, including the clamp to 8, the `start + n > 8` clamp, and -1 for `n < 1`. So `numToCheck == 4` gives -1 and \"Not a PNG file\", as in C.\n- The module-doc justification for the local signature array holds. `png_sig_cmp` reads only from `start` on, the not-yet-arrived bytes are 0 because `png_create_info_struct` memsets (`png.c:383-385`), and the new bytes lead the compared range. I checked those lines.\n- `pushReadChunk` matches `pngpread.c:180-288` in the order of checks:\n  - the IDAT branch: `HAVE_CHUNK_AFTER_IDAT`, the IHDR and PLTE messages, `process_mode` set before the empty-IDAT early return, and `benignError \"Too many IDATs found\"`;\n  - the `HAVE_CHUNK_AFTER_IDAT | AFTER_IDAT` flags for non-IDAT chunks after IDAT;\n  - `Invalid IHDR length` before `saveBufferIfFull`;\n  - IEND handled, then `done` mode and `pushHaveEnd`;\n  - the first-IDAT branch with `idatSize`, the info callback, `availOut` and an early return that keeps `HAVE_CHUNK_HEADER`.\n- `handleAsUnknown := false` is a documented stand-in. Its reason is correct: with no chunk list, `png_handle_as_unknown` returns the default 0 (`png.c:936-937`), and only `png_set_keep_unknown_chunks` (`pngset.c:1600`) changes that. The branch body is still mirrored, as the task asks.\n- `saveBufferIfLt` and `saveBufferIfFull` (in `Buffer`) match the macros at `pngpread.c:26-32`.\n- The not-mirrored list (pause, skip, text modes, NULL tests) agrees with the task.\n\nThe tests cover pieces of size 1, 3, 5 and 13, input after IEND being discarded, the partial signature state, both signature messages, the IHDR-length error and IDAT-before-IHDR, all as `#guard`s. Nothing requires changes.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/oracle/push/e1",
     "draft": false,
