@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/oracle/Png/Oracle/Vm.lean (Png.Oracle.Vm: Op, encodeProgram/decodeProgram, run, the settings setCrcAction/setBenignErrors/setUserLimits/setChunkCacheMax/setChunkMallocMax/setInterlaceHandling each citing the C function, encodeTrace, filterWarnings, chunked) and tests/Png/Test/OracleVm.lean (about 90 #guards: format edges, every setting's flags/limits, errors and RESUME, SETCRC on a bad IHDR CRC, SETINTERLACE before/after the info callback, trace bytes, normalisation). Checked: `sh -c 'tools/verify.sh && tools/check-task.sh oracle/vm'` printed `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, `verify: ok`, then `check-task: oracle/vm: ok`. git status is clean; `git diff --stat origin/master...HEAD` lists only oracle/Png/Oracle/Vm.lean and tests/Png/Test/OracleVm.lean. Every C line citation was re-read against upstream/ (e.g. pngrtran.c:65-67 is the 'Can't discard critical data' png_warning, pngset.c:1936 is `allowed != 0`, pngset.c:1909-1914 the 0 -> PNG_SIZE_MAX branch, pngtrans.c:131 the `interlaced != 0` test) and corrected where my first guesses were off. Design choices (all in the module doc): Op operands have the byte-format types (feed is UInt16, chunked clamps n to 1..65535 so the whole input is always covered); settings mutate PngStruct flags/limits between processData calls (not Config); SETINTERLACE sets/clears PNG_INTERLACE in transformations until the info event is in the log, which is observationally what Png.Oracle.Rows says the application's png_set_interlace_handling call is, and has no effect afterwards; SETCRC with PNG_CRC_WARN_DISCARD for critical chunks emits libpng's warning event; a message is written one byte per character with a 2-byte length. checks/oracle/vm.lean writes finish palettes as triples (`#[(1, 2, 3)]`) while State.Event.finish has Array Color, so Vm.lean declares `instance : Coe (Nat \u00d7 Nat \u00d7 Nat) Color` to make the check typecheck.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T21:41:49Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T21:41:49Z",
+    "kind": "review",
+    "nonce": "392860411f3ded8f",
+    "spec": "020d395d937e8187",
+    "spec_rev": "6b106fcbc5787531a321b0ac29f4954c32d55f3a",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/oracle/vm/e1",
