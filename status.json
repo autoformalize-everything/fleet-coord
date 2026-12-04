@@ -2,20 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 4,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-04T21:29:21Z",
-    "comments": [],
+    "at": "2026-12-04T21:29:31Z",
+    "by": "admin",
     "epoch": 4,
-    "outcome": "approve",
-    "reviewed_sha": "548e5c03685df559f28ad9719a69977ad54c0d1f",
-    "summary": "Approved. I ran `projects/libpng/tools/verify.sh` and every stage passed: `verify: packages: ok`, `sources`, `build`, `style`, `axioms`, `lint`, `test`, then `verify: ok`. `tools/check-task.sh oracle/push` printed `check-task: oracle/push: ok`, so the four `#check`s and every `#guard` of `checks/oracle/push.lean` hold. Only `oracle/Png/Oracle/Push.lean` and `tests/Png/Test/OraclePush.lean` changed, both in the task's Files list.\n\nI compared each function with `pngpread.c` line by line and found no difference:\n- `processData` and `processSomeData` match `pngpread.c:49-62` and `107-139`. The `default:` clears `bufferSize`.\n- `pushReadSig` matches `pngpread.c:147-178`. The `num_to_check - 4` wrap is kept as UInt64 arithmetic. `sigCmp` mirrors `png.c:79-97`, including the clamp to 8, the `start + n > 8` clamp, and -1 for `n < 1`. So `numToCheck == 4` gives -1 and \"Not a PNG file\", as in C.\n- The module-doc justification for the local signature array holds. `png_sig_cmp` reads only from `start` on, the not-yet-arrived bytes are 0 because `png_create_info_struct` memsets (`png.c:383-385`), and the new bytes lead the compared range. I checked those lines.\n- `pushReadChunk` matches `pngpread.c:180-288` in the order of checks:\n  - the IDAT branch: `HAVE_CHUNK_AFTER_IDAT`, the IHDR and PLTE messages, `process_mode` set before the empty-IDAT early return, and `benignError \"Too many IDATs found\"`;\n  - the `HAVE_CHUNK_AFTER_IDAT | AFTER_IDAT` flags for non-IDAT chunks after IDAT;\n  - `Invalid IHDR length` before `saveBufferIfFull`;\n  - IEND handled, then `done` mode and `pushHaveEnd`;\n  - the first-IDAT branch with `idatSize`, the info callback, `availOut` and an early return that keeps `HAVE_CHUNK_HEADER`.\n- `handleAsUnknown := false` is a documented stand-in. Its reason is correct: with no chunk list, `png_handle_as_unknown` returns the default 0 (`png.c:936-937`), and only `png_set_keep_unknown_chunks` (`pngset.c:1600`) changes that. The branch body is still mirrored, as the task asks.\n- `saveBufferIfLt` and `saveBufferIfFull` (in `Buffer`) match the macros at `pngpread.c:26-32`.\n- The not-mirrored list (pause, skip, text modes, NULL tests) agrees with the task.\n\nThe tests cover pieces of size 1, 3, 5 and 13, input after IEND being discarded, the partial signature state, both signature messages, the IHDR-length error and IDAT-before-IHDR, all as `#guard`s. Nothing requires changes.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "548e5c03685df559f28ad9719a69977ad54c0d1f",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/oracle/push/e1",
     "draft": false,
