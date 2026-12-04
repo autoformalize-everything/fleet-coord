@@ -5,31 +5,54 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "be45c4da-bca9-4760-a881-85f53ad9c51c",
-      "turns": 1
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-04T03:34:24Z",
-    "epoch": 4,
-    "outcome": "success",
-    "progress": "",
-    "spec": "52d3a98bcce4890c",
-    "summary": "Addressed all six review comments in projects/libpng/docs/surface-area/format.md: (1) rewrote the CRC manual-vs-code note (manual :485 says error/quit; code warns, pngrutil.c:345-352; png_crc_error's own comment contradicts itself, :251-256); (2) rewrote the png_read_end IDAT paragraph from pngread.c:725-754 (benign '..Too many IDATs found' iff (length>0 && !ZSTREAM_ENDED) || HAVE_CHUNK_AFTER_IDAT; also the one-dot keep-unknown variant and the info_ptr==NULL skip; other chunks go to png_handle_chunk); (3) rewrote the tRNS masking citation list (pngrtran.c:4544/4572/4597/4632/4686-4688/4706-4711); (4) filled in 'More IDAT chunks after the stream's end' (silent skip unless a non-IDAT chunk intervened); (5) re-derived departure 9 for [seq], [prog], [simple] from pngread.c/pngpread.c, including that [prog] reports a late IDAT unconditionally (pngpread.c:227-229), calls the info callback a second time (pngpread.c:273) and warns 'Extra compression data in IDAT'; a consecutive extra IDAT in [prog] never reaches png_push_read_chunk; (6) removed the 'See Followups' pointer. Also clarified the pCAL minimum (13 bytes counting the purpose string's 0). Re-read the whole file for broken sentences (mechanical scan for unfinished paragraphs and duplicate lines found none). Checks: 'citations: ok (613 checked, 120 against the name they cite)'; 'check_surface_doc: format: ok'. git status clean; diff vs origin/master is only projects/libpng/docs/surface-area/format.md.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T03:34:35Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T03:39:39Z",
-    "kind": "review",
-    "nonce": "88500c7d595fd83e",
-    "spec": "52d3a98bcce4890c",
-    "spec_rev": "81dc3716eba1146ac675a74547581be5e72b546b",
+    "at": "2026-12-04T03:39:41Z",
+    "comments": [
+      {
+        "body": "Departure 15 is not a departure. gAMA is encoded as a 'PNG four-byte unsigned integer' (png-3.md \u00a711.3.2.2), and png-3.md \u00a77.1 limits those to 0..2^31-1 (definition at png-3.md line 553-554). Rejecting `ugamma > PNG_UINT_31_MAX` (pngrutil.c:1123-1127) enforces the standard. Remove this entry, or turn it into a note that libpng drops such a chunk with a benign error. Also fix section 5.1's 'any unsigned 4-byte value' (line 670).",
+        "line": 914,
+        "path": "projects/libpng/docs/surface-area/format.md"
+      },
+      {
+        "body": "Departure 16's premise is wrong. Per png-3.md \u00a711.3.2.1 and \u00a77.1, cHRM values are PNG four-byte unsigned integers, limited to 0..2^31-1, so a value with the top bit set is invalid. The departure is that libpng *accepts* such values (all but 0x80000000; pngrutil.c:1216-1232, pngrutil.c:1256-1259) and stores them as negative `png_fixed_point`s with no range check (pngset.c:39-62). It does not decode valid values differently. Reword it as 'accepts what the standard forbids'.",
+        "line": 916,
+        "path": "projects/libpng/docs/surface-area/format.md"
+      },
+      {
+        "body": "Departure 17 is wrong for cLLI and mDCV. Both encode their luminances as PNG four-byte unsigned integers (png-3.md \u00a711.3.2.7, \u00a711.3.2.8), limited to 0..2^31-1 by png-3.md \u00a77.1. libpng's `> 0x7FFFFFFF` rejection ('... exceeds PNG limit', pngset.c:174-189, pngset.c:261-271) is the standard's own limit. What remains is that such a chunk still counts as seen while the info stays invalid, which is a libpng detail, not a departure. The same fix applies to section 5.1, lines 718 and 721-722 ('The standard allows any unsigned 4-byte value: departure 17').",
+        "line": 919,
+        "path": "projects/libpng/docs/surface-area/format.md"
+      },
+      {
+        "body": "Section 6 is missing a departure. `png_handle_pHYs` (pngrutil.c:2096-2115) and `png_set_pHYs` store `res_x`/`res_y` from `png_get_uint_32` with no 2^31-1 check, and any unit byte. png-3.md \u00a711.3.4.3 makes the two values PNG four-byte unsigned integers (0..2^31-1, \u00a77.1) and defines only units 0 and 1. Add an entry: accepts what the standard forbids; all readers.",
+        "line": 736,
+        "path": "projects/libpng/docs/surface-area/format.md"
+      },
+      {
+        "body": "The filter-method row cites png.c:2113-2118, the `#else` branch that the default build (MNG features on) compiles out. In the default build the test is png.c:2093-2109. A non-zero filter method gives 'Unknown filter method in IHDR', plus a second warning 'Invalid filter method in IHDR' when `PNG_HAVE_PNG_SIGNATURE` is set (png.c:2105-2108). Cite that branch and list both strings.",
+        "line": 365,
+        "path": "projects/libpng/docs/surface-area/format.md"
+      },
+      {
+        "body": "This sentence is wrong as written: 'IHDR, PLTE, IDAT and IEND skip the length check for ancillary-style benign handling'. IHDR does have a length check (13/13, pngrutil.c:3050), and PLTE/IDAT/IEND skip it because their rows are `NoCheck`/0. Rewrite it, for example: 'PLTE, IDAT and IEND have no length limit in the table (`NoCheck`, minimum 0); IHDR must be exactly 13. A failing check on a critical chunk is fatal (pngrutil.c:3209-3210).'",
+        "line": 320,
+        "path": "projects/libpng/docs/surface-area/format.md"
+      },
+      {
+        "body": "`png_push_read_chunk` runs to pngpread.c:288, not 278: the 'everything else' branch (pngpread.c:281-285) and the clearing of `PNG_HAVE_CHUNK_HEADER` (pngpread.c:287) fall outside the cited range. Cite `pngpread.c:181-288` here and in departure 9 (line 881).",
+        "line": 218,
+        "path": "projects/libpng/docs/surface-area/format.md"
+      }
+    ],
+    "epoch": 5,
+    "outcome": "changes",
+    "reviewed_sha": "d30fd637f5eab0344f9d40ea3deac6035e8985d8",
+    "summary": "This is a careful, well-cited document, and most of it holds up when checked against the code and the standard. The checks pass: `check_citations.py` gives 'citations: ok (613 checked, 120 against the name they cite)' and `check_surface_doc.py format --only-docs` gives 'format: ok'. `tools/verify.sh` passes every stage (packages, sources, build, style, axioms, lint, test). The diff touches only `projects/libpng/docs/surface-area/format.md`. The task names no `checks/` file, so `check-task.sh` does not apply.\n\nWhat I checked and found correct:\n- `check_chunk_name` (pngrutil.c:153-177) clears bit 5 of bytes 0, 1 and 3 only, so the third byte must be upper case. Departure 1 matches png-3.md \u00a713.5 ('Decoders should not flag an error if the reserved bit is set to 1').\n- The `buf[0] >= 0x80` check is unreachable after `png_get_uint_31`.\n- Every `read_chunks` row in the table (pngrutil.c:3047-3086) matches the code, and the Table 7 column matches the table in png-3.html. That includes eXIf having no `pos_before`, hIST needing `hPLTE`, fcTL's minimum being above its maximum, and acTL/fcTL/fdAT having NULL handlers (pngrutil.c:2980-2982).\n- `png_handle_chunk` sends unknown chunks to `png_handle_unknown` before its 'missing IHDR' test (departure 6). A chunk is marked as seen only when the result is `handled_saved` or better.\n- The PLTE checks hold: entries above the bit depth are truncated, a zero-length palette is fatal 'Invalid palette' (pngset.c:777-785), and a type 2/6 palette with a bad CRC is still stored.\n- The CRC default: the condition at pngrutil.c:345-348 warns for ancillary chunks, and the comment's self-contradiction is quoted correctly.\n- png_read_end's IDAT logic (pngread.c:725-751), including the one-dot and two-dot messages and the silent skip of a consecutive extra IDAT.\n- [prog]'s late-IDAT path. `png_push_read_IDAT` reads the next header without `check_chunk_name` (pngpread.c:413-417), which is departure 2. The late IDAT gets an unconditional benign error, the info callback runs again (no guard at pngpread.c:884-888), and the data ends in 'Extra compression data in IDAT'.\n- The zlib error branches of `png_read_IDAT_data` (pngrutil.c:4276-4313) and `png_process_IDAT_data` (pngpread.c:544-605).\n- The Paeth tie order. bKGD rejects unused high bits instead of masking them, as \u00a711.3.4.1 requires masking (departure 14).\n- The cache-max arithmetic: the first 998 chunks are kept.\n- `png_set_text_2` does no keyword check (departure 18).\n- [simple] never calls `png_read_end`: the only call is pngread.c:1068.\n\nWhat must change:\n\n(1) Departures 15 and 17 are wrong, and 16 is described wrongly. png-3.md \u00a77.1 says 'PNG four-byte unsigned integers are limited to the range 0 to 2^31-1', and the definition at png-3.md line 553-554 says the same. gAMA (\u00a711.3.2.2), cHRM (\u00a711.3.2.1), mDCV luminance (\u00a711.3.2.7) and cLLI (\u00a711.3.2.8) are all encoded as PNG four-byte unsigned integers. libpng's own messages say 'exceeds PNG limit' (pngset.c:182, pngset.c:269).\n- gAMA above 2^31-1 and cLLI/mDCV values above 0x7FFFFFFF are invalid by the standard, so rejecting them is no departure. Drop 15, and drop 17's luminance part; keep the cICP remark only as a note.\n- cHRM is still a departure, but of a different kind. libpng accepts values the standard forbids (above 2^31-1, except 0x80000000) and stores them as negative numbers. It does not decode valid values differently.\n- Section 5.1 repeats 'any unsigned 4-byte value' for gAMA and mDCV. Fix it there too.\n\n(2) The departures list is missing pHYs. `png_handle_pHYs` and `png_set_pHYs` (pngrutil.c:2096-2115, pngset.c `png_set_pHYs`) store pixels-per-unit values above 2^31-1 and any unit byte. The standard (\u00a711.3.4.3, \u00a77.1) allows only 0..2^31-1 and unit 0 or 1. Section 5.2 already notes the unit byte but nothing in section 6 lists it.\n\n(3) Three smaller accuracy problems; see the inline comments.\n- The IHDR filter-method row cites only the non-MNG branch, which the default build compiles out. It also misses the default build's second warning, 'Invalid filter method in IHDR'.\n- A note in section 2.3 says IHDR skips the length check, which is false.\n- The range `pngpread.c:181-278` stops ten lines before the end of `png_push_read_chunk` (pngpread.c:288).\n\nOptional, not required:\n- [prog]'s 'Missing IHDR/PLTE before IDAT' are `png_error` (no 'IDAT: ' prefix), while [seq]'s are `png_chunk_error`. Worth saying, since the task asks for exact error strings.\n- A zero-length tRNS for colour type 3 is a benign 'invalid' (pngrutil.c:1745-1747). The standard does not clearly forbid it, but the result is the same: every entry stays opaque.\n- Section 5.0 puts a paraphrase of \u00a713.1 in quotation marks; it is not the standard's wording.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/libpng/surface-area/format/e2",
     "draft": false,
@@ -41,7 +64,7 @@
     "spec": "52d3a98bcce4890c",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/56"
   },
-  "rounds": 1,
+  "rounds": 2,
   "strikes": 1,
   "task": "libpng/surface-area/format",
   "v": 1
