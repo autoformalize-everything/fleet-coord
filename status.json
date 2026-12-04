@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T16:50:09Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T16:50:09Z",
-    "kind": "work",
-    "nonce": "972d0b9374ebc650",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "a15e66b1-dc36-4136-ab51-d23fd522b86d",
+      "turns": 1
+    },
+    "at": "2026-12-04T16:53:13Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "fb7cae0fa4d4d74b",
-    "spec_rev": "8073ff021a9086a3fbedcb7aaba7b645fca0883c",
+    "summary": "Added projects/libpng/oracle/Png/Oracle/Ihdr.lean (checkIHDR, setIHDR, handleIHDR mirroring png.c:1960-2122, pngset.c:434-472, pngrutil.c:907-980; messages and order copied from png.c; MNG branch with mng_features_permitted = 0 and PNG_HAVE_PNG_SIGNATURE never set by the progressive reader, citing pngpread.c:148-176 and pngrutil.c:144) and tests/Png/Test/OracleIhdr.lean (per-test #guards, setIHDR channels/pixel depth/rowbytes, handleIHDR incl. invalid header, >2^31-1 width, bad CRC). Checked by reading the C lines before citing. Ran `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/ihdr'`: 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check-task: oracle/ihdr: ok'. Changed files are only the two allowed ones; git status clean.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/oracle/ihdr/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "6e8f89b3f7114fba1066028a6eb18a82418c018a",
+    "number": 80,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "fb7cae0fa4d4d74b",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/80"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/oracle/ihdr",
