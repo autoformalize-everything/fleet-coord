@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T21:37:53Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T21:37:53Z",
-    "kind": "work",
-    "nonce": "41bab6bdf2a0d9d0",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "a0f3d8ac-c127-4f77-9589-10717c2bf699",
+      "turns": 1
+    },
+    "at": "2026-12-04T21:41:46Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "8f22f359ceeabf88",
-    "spec_rev": "b6ca52f197055187d205979e6a2c915eb3ddf4a5",
+    "summary": "Added projects/libpng/decoder/Png/Decoder/Chunk.lean (Png.Decoder.Chunk: Chunk, signature, parse, plus helpers) and tests/Png/Test/DecoderChunk.lean (#guards). parse checks the signature, then loops over chunks by tail recursion (fuel = input length, accumulator reversed once, no List.append): length > 2^31-1 rejected; type letters checked (png-3.md \u00a75.4), third letter lower case only under q.rejectReservedBit; first chunk after an IDAT run exempt from type checks under q.skipTypeCheckAfterIdat (length still checked); trailing bytes after the first IEND rejected unless q.ignoreTrailingData; crcOk = chunkCrc type data == stored CRC. A length is checked against the input with hasAtLeast (walks at most the bytes present, builds nothing) before splitAt copies the data, so a 2^31-1 claim in a 20-byte input is a truncation (tested). Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh decoder/chunk'` gives verify: packages/sources/build/style/axioms/lint/test: ok, `verify: ok`, `check-task: decoder/chunk: ok`. git status clean; git diff --stat origin/master...HEAD lists only the two files above. png-3.md citations (\u00a75.2-\u00a75.5, \u00a77.1, \u00a711.2.3, \u00a711.2.4, \u00a713.5, \u00a715.3.1) were re-read; no C code is cited, as libpng appears only in Quirks.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/decoder/chunk/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "a0eb878790ee00db6fd73e9b698c40532abd1023",
+    "number": 93,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "8f22f359ceeabf88",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/93"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/decoder/chunk",
