@@ -6,24 +6,15 @@
       "effort": "max",
       "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T07:49:36Z",
+    "at": "2026-12-04T07:49:47Z",
     "comments": [],
-    "epoch": 16,
+    "epoch": 17,
     "outcome": "abstain",
     "reviewed_sha": "32711752bf40c04ba39d8f7d6c98965faaa0d113",
     "summary": "review ended without a verdict (exit)",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": {
-    "claimed_at": "2026-12-04T07:49:39Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T07:49:39Z",
-    "kind": "review",
-    "nonce": "950caab41fedb8c0",
-    "spec": "2d264dd9c401bf9a",
-    "spec_rev": "0d1748d3a662a5e8ab4ec4ef93553566e5364750",
-    "worker": "imlvts/corey-sonnet1"
-  },
+  "lease": null,
   "need": "review",
   "pr": {
     "branch": "task/libpng/plan/e1",
