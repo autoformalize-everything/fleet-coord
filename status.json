@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:21:13Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:21:13Z",
+    "kind": "work",
+    "nonce": "d01acf7759885904",
+    "spec": "abe60a67e36e5ec1",
+    "spec_rev": "b72d687357f5732543691905b928c3088ab9ead9",
+    "worker": "imlvts/corey-opus"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "libpng/proofs/filter",
+  "v": 1
+}
