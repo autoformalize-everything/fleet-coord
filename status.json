@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T21:46:38Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T21:51:45Z",
-    "kind": "work",
-    "nonce": "cdc7970bb035f68a",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "4b7503d4-8c32-4f50-b283-1e0f60d86df2",
+      "turns": 1
+    },
+    "at": "2026-12-04T21:54:35Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "5ec0e6cf235e7e61",
-    "spec_rev": "e8fada4376169344c5e8eeccd906752c79d487f5",
+    "summary": "Added projects/libpng/decoder/Png/Decoder/Sequence.lean (Png.Decoder.Sequence.effective, one pass with a small State; Table 7 of png-3.md \u00a75.6 as the `placement` Array of Placement rows, written from standard/png-3.html id=table53; all eight quirks; PLTE after tRNS/bKGD judged with Palette.trns/Palette.bkgd) and tests/Png/Test/DecoderSequence.lean (#guards: each Table 7 row in/out of place, each quirk both ways, PLTE after tRNS/bKGD). Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh decoder/sequence'` printed 'verify: packages: ok', 'sources: ok', 'build: ok', 'style: ok', 'axioms: ok', 'lint: ok', 'test: ok', 'verify: ok' and 'check-task: decoder/sequence: ok'. git status is clean, `git diff --stat origin/master...HEAD` lists only the two files above. C citations (pngrutil.c:1022-1024, 1048-1051, 1101, 1738-1743, 1791-1796, 2980-2982, 3066, 3147-3161, 3207-3222; pngpread.c:228-229) were re-read at those lines.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/decoder/sequence/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "c7e15ba2faa3d1dadbd047be67bde3a2b22b9204",
+    "number": 97,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "5ec0e6cf235e7e61",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/97"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/decoder/sequence",
