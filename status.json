@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 234,
+  "epoch": 235,
   "last": {
     "agent": {
       "effort": "max",
@@ -14,7 +14,16 @@
     "summary": "review ended without a verdict (exit)",
     "worker": "imlvts/corey-sonnet3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T08:32:24Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T08:32:24Z",
+    "kind": "review",
+    "nonce": "d0d82d30e0d71c2b",
+    "spec": "2d264dd9c401bf9a",
+    "spec_rev": "0d1748d3a662a5e8ab4ec4ef93553566e5364750",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/plan/e1",
