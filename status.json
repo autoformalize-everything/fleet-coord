@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "bf2f4961-97ef-4852-be95-6f5eb97451fd",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T21:36:20Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "dc5e97237a67ee72",
-    "summary": "Added projects/libpng/spec/Png/Spec/Zlib.lean (Status, Inflated, Inflate with run/feed, adler32 as a bitwise UInt32 definition, the stored-blocks reference `stored`, After, readImage, decompress) and projects/libpng/tests/Png/Test/SpecZlib.lean (all examples of checks/spec/zlib.lean plus header checks, FDICT, block-type cases, a byte per call, split trailer, Adam7-like row sizes, every After under every split of the IDATs, and the held-byte toy inflate). readImage is a well-founded recursion (lexicographic measure: payloads left, input left, row bytes left) with no sorry; call results are clamped to the input and room so it is total for any Inflate. Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/zlib'` exit 0 with `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `verify: ok` and `check-task: spec/zlib: ok`. git status clean; `git diff --stat origin/master...HEAD` shows only the two allowed files (Zlib.lean 505 lines, SpecZlib.lean 269). pngpread.c citations (496-606, 515-516, 525-532, 544-567, 576-588, 591-592, 600-605, 420-425, 865-868) re-read against upstream/pngpread.c; png-3.md \u00a710.1, \u00a710.2 and \u00a711.2.3 re-read before quoting.",
-    "worker": "imlvts/corey-sonnet1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T21:39:08Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T21:39:08Z",
-    "kind": "review",
-    "nonce": "c03ba9a6144a4e1b",
-    "spec": "dc5e97237a67ee72",
-    "spec_rev": "faaa19aeff8b439531119f6bad64f552c5961b3c",
+    "at": "2026-12-04T21:40:11Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "07431e1874fc6929d41ef44b29a00f36c205ffe1",
+    "summary": "Approve. `projects/libpng/tools/verify.sh` passes (verify: packages/sources/build/style/axioms/lint/test: ok, then `verify: ok`) and `tools/check-task.sh spec/zlib` prints `check-task: spec/zlib: ok`. Only the three allowed files changed (`spec/Png/Spec/Zlib.lean`, `tests/Png/Test/SpecZlib.lean`; the task allows `Zlib/*` too).\n\nSpot-checks against the sources, not memory:\n- Every `pngpread.c` citation matches its lines: 515-516 (loop condition), 525-532 and 528-529 (room renewed only when `avail_out == 0`, `PNG_ROWBYTES(...)+1`), 544-567 (any return other than `Z_OK`/`Z_STREAM_END` fails, and the error test comes before the row is processed), 553-555 (warning \"Truncated compressed data in IDAT\" after the last row), 576-588 (output after the last row is \"Extra compressed data in IDAT\"), 600-605 (`avail_in > 0` warning), 420-425 (\"Not enough compressed data\"), 865-868 (`iwidth` for pass 6).\n- `readFrom` follows the C. A failing call is `none` before the last row and `.error` after it. After the last row, output is `.extra` and is checked before the stream end. If the call that fills the last row also ends the stream, the result is `After.ofEnd`. A stream end before the last row is `none`. Running out of payloads is `.needMore` only when no rows remain.\n- `decompress` is the task's definition: one call with room `rows.sum + 1`, `streamEnd`, exactly `rows.sum` bytes, and `lastStart \u2264 used`. `.trailing`, `.extra` and `.error` map to the three quirks. `.needMore`, `.streamEnd` and `.unused` from `readImage`, and everything else, are `none`.\n- `png-3.md \u00a711.2.3` (\"A decoder should ignore these trailing bytes\", final IDAT chunk) and the \u00a710.1 header rules (method 8, window at most 32768, no preset dictionary) are quoted accurately.\n- `stored`'s modes match the task: header, block header, `LEN`/`NLEN` and trailer are read byte by byte without room; stored bytes need room; `done` and `bad` are sticky; FDICT reads 4 bytes and then gives `dataError`; compressed blocks give `dataError`, and the module doc says so in bold.\n- The tests cover every item under \"Done when\": one call and two, wrong Adler-32, truncated stream, each `After` with `decompress` under each quirk, a stream ending at the last IDAT's start, `.trailing` with an empty last IDAT, the wrong Adler-32 that loses the last row, and the toy `eager` inflate that holds a byte.\n\nNotes, none of them blocking:\n- `tests/Png/Test/SpecZlib.lean` has the `adler32 \"Wikipedia\"` guard twice (it appears before and after `def z`). Harmless.\n- `Inflate.run` is unclamped, unlike `Inflate.call`, which `readImage` uses. So `decompress`'s standard branch trusts an inflate's `used` and `out`. The task defines `run` as one call and the module doc says the clamping is `readImage`'s, so this is as specified.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/spec/zlib/e1",
     "draft": false,
