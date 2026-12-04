@@ -5,31 +5,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "6aa0023d-3a54-474a-b557-01f3612f984c",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T03:42:46Z",
-    "epoch": 4,
-    "outcome": "success",
-    "progress": "",
-    "spec": "52268e0dfe040323",
-    "summary": "Fixed the png_sig_cmp entry in docs/surface-area/core.md per review: it now says it compares sig[start .. start+n) with signature bytes start .. start+n), n = min(num_to_check, 8, 8-start), memcmp at png.c:96, -1 when num_to_check == 0 or start > 7 (png.c:83-94, 86-91). Also added the reviewer's suggested note in section 5: png_calculate_crc keys on the chunk name (png.c:156) while png_crc_error honours handle_as_ancillary (pngrutil.c:271), so a non-palette PLTE under PNG_CRC_QUIET_USE (ancillary only) is accumulated but not compared; I re-read png.c:151-200 and pngrutil.c:262-290 for it. Checks after the merge: 'citations: ok (1542 checked, 379 against the name they cite)' and 'check_surface_doc: core: ok (226 of 226 names documented)'. git status clean; the branch diff against origin/master touches only projects/libpng/docs/surface-area/core.md.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T03:44:04Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T03:44:04Z",
-    "kind": "review",
-    "nonce": "6fdcbd43f5aaa6d3",
-    "spec": "52268e0dfe040323",
-    "spec_rev": "f54ff0e9864a11b2c3bb8d04c6f3fe171ae81b72",
+    "at": "2026-12-04T03:46:30Z",
+    "comments": [],
+    "epoch": 5,
+    "outcome": "approve",
+    "reviewed_sha": "db48fd1c36eecf0a57cb41ae2b721beadd3011ff",
+    "summary": "Approve. The PR adds only projects/libpng/docs/surface-area/core.md. `tools/verify.sh` passes at the PR head (packages, sources, build, style, axioms, lint, test). `tools/check_citations.py` (1542 checked) and `check_surface_doc.py core --only-docs` (226 of 226 names) also pass. I did not check the `surface-area.json` signature/guard text mechanically; the declaration and guard lines I looked at matched the source.\n\nSpot checks against upstream/ (libpng 1.6.59), all of which matched the document:\n- Chunk cache limit: `pngrutil.c:1576-1590` (sPLT) and `2917-2930` (unknown chunks) both store N-2 chunks, as section 3 says.\n- CRC action table: `png_set_crc_action` (`pngrtran.c:40-106`), `png_crc_error` (`pngrutil.c:239-299`) and `png_crc_finish_critical` (`pngrutil.c:312-357`) agree with every row, including the WARN_USE ancillary discrepancy with `png.h`. The new note that `png_calculate_crc` keys on the chunk name while `png_crc_error` honours `handle_as_ancillary` is also right.\n- `png_sig_cmp` after the fix: `png.c:79-97` clamps `num_to_check` to 8, returns -1 for `num_to_check == 0` or `start > 7`, and calls `memcmp(&sig[start], &png_signature[start], n)`. This matches the entry.\n- Benign and app errors: `png_set_benign_errors` toggles three flags (`pngset.c:1936-1942`). `png_benign_error`, `png_app_error` and `png_app_warning` use the flags as described, and `png_chunk_report` dispatches as described (`pngerror.c:307-361`, `476-513`). The default build gives benign-warning on read, benign-error on write, app-error as an error and app-warning as a warning.\n- Creation and jmp_buf: `png_create_png_struct` (`png.c:258-362`), `png_user_version_check` (`png.c:205-253`, compares through the second dot) and `png_set_longjmp_fn` (`pngerror.c:543-610`, including the \"Libpng jmp_buf still allocated\" and \"Application jmp_buf size changed\" paths) match.\n- Quirks reported correctly: `png_get_valid(PNG_INFO_tRNS)` depends on `png_ptr->num_trans` (`pngget.c:24-30`). `png_set_cICP` overwrites the four fields before the matrix-coefficients warning. The `png_set_sPLT` `continue` skips `++entries` and re-examines the same invalid palette. `png_set_tRNS` leaves `num_trans` unclamped and does not set `png_ptr->num_trans`. `png_set_check_for_invalid_index` starts with checking on (`num_palette_max == 0`).\n- Setters, transforms and getters: `png_set_PLTE`, `png_set_hIST` (unused entries uninitialised), `png_set_sCAL_s`, `check_location`, `png_set_unknown_chunk_location`, `png_set_keep_unknown_chunks` (the list of 21 names, `keep` range), `png_set_compression_buffer_size`, `png_set_filler`, `png_do_invert`, and the pHYs / aspect-ratio / pixels-per-inch getters all match.\n\nEverything the task lists is covered: lifetimes, errors and longjmp state, memory and limits, the per-chunk tables, CRC actions, and a signature / guard / errors entry for every function and exported internal. Standard citations (`png-3.md \u00a711.2.x`, `\u00a711.3.x`) are limited to field layout claims.\n\nNon-blocking preference, not required by the task: the section 4 table row for sCAL says the setter checks \"positive width and height as fp strings\". That is only true of `png_set_sCAL` / `png_set_sCAL_fixed` (which reject `<= 0` with a warning). `png_set_sCAL_s` rejects only an empty, NULL, '-'-prefixed or malformed string and accepts zero, as the function entry correctly says. Tightening the table cell to match the entry would remove the apparent contradiction.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/surface-area/core/e2",
     "draft": false,
