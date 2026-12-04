@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 3,
+  "epoch": 4,
   "failed_at": "2026-12-04T03:01:09Z",
   "last": {
     "agent": {
@@ -21,7 +21,16 @@
     "summary": "The checks pass: `check_citations.py` (935 citations checked), `check_surface_doc.py core --only-docs` (226 of 226 names) and `tools/verify.sh` (ok). The diff touches only `projects/libpng/docs/surface-area/core.md`. The document is thorough and almost everything I checked against upstream is right:\n\n- The CRC action table and the PNG_CRC_WARN_USE-discards-ancillary discrepancy match `pngrtran.c:40-106`, `pngrutil.c:239-363` and `png.c:151-200`. That includes the PLTE handle_as_ancillary rule, its cancellation by CRITICAL_IGNORE, and the ignored return value for IHDR and PLTE (`pngrutil.c:922`, `pngrutil.c:1049`).\n- `png_set_benign_errors` sets or clears all three flags and has no NULL check (`pngset.c:1925-1943`).\n- On a read struct `png_chunk_report` makes a level below PNG_CHUNK_ERROR a chunk warning; on a write struct it makes PNG_CHUNK_WRITE_ERROR an app error. Every pngset.c call uses PNG_CHUNK_WRITE_ERROR.\n- The `png_set_sPLT` `continue` skips `++entries` (`pngset.c:1329`, `pngset.c:1371-1372`).\n- `png_get_iCCP` takes `proflen` from the profile header (`pngget.c:730`).\n- `png_set_cICP` stores its fields before validating.\n- `png_malloc_default` says \"Out of Memory\" with a capital M, `png_malloc` \"Out of memory\".\n- `png_get_valid`'s tRNS/num_trans rule holds; only `pngrutil.c` and `pngrtran.c` assign `png_ptr->num_trans`.\n- `png_set_tRNS` matches its code: num_trans is not clamped, and it allocates two 256-byte buffers.\n- The `png_ITU_fixed_16` range -1..131071 is right, and so are the `png_set_tIME` ranges and the PNG_WROTE_tIME early return.\n- The chunk-cache arithmetic (N-2 stored) holds for both sPLT and unknown chunks.\n- The `png_format_buffer` 195-byte cut is right.\n- `png_user_version_check` compares through the second '.'.\n- The `png_free_data` valid/free_me bookkeeping and PNG_FREE_MUL 0x4220 are right.\n- `png_set_PLTE` range and errors are right.\n\nOne claim is wrong and needs fixing. The `png_sig_cmp` entry opens with \"Compares `sig[0 .. num_to_check)`\", but the code compares `&sig[start]` (`png.c:96`). See the line comment. The rest of that sentence describes it correctly, so the entry contradicts itself, and later tasks read this document instead of the C code.\n\nNot required, just suggestions: the PLTE-as-ancillary case in section 5 could say that `png_calculate_crc` (`png.c:156`) keys on the chunk name, not on handle_as_ancillary. With PNG_CRC_QUIET_USE for ancillary chunks, a non-palette PLTE's CRC is still accumulated, though it is not compared. For `png_sig_cmp`, \"num_to_check < 1 (after the clamp)\" is simply `num_to_check == 0` (`png.c:86-87`).",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T03:41:51Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T03:41:51Z",
+    "kind": "work",
+    "nonce": "1e06b7e2a5418c3e",
+    "spec": "52268e0dfe040323",
+    "spec_rev": "f54ff0e9864a11b2c3bb8d04c6f3fe171ae81b72",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/surface-area/core/e2",
