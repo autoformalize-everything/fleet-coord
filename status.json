@@ -5,31 +5,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "23d8e4d3-5597-4b09-8c2a-bd16d1386891",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T03:51:05Z",
-    "epoch": 4,
-    "outcome": "success",
-    "progress": "",
-    "spec": "50a400fad47840a7",
-    "summary": "Addressed both review comments in projects/libpng/docs/surface-area/write.md. (1) Section 8.16 no longer claims the standard allows eXIf after IDAT. It now says png-3.md \u00a75.6 (Figures 11-12) places eXIf before IDAT, like sPLT. I checked this in standard/figures/lattice-diagram-with-plte.svg: the line from IDAT goes to the bottom of the eXIf box at x=365, while tIME/zTXt/tEXt/iTXt/pHYs connect to IEND. In lattice-diagram-without-plte.svg the eXIf line (x1=935) goes to IDAT. The changelog entry at png-3.md:5614 agrees. The section also says that png_write_end writing eXIf after IDAT (pngwrite.c:477-479) produces a non-conforming datastream, a libpng departure from the standard. Section 1.3's 'tIME, text, eXIf may follow IDAT' now carries the same note. (2) The png_unpremultiply description now gives UNP_RECIPROCAL (pngwrite.c:1707) and both branches: (c*reciprocal+64)>>7 for alpha<65407, and c*255 for alpha>=65407 (pngwrite.c:1736-1745), then PNG_sRGB_FROM_LINEAR (pngwrite.c:1747). I checked the arithmetic: UNP_RECIPROCAL(65407)=32704, and PNG_DIV257 (pngpriv.h:750-751) gives 254 for 65406 and 255 for 65407. Checks: `check_citations.py` -> 'citations: ok (2021 checked, 451 against the name they cite)'; `check_surface_doc.py write --only-docs` -> 'check_surface_doc: write: ok (75 of 75 names documented)'. git status is clean, and git diff --stat origin/master...HEAD shows only projects/libpng/docs/surface-area/write.md.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T03:51:58Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T03:51:58Z",
-    "kind": "review",
-    "nonce": "6ca629d593b7e2a5",
-    "spec": "50a400fad47840a7",
-    "spec_rev": "f9842687556a43fff06338445fc4e419d876b883",
+    "at": "2026-12-04T03:54:34Z",
+    "comments": [],
+    "epoch": 5,
+    "outcome": "approve",
+    "reviewed_sha": "b4bccf4f074e7e92bf4c47804d78445520c8c464",
+    "summary": "Approve. The change adds only projects/libpng/docs/surface-area/write.md (1775 lines), which is the one file the task allows. `check_surface_doc.py write --only-docs` passes (75 of 75 names documented). `check_citations.py` passes (2021 citations checked). `verify.sh` passes (all stages, final line `verify: ok`).\n\nI checked the following against pngwrite.c, pngwutil.c, pngwtran.c, pngerror.c, png.c, pngset.c and png-3.md, and against a scratch build of the upstream sources. They all match the doc:\n- Error kinds in the default build. Benign errors are fatal, because PNG_BENIGN_WRITE_ERRORS_SUPPORTED is commented out in pnglibconf.h.prebuilt:24. App warnings are warnings, because PNG_RELEASE_BUILD is true. The simplified write API's `png_set_benign_errors(0)` turns app warnings into errors.\n- `png_write_info` and `png_write_end` chunk order, the `_WR` marking of text entries, the `compression > 0` branch (the NONE test inside it is unreachable), and the in-place `trans_alpha` inversion.\n- eXIf placement. In png-3.md Figures 11-12 (the lattice SVGs) eXIf connects to IDAT, so an eXIf written by `png_write_end` after IDAT is a real departure from the standard. The doc says so.\n- `png_set_filter`: the switch result is overwritten at pngwrite.c:1176, and the `PNG_FILTER_VALUE_*` constants (0..4) are not selectors. I confirmed by running that `PNG_FILTER_VALUE_SUB` writes filter bytes 0 0 0.\n- `png_write_find_filter`: the candidate order, the tie rule, the overflow guard, and the NONE-cost-as-initial-minimum rule.\n- `png_write_row` Adam7 skip masks and width guards, and `png_write_start_row` interlace sizing.\n- Write-transform order in `png_do_write_transformations`, and the `png_write_png` transform-after-info consequence for INVERT_ALPHA.\n- The `png_deflate_claim` window shrink (minimum 9) and the never-assigned `zlib_set_*` fields.\n- Chunk-level checks and layouts: IHDR, PLTE, sBIT (maxbits), tRNS, bKGD, hIST, iCCP error order, pCAL (the units NUL only when nparams > 0), sCAL, tIME, tEXt (`text_len` ignored) and `write_unknown_chunks`.\n- Simplified API: `png_image_write_to_memory` returns 0 without setting `warning_or_error` when the buffer is too small, the 0xffffffff/png_row_stride division by zero for width 0, `png_unpremultiply` (UNP_RECIPROCAL(65407) = 32704, checked by calculation), and the `png_image_write_to_file` remove-on-failure behaviour.\n\nMatters of taste, not requested: the keyword rule in 8.27 says \"at most 79 bytes are taken\". The loop in pngset.c:1996 actually bounds the output length (after collapsing), not the input bytes read. The conclusion drawn there is right. `png_set_write_status_fn` has no entry for the macro that removes it (it has none beyond PNG_WRITE_SUPPORTED); a one-line note would match the other entries.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/surface-area/write/e2",
     "draft": false,
