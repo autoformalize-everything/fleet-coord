@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/oracle/Png/Oracle/Idat.lean (processIDATData = png_process_IDAT_data pngpread.c:496-606, pushReadIDAT = png_push_read_IDAT pngpread.c:403-494, plus helpers nextOutOffset, rowsDone and the partial loop processIDATLoop) and tests/Png/Test/OracleIdat.lean (#guards: whole chunk, CRC error, two chunks, header/CRC split over calls, data in pieces, saved-bytes pass, non-IDAT chunk with and without ended stream, length >2^31-1, empty input, Z_DATA_ERROR benign warning/error, other zlib failure, truncation warning, extra compression data). All messages of pngpread.c:403-606 appear with C's conditions. C citations were re-read against pngpread.c and corrected line by line. Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/idat'` gave verify: packages/sources/build/style/axioms/lint/test: ok, `verify: ok`, `check-task: oracle/idat: ok`, exit 0. git status clean after commit; git diff --stat origin/master...HEAD lists only Idat.lean (200 lines) and OracleIdat.lean (183 lines).",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T21:11:06Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T21:11:06Z",
+    "kind": "review",
+    "nonce": "bfe842bf8eca23c2",
+    "spec": "ddbb87d4dfba15c5",
+    "spec_rev": "05e6d9f816f798d54897aa2d804a9a0a260ec245",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/oracle/idat/e1",
