@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Fixed the two review comments: the icc_profile docstring in make_seeds.py now cites the checks at the lines that make them, after reading those lines in upstream/png.c: length png.c:1626-1628 ('length does not match profile'), 'acsp' png.c:1669-1671 ('invalid signature'), D50 warning png.c:1680-1682, tag inside profile png.c:1824-1826 ('ICC profile tag outside profile'); pngrutil.c:1359-1364 re-read and correct. The docstring was also re-wrapped. Ran `sh -c 'projects/libpng/tools/verify.sh && python3 projects/libpng/fuzz/make_seeds.py --check'` after the master merge: verify: packages, sources, build, style, axioms, lint, test all ok, `verify: ok`, then `make_seeds: ok (342 seeds, the largest 1050 bytes)`. git status clean after commit; changed files vs origin/master are only fuzz/make_seeds.py and fuzz/seeds/png/*.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:33:45Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:33:45Z",
+    "kind": "review",
+    "nonce": "5aafd793d3af525c",
+    "spec": "4f19a8f49829c825",
+    "spec_rev": "e758e1f3768aa0a3d2cb80e09c62723f96fa69ba",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/fuzz/seeds/e1",
