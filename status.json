@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet3",
-  "epoch": 3,
+  "epoch": 4,
   "failed_at": "2026-12-04T03:01:15Z",
   "last": {
     "agent": {
@@ -36,7 +36,16 @@
     "summary": "Verdict: changes requested. Most of types.md is accurate and well cited, but the one part the task singles out for the Lean mirror (the private `png_struct`/`png_info` set/read tables) is incomplete and contains wrong entries.\n\nWhat I checked and found correct (all against `upstream/`, and the macros by compiling them):\n- Both checks pass: `check_surface_doc.py types --only-docs` (415 of 415 names), `check_citations.py` (1807 citations), and `verify.sh` ends `verify: ok`. The PR changes only `types.md` (against its merge base; the apparent deletion of `read.md` against current `origin/master` is only because the branch predates that merge).\n- `PNG_INFO_*` values and the three never-set APNG bits (`png.h:730-761`); `PNG_TRANSFORM_*` values and the read/write mapping, including `STRIP_FILLER*` being ignored by `png_read_png` (`pngread.c:1031`); all `PNG_FORMAT_*` values and the `PNG_IMAGE_*` expansions and their overflow guards (`pngread.c:4107-4196`, `pngwrite.c:2020-2053`).\n- `png_check_IHDR` filter-method logic (`png.c:2079-2118`); `png_set_unknown_chunks` `check_location` reduction to the top-most bit and its error (`pngset.c:1385-1418`); `png_set_text_2` rejection of out-of-range compression via `PNG_CHUNK_WRITE_ERROR`.\n- The CRC-action table against `png_set_crc_action` (`pngrtran.c:50-105`); the `read_chunks[]` `pos_before`/`pos_after` rules and the benign/critical error split (`pngrutil.c:3022-3225`); the `mode` bit values (`pngpriv.h:638-655`).\n- `PNG_get_int_32` of 0x80000000 giving 0; `png_composite` forms; `PNG_ROWBYTES`; `png_jmpbuf`; the interlace-pass macro values (compiled); the `PNG_FREE_*` masks.\n- The 186 `PNG_*_SUPPORTED` names of the prebuilt `pnglibconf.h` are all in 7.2, and the unset list matches it exactly.\n\nRequested changes (all in section 8; see the inline comments):\n1. The set/read lists are truncated to four functions plus \"and N more\", which falls short of the task's \"which functions set and read it\" for `mode`, `flags`, `transformations`, and the row and zlib state.\n2. Wrong setter for the gamma tables (`gamma_table`, `gamma_16_table`, `gamma_to_1`, `gamma_from_1`, 16-bit variants). The scan missed the `&png_ptr->field` out-parameter calls in `png_build_gamma_table`.\n3. `zstream` shown as unreferenced for set although it is assigned (`pngrutil.c:414-416`).\n4. `iccp_proflen` / `iccp_name` mis-attributed because of a split-line assignment in `png_handle_iCCP`.\n\nSmaller points, not blocking: `png_set_text_2` computes `(max_text + 8) & ~7`, so a count that is already a multiple of 8 grows by 8 (`pngset.c:985-986`), which \"rounded up to a multiple of 8\" does not say. The 6.3 text for `PNG_INTRAPIXEL_DIFFERENCING` omits the extra `MNG features are not allowed in a PNG datastream` warning (`png.c:2089-2091`). The note in 8.2 on `tRNS`/`bKGD` `hIDAT`/`hCOL` is vague: the table uses `hIDAT` for both (`pngrutil.c:3058`, `pngrutil.c:3073`) though the comment above `hCOL` says to use that.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T03:47:01Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T03:47:01Z",
+    "kind": "work",
+    "nonce": "1d42d9dc301bb35a",
+    "spec": "57beff36077fba8f",
+    "spec_rev": "f54ff0e9864a11b2c3bb8d04c6f3fe171ae81b72",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/surface-area/types/e2",
