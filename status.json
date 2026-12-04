@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "bd7531dc-06f9-4fe7-907e-669a6c93dd3e",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T16:21:10Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "b995b3a77d488034",
-    "summary": "Added projects/libpng/spec/Png/Spec/Adam7.lean (module Png.Spec.Adam7): passParams, passWidth, passHeight, position, deinterlace (generic in \u03b1 with Inhabited, no Quirks), plus the standard's 8x8 pattern (`pattern`), `passOf` (pass of a position, read off the pattern) and `pixelAt`. Passes are numbered 0-6 as libpng's png_ptr->pass (module doc cites the pass tables pngrutil.c:29-35, pngpread.c:38-44, png.h:2684-2685). Pass sizes use libpng's formula (width + inc - 1 - start) / inc (pngrutil.c:4385-4395, pngpread.c:865-876); pass numbers >= 7 have size 0 (params all zero). Proved (no sorry, no native_decide): passOf_mod, passWidth_of_le, passHeight_of_le, lt_passWidth_iff / lt_passHeight_iff (pixel i exists iff its column is inside the image), passOf_position and position_passOf (the pattern and passParams agree both ways), passOf_lt. Spec examples by decide. Unit tests in projects/libpng/tests/Png/Test/SpecAdam7.lean: pass params, pass sizes of 1x1, 3x3, 4x4, 5x5, 8x8, 16x16, positions, exact-once coverage for 3x3, 8x8 and every w,h <= 10, deinterlace on 3x3, 1x1, 0x0, short passes, and deinterlace of the passes of every image up to 9x9 giving back the image. Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/adam7'` exits 0 with `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `verify: ok`, `check-task: spec/adam7: ok`. `git status` is clean; `git diff --stat origin/master...HEAD` lists only the two allowed files.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T16:26:14Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T16:26:14Z",
-    "kind": "review",
-    "nonce": "7d9378b4f6946694",
-    "spec": "b995b3a77d488034",
-    "spec_rev": "b72d687357f5732543691905b928c3088ab9ead9",
+    "at": "2026-12-04T16:27:31Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "1df773ac877c240225f71e5a1c44751f6a1ec94d",
+    "summary": "Approved. `projects/libpng/tools/verify.sh` passes (`verify: packages: ok`, `sources`, `build`, `style`, `axioms`, `verify: ok`) and `check-task.sh spec/adam7` prints `check-task: spec/adam7: ok`. The diff against the merge base touches only `spec/Png/Spec/Adam7.lean` and `tests/Png/Test/SpecAdam7.lean`, both in the task's Files. (The two-dot diff against the current `origin/master` shows other files only because master has moved ahead.)\n\nSpot-checks I made against the sources:\n- The pass tables match `pngrutil.c:29-35` and `pngpread.c:38-44`, and `passParams` reproduces them. The pass sizes use the same `(width + inc - 1 - start) / inc` formula as `pngrutil.c:4385-4395` and `pngpread.c:865-876`.\n- `png_read_finish_row` is `pngrutil.c:4361-4409` and `png_read_push_finish_row` is `pngpread.c:838-881`; both citations lie inside the function bodies.\n- `PNG_PASS_START_ROW` and `PNG_PASS_START_COL` are `png.h:2684-2685`.\n- The `PNG_INTERLACE` early `break` is at `pngrutil.c:4398-4399` and `pngpread.c:870-871`. The progressive reader's extra skip of passes 1, 3 and 5 for narrow images is at `pngpread.c:854-857`. Both match what the module doc says. The narrow-image thresholds agree with `passWidth` (pass 1 empty for width < 5, pass 3 for width < 3, pass 5 for width < 2).\n- `png-3.md \u00a78.1` gives the 8x8 pattern, the example of pass 2 (pixels 4, 12, 20 of scanlines 0, 8, 16) and the 16x16 third pass of two rows of four. `pattern` copies it correctly. `\u00a713.10` says an empty reduced image has no filter type bytes, as the module doc cites.\n- The proofs `passOf_position`, `position_passOf`, `lt_passWidth_iff` and `lt_passHeight_iff` build with no `native_decide`, and the axioms stage passes.\n- The tests carry every `#guard` the task asks for: pass sizes of 1x1, 3x3 and 8x8, the pass parameters, exactly-once coverage for 3x3, 8x8 and all sizes up to 10x10, and `deinterlace` on a 3x3 image. They also check a round trip over all sizes up to 9x9.\n\nNot a request for changes: `origin/master` has moved ahead (STYLE.md says to merge it when behind). The branch would merge without conflict, since this change adds two new files.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/spec/adam7/e1",
     "draft": false,
