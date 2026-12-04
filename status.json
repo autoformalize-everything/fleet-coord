@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet2",
   "epoch": 4,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-04T16:35:49Z",
-    "comments": [],
+    "at": "2026-12-04T16:36:17Z",
+    "by": "admin",
     "epoch": 4,
-    "outcome": "approve",
-    "reviewed_sha": "955a653b4b64d2965dee3802560e92557b20b7e4",
-    "summary": "The change does what the task asks. Only `projects/libpng/fuzz/make_seeds.py` and `projects/libpng/fuzz/seeds/png/*` change against origin/master (343 files). The script uses only the standard library (`re`, `struct`, `sys`, `zlib`, `pathlib`) and produces the same output on every run.\n\nRuns:\n- `projects/libpng/tools/verify.sh`: verify: packages: ok, sources: ok, build: ok, style: ok, axioms: ok, lint: ok, test: ok, verify: ok.\n- `python3 projects/libpng/fuzz/make_seeds.py --check`: make_seeds: ok (342 seeds, the largest 1050 bytes). The zlib in the image is 1.2.13, as the docstring says.\n- The task names no `checks/` file, so there is no `check-task.sh` step to run.\n\nWhat the task requires is all present:\n- The 15 colour type / depth pairs, plain and Adam7, at 1x1, 3x5 and 17x9 (90 files).\n- All 15 level/strategy pairs, plain and Adam7 (31 files), and filter types 0-4.\n- Palette seeds with a short PLTE, tRNS and bKGD, and a PLTE in RGB/RGBA images.\n- Grey and RGB images with tRNS and bKGD.\n- The 16 ancillary chunks and two APNGs.\n- Every IDAT layout the task lists, and trailing bytes after IEND.\n- 21 witnesses (quirks.lean has exactly 21 `def w\u2026 : List UInt8`), each with a `-fixed` variant.\n- Truncations at each chunk boundary and every byte inside the IHDR.\n- Bad signature and bad CRCs.\n- Each IHDR field invalid in turn, plus 0 / 1000001 / 2^31-1.\n- The ordering errors, the zlib errors, and too much and too little image data.\n- The header table lists the kinds with their counts, and `--check` compares those counts with the files.\n\nI built the vendored libpng 1.6.59 (prebuilt pnglibconf.h, default configuration) out of tree and read every seed with png_read_png.\n- All valid-kind seeds read cleanly, including all 21 `witness-*-fixed.png`. So each fix does produce a valid file, as the task asks.\n- Each unfixed witness hits its intended libpng path: tRNS invalid, gAMA duplicate / out of place, IEND CRC, Too many IDATs, palette index exceeding num_palette, and so on. `rejectReservedBit` and `skipTypeCheckAfterIdat` fail with 'bad header (invalid type)'.\n- Every broken seed fails for the reason in its name:\n  - 'invalid stored block lengths' (nlen-wrong)\n  - 'incorrect header check', 'unknown compression method', 'invalid window size', 'missing LZ dictionary', 'incorrect data check'\n  - 'Missing PLTE before IDAT' (IDAT-before-PLTE)\n  - 'IHDR: out of place' (duplicate IHDR)\n  - 'exceeds user limit' for the 1000001 and 2^31-1 sizes, and 'PNG unsigned integer out of range' for 2^31 and up\n  - 'bad adaptive filter value' (filter type above 4)\n  - 'Not enough image data' (data-less-*)\n- As the task intends, these ones only warn: badcrc-tEXt / badcrc-IEND (ancillary CRC errors), data-more-* ('Too much image data') and idat-trailing-* ('Extra compressed data'). idat-ancillary-between fails with 'Not enough image data'.\n\nSpot-checked citations and claims:\n- png.c:1626-1628 (length does not match profile), png.c:1669-1671 ('acsp' at offset 36), png.c:1680-1682 (D50 illuminant, warning only) and png.c:1824-1826 (tag outside profile). I read each range; they say what the docstring says. The D50 bytes in the script match `D50_nCIEXYZ` at png.c:1581-1582.\n- pngrutil.c:1359-1364: the 81-byte keyword read, then 'too short' when fewer than LZ77Min bytes remain.\n- PNG_USER_WIDTH_MAX / PNG_USER_HEIGHT_MAX are 1000000 (scripts/pnglibconf.h.prebuilt:223-224), so the claim 'libpng's default limit is 1,000,000' holds.\n- png-3.md \u00a711.2.3 does say that IDATs shall be consecutive and that a decoder should ignore unused trailing bytes in the final IDAT.\n- \u00a711.2.2 makes PLTE optional in truecolour images, where it is a suggested palette.\n- The section numbers for Adam7 (\u00a78.1), filters (\u00a79.1/\u00a79.2/\u00a79.4), compression (\u00a710.1), tRNS (\u00a711.3.1.1), bKGD (\u00a711.3.4.1) and APNG (\u00a711.3.6) are correct.\n\nNon-blocking note: the header table says the palette- kind has a 'tRNS shorter than PLTE'. That is true only for palette-trns-4 and palette-trns-8. In palette-trns-1 and palette-trns-2, tRNS has as many entries as PLTE (1 and 3), because `full` uses npal=min(n,4) and tRNS has min(n,3) entries. The task only asks for palettes 'with tRNS', so this is not a requested change. Rewording the docstring to 'tRNS no longer than PLTE', or using npal=min(n,4) entries for PLTE with min(npal-1,3) for tRNS where npal > 1, would make the claim exact.",
-    "worker": "imlvts/corey-opus"
+    "merged_sha": "955a653b4b64d2965dee3802560e92557b20b7e4",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/fuzz/seeds/e1",
     "draft": false,
