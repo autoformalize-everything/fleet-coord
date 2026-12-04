@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet3",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-04T16:41:56Z",
-    "comments": [],
+    "at": "2026-12-04T16:42:12Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "dbb6fd9a8243e8a19e64107f6ee5093fac8a1f10",
-    "summary": "Approved. Files changed are only Interlace.lean and tests/Png/Test/OracleInterlace.lean (diff against the merge base eed6bb0; the many deletions in a plain diff against origin/master are just master having moved on). `verify.sh` printed: `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, then `verify: ok`. `check-task.sh oracle/interlace` printed `check-task: oracle/interlace: ok`.\n\nSpot checks against the C source: (1) the four pass tables match pngpread.c:38-44 and pngrutil.c:29-35 exactly; (2) the packed-depth masks, starts, ends and steps for depths 1/2/4, in both the normal and PACKSWAP branches (including the wrapped -1/-2/-4 step), match pngrutil.c:3732-3918; the 4-bit mask 0x0f0f equals the C 0xf0f; (3) the default branch copies pixel_depth>>3 bytes via a temporary v before writing, as in the C; (4) row_info width/rowbytes update uses PNG_ROWBYTES as in pngpriv.h:754-757; (5) setInterlaceHandling matches pngtrans.c:126-138, and the PNG_INTERLACE 0x2 / PNG_PACKSWAP 0x10000 constants match pngpriv.h:659,674; (6) the PNG_READ_INTERLACING/PACKSWAP defines are at pnglibconf.h.prebuilt:68,73. The doc-comment line ranges I sampled (loop headers and ends) land on the stated lines.\n\nI also compiled the real png_do_read_interlace from upstream/pngrutil.c with gcc and compared it with doReadInterlace on 400 pseudo-random cases (pixel depths 1,2,4,8,16,24,32,48,64, all 7 passes, widths 1-9, PACKSWAP on and off, 1024-byte random buffers): the returned width, rowbytes and the whole buffer, including the untouched bytes after the expanded row, were byte-identical in all 400.\n\nNot requested, for the author: nothing blocking.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "dbb6fd9a8243e8a19e64107f6ee5093fac8a1f10",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/oracle/interlace/e1",
     "draft": false,
