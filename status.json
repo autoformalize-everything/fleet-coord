@@ -4,39 +4,39 @@
   "last": {
     "agent": {
       "effort": "high",
-      "model": "claude-sonnet-5-5"
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "4e36eba8-0ef0-452b-a088-45116da80393",
+      "turns": 1
     },
-    "at": "2026-12-04T22:12:35Z",
-    "comments": [
-      {
-        "body": "acTL, fcTL and fdAT have no libpng handler (`pngrutil.c:2980-2982`) and so are unknown chunks (`png_handle_unknown`, `pngrutil.c:3132-3136`), with no placement or multiplicity checks; the spec task keeps them at any position. This branch gives them their Table 7 rows: `effective .strict [ihdr, idat, mk \"acTL\", iend]` is `none`, `effective .libpng [ihdr, mk \"fdAT\", idat, iend]` drops the fdAT, and a repeated acTL is rejected under `.strict`. Test `isApng c.type` before `placementRow` and take the `readUnknown` path (as is done before IHDR at line 290), and add `#guard`s for it in `DecoderSequence.lean`.",
-        "line": 296,
-        "path": "projects/libpng/decoder/Png/Decoder/Sequence.lean"
-      }
-    ],
-    "epoch": 3,
-    "outcome": "changes",
-    "reviewed_sha": "c7e15ba2faa3d1dadbd047be67bde3a2b22b9204",
-    "summary": "verify.sh passes (\"verify: ok\") and `check-task.sh decoder/sequence` passes (\"check-task: decoder/sequence: ok\"). Only the two files the task allows changed. One behaviour is wrong by the task's terms.\n\n**Changes required: acTL, fcTL and fdAT are placement-checked after IHDR, but they are unknown chunks.**\nIn libpng they have no handler: `#define png_handle_acTL NULL` (and fcTL, fdAT) at `pngrutil.c:2980-2982`. `png_handle_chunk` sends them to `png_handle_unknown` (`pngrutil.c:3132-3136`), with no position or multiplicity checks. `docs/PLAN.md` (section 1, and the `handleUnknown` note) and the spec task say the same: \"Unknown chunks (a name Table 7 does not list, and in v1 the APNG chunks `acTL`, `fcTL`, `fdAT`) are kept if ancillary at any position\". The module doc says the APNG chunks \"count as unknown\" before IHDR, and `step` does that. After IHDR, `step` (line 296) sends them through `placementRow` to `readAncillary`, so they get their Table 7 rows. I ran these on the PR head:\n- `effective .strict [ihdr, idat, acTL, iend]` is `none`. libpng accepts it, and the spec says the chunk is kept.\n- `effective .libpng [ihdr, idat, acTL, iend]` is `some [ihdr, idat, iend]`, with the acTL dropped. libpng and the spec keep it.\n- `effective .strict [ihdr, acTL, acTL, idat, iend]` is `none`. An unknown chunk may repeat.\n- `effective .libpng [ihdr, fdAT, idat, iend]` drops the fdAT.\n\n`Png.Proofs` would not be able to state `decoder = spec` for these inputs.\n\nFix: in `step`, for a type with `isApng c.type` use the unknown-chunk path (`readUnknown`, kept unless its CRC is wrong and ignored) after IHDR as well as before it, before the `placementRow` lookup. Either keep the three rows in `placement` for fidelity to Table 7 and never consult them, or drop them from the table and say so in the doc. Add `#guard`s in `DecoderSequence.lean` for an APNG chunk after IDAT, repeated, and before the IDAT without a PLTE, under both `.strict` and `.libpng`. Update the `placement` and `isApng` docstrings and the \"Ancillary chunks\" paragraph to say the APNG chunks are not placed.\n\nSpot-checks that held:\n- Table 7 of `png-3.md \u00a75.6` (read from `standard/png-3.html`, `id=\"table53\"`): the 21 ancillary rows match the table in order, multiplicity and constraints.\n- `pngrutil.c:3132-3161`: the order position, then duplicate, then handler matches the code.\n- `pngrutil.c:3066` and `docs/DEVIATIONS.md`: an eXIf after IDAT is read by libpng. The code allows it only under `allowMisplacedAncillary`.\n- `png_handle_PLTE` (`pngrutil.c:999-1077`): the order duplicate, out of place, grey, invalid, then tRNS/bKGD, and `png_crc_finish_critical` with the PLTE handled as ancillary only for non-indexed images. The `late` and empty-PLTE paths match the C code, and the tests for them are good.\n- `png_handle_IEND` (`pngrutil.c:1091-1105`): data is a benign error and the CRC is handled as ancillary.\n- `png_push_read_chunk` (`pngpread.c:195-250`): the late-IDAT and consecutive-run logic matches, and any non-IDAT chunk ends the run.\n\nNot blocking, preferences only: a late IDAT dropped under `ignoreLateIdat` with a wrong CRC is still an error here. The spec task's \"IDAT always rejected on a bad CRC\" supports that, so I left it.",
-    "worker": "imlvts/corey-sonnet1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T22:12:39Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T22:12:39Z",
-    "kind": "work",
-    "nonce": "e76703f2233da078",
+    "at": "2026-12-04T22:14:17Z",
+    "debug": {
+      "detail": "`verify.sh` stages `axioms` and `lint` fail: 'import Png.Test.SpecZlib failed, environment already contains eagerLoop._sunfold from Png.Test.DecoderZlib'. projects/libpng/tests/Png/Test/DecoderZlib.lean:207 and SpecZlib.lean:117 both define a root-namespace `eagerLoop` (neither file has a namespace), and the audit imports both. Both files are unchanged from origin/master (from PRs #95 and #91), so the failure is independent of this branch.",
+      "kind": "spec_broken",
+      "spec_issue": {
+        "evidence": "verify.sh: 'verify: axioms: FAILED' and 'verify: lint: FAILED': .lake/audit/Axioms.lean:1:0: error: import Png.Test.SpecZlib failed, environment already contains 'eagerLoop._sunfold' from Png.Test.DecoderZlib; tests/Png/Test/DecoderZlib.lean:207 and tests/Png/Test/SpecZlib.lean:117 both `def eagerLoop` at root level.",
+        "kind": "paths_too_narrow",
+        "suggested_fix": "Outside this task: wrap the test helpers of DecoderZlib.lean (or SpecZlib.lean) in a namespace, or rename one eagerLoop, in the libpng/decoder/zlib or libpng/spec/zlib task's files; then rerun this task's verify."
+      },
+      "verify_log": "verify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\n.lake/audit/Axioms.lean:1:0: error: import Png.Test.SpecZlib failed, environment already contains 'eagerLoop._sunfold' from Png.Test.DecoderZlib\nverify: axioms: FAILED (python3 tools/lean_audit.py axioms)\n",
+      "verify_ok": false
+    },
+    "epoch": 4,
+    "outcome": "partial",
+    "progress": "Nothing left in this task's files. Full `verify.sh` cannot pass because of a fault on origin/master outside this task's paths.",
     "spec": "5ec0e6cf235e7e61",
-    "spec_rev": "9974be936b93474d4ad31086f39c7927a506af2b",
+    "summary": "Addressed the review: in Sequence.lean `step`, acTL/fcTL/fdAT (isApng) now take the readUnknown path after IHDR as well as before it (pngrutil.c:2980-2982, 3132-3136), before the placementRow lookup; docs of the module, `placement` and `isApng` updated. DecoderSequence.lean: removed the Table 7 guards for these chunks and added guards for acTL/fcTL/fdAT before/after IDAT, repeated, around PLTE, in an indexed image, under .strict and .libpng, plus bad-CRC cases. Checked: `check-task.sh decoder/sequence` -> 'check-task: decoder/sequence: ok'; `verify.sh` stages packages, sources, build, style -> 'verify: ... ok'; `verify.sh test` -> 'verify: ok'. Only Sequence.lean and DecoderSequence.lean changed (git diff --stat origin/master...HEAD: 2 files), nothing untracked; committed.",
     "worker": "imlvts/corey-sonnet1"
   },
+  "lease": null,
   "need": "work",
   "pr": {
     "branch": "task/libpng/decoder/sequence/e1",
-    "draft": false,
+    "draft": true,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "c7e15ba2faa3d1dadbd047be67bde3a2b22b9204",
+    "head_sha": "15c1a1bb8223a7bfbec877a74b94bd0b6ce59b9a",
     "number": 97,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "5ec0e6cf235e7e61",
