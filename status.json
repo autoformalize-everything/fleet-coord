@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet3",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -25,7 +25,16 @@
     "summary": "The seed set does what the task asks, and I found one thing to fix: two C citations in the `icc_profile` docstring point at function signatures rather than at the checks they name.\n\nVerified:\n- `python3 projects/libpng/fuzz/make_seeds.py --check` prints `make_seeds: ok (342 seeds, the largest 1050 bytes)`.\n- `projects/libpng/tools/verify.sh` ends with `verify: ok` (packages, sources, build, style, axioms, lint and test all ok).\n- Only `fuzz/make_seeds.py` and `fuzz/seeds/png/*` change in the PR commit (`git diff HEAD~1`). The wider diff against the current `origin/master` is only because master has moved on.\n- The header table lists every kind with its count, and `--check` compares those counts with the files.\n- The task's required content is present: all 15 colour type and depth pairs in both interlace modes at 1x1, 3x5 and 17x9, the 15 level/strategy pairs, filter types 0 to 4 in the larger images, the palette, tRNS and bKGD seeds, the 16 ancillary chunks, an APNG, the IDAT splits and trailing-byte variants, the 21 witnesses as is and fixed, and the broken files.\n\nTo check the seeds against libpng itself, I built the vendored libpng 1.6.59 (outside the repo, with the prebuilt `pnglibconf.h`) and read all 342 seeds with a `png_read_info`/`png_read_row`/`png_read_end` program. The results:\n- Every colour, zlib, palette, tRNS, bKGD, chunk, APNG, one/many/empty IDAT and trailing seed decodes with no warning.\n- All 21 `witness-*-fixed.png` files decode cleanly, so the fixes really remove the quirk.\n- `idat-ancillary-between` fails with 'Not enough image data', as the header says it should, since it is out of order per `png-3.md \u00a711.2.3`.\n- All `ihdr-*`, `badsig-*`, `badzlib-*` and `order-*` seeds are rejected.\n- The seeds libpng accepts with a warning are `badcrc-IEND`, `badcrc-tEXt`, `data-more-bytes` and `data-more-rows`.\n- The 1,000,001 width and height are rejected with 'Image width exceeds user limit', matching the header's claim of a 1,000,000 default (`PNG_USER_WIDTH_MAX 1000000`).\n\nAlso spot-checked against `png-3.md`:\n- \u00a711.2.3: IDATs are consecutive, and a decoder should ignore unused trailing bytes in the final IDAT.\n- \u00a711.2.2: PLTE in RGB images is a suggested palette.\n- The field layouts of cHRM, sPLT, iTXt, tIME, mDCV, cLLI and fcTL.\n- Ancillary chunk placement (gAMA, cHRM, sRGB, iCCP, sBIT before PLTE/IDAT; hIST and bKGD after PLTE).\n- The fixed witnesses, for example `ignoreUnmaskedBkgd-fixed` moves bKGD after PLTE and masks the sample to 0x0005.\n\nRequested change (one item): STYLE.md says to cite the place a check is made, after reading the lines. In the `icc_profile` docstring:\n- `png.c:1614` is cited for 'length and acsp at 36', but 1614 is the `png_icc_check_header` signature line. The length check is at `png.c:1625-1627` and the `acsp` signature check at `png.c:1668-1671`; the D50 check (`memcmp(profile+68, D50_nCIEXYZ, 12)`) is at `png.c:1680`.\n- `png.c:1797` is cited for 'a tag inside the profile', but 1797 is the `png_icc_check_tag_table` signature line. The check is at `png.c:1824` ('ICC profile tag outside profile').\n\nPlease replace both with citations of those checks, one per claim. `pngrutil.c:1359-1364` is correct.\n\nNot required, for the record: `pack_row` cites 'png-3.md 7.2' without the section sign, and `idat-trailing-inner` makes the following IDAT junk as well. Neither blocks approval.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:29:44Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:29:44Z",
+    "kind": "work",
+    "nonce": "214a6de7f278c570",
+    "spec": "4f19a8f49829c825",
+    "spec_rev": "e758e1f3768aa0a3d2cb80e09c62723f96fa69ba",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/fuzz/seeds/e1",
