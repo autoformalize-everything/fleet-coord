@@ -1,68 +1,32 @@
 {
-  "author": "imlvts/corey-sonnet1",
+  "author": "imlvts/corey-sonnet2",
   "epoch": 4,
   "failed_at": "2026-12-04T03:00:59Z",
   "last": {
     "agent": {
       "effort": "high",
-      "model": "claude-sonnet-5-5"
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "be45c4da-bca9-4760-a881-85f53ad9c51c",
+      "turns": 1
     },
-    "at": "2026-12-04T03:31:30Z",
-    "comments": [
-      {
-        "body": "Corrupted text: \"(comment\\n(comment. The manual also says ...\" \u2014 a half-written clause (what does the comment at pngrutil.c say?) and a stray duplicate. Rewrite the sentence about libpng-manual.txt:485 so it is complete.",
-        "line": 156,
-        "path": "projects/libpng/docs/surface-area/format.md"
-      },
-      {
-        "body": "The png_read_end paragraph is garbled/truncated: line 199 ends `an IDAT here is benign \"..Too many IDATs found\" if it has data and the zlib stream has not ended, or if`, then line 200 `here is skipped; it is benign ... only if it has data while the zlib stream`, then line 201 jumps to `png_handle_chunk`. Two overlapping, unfinished versions of one sentence. The code (pngread.c:744-751) is: benign \"..Too many IDATs found\" iff (length>0 && !PNG_FLAG_ZSTREAM_ENDED) || PNG_HAVE_CHUNK_AFTER_IDAT is set; then png_crc_finish. State that once, and say what the last sentence (`png_handle_chunk`) belongs to (every other chunk goes to png_handle_chunk, pngread.c:754).",
-        "line": 199,
-        "path": "projects/libpng/docs/surface-area/format.md"
-      },
-      {
-        "body": "Garbled citation list: `(`pngrtran.c:4543`,\\n(`pngrtran.c:4544`, and for 8-bit samples ...` \u2014 doubled `(`, an unclosed parenthesis and a dangling comma. Rewrite as one clean list of the png_do_expand lines that mask grey <8, 8-bit and RGB 8-bit values.",
-        "line": 449,
-        "path": "projects/libpng/docs/surface-area/format.md"
-      },
-      {
-        "body": "Duplicated and truncated sentence in 4.4 \"Trailing zlib data\": `(pngrutil.c:4357)). **More IDAT chunks after the stream's end** are met only by png_read_end:` appears twice (lines 575 and 576) and ends in a colon with nothing after it. The claim itself is missing. Per pngread.c:744-751 the right content is: an IDAT after the ended stream, with no non-IDAT chunk in between, is skipped by png_read_end *silently* (no error: (length>0 && !ZSTREAM_ENDED) is false and PNG_HAVE_CHUNK_AFTER_IDAT is unset); it is benign \"..Too many IDATs found\" only when a non-IDAT chunk preceded it. Write that.",
-        "line": 575,
-        "path": "projects/libpng/docs/surface-area/format.md"
-      },
-      {
-        "body": "Departure 9 is both truncated and inaccurate. (a) It ends mid-sentence: `[simple]: never reads after the image, so it\\n   IDAT is skipped, and png_read_end warns (\"..Too many IDATs found\") only if a non-IDAT` and then item 10 starts. (b) It says that once the zlib stream has ended \"a later IDAT is only skipped, with a benign '..Too many IDATs found' in png_read_end\"; by pngread.c:744-751 that error is raised only if a non-IDAT chunk came before the late IDAT (PNG_HAVE_CHUNK_AFTER_IDAT) or the stream has not ended; a directly consecutive extra IDAT is skipped with no diagnostic at all. This is a departure the spec's Quirks will be seeded from, so give the exact conditions for [seq], [prog] (pngpread.c:227-229 sets the benign error whenever PNG_AFTER_IDAT is set, i.e. also in the other case \u2014 compare) and [simple], and finish the sentence.",
-        "line": 839,
-        "path": "projects/libpng/docs/surface-area/format.md"
-      },
-      {
-        "body": "\"See Followups.\" \u2014 the file has no Followups section (grep finds none). Either remove the reference or say where the Table 7 / png-3.md `[TABLE]` loss is reported (the task says to report out-of-scope matters under followups, which belong in the result, not in this document).",
-        "line": 173,
-        "path": "projects/libpng/docs/surface-area/format.md"
-      }
-    ],
-    "epoch": 3,
-    "outcome": "changes",
-    "reviewed_sha": "0d6f0471fa79611309aa5bb5dc0e97ddb60fb762",
-    "summary": "Request changes. The check scripts pass (check_citations.py: ok, 584 citations; check_surface_doc.py format --only-docs: ok) and only format.md was added. I read the document against the C source and spot-checked about a dozen non-obvious claims, and most hold: check_chunk_name (reserved-bit rule, third byte not case-folded, pngrutil.c:153-177), the unreachable `buf[0] >= 0x80` test, the png_handle_chunk order (unknown/NULL-handler chunks bypass the missing-IHDR/position/duplicate/length checks, pngrutil.c:3132-3228), the PLTE errmsg chain and the colour-type-3-fatal / others-benign split, PLTE CRC ignored for non-palette images, PLTE count 0 fatal via png_set_PLTE, tRNS per-colour-type rules, bKGD range checks (no masking), cICP non-zero matrix coefficients not stored but chunk counted as seen, gAMA > 2^31-1, the MNG filter-64 conditions (png.c:2086-2110) and [prog] never setting PNG_HAVE_PNG_SIGNATURE (grep confirms), png_read_IDAT_data line citations (4201-4313), and the 998-chunk cache arithmetic. The table of ordering rules, the reader labelling ([seq]/[prog]/[simple]) and the \"check_* functions named in the task do not exist\" note are good.\n\nWhat must be fixed: the document contains several corrupted passages, i.e. sentences that stop mid-clause, duplicated half-lines, and stray punctuation, in places that carry real content. The task says this file is what the spec/decoder/mirror tasks read instead of the C code and that precision matters more than prose, so incomplete claims are a correctness defect, not a style one. Each is in the inline comments:\n 1. line 156: half-written clause about the manual vs. code.\n 2. lines 199-201: png_read_end IDAT handling is two overlapping unfinished sentences.\n 3. line 449: broken citation list for tRNS masking.\n 4. lines 575-576: the 'More IDAT chunks after the stream's end' claim is duplicated and has no content; fill it in with the real behaviour (silent skip unless a non-IDAT chunk intervened).\n 5. line 839: departure 9 is cut off mid-sentence and, as written, misstates when \"..Too many IDATs found\" is raised (it needs `PNG_HAVE_CHUNK_AFTER_IDAT`, or data in a not-yet-ended stream, pngread.c:744-751). Please re-derive this one from the code for [seq], [prog] and [simple], since it seeds Quirks.\n 6. line 173: a pointer to a non-existent Followups section.\nPlease also re-read the whole file once for any other broken sentences before re-submitting (I found these by reading; there may be more in passages I only skimmed, e.g. around 5.2 oFFs/pCAL and the end of departure 18).\n\nNot requested (preferences): the 'Sure/uncertain' markers are honest; several uncertain items (prog early zlib end, Adler-32 placement) could be settled by running a small program, but marking them uncertain is within the task.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T03:31:33Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T03:31:33Z",
-    "kind": "work",
-    "nonce": "1e4c3883fbad913a",
+    "at": "2026-12-04T03:34:24Z",
+    "epoch": 4,
+    "outcome": "success",
+    "progress": "",
     "spec": "52d3a98bcce4890c",
-    "spec_rev": "81dc3716eba1146ac675a74547581be5e72b546b",
+    "summary": "Addressed all six review comments in projects/libpng/docs/surface-area/format.md: (1) rewrote the CRC manual-vs-code note (manual :485 says error/quit; code warns, pngrutil.c:345-352; png_crc_error's own comment contradicts itself, :251-256); (2) rewrote the png_read_end IDAT paragraph from pngread.c:725-754 (benign '..Too many IDATs found' iff (length>0 && !ZSTREAM_ENDED) || HAVE_CHUNK_AFTER_IDAT; also the one-dot keep-unknown variant and the info_ptr==NULL skip; other chunks go to png_handle_chunk); (3) rewrote the tRNS masking citation list (pngrtran.c:4544/4572/4597/4632/4686-4688/4706-4711); (4) filled in 'More IDAT chunks after the stream's end' (silent skip unless a non-IDAT chunk intervened); (5) re-derived departure 9 for [seq], [prog], [simple] from pngread.c/pngpread.c, including that [prog] reports a late IDAT unconditionally (pngpread.c:227-229), calls the info callback a second time (pngpread.c:273) and warns 'Extra compression data in IDAT'; a consecutive extra IDAT in [prog] never reaches png_push_read_chunk; (6) removed the 'See Followups' pointer. Also clarified the pCAL minimum (13 bytes counting the purpose string's 0). Re-read the whole file for broken sentences (mechanical scan for unfinished paragraphs and duplicate lines found none). Checks: 'citations: ok (613 checked, 120 against the name they cite)'; 'check_surface_doc: format: ok'. git status clean; diff vs origin/master is only projects/libpng/docs/surface-area/format.md.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/libpng/surface-area/format/e2",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "0d6f0471fa79611309aa5bb5dc0e97ddb60fb762",
+    "head_sha": "d30fd637f5eab0344f9d40ea3deac6035e8985d8",
     "number": 56,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "52d3a98bcce4890c",
