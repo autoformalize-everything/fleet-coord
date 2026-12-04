@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-04T21:43:42Z",
-    "comments": [],
+    "at": "2026-12-04T21:44:25Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "eef1680058ee3796118d7714b8e782b3699e2c45",
-    "summary": "Approved. The change adds only projects/libpng/oracle/Png/Oracle/Vm.lean and projects/libpng/tests/Png/Test/OracleVm.lean, both inside the task's Files list. I ran `tools/verify.sh` myself and it reports `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, then `verify: ok`. `tools/check-task.sh oracle/vm` prints `check-task: oracle/vm: ok`, so every #guard of checks/oracle/vm.lean holds.\n\nSpot-checks against the C source and the PLAN:\n1. `setCrcAction` against pngrtran.c:40-106. The critical switch matches: 5 leaves the flags, 3 and 4 give USE and USE|IGNORE, 2 warns and then clears the mask, and 0, 1 and any other value clear the mask. The ancillary switch also matches: 1 (ERROR_QUIT) sets NOWARN only, while 2, 0 and the rest clear the mask. The flag constants and the png.h:1501-1506 values are right.\n2. `setBenignErrors` matches pngset.c:1936-1943 (three flags, any non-zero byte is true). `setChunkMallocMax` maps 0 to PNG_SIZE_MAX (pngset.c:1909-1914) and `setUserLimits` / `setChunkCacheMax` store the values directly (pngset.c:1881-1882, 1893).\n3. I read all the cited line ranges in upstream/ and they land on the stated statements.\n4. The program table (opcodes 0x00-0x09, little-endian operands, truncated operand or unknown byte ends the program) and the trace table (big-endian numbers, row `0x00` / `0x01 len bytes`, finish palette and tRNS, 2-byte message lengths) match docs/PLAN.md section 7. The 19 skipped chunk names equal the PLAN list.\n5. SETINTERLACE: libpng's `png_set_interlace_handling` sets PNG_INTERLACE only when `interlaced != 0` (pngtrans.c:131). Every use in Rows.lean is guarded by `interlaced != 0`, so setting the bit up front is observationally the same. It has no effect once the info event is in the log, which matches the push-vm task text (call once in the first info callback).\n6. Running scratch programs gave the expected results. A bad IHDR CRC gives `error \"IHDR: CRC error\"`. `setCrc 2 0` adds the \"Can't discard critical data\" warning before it. `setCrc 4 4` accepts the file. `setLimits 1 1` gives the two limit warnings and then an error. With `resume`, feeding continues on the same struct and the failed piece is spent.\n\nNotes (not required changes):\n- `chunked n total` clamps `n` to 65535 because `Op.feed` has a 16-bit operand, so `chunked 100000 70000` gives two instructions rather than `ceil(70000/100000) = 1`. This follows the PLAN's 2-byte operand and is documented in the module doc, so it is fine.\n- `Png.Oracle.Vm.setInterlaceHandling` duplicates the name of `Png.Oracle.Interlace.setInterlaceHandling`. They differ in meaning (the VM's is a setting made before IHDR is known) and the module doc explains this.",
-    "worker": "imlvts/corey-sonnet1"
+    "merged_sha": "eef1680058ee3796118d7714b8e782b3699e2c45",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/oracle/vm/e1",
     "draft": false,
