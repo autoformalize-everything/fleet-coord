@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "6ed52a8d-d084-4d22-a6b6-af8494f1a3dc",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T16:12:31Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "2913d02e8e6abec7",
-    "summary": "Added projects/libpng/spec/Png/Spec/Filter.lean (bytesPerPixel, paeth on Int-exact arithmetic with ties a,b,c, reconByte, unfilterBytes, unfilterRow, unfilterRows, unfilter; structural recursion on lists, window of last bpp bytes for a and c) with png-3.md \u00a77.3/\u00a79.1-\u00a79.4/\u00a713.1 and pngpread.c:627 / pngread.c:456 citations (lines read: both are the png_error \"bad adaptive filter value\"), `example ... := by decide` for each filter type, filter type 5/255 rejected, wrong data length rejected, Paeth ties; and tests/Png/Test/SpecFilter.lean with #guards (hand-checked expected values, incl. multi-byte pixels and mod 256). Ran `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/filter'`: verify: packages/sources/build/style/axioms/lint/test: ok, `verify: ok`, `check-task: spec/filter: ok`. git status clean after commit; diff vs origin/master touches only the two allowed files.",
-    "worker": "imlvts/corey-sonnet3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T16:14:30Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T16:14:30Z",
-    "kind": "review",
-    "nonce": "199666c4cc1a13ae",
-    "spec": "2913d02e8e6abec7",
-    "spec_rev": "bb719316ad8bc327b52fcee7a97fb070090f0a02",
+    "at": "2026-12-04T16:15:41Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "f0c8e13cbaacfa9cff511a8cdd42ace99dbc5de9",
+    "summary": "Approved. Only the two allowed files are added (spec/Png/Spec/Filter.lean, tests/Png/Test/SpecFilter.lean). `projects/libpng/tools/verify.sh` passes in every stage (`verify: packages/sources/build/style/axioms/lint/test: ok`, `verify: ok`), and `tools/check-task.sh spec/filter` prints `check-task: spec/filter: ok`.\n\nChecked against the sources: png-3.md \u00a79.2 Table 11 (a/b/c definitions, zeros left of the first pixel and for the first row of a pass, mod 256), \u00a79.3 (floor of the sum without overflow), \u00a79.4 (exact `p = a+b-c`, tie order a, b, c) and \u00a713.1 (invalid row filter value is a syntax error) all match the definitions. `pngpread.c:627` and `pngread.c:456` are the \"bad adaptive filter value\" `png_error` lines, and the filter dispatch at `pngrutil.c:4162-4177` only runs for filters 1-4. libpng's Paeth tie rule (`pngrutil.c:4056-4061`, 'favoring the earlier ones') agrees with the spec's order. I also cross-checked `unfilterRow` against an independent index-based reference (bpp 1-4, all five filter types, 300 random rows with random prior rows): 0 mismatches. The edge cases are right: `rows = 0` accepts only empty data, `rowBytes = 0` checks the filter bytes, wrong length gives `none`, and a bad filter type in any row gives `none`. The examples and `#guard`s cover each filter type, type 5, wrong lengths and the Paeth ties.\n\nNotes, none of which require changes: the branch is behind origin/master by two merged PRs (crc, outcome) in files this task does not touch, so the diff against the merge base is clean. Extra helpers (`reconByte`, `unfilterBytes`, `unfilterRows`) are documented and fit the structural-recursion style.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/spec/filter/e1",
     "draft": false,
