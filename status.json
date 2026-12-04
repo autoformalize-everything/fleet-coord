@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-04T21:40:11Z",
-    "comments": [],
+    "at": "2026-12-04T21:40:49Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "07431e1874fc6929d41ef44b29a00f36c205ffe1",
-    "summary": "Approve. `projects/libpng/tools/verify.sh` passes (verify: packages/sources/build/style/axioms/lint/test: ok, then `verify: ok`) and `tools/check-task.sh spec/zlib` prints `check-task: spec/zlib: ok`. Only the three allowed files changed (`spec/Png/Spec/Zlib.lean`, `tests/Png/Test/SpecZlib.lean`; the task allows `Zlib/*` too).\n\nSpot-checks against the sources, not memory:\n- Every `pngpread.c` citation matches its lines: 515-516 (loop condition), 525-532 and 528-529 (room renewed only when `avail_out == 0`, `PNG_ROWBYTES(...)+1`), 544-567 (any return other than `Z_OK`/`Z_STREAM_END` fails, and the error test comes before the row is processed), 553-555 (warning \"Truncated compressed data in IDAT\" after the last row), 576-588 (output after the last row is \"Extra compressed data in IDAT\"), 600-605 (`avail_in > 0` warning), 420-425 (\"Not enough compressed data\"), 865-868 (`iwidth` for pass 6).\n- `readFrom` follows the C. A failing call is `none` before the last row and `.error` after it. After the last row, output is `.extra` and is checked before the stream end. If the call that fills the last row also ends the stream, the result is `After.ofEnd`. A stream end before the last row is `none`. Running out of payloads is `.needMore` only when no rows remain.\n- `decompress` is the task's definition: one call with room `rows.sum + 1`, `streamEnd`, exactly `rows.sum` bytes, and `lastStart \u2264 used`. `.trailing`, `.extra` and `.error` map to the three quirks. `.needMore`, `.streamEnd` and `.unused` from `readImage`, and everything else, are `none`.\n- `png-3.md \u00a711.2.3` (\"A decoder should ignore these trailing bytes\", final IDAT chunk) and the \u00a710.1 header rules (method 8, window at most 32768, no preset dictionary) are quoted accurately.\n- `stored`'s modes match the task: header, block header, `LEN`/`NLEN` and trailer are read byte by byte without room; stored bytes need room; `done` and `bad` are sticky; FDICT reads 4 bytes and then gives `dataError`; compressed blocks give `dataError`, and the module doc says so in bold.\n- The tests cover every item under \"Done when\": one call and two, wrong Adler-32, truncated stream, each `After` with `decompress` under each quirk, a stream ending at the last IDAT's start, `.trailing` with an empty last IDAT, the wrong Adler-32 that loses the last row, and the toy `eager` inflate that holds a byte.\n\nNotes, none of them blocking:\n- `tests/Png/Test/SpecZlib.lean` has the `adler32 \"Wikipedia\"` guard twice (it appears before and after `def z`). Harmless.\n- `Inflate.run` is unclamped, unlike `Inflate.call`, which `readImage` uses. So `decompress`'s standard branch trusts an inflate's `used` and `out`. The task defines `run` as one call and the module doc says the clamping is `readImage`'s, so this is as specified.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "07431e1874fc6929d41ef44b29a00f36c205ffe1",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/spec/zlib/e1",
     "draft": false,
