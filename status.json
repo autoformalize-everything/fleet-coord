@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/oracle/Png/Oracle/Ihdr.lean (checkIHDR, setIHDR, handleIHDR mirroring png.c:1960-2122, pngset.c:434-472, pngrutil.c:907-980; messages and order copied from png.c; MNG branch with mng_features_permitted = 0 and PNG_HAVE_PNG_SIGNATURE never set by the progressive reader, citing pngpread.c:148-176 and pngrutil.c:144) and tests/Png/Test/OracleIhdr.lean (per-test #guards, setIHDR channels/pixel depth/rowbytes, handleIHDR incl. invalid header, >2^31-1 width, bad CRC). Checked by reading the C lines before citing. Ran `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/ihdr'`: 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check-task: oracle/ihdr: ok'. Changed files are only the two allowed ones; git status clean.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:55:01Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:55:01Z",
+    "kind": "review",
+    "nonce": "8988f094f15e7f25",
+    "spec": "fb7cae0fa4d4d74b",
+    "spec_rev": "8073ff021a9086a3fbedcb7aaba7b645fca0883c",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/oracle/ihdr/e1",
