@@ -3,20 +3,14 @@
   "epoch": 3,
   "failed_at": "2026-12-04T03:01:03Z",
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-04T03:38:17Z",
-    "comments": [],
+    "at": "2026-12-04T03:38:35Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "b2c3065913d625fb823930ee0bb797252b3195d6",
-    "summary": "Approve. docs/surface-area/read.md is the only file changed, as the task's Files section requires. Checks run: `projects/libpng/tools/verify.sh` passes (all stages), `check_citations.py` passes (601 citations), and `check_surface_doc.py read --only-docs` passes (80 of 80 names). The doc covers everything the task lists: the three readers and where they differ, the mode-bit state machine, one entry per chunk handler, unknown chunks, row decoding and transforms, limits, every function with its signature, and a discrepancy list. I also compared the function signatures against png.h and pngpriv.h with a script and found no mismatch.\n\nI checked these claims against the C source and found them correct:\n- The `read_chunks` table (max, min, before and after bits, multiple) and the `png_handle_chunk` check order and messages (`pngrutil.c:2995-3226`).\n- `check_chunk_name` requires an upper-case third byte, which is a departure from png-3 \u00a713.5. The doc says so.\n- `png_handle_PLTE`: palette truncation to 2^bit_depth, the palette/non-palette split in how a failure is reported, and the zero-length PLTE error raised in `png_set_PLTE` (`pngset.c:776-785`).\n- The CRC-flag outcome table, including the point that `PNG_CRC_WARN_USE` still drops an ancillary chunk.\n- The progressive reader on Z_STREAM_END before the last row (no error), on corrupt deflate data (a benign \"ADLER32\" message whatever the real error), and on a second `info_fn` call for an IDAT after another chunk.\n- `png_read_end` and the \"..Too many IDATs found\" conditions.\n- The progressive palette-index check running only when a transform is set, versus the sequential `num_palette_max` check.\n- The `png_do_read_transformations` order (every flag test lines up with the cited line).\n- `png_handle_unknown` steps and the user-callback return handling.\n- The chunk-cache counter (998 chunks kept, same for the `tEXt` and unknown-chunk paths).\n- `png_set_alpha_mode` (error) versus `png_set_gamma` (warning) for an out-of-range gamma.\n- `png_image_finish_read` messages, and the claim that it never calls `png_read_end`.\n- The `png_combine_row` display/pass rule, the filter-method-64 handling in `png_check_IHDR`, the cICP matrix-coefficient early return, and the mDCV field order.\n\nUncertain items (second `png_read_info`, `png_read_row` past the last row, a NULL `background`) are marked as uncertain in the doc, as the task asks.\n\nOptional points, none blocking:\n- Section 5, the \"row size\" row of the limits table: the limit is enforced in two places with different effects. `png_check_IHDR` (`png.c:1990-2009`) warns and then raises \"Invalid IHDR data\", as section 3.4 says. Only `png_read_start_row` (`pngrutil.c:4653-4654`, `rowbytes > PNG_SIZE_MAX - 1`) raises \"Row has too many bytes to allocate in memory\". The table lists both locations with only the second effect.\n- Several section 7 entries (`png_read_transform_info`, `png_do_read_transformations`, `png_init_read_transformations`) only point to prose elsewhere and do not list preconditions or the fields they write. They are exported internals, so this is acceptable.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "b2c3065913d625fb823930ee0bb797252b3195d6",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/surface-area/read/e2",
     "draft": false,
