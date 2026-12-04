@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -14,7 +14,16 @@
     "summary": "the subscription's usage limit refused the review; it resets 2026-12-04 22:10 UTC",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T22:10:31Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T22:10:31Z",
+    "kind": "review",
+    "nonce": "c3c3f924a8a1b5c2",
+    "spec": "5ec0e6cf235e7e61",
+    "spec_rev": "9974be936b93474d4ad31086f39c7927a506af2b",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/decoder/sequence/e1",
