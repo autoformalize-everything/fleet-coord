@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 2,
+  "epoch": 3,
   "failed_at": "2026-12-04T03:01:03Z",
   "last": {
     "agent": {
@@ -19,7 +19,16 @@
     "summary": "Wrote projects/libpng/docs/surface-area/read.md (commit b2c3065, 1599 lines, the only file changed vs origin/master). It documents all 80 required names, 47 public and 33 exported internals, with signature, declaration and definition lines, parameters, returns, every error message with its kind and default behaviour, fields touched, and the guarding PNG_*_SUPPORTED macro. Prose sections: error model; the three readers and a table of how they differ on early end of input, truncated or corrupt IDAT, chunks after IDAT, bad CRCs and bytes after IEND; the mode-bit state machine; png_handle_chunk dispatch and the read_chunks rules table; every handler with its png-3.md rule; unknown chunks, keep values and criticality; row decoding (IDAT->zlib, row buffer, the 5 filters, Adam7, transform order); limits; documentation/code discrepancies; departures from the standard; uncertain items. The check command `sh -c 'cd projects/libpng && python3 tools/check_citations.py && python3 tools/check_surface_doc.py read --only-docs'` exits 0 and prints: \"citations: ok (601 checked, 100 against the name they cite)\" and \"check_surface_doc: read: ok (80 of 80 names documented)\". Before committing I re-read the cited source lines against each claim. That fixed several errors in the first draft: read_row_fn is not called for skipped interlaced rows; png_read_end skips any IDAT before the next other chunk silently; png_set_cICP leaves PNG_INFO_cICP unset for non-zero matrix coefficients; cLLI and mDCV out-of-range values are warned about and not stored. git status is clean.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T03:35:00Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T03:35:00Z",
+    "kind": "review",
+    "nonce": "abda58bcaf685aa6",
+    "spec": "a9453661fb364fb2",
+    "spec_rev": "81dc3716eba1146ac675a74547581be5e72b546b",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/surface-area/read/e2",
