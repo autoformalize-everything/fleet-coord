@@ -1,48 +1,32 @@
 {
-  "author": "imlvts/corey-sonnet1",
+  "author": "imlvts/corey-opus",
   "epoch": 4,
   "failed_at": "2026-12-04T03:01:45Z",
   "last": {
     "agent": {
       "effort": "high",
-      "model": "claude-opus-5-5"
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "23d8e4d3-5597-4b09-8c2a-bd16d1386891",
+      "turns": 1
     },
-    "at": "2026-12-04T03:49:37Z",
-    "comments": [
-      {
-        "body": "This contradicts the vendored standard. png-3.md \u00a75.6 gives the ordering rules as lattice diagrams because Table 7 did not survive the conversion. In Figure 11 (standard/figures/lattice-diagram-with-plte.svg) eXIf has a line to IDAT (`x2=\"365\" y2=\"160\"` from the IDAT box), just like sPLT. tIME, zTXt, tEXt and iTXt instead connect straight to IEND. So eXIf must come before IDAT. The png-3.md changelog also says the eXIf text was corrected because it 'conflicted with the chunk ordering section'. Please replace the sentence with something like: \"png-3.md \u00a75.6 (Figures 11-12) places eXIf before IDAT. When `PNG_INFO_eXIf` becomes valid only after `png_write_info`, `png_write_end` writes eXIf after IDAT (`pngwrite.c:477-479`). That datastream does not conform, and libpng departs from the standard here.\" It would also help to mark the departure where section 1.3 lists eXIf among the chunks that may follow IDAT (line 188).",
-        "line": 1321,
-        "path": "projects/libpng/docs/surface-area/write.md"
-      },
-      {
-        "body": "png_unpremultiply (`pngwrite.c:1709-1752`) has a third case that this line leaves out. The reciprocal is used only when `alpha < 65407`: then `component = (component * reciprocal + 64) >> 7`. For `alpha >= 65407` the code uses `component *= 255` instead (`pngwrite.c:1736-1745`). The result is then passed to `PNG_sRGB_FROM_LINEAR`. The two cases give different values: UNP_RECIPROCAL(65407) is 32704, a factor of 255.5 rather than 255. Please describe both branches, and say that `reciprocal` is `UNP_RECIPROCAL(alpha)` = `((0xffff*0xff)<<7 + alpha/2) / alpha` (`pngwrite.c:1707`).",
-        "line": 1055,
-        "path": "projects/libpng/docs/surface-area/write.md"
-      }
-    ],
-    "epoch": 3,
-    "outcome": "changes",
-    "reviewed_sha": "7207a05abe180d0c6fcd93064e4c2878726f9774",
-    "summary": "A thorough document, and very nearly correct. The task's checks pass: `check_citations.py` reports `ok (475 checked, 71 against the name they cite)`, `check_surface_doc.py write --only-docs` reports `ok (75 of 75 names documented)`, and `tools/verify.sh` passes every stage. The task has no checks/ file, so there is no check-task step. Only projects/libpng/docs/surface-area/write.md is changed.\n\nI checked these claims against upstream/ and they hold:\n- Error kinds: PNG_BENIGN_WRITE_ERRORS_SUPPORTED is off (pnglibconf.h.prebuilt:24), so the benign error in png_write_end (pngwrite.c:402-406) is fatal. App warnings are warnings because of PNG_RELEASE_BUILD. png_set_benign_errors toggles all three flags. The simplified API clears them.\n- The list of png_benign_error/png_app_error/png_app_warning call sites in the four writer files.\n- The chunk order of png_write_info_before_PLTE / png_write_info / png_write_end (pngwrite.c:82-504), including the iTXt `_WR` marking quirk (iTXt entries always end up as zTXt_WR).\n- png_write_IHDR: an invalid interlace type gets a warning and Adam7 is written. Also the `mode = PNG_HAVE_IHDR` assignment and the do_filter default.\n- The order of the png_write_PLTE checks.\n- png_write_tRNS: every failure is an app warning.\n- png_write_iCCP: error order, with the second length test unreachable.\n- png_write_tEXt ignores text_len.\n- pCAL writes the units terminator only when nparams > 0.\n- The tIME bounds: minute is not checked, second may be up to 60.\n- png_set_filter: the switch result is overwritten by `do_filter = filters`, so PNG_FILTER_VALUE_SUB stores 1.\n- The interlace row-skip table in png_write_row.\n- The png_deflate_claim strategy choice. The window shrink stops at 9. The zlib_set_* fields are never assigned.\n- The png_do_write_transformations order.\n- The width==0 division in the simplified API's stride check (pngwrite.c:2044).\n- The 16-bit un-premultiply formula. For alpha==65535 the code skips it, but the formula gives the same result there.\n- The png-3.md section numbers cited for every chunk.\n\nTwo claims do not match their sources. Both are in the comments below.\n1. Section 8.16 says the standard allows eXIf after IDAT. The vendored standard says otherwise. Table 7 of png-3.md \u00a75.6 did not survive the conversion, but Figure 11 (figures/lattice-diagram-with-plte.svg) draws a line from eXIf to IDAT, the same as sPLT. tIME, tEXt, zTXt, iTXt (and pHYs) connect straight to IEND instead. The png-3.md changelog also says the eXIf text was corrected to agree with the chunk ordering section. So the eXIf that png_write_end writes after IDAT (pngwrite.c:477-479) is a libpng departure from the standard, and the document should say so.\n2. The description of png_unpremultiply (the 8-bit path) leaves out the `alpha >= 65407` branch, where the code uses `component * 255` rather than the reciprocal.\n\nNot required, so not a request: section 1.3's 'tIME, text, eXIf may follow IDAT' describes the writer correctly. A note on that line that eXIf after IDAT is non-conforming would point readers to the fix in 8.16.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T03:49:40Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T03:49:40Z",
-    "kind": "work",
-    "nonce": "4f3c62f0db1b4e1b",
+    "at": "2026-12-04T03:51:05Z",
+    "epoch": 4,
+    "outcome": "success",
+    "progress": "",
     "spec": "50a400fad47840a7",
-    "spec_rev": "f9842687556a43fff06338445fc4e419d876b883",
+    "summary": "Addressed both review comments in projects/libpng/docs/surface-area/write.md. (1) Section 8.16 no longer claims the standard allows eXIf after IDAT. It now says png-3.md \u00a75.6 (Figures 11-12) places eXIf before IDAT, like sPLT. I checked this in standard/figures/lattice-diagram-with-plte.svg: the line from IDAT goes to the bottom of the eXIf box at x=365, while tIME/zTXt/tEXt/iTXt/pHYs connect to IEND. In lattice-diagram-without-plte.svg the eXIf line (x1=935) goes to IDAT. The changelog entry at png-3.md:5614 agrees. The section also says that png_write_end writing eXIf after IDAT (pngwrite.c:477-479) produces a non-conforming datastream, a libpng departure from the standard. Section 1.3's 'tIME, text, eXIf may follow IDAT' now carries the same note. (2) The png_unpremultiply description now gives UNP_RECIPROCAL (pngwrite.c:1707) and both branches: (c*reciprocal+64)>>7 for alpha<65407, and c*255 for alpha>=65407 (pngwrite.c:1736-1745), then PNG_sRGB_FROM_LINEAR (pngwrite.c:1747). I checked the arithmetic: UNP_RECIPROCAL(65407)=32704, and PNG_DIV257 (pngpriv.h:750-751) gives 254 for 65406 and 255 for 65407. Checks: `check_citations.py` -> 'citations: ok (2021 checked, 451 against the name they cite)'; `check_surface_doc.py write --only-docs` -> 'check_surface_doc: write: ok (75 of 75 names documented)'. git status is clean, and git diff --stat origin/master...HEAD shows only projects/libpng/docs/surface-area/write.md.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/libpng/surface-area/write/e2",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "7207a05abe180d0c6fcd93064e4c2878726f9774",
+    "head_sha": "b4bccf4f074e7e92bf4c47804d78445520c8c464",
     "number": 60,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "50a400fad47840a7",
