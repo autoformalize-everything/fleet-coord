@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/oracle/Png/Oracle/Buffer.lean (namespace Png.Oracle.Buffer): restoreBuffer (png_push_restore_buffer, pngpread.c:393-401), fillBuffer (png_push_fill_buffer, pngpread.c:290-331: saved bytes first, then the current buffer, gives what there is), saveBuffer (png_push_save_buffer, pngpread.c:333-391: move to front, growth to save+current+256 with the 'Potential overflow of save_buffer' check in UInt64 against PNG_SIZE_MAX, the unreachable 'save_buffer error' kept, allocation never fails), readData (png_read_data, pngrio.c:30-40, = fillBuffer since png_set_progressive_read_fn installs png_push_fill_buffer, pngpread.c:934), saveBufferIfLt / saveBufferIfFull (pngpread.c:27-32; push_length + 4 wraps in UInt32 as in C). Buffers are ByteArrays, pointers UInt64 offsets; saveBuffer holds save_buffer_max bytes, an empty one is C's NULL. Unit tests in projects/libpng/tests/Png/Test/OracleBuffer.lean (#guards: ordering across save/restore, move-to-front on a second save, growth, no allocation when nothing to save, overflow error, both macros incl. the UInt32 wrap). Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/buffer'` exits 0 with 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok', 'check-task: oracle/buffer: ok'. git status clean; git diff --stat origin/master...HEAD touches only Buffer.lean and OracleBuffer.lean. Citations re-read against upstream/pngpread.c, pngrio.c and png.h:649.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:35:19Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:35:19Z",
+    "kind": "review",
+    "nonce": "d130a532acffe2fc",
+    "spec": "656445937468f0d5",
+    "spec_rev": "e758e1f3768aa0a3d2cb80e09c62723f96fa69ba",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/oracle/buffer/e1",
