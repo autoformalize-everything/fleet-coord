@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet3",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-04T16:19:51Z",
-    "comments": [],
+    "at": "2026-12-04T16:20:26Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "69198f0c6701e1ab3e4d1860e702caa769684e2a",
-    "summary": "Approved. Only the two permitted files are added (Decoder/Filter.lean, tests/Png/Test/DecoderFilter.lean). `tools/verify.sh` prints `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, `verify: ok`. `tools/check-task.sh decoder/filter` prints `check-task: decoder/filter: ok`, so the `#check`s and `#guard`s of checks/decoder/filter.lean hold.\n\nSpot checks against the standard (read, not recalled): \u00a79.2 Table 11 reconstruction functions and 'bytes to the left of the first pixel are zero' match the `aw`/`cw` windows starting as zeros; \u00a79.3 floor((a+b)/2) with at least nine-bit arithmetic matches `(a.toNat + b.toNat) / 2`; \u00a79.4 PaethPredictor with exact arithmetic and the comparison order a, b, c matches `paeth` (Int, natAbs); \u00a713.1 lists 'an invalid value for a row filter' as an error, matching `none` for filter type > 4; \u00a79.2 first-scanline prior is zeros, which `unfilter` supplies with `List.replicate rowBytes 0`. The module has no Quirks argument and cites no C, which is right since libpng agrees with the standard here. The module imports nothing, and the signatures equal those of Png.Spec.Filter. The loops are tail recursive with accumulator and reverse, with no indexing. Unit tests cover every filter type, bpp 1 to 4, wraparound, the errors, long rows, and a 200-case cross-check against the spec, all running as `#guard`s.\n\nNotes, not required changes: (1) `unfilterRows` evaluates `rowBytes \u2264 data.length` on every row, which is O(remaining data) per row, so unfilter is quadratic in the number of rows; I saw about 2.5x per doubling of rows in a small interpreter run. Testing `(data.take rowBytes).length = rowBytes` would be linear and equivalent, if the proof task finds it easy. (2) The window update `(aw ++ [r]).drop 1` costs O(bpp) per byte, which is fine for bpp \u2264 8 and keeps the proof simple.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "69198f0c6701e1ab3e4d1860e702caa769684e2a",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/decoder/filter/e1",
     "draft": false,
