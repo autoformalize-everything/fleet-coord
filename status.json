@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/decoder/Png/Decoder/Zlib.lean (module Png.Decoder.Zlib) with Status, Inflated, Inflate (State/init/step), Inflate.run, Inflate.feed (tail-recursive with an Array accumulator), adler32 (one pass, table-free, the two sums mod 65521), stored (a stored-blocks zlib reader: the header checks of png-3.md \u00a710.1 (CM 8, CINFO <= 7, check bits), FDICT reads its 4 identifier bytes and then dataError, block header, LEN/NLEN, copy only with room, big-endian Adler-32 trailer; header, LEN/NLEN and trailer read without room byte by byte; DONE/BAD repeat; any compressed block or type 3 is dataError), After, readImage (a well-founded loop over the payloads and the remaining rows following png_process_IDAT_data, pngpread.c:496-606: room is what is left of the current row, then `full`; each call's result is cut to its input and room; it carries the payload length so the cut is O(1); the output goes into an Array) and decompress (the standard's single call with room rows.sum + 1, accepted when it ends the stream with exactly the image and leaves bytes only in the last payload (png-3.md \u00a711.2.3); otherwise readImage's .trailing/.extra/.error under allowTrailingIdatData/allowExtraImageData/ignoreZlibErrorAfterImage). Unit tests in projects/libpng/tests/Png/Test/DecoderZlib.lean: Adler-32 against zlib's values, stored call by call (every header error, FDICT, fixed-Huffman stream from zlib.compress level 6, a 5120-byte stream of four stored blocks fed whole, with 7 bytes of room per call and one byte at a time), every After corner, the checks' toy `eager` inflate, an inflate that overstates used/out (the cut), and one that never makes progress. I also checked the semantics against the unmerged spec branch origin/task/libpng/spec/zlib/e1 (Png.Spec.Zlib) with a scratch randomized cross-check outside the repo: 2000 rounds comparing stored.feed, the decoder's feed, readImage and decompress under all 8 combinations of the three quirks, for stored, eager and an arbitrary misbehaving inflate. Result: [0, 0, 0, 0] mismatches. Final run of `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh decoder/zlib'`: verify: packages: ok / verify: sources: ok / verify: build: ok / verify: style: ok / verify: axioms: ok / verify: lint: ok / verify: test: ok / verify: ok / check-task: decoder/zlib: ok. `git status` is clean, and `git diff --stat origin/master...HEAD` touches only the two allowed files.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T21:50:25Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T21:50:25Z",
+    "kind": "review",
+    "nonce": "b7fca8ee46d99ea0",
+    "spec": "839009667953bdba",
+    "spec_rev": "e8fada4376169344c5e8eeccd906752c79d487f5",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/decoder/zlib/e1",
