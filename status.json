@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/spec/Png/Spec/Adam7.lean (module Png.Spec.Adam7): passParams, passWidth, passHeight, position, deinterlace (generic in \u03b1 with Inhabited, no Quirks), plus the standard's 8x8 pattern (`pattern`), `passOf` (pass of a position, read off the pattern) and `pixelAt`. Passes are numbered 0-6 as libpng's png_ptr->pass (module doc cites the pass tables pngrutil.c:29-35, pngpread.c:38-44, png.h:2684-2685). Pass sizes use libpng's formula (width + inc - 1 - start) / inc (pngrutil.c:4385-4395, pngpread.c:865-876); pass numbers >= 7 have size 0 (params all zero). Proved (no sorry, no native_decide): passOf_mod, passWidth_of_le, passHeight_of_le, lt_passWidth_iff / lt_passHeight_iff (pixel i exists iff its column is inside the image), passOf_position and position_passOf (the pattern and passParams agree both ways), passOf_lt. Spec examples by decide. Unit tests in projects/libpng/tests/Png/Test/SpecAdam7.lean: pass params, pass sizes of 1x1, 3x3, 4x4, 5x5, 8x8, 16x16, positions, exact-once coverage for 3x3, 8x8 and every w,h <= 10, deinterlace on 3x3, 1x1, 0x0, short passes, and deinterlace of the passes of every image up to 9x9 giving back the image. Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/adam7'` exits 0 with `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `verify: ok`, `check-task: spec/adam7: ok`. `git status` is clean; `git diff --stat origin/master...HEAD` lists only the two allowed files.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:26:14Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:26:14Z",
+    "kind": "review",
+    "nonce": "7d9378b4f6946694",
+    "spec": "b995b3a77d488034",
+    "spec_rev": "b72d687357f5732543691905b928c3088ab9ead9",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/spec/adam7/e1",
