@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet3",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T20:57:10Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T21:47:23Z",
-    "kind": "work",
-    "nonce": "d9e8d0f6355ef5c3",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "6c32fd19-3c93-466c-8765-63cd99986829",
+      "turns": 1
+    },
+    "at": "2026-12-04T21:50:22Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Done. Architecture: AtRow w h p r s (the state is in row r of non-skipped pass p, num_rows = passHeight h p) is kept by each readPushFinishRow call: finishRow_within (r+1 < passHeight) gives AtRow p (r+1); finishRow_next (last row) runs the do-while of pngpread.c:851-878 with the invariant LoopInv (the passes gone through are all skipped) and ends in AtRow q 0 for the first non-skipped q or in AtEnd (pass = 7). stepsFrom_eq: for Todo w h s L (L = rowsAfter w h p r, or [] at the end), stepsFrom n s = L.take n, by induction on n; visited_eq_spec then needs only that pass 0 is not skipped (not_skipped_zero), that rowsFrom w h 0 has at most 2*h+7 entries (take is the identity) and rowsFrom_zero. The lemmas of Steps and Wp are generic in the zlib implementation I; only the final statements fix Zlib.stored.",
     "spec": "ca1a9a66ccd17793",
-    "spec_rev": "3a36a0b1f55d17fe7f71a72100ba085d50a9a0ba",
+    "summary": "Proved the task as stated: Png.Proofs.OracleAdam7 defines headerState, stepsFrom, visited and proves headerState_def, stepsFrom_zero, stepsFrom_succ, visited_def (all by rfl) and visited_eq_spec (for 0 < w < 2^31 and 0 < h < 2^31, the progressive reader's readStartRow on headerState w h and then readPushFinishRow after every row visit exactly the rows of the passes with passWidth /= 0 and passHeight /= 0, in order, and then pass is 7). The statements are exactly those of checks/proofs/oracle-adam7.lean; nothing was weakened. No sorry, no native_decide, no new axiom, no set_option, no linter switched off.\n\nFiles (all under the task's paths): proofs/Png/Proofs/OracleAdam7.lean (definitions, the *_def/zero/succ theorems, Todo, stepsFrom_eq = induction on the fuel, visited_eq_spec) and OracleAdam7/{Wp,Passes,Tables,Steps}.lean. Wp: Runs, a weakest-precondition-style predicate for the oracle's monad with rules for pure/bind/get/modify/if/for-with-break (the project cannot use mvcgen: Lean 4.36 deprecates it, and a deprecation warning fails the style stage). Passes: the spec side as lists (rowsOf, rowsFrom, rowsAfter) with the facts used, including the fuel bound 2*h+7. Tables: the oracle's UInt32 formulas (w+inc-1-start)/inc and (h+yinc-1-ystart)/yinc, on the oracle's tables, are passWidth and passHeight for w, h < 2^31. Steps: the loop of readPushFinishRow (pngpread.c:851-878) with an invariant (finishRow_end), finishRow_within, finishRow_next, and readStartRow's start in row 0 of pass 0 (startRow_spec).\n\nWhat I ran and checked (from the repository root): sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/oracle-adam7', exit 0, with the lines:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\ncheck-task: proofs/oracle-adam7: ok\n(the #check lines print headerState : N -> N -> PngStruct stored, stepsFrom : N -> PngStruct stored -> List (N x N), visited : N -> N -> List (N x N)).\n#print axioms on visited_eq_spec, headerState_def, stepsFrom_succ and visited_def: [propext, Classical.choice, Quot.sound] each.\ngit status --short: empty (nothing untracked or modified). git diff --stat origin/master...HEAD: 5 files changed, 854 insertions: OracleAdam7.lean, OracleAdam7/Passes.lean, Steps.lean, Tables.lean, Wp.lean, nothing else.\nCitations re-read against the code: pngpread.c lines 836-882 (png_read_push_finish_row: 841-843, 851-878, 854-857, 865-868, 873-876, 878, 845), pngrutil.c lines 29-35 (the four tables), 4408-4422 (png_read_start_row begins at 4412), 4423-4441 (num_rows and iwidth), 4676-4689 (claim and PNG_FLAG_ROW_INIT at 4684-4687), and the standard's sections 7.1, 8.1, 9.1, 11.2.1.\nIndependent check outside the repository: with #eval, visited w h equals the spec's list for all 1 <= w, h <= 20, and differs for w = 0 and for h = 0 (visited starts with (0,0) since readStartRow takes pass 0 as it is), which is why 0 < w and 0 < h are needed.\nCommits: eff4013 and 0c5a92b on afe/afe/libpng_proofs_oracle-adam7/e1 (not pushed, no PR).",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/proofs/oracle-adam7/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "0c5a92b6fe9d7aa0ab6ff46fa96c9391bb8d074d",
+    "number": 96,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "ca1a9a66ccd17793",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/96"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/proofs/oracle-adam7",
