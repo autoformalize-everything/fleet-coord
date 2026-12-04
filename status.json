@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "b0a6b2b6-77e7-4612-8ffe-7528357ac0f7",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T16:09:38Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "24efc4f74a2d7c12",
-    "summary": "Added projects/libpng/spec/Png/Spec/Outcome.lean (Png.Spec.Outcome: structure Image with the specified fields, deriving DecidableEq, Repr; be32, be16, encodePalette, encodeTrns, encode : Option Image -> List UInt8; small theorems encode_none, encode_some_head, length_flatMap_be16) and tests/Png/Test/SpecOutcome.lean (#guards: error, 2x2 grey with and without tRNS, palette image with and without tRNS, plus a 16-bit interlaced image and a width over 255). The module imports nothing, since it needs only Lean core (importing Mathlib gave a module-system warning). Checked: verify.sh printed 'verify: packages: ok' through 'verify: test: ok' and 'verify: ok'; 'check-task: spec/outcome: ok'. git diff --stat origin/master...HEAD lists only the two allowed files; git status is clean. The only standard sections cited (png-3.md \u00a711.2.2 PLTE, \u00a711.3.1.1 tRNS) were read; no C lines are cited. The doc's claim about dimension limits cites docs/PLAN.md section 1 (user limits 1,000,000), not the standard.",
-    "worker": "imlvts/corey-sonnet3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T16:09:54Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T16:09:54Z",
-    "kind": "review",
-    "nonce": "f03e9e240da88415",
-    "spec": "24efc4f74a2d7c12",
-    "spec_rev": "4b11461f1849a08693ec6bf8767e4441d9d0fca3",
+    "at": "2026-12-04T16:10:55Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "f52c4c0e83434c9039bed796817b92ac7341cd82",
+    "summary": "Approved. `Png.Spec.Outcome.Image` has exactly the fields the task lists (Nat width/height/bitDepth/colorType, Bool interlaced, palette as List (UInt8\u00d7UInt8\u00d7UInt8), trns as Option (List UInt8), samples as List Nat) and derives DecidableEq, Repr. `encode : Option Image \u2192 List UInt8` writes [0] for none, else 1, width and height as 4 bytes BE, bitDepth, colorType and interlaced as one byte each, the palette length as 4 bytes followed by the RGB entries, then 0 or 1 + 4-byte length + bytes for trns, then every sample as 2 bytes BE. This matches the task and the docs/PLAN.md encoding grammar. I checked the byte vectors by hand: the 25-byte 2x2 grey image, the grey tRNS case, the palette cases with and without tRNS, plus the extra interlaced 16-bit and wide-width guards. All of them are right.\n\nI ran the project's checks. `verify.sh` printed: packages ok, sources ok, build ok, style ok, axioms ok, lint ok, test ok, `verify: ok`. `check-task.sh spec/outcome` printed `check-task: spec/outcome: ok`. Only the two files in the task's Files list changed (Spec/Outcome.lean and tests/Png/Test/SpecOutcome.lean).\n\nCitations: `png-3.md \u00a711.2.2` (PLTE: entries limited by bit depth, empty or dropped palette) and `\u00a711.3.1.1` (tRNS: one alpha byte per palette entry, two bytes per sample for grey/truecolour) exist and say what the doc relies on. The module doc records the choices left open: Nat fields truncated to the low bytes in be32/be16, unscaled samples, palette and trns being what was kept, and no imports (the spec may import Mathlib, it need not). Every def and structure has a doc string. The #guard comments use `/- -/`.\n\nNote, not a request: the extra theorems (encode_none, encode_some_head, length_flatMap_be16) go beyond the task but are harmless.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/spec/outcome/e1",
     "draft": false,
