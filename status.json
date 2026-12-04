@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:07:40Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:07:40Z",
+    "kind": "work",
+    "nonce": "5d5bafa1fa2e542b",
+    "spec": "0494746c16aa498e",
+    "spec_rev": "4b11461f1849a08693ec6bf8767e4441d9d0fca3",
+    "worker": "imlvts/corey-sonnet2"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "libpng/spec/crc",
+  "v": 1
+}
