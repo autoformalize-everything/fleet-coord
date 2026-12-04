@@ -2,20 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-04T16:17:15Z",
-    "comments": [],
+    "at": "2026-12-04T16:17:29Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "f32f2683a2cee9ed7bddd4b899da3b8f9026684e",
-    "summary": "Approved. I ran `projects/libpng/tools/verify.sh` (packages, sources, build, style, axioms, lint and test stages all ok, final line `verify: ok`) and `tools/check-task.sh oracle/zlib` (`check-task: oracle/zlib: ok`, so every #guard and #check of checks/oracle/zlib.lean holds). Only Png/Oracle/Zlib.lean and Test/OracleZlib.lean changed, both within the task's Files. The module imports nothing but Lean core, and no DEFLATE is written.\n\nWhat I checked against the C source and the task:\n- Citations: PNG_INFLATE at pngpriv.h:1729; window_bits 0 or 15 at pngrutil.c:462-475; inflateReset2 / inflateInit2 at 482-501; the PNG_DISABLE_ADLER32_CHECK block at 503-507; png_zlib_inflate's \"invalid window size (libpng)\" at 530-545; and Z_SYNC_FLUSH at pngpread.c:541 within 515-598. All match what the module doc says.\n- The doc correctly says the libpng-side first-byte check belongs to the caller, not the Impl.\n- Code, Code.toInt (0, 1, 2, -1 to -6), Step, Impl and the `stored` Impl have the shapes the task asks for. The reference follows zlib's inflate modes: header check order (header check, then CM, then CINFO), FDICT leading to needDict on every call, stored LEN/NLEN, Adler-32 compared big-endian, streamEnd with no trailing bytes consumed, and bufError only when nothing was read or written and the code would be ok. Compressed blocks give errno with the required message.\n- The unit tests cover the byte-by-byte, no-room, two-call, reset and repeated-call behaviour, and the module's own tests pass.\n\nNon-blocking notes: the module doc says png_inflate passes `Z_NO_FLUSH` or `Z_FINISH`; per pngrutil.c:642-643 it also passes `Z_SYNC_FLUSH` when avail_out is 0 and it is not finishing. This does not affect the interface. I did not re-measure the 17 unit-test values against a real zlib myself; the check file's ten measured cases pass.",
-    "worker": "imlvts/corey-sonnet3"
+    "merged_sha": "f32f2683a2cee9ed7bddd4b899da3b8f9026684e",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/oracle/zlib/e1",
     "draft": false,
