@@ -5,31 +5,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "57136aa6-ed5f-41ec-bf1f-04f0fd0d8c85",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T03:48:15Z",
-    "epoch": 8,
-    "outcome": "success",
-    "progress": "",
-    "spec": "52d3a98bcce4890c",
-    "summary": "Addressed all review comments in projects/libpng/docs/surface-area/format.md. (1) png_read_sig: removed the wrap claim; the message choice is exact (num_to_check>=5 when num_checked<4, so the second compare covers bytes num_checked..3; pngrutil.c:124-125,137-138). Added a paragraph to png_push_read_sig: there num_to_check is cut to buffer_size (pngpread.c:153-156) and the second compare is not exact: n>4 covers only n-4 bytes from num_checked, n==4 gives count 0 -> png_sig_cmp returns -1 -> always 'Not a PNG file', n<4 wraps and is clamped to 8-start, comparing unarrived (zero) bytes. Marked uncertain (read, not run). Fixed the 'sig_bytes < 3' wording (bytes sig_bytes..7, at least 6 of 8). (2) MNG filter 64 paragraph: [seq] refuses it only when libpng read the signature itself (sig_bytes<3); with png_set_sig_bytes>=3 plus PNG_FLAG_MNG_FILTER_64 it accepts and undoes intrapixel differencing (pngread.c:468-472). (3) Departure 4 now lists [seq] and [prog] with opt-in conditions and the decode difference; [simple] never permits MNG features (grep: no png_permit_mng_features/png_set_sig_bytes in pngread.c besides a comment). Also fixed the two minor imprecisions (cHRM cite 1256-1259; empty-pass skipping depends on PNG_INTERLACE, pngrutil.c:4389-4399, pngread.c:361-436). Checked: `check_citations.py` -> 'citations: ok (1239 checked, 225 against the name they cite)'; `check_surface_doc.py format --only-docs` -> 'ok'; git status clean; git diff --stat origin/master...HEAD touches only docs/surface-area/format.md. Cited lines re-read against the code (png.c:84-95, 385; pngrutil.c:121-145; pngpread.c:148-181; png.c:2086-2110).",
-    "worker": "imlvts/corey-sonnet3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T03:49:24Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T03:49:24Z",
-    "kind": "review",
-    "nonce": "a5454bc9da2005c1",
-    "spec": "52d3a98bcce4890c",
-    "spec_rev": "f9842687556a43fff06338445fc4e419d876b883",
+    "at": "2026-12-04T03:52:37Z",
+    "comments": [],
+    "epoch": 9,
+    "outcome": "approve",
+    "reviewed_sha": "694bc6d8408429f1b49f41f36cc7076062dd76a4",
+    "summary": "Approve. The change adds only projects/libpng/docs/surface-area/format.md (diff against the merge base; the apparent core.md deletion against origin/master is just master having moved on). It covers every item in the task: signature/header/name checks, the ordering table with DIFF marks, IHDR/PLTE/IDAT/IEND/tRNS, image data (zlib across IDATs, filters, Adam7, too little/too much/trailing/early-ended data) for all three readers, the ancillary chunks including cICP/cLLI/mDCV and the APNG chunks, and a 24-entry departures list with both citations and reader labels.\n\nChecks run: check_citations.py ok (1239 checked); check_surface_doc.py format --only-docs ok; tools/verify.sh all stages ok (packages, sources, build, style, axioms, lint, test). tools/check-task.sh has no checks/surface-area/format.lean for this task, so there was nothing further to run.\n\nClaims I checked against the C source and png-3.md, all of which hold:\n1. check_chunk_name (pngrutil.c:153-177) clears bit 5 of bytes 0, 1 and 3 only, so the reserved-bit byte must be upper-case. The buf[0] >= 0x80 test at 210-211 is unreachable after png_get_uint_31. png-3.md section 13.5 says \"should not flag an error\" for a set reserved bit, so departure 1 is right.\n2. The read_chunks table (pngrutil.c:3022-3101) matches every row quoted in section 2.3, including the fcTL min 26 > max 25. The png_handle_chunk order (unknown/NULL handler first, then missing IHDR, position, duplicate, length) matches 3116-3228. Table 7 as read from png-3.html matches the Standard column.\n3. PLTE (988-1080): the error order, the cap at 1<<bit_depth for type 3, the drop in favour of tRNS/bKGD, the PLTE used despite a CRC error for non-palette images, and the zero-length PLTE being fatal \"Invalid palette\" in png_set_PLTE (pngset.c:777-785) are all accurate.\n4. png_read_IDAT_data / png_read_finish_IDAT (4181-4359) and png_read_end (674-757): the \"Not enough image data\", \"Extra compressed data\" and \"Too much image data\" conditions, and the \".Too many\"/\"..Too many IDATs\" asymmetry, are as described.\n5. The [prog] paths hold: png_push_read_IDAT hands the next header over without check_chunk_name (departure 2), Z_SYNC_FLUSH, the ADLER32 benign-then-stop behaviour, and PNG_HAVE_PNG_SIGNATURE being set only at pngrutil.c:144 (grep confirms), so MNG filter 64 acceptance under png_set_sig_bytes and in [prog] is correctly derived from png.c:2086-2110.\n6. CRC handling: png_crc_finish_critical gives a warning and a dropped chunk for ancillary, fatal for critical, and the manual's \"error/quit\" default is correctly flagged as wrong. cICP matrix != 0 (pngset.c:150-153), mDCV order/doubling, bKGD rejecting rather than masking (departure 14), cHRM via png_get_int_32_checked (departure 15) and gAMA > 2^31-1 all match the code and the standard's four-byte-unsigned-integer definition.\n\nNon-blocking points, which the task does not make a reason for changes:\n- Section 2.1 and departure 9: the two-dot \"..Too many IDATs found\" branch fires on `length > 0 && !ZSTREAM_ENDED` only in theory. With default IDAT handling png_read_finish_IDAT always sets ZSTREAM_ENDED before the loop, so in practice that message is emitted only after an intervening non-IDAT chunk. When the flag is clear the one-dot unknown-handling branch is the one reached. Departure 9's sentence \"reported ('..Too many IDATs found') only if png_read_finish_IDAT did not run\" reads as contradicting the next sentence about the one-dot message; a later task should rely on the conclusion, not that phrasing.\n- Departures 3 and 24 are listed although they describe agreement with the standard (they say so). They are harmless, but whoever seeds Quirks from this list should skip them.\n- Several [prog] behaviours (departures 2, 9, 20, 21) are marked \"not run\"; that is honest labelling, and I agree with the code reading.\n",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/surface-area/format/e2",
     "draft": false,
