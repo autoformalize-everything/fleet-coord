@@ -4,43 +4,39 @@
   "last": {
     "agent": {
       "effort": "max",
-      "exit": 1,
+      "exit": 0,
       "model": "claude-sonnet-5-5",
       "reason": "exit",
-      "session": "0d107a5e-8b72-4f47-88c5-4034136a5c26",
+      "session": "ee218b69-997f-42cc-88b5-f133239a2013",
       "turns": 1
     },
-    "at": "2026-12-04T22:09:36Z",
+    "at": "2026-12-04T23:03:47Z",
     "debug": {
-      "detail": null,
-      "kind": "task",
+      "detail": "Blocker reproduction: from projects/libpng, `printf 'import Png.Test.DecoderZlib\\nimport Png.Test.SpecZlib\\n' > /tmp/two.lean && lake env lean /tmp/two.lean` prints `error: import Png.Test.SpecZlib failed, environment already contains 'eagerLoop._sunfold' from Png.Test.DecoderZlib` (rc 1). tools/lean_audit.py (LIBS includes \"tests\": \"Png/Test\") imports all of tests/Png/Test into one file, hence the same error in `verify.sh axioms` and `verify.sh lint`. `git diff --name-only origin/master...HEAD` lists only the 14 allowed files. origin/master could not be fetched (no network, ssh missing); the local origin/master is f98d4e7 and is merged.\nLogs: /tmp/scratch (build*.log, smoke*.log, final_out/, mut/ and rnd/ for the mutation and random runs). Environment notes: the sandbox's Bash tool twice reported a Docker-daemon timeout on calls that ran longer than about 30 s (the work continued in the container; long runs were then done in the background with logs), and `cd DIR && cmd` was not always applied, so commands used `cd DIR;` and absolute paths. uv is not installed in the container, so scratch Python ran as `python3 -I`.\n",
+      "kind": "spec_broken",
+      "spec_issue": {
+        "evidence": "The task requires projects/libpng/tools/verify.sh to pass, but its `axioms` and `lint` stages fail with `.lake/audit/Axioms.lean:1:0: error: import Png.Test.SpecZlib failed, environment already contains 'eagerLoop._sunfold' from Png.Test.DecoderZlib`. Cause: projects/libpng/tests/Png/Test/DecoderZlib.lean (def eagerLoop at line 207, plus z, rows, img, zMore, z7, eager) and projects/libpng/tests/Png/Test/SpecZlib.lean (def eagerLoop at line 117, plus the same other names) define the same root-namespace names, and tools/lean_audit.py imports all of tests/Png/Test into one environment. Reproduction with two imports: `printf 'import Png.Test.DecoderZlib\\nimport Png.Test.SpecZlib\\n' > /tmp/two.lean && cd projects/libpng && lake env lean /tmp/two.lean`. This branch changes only the 14 files of the task's paths (git diff --stat origin/master...HEAD), none under tests/ or tools/, so master should fail the same stages (inferred, not run on a pristine master checkout). The files that must change are outside this task's `paths`.",
+        "kind": "paths_too_narrow",
+        "suggested_fix": "On master, in a task whose paths include the test modules (or by adding projects/libpng/tests/Png/Test/DecoderZlib.lean or SpecZlib.lean to this task's paths): wrap the helper definitions of one module in its own namespace (e.g. `namespace Png.Test.DecoderZlib ... end Png.Test.DecoderZlib`) or mark them private, so that the two modules can be imported together. Then `verify.sh axioms lint` run; this task's verify command should then pass unchanged, since packages, sources, build, style, test, build.sh and build/ffi_smoke already pass."
+      },
       "verify_log": "verify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\n.lake/audit/Axioms.lean:1:0: error: import Png.Test.SpecZlib failed, environment already contains 'eagerLoop._sunfold' from Png.Test.DecoderZlib\nverify: axioms: FAILED (python3 tools/lean_audit.py axioms)\n",
       "verify_ok": false
     },
-    "epoch": 1,
+    "epoch": 2,
     "outcome": "partial",
-    "progress": null,
+    "progress": "All 14 allowed files written and committed (7 commits, not pushed); build.sh, build/ffi_smoke, check_fuzz.py, check_citations.py pass; verify.sh passes packages/sources/build/style/test and fails axioms and lint on a name clash between two master test modules this task may not edit.",
     "spec": "bc5fd9e39807fce2",
-    "summary": "",
+    "summary": "OUTCOME: spec_broken. All 14 deliverables of libpng/fuzz/ffi are written, committed and tested, but `projects/libpng/tools/verify.sh` (the last \"done when\" item and the first half of the task's verify command) cannot pass: its `axioms` and `lint` stages fail on a name clash between two test modules already on master, outside this task's paths. I did not work around it. Everything else the task asks for passes.\n\nWHAT THE BRANCH HOLDS (git status clean; `git diff --stat origin/master...HEAD`: exactly the 14 allowed files, 3094 insertions; commits c30fbc2 (earlier attempt: Zlib.lean, Smoke.lean, Bytes.lean, lakefile), bbf6373, caf051e, 1b1e32a, 9428955, 6d948b1, 25c790f; not pushed): fuzz/build.sh, run.sh, README.md, ffi_smoke.c, unit/unit.h, ffi/libpng_ffi.h, libpng_app.c/.h, zlib_shim.c/.h, ffi/Png/Ffi/{Zlib,Smoke}.lean, Unit/Bytes.lean, lakefile.toml (lean_lib PngFfi, not a default target).\n\nRESULTS (final run, after the last commit)\n- verify.sh, as the task's command runs it (`sh -c 'projects/libpng/tools/verify.sh && ...'`, exit 1):\n    verify: packages: ok / verify: sources: ok / verify: build: ok / verify: style: ok / verify: axioms: FAILED (python3 tools/lean_audit.py axioms)\n  with `.lake/audit/Axioms.lean:1:0: error: import Png.Test.SpecZlib failed, environment already contains 'eagerLoop._sunfold' from Png.Test.DecoderZlib`. Run on their own: `verify: lint: FAILED (python3 tools/lean_audit.py lint)` (same error), `verify: test: ok`.\n- fuzz/build.sh: exit 0 (about 22 s, from any directory, no -Wall -Wextra warnings). build/ffi_smoke: exit 0, prints\n    ffi_smoke: libpng 1.6.59, zlib 1.2.13\n    ffi_smoke: libpng_app_decode: the 2x2 grey image, the 21 quirk witnesses and unusedInFinalIdat, and 120 built images: all give the expected outcome\n    ffi_smoke: zlib 1.2.13: 9 streams, 7 schedules, 319 logs of the Lean interfaces compared with zlib's own: all equal\n    ffi_smoke: zlib: 300 random streams (254 damaged, 83 also against the stored references), fixed seed: all equal\n    ffi_smoke: ok\n- The 21 quirk witnesses: libpng_app_decode gives, on each, the libpng outcome that checks/spec/decode.lean states (the C tables are generated by a script from checks/spec/quirks.lean and decode.lean, whose witness bytes I asserted equal, 22 expected outcomes; the 2x2 grey image gives the 25 bytes of checks/spec/outcome.lean). Also compared: Png.Ffi.Zlib.real/inflate against zlib called directly, with the same input/room schedules, on a compressed stream, its stored re-encoding and 7 streams zlib rejects (each also run once to check zlib's return code and message); Png.Oracle.Zlib.stored and Png.Decoder.Zlib.stored on the stored ones; reset; two continuations of one state.\n- python3 tools/check_fuzz.py: `check_fuzz: ok (1 programs: ffi_smoke)`; tools/check_citations.py: `citations: ok (6298 checked, 2583 against the name they cite)`. `lake build PngFfi:static` is not in verify.sh's default build (defaultTargets unchanged; `verify: build: ok`).\n\nHOW I CHECKED THE CHECKS (so they are not vacuous)\n- 9 deliberate mutations each made the smoke test fail: a wrong expected outcome byte; Z_FINISH instead of Z_SYNC_FLUSH; a shim that never copies; one that copies only the persistent `init` (caught only by the two-continuations check); msg dropped; `used` wrong; an Adam7 start-row table entry; the end-callback rule; the 2^24 threshold.\n- libpng_app over the 191 files of corpus/seed and the 342 of seeds/png, and 159,900 mutated inputs, under ASan/UBSan/LSan: no report, no application failure.\n- A throwaway unit harness (a scratch_diff.c and its Lean module, both deleted) exercised what later harness tasks rely on: the glob build, unit_init on a Lean module, the Bytes format, run.sh (533 seed files = 191 + 342, corpus grown, exit 0; a failing harness: stable `AFE-FUZZ:` line, artifact in build/artifacts, run.sh exit 77; rebuild when a source is newer), AFE_FUZZ_DUMP (libpng's 2065 bytes for a 32x32 seed), and `check_fuzz.py --build` (ok, 2 programs).\n- A scratch run of the smoke test's random stage over 100,000 streams (5 seeds): no difference between zlib 1.2.13 and Png.Ffi.Zlib.real/inflate, Png.Oracle.Zlib.stored, Png.Decoder.Zlib.stored.\n- -no-pie: ffi_smoke linked PIE crashed at startup in 16 of 40 runs (no output), linked -no-pie in 0 of 40.\n- Every file.c:LINE and png-3.md section in the new files was re-read. Corrections found: pngpriv.h:118-209 and 211-227 for the PNG_*_OPT blocks (the task text says 118-146, 211-226); z_stream.msg is read by the iCCP/zTXt/iTXt handlers and a failed png_inflate_claim, not in the IDAT loop; png-3.md \u00a77.2 leaves the unused bits of a scanline's last byte unspecified; a stream of mine meant to test \"unknown compression method\" had a wrong check byte (now caught by the per-stream expectations).\n\nBLOCKER: tests/Png/Test/DecoderZlib.lean (task #95) and tests/Png/Test/SpecZlib.lean (task #91) both define, in the root namespace, `z`, `rows`, `img`, `zMore`, `z7`, `eagerLoop`, `eager`; tools/lean_audit.py imports every tests/Png/Test module into one file, so `axioms` and `lint` fail whatever else a task changes. This branch touches none of those files or tools/lean_audit.py, so master should fail the same two stages (inferred; I did not build a pristine master checkout). Reproduce: printf 'import Png.Test.DecoderZlib\\nimport Png.Test.SpecZlib\\n' > /tmp/two.lean && cd projects/libpng && lake env lean /tmp/two.lean.\n\nFOLLOWUPS (not mine to change)\n1. (blocking, tests/) Put the helpers of one of the two test modules in a namespace, or make them private (DecoderZlib.lean lines 22, 25, 27, 165, 198, 207, 218; SpecZlib.lean lines 20, 41, 43, 81, 108, 117, 130); then verify.sh axioms/lint run, and this task's verify can be re-run unchanged.\n2. The task text's `unit_dump(const char *env, bytes)` is implemented as `unit_dump(env, bytes, size)` (pointer and size); the read-diff, push-vm and tests/golden tasks should call it so (fuzz/README.md says so).\n3. tools/check_fuzz.py's README check rejects any .c/.h/.py/.sh name not under fuzz/ (so the README cannot name pnglibconf.h or zlib.h) and any `run.sh <lowercase name> <n>` for a harness that does not exist yet: harmless, but the README uses NAME placeholders because of it.\n4. ffi_smoke pins zlib 1.2.13's return codes and messages for its 7 rejected streams: another system zlib fails it on purpose (README says the oracle and the stored references would need a second look).\n",
     "worker": "imlvts/corey-sonnet3"
   },
-  "lease": {
-    "claimed_at": "2026-12-04T22:10:32Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T23:00:46Z",
-    "kind": "work",
-    "nonce": "2b775f7acb0d57f7",
-    "spec": "bc5fd9e39807fce2",
-    "spec_rev": "9974be936b93474d4ad31086f39c7927a506af2b",
-    "worker": "imlvts/corey-sonnet3"
-  },
+  "lease": null,
   "need": "work",
   "pr": {
     "branch": "task/libpng/fuzz/ffi/e1",
     "draft": true,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "c30fbc298c0a5b88efd1d90ae0ea06d0de19e3f0",
+    "head_sha": "25c790fd58fdebb319d3e08f03ffd52b15d7f35c",
     "number": 99,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "bc5fd9e39807fce2",
