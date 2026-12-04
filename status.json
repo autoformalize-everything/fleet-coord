@@ -4,31 +4,29 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "af733f09-f44b-47ac-83b9-d4041595fd0f",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T16:26:29Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "4f19a8f49829c825",
-    "summary": "Added projects/libpng/fuzz/make_seeds.py (stdlib only: zlib, struct) and its 342 seeds in projects/libpng/fuzz/seeds/png/ (one commit). Kinds with counts are in the script's header table, which --check compares against the files: color 90 (15 colour type/depth pairs x plain/Adam7 x 1x1, 3x5, 17x9, rotating over the 15 level/strategy pairs, filter (row+k) mod 5), zlib 31, palette 17, trns 7, bkgd 11, chunk 16 (each section 11.3 chunk once), apng 2, idat 8 (one/many/empty between/ancillary between/split in header+Adler/trailing in final, inner and own IDAT), trailing 2, witness 42 (21 as read from checks/spec/quirks.lean, plus a -fixed variant of each), trunc 32, badsig 4, badcrc 5, ihdr 49, order 8, badzlib 10, data 8. Checked: (1) verify output: 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', then 'make_seeds: ok (342 seeds, the largest 1050 bytes)'. (2) git status clean; git diff --name-only origin/master...HEAD lists only make_seeds.py and seeds/png/*. (3) Built upstream libpng in /tmp and read every seed: all color/zlib/palette/trns/bkgd/chunk/apng/trailing seeds and all 21 -fixed witnesses decode with no warning (after fixing my first iCCP, tRNS-fixed and idat-trailing-inner versions), except the intended ones (idat-ancillary-between fails: IDATs must be consecutive per png-3.md section 11.2.3; idat-trailing-final/inner warn 'Extra compressed data'); the 21 as-is witnesses give the warnings or errors their doc strings describe; the broken seeds fail with the expected libpng errors. zlib seeds contain stored, fixed-Huffman and dynamic blocks.",
-    "worker": "imlvts/corey-sonnet3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T16:27:35Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T16:27:35Z",
-    "kind": "review",
-    "nonce": "5749ac7b20f2d44a",
-    "spec": "4f19a8f49829c825",
-    "spec_rev": "b72d687357f5732543691905b928c3088ab9ead9",
+    "at": "2026-12-04T16:29:41Z",
+    "comments": [
+      {
+        "body": "`png.c:1614` is the signature line of `png_icc_check_header`, not where the length and 'acsp' checks are made. The length check is at `png.c:1625-1627`, the `acsp` signature check at `png.c:1668-1671` and the D50 check at `png.c:1680`. Cite those.",
+        "line": 368,
+        "path": "projects/libpng/fuzz/make_seeds.py"
+      },
+      {
+        "body": "`png.c:1797` is the signature line of `png_icc_check_tag_table`. The check that a tag lies inside the profile is `png.c:1824` ('ICC profile tag outside profile'). Cite that line.",
+        "line": 369,
+        "path": "projects/libpng/fuzz/make_seeds.py"
+      }
+    ],
+    "epoch": 2,
+    "outcome": "changes",
+    "reviewed_sha": "4e86f789199af28b6d836f562f1f928e68b3d44c",
+    "summary": "The seed set does what the task asks, and I found one thing to fix: two C citations in the `icc_profile` docstring point at function signatures rather than at the checks they name.\n\nVerified:\n- `python3 projects/libpng/fuzz/make_seeds.py --check` prints `make_seeds: ok (342 seeds, the largest 1050 bytes)`.\n- `projects/libpng/tools/verify.sh` ends with `verify: ok` (packages, sources, build, style, axioms, lint and test all ok).\n- Only `fuzz/make_seeds.py` and `fuzz/seeds/png/*` change in the PR commit (`git diff HEAD~1`). The wider diff against the current `origin/master` is only because master has moved on.\n- The header table lists every kind with its count, and `--check` compares those counts with the files.\n- The task's required content is present: all 15 colour type and depth pairs in both interlace modes at 1x1, 3x5 and 17x9, the 15 level/strategy pairs, filter types 0 to 4 in the larger images, the palette, tRNS and bKGD seeds, the 16 ancillary chunks, an APNG, the IDAT splits and trailing-byte variants, the 21 witnesses as is and fixed, and the broken files.\n\nTo check the seeds against libpng itself, I built the vendored libpng 1.6.59 (outside the repo, with the prebuilt `pnglibconf.h`) and read all 342 seeds with a `png_read_info`/`png_read_row`/`png_read_end` program. The results:\n- Every colour, zlib, palette, tRNS, bKGD, chunk, APNG, one/many/empty IDAT and trailing seed decodes with no warning.\n- All 21 `witness-*-fixed.png` files decode cleanly, so the fixes really remove the quirk.\n- `idat-ancillary-between` fails with 'Not enough image data', as the header says it should, since it is out of order per `png-3.md \u00a711.2.3`.\n- All `ihdr-*`, `badsig-*`, `badzlib-*` and `order-*` seeds are rejected.\n- The seeds libpng accepts with a warning are `badcrc-IEND`, `badcrc-tEXt`, `data-more-bytes` and `data-more-rows`.\n- The 1,000,001 width and height are rejected with 'Image width exceeds user limit', matching the header's claim of a 1,000,000 default (`PNG_USER_WIDTH_MAX 1000000`).\n\nAlso spot-checked against `png-3.md`:\n- \u00a711.2.3: IDATs are consecutive, and a decoder should ignore unused trailing bytes in the final IDAT.\n- \u00a711.2.2: PLTE in RGB images is a suggested palette.\n- The field layouts of cHRM, sPLT, iTXt, tIME, mDCV, cLLI and fcTL.\n- Ancillary chunk placement (gAMA, cHRM, sRGB, iCCP, sBIT before PLTE/IDAT; hIST and bKGD after PLTE).\n- The fixed witnesses, for example `ignoreUnmaskedBkgd-fixed` moves bKGD after PLTE and masks the sample to 0x0005.\n\nRequested change (one item): STYLE.md says to cite the place a check is made, after reading the lines. In the `icc_profile` docstring:\n- `png.c:1614` is cited for 'length and acsp at 36', but 1614 is the `png_icc_check_header` signature line. The length check is at `png.c:1625-1627` and the `acsp` signature check at `png.c:1668-1671`; the D50 check (`memcmp(profile+68, D50_nCIEXYZ, 12)`) is at `png.c:1680`.\n- `png.c:1797` is cited for 'a tag inside the profile', but 1797 is the `png_icc_check_tag_table` signature line. The check is at `png.c:1824` ('ICC profile tag outside profile').\n\nPlease replace both with citations of those checks, one per claim. `pngrutil.c:1359-1364` is correct.\n\nNot required, for the record: `pack_row` cites 'png-3.md 7.2' without the section sign, and `idat-trailing-inner` makes the following IDAT junk as well. Neither blocks approval.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/libpng/fuzz/seeds/e1",
     "draft": false,
@@ -40,7 +38,7 @@
     "spec": "4f19a8f49829c825",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/73"
   },
-  "rounds": 0,
+  "rounds": 1,
   "strikes": 0,
   "task": "libpng/fuzz/seeds",
   "v": 1
