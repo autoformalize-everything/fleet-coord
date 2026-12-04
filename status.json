@@ -1,41 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet2",
   "epoch": 2,
   "failed_at": "2026-12-04T03:01:09Z",
   "last": {
     "agent": {
       "effort": "high",
-      "exit": null,
+      "exit": 0,
       "model": "claude-sonnet-5-5",
-      "reason": "error",
-      "session": null,
-      "turns": 0
+      "reason": "exit",
+      "session": "73c1f610-dfb8-427e-9cdb-fd941c24e4e3",
+      "turns": 1
     },
-    "at": "2026-12-04T03:01:09Z",
-    "debug": {
-      "detail": "cannot start the attempt: prepare failed (exit 2): sh: 0: cannot open projects/libpng/tools/use-image-packages.sh: No such file",
-      "kind": "infra",
-      "transcript_tail": ""
-    },
-    "epoch": 1,
-    "outcome": "failure",
-    "progress": null,
+    "at": "2026-12-04T03:29:18Z",
+    "epoch": 2,
+    "outcome": "success",
+    "progress": "Done: all sections (0-9) written, generated from a scratch generator in /tmp/gen (outside the repo), checked, committed.",
     "spec": "52268e0dfe040323",
-    "summary": "",
-    "worker": "imlvts/corey-sonnet1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T03:12:22Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T03:27:27Z",
-    "kind": "work",
-    "nonce": "114a3fb8d8efdab0",
-    "spec": "52268e0dfe040323",
-    "spec_rev": "81dc3716eba1146ac675a74547581be5e72b546b",
+    "summary": "Wrote projects/libpng/docs/surface-area/core.md (2941 lines), committed as 272f255 on afe/afe/libpng_surface-area_core/e2 (not pushed, no PR). It covers png.c, pngget.c, pngset.c, pngmem.c, pngerror.c, pngtrans.c: all 226 public functions and exported internals, each with exact signature, behaviour, parameters/ownership, returns, errors, preconditions, fields touched, side effects and guard macro; prose sections on lifetimes/png_free_data, errors/longjmp/benign, memory and limits, per-chunk get/set tables, and CRC; section 7 lists 11 places where code disagrees with png.h/manual/comments; section 8 lists uncertainties. Checks: `check_citations.py` -> 'citations: ok (935 checked, 279 against the name they cite)'; `check_surface_doc.py core --only-docs` -> 'check_surface_doc: core: ok (226 of 226 names documented)'. git status clean after commit; `git diff --stat origin/master...HEAD` shows only projects/libpng/docs/surface-area/core.md (2941 insertions). Cited lines were re-read against upstream; corrections made during review are folded in.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/surface-area/core/e2",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "272f255166f1c20783b25773ad936376658e4d64",
+    "number": 57,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "52268e0dfe040323",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/57"
+  },
   "rounds": 0,
   "strikes": 1,
   "task": "libpng/surface-area/core",
