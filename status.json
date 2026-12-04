@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet3",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/oracle/Png/Oracle/Outcome.lean (Png.Oracle.Outcome: Image with the spec's fields and deriving DecidableEq, Repr; encode : Option Image -> List UInt8, built on one ByteArray with tail-recursive push helpers, converted to a List once) and tests/Png/Test/OracleOutcome.lean (the spec's #guards plus two low-byte truncation guards; its defs are prefixed oracle* so they do not clash with SpecOutcome's grey2/palette2 when the audit imports every test module). Module doc says it mirrors no C function and imports nothing. Checked: `verify: ok` with every stage ok (packages, sources, build, style, axioms, lint, test); `check-task: oracle/outcome: ok` (Image : Type, encode : Option Image \u2192 List UInt8); a scratch comparison of Spec and Oracle encode on 300 varied images (widths above 2^32, samples above 2^16, palettes, tRNS) held; git status clean after commit, diff touches only the two allowed files.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:15:44Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:15:44Z",
+    "kind": "review",
+    "nonce": "fa78dfc02ffb2c0d",
+    "spec": "e2fad728633f7d94",
+    "spec_rev": "bb719316ad8bc327b52fcee7a97fb070090f0a02",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/oracle/outcome/e1",
