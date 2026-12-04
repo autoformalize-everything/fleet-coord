@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet3",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T16:13:40Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T16:13:40Z",
-    "kind": "work",
-    "nonce": "3be69678c18ca4cd",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "33059b8c-021f-4c68-8f08-a1f4e990c585",
+      "turns": 1
+    },
+    "at": "2026-12-04T16:15:19Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "e2fad728633f7d94",
-    "spec_rev": "4d0ab8766035a5d6f252353a6b502d5bd1b89cde",
+    "summary": "Added projects/libpng/oracle/Png/Oracle/Outcome.lean (Png.Oracle.Outcome: Image with the spec's fields and deriving DecidableEq, Repr; encode : Option Image -> List UInt8, built on one ByteArray with tail-recursive push helpers, converted to a List once) and tests/Png/Test/OracleOutcome.lean (the spec's #guards plus two low-byte truncation guards; its defs are prefixed oracle* so they do not clash with SpecOutcome's grey2/palette2 when the audit imports every test module). Module doc says it mirrors no C function and imports nothing. Checked: `verify: ok` with every stage ok (packages, sources, build, style, axioms, lint, test); `check-task: oracle/outcome: ok` (Image : Type, encode : Option Image \u2192 List UInt8); a scratch comparison of Spec and Oracle encode on 300 varied images (widths above 2^32, samples above 2^16, palettes, tRNS) held; git status clean after commit, diff touches only the two allowed files.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/oracle/outcome/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "885c19eb3941b9300cf9bd14ccb9b5cdc7822a6a",
+    "number": 67,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "e2fad728633f7d94",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/67"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/oracle/outcome",
