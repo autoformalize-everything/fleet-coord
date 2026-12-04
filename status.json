@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:20:03Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:20:03Z",
+    "kind": "work",
+    "nonce": "28bef5577db0b3f5",
+    "spec": "4f19a8f49829c825",
+    "spec_rev": "21fb5451e225b8ff34be101ead0d70b01117ab9d",
+    "worker": "imlvts/corey-sonnet3"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "libpng/fuzz/seeds",
+  "v": 1
+}
