@@ -3,20 +3,14 @@
   "epoch": 5,
   "failed_at": "2026-12-04T03:01:15Z",
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-04T03:54:31Z",
-    "comments": [],
+    "at": "2026-12-04T03:54:53Z",
+    "by": "admin",
     "epoch": 5,
-    "outcome": "approve",
-    "reviewed_sha": "d83e458853a7ec318b95cebe8ce7dffaddbd0867",
-    "summary": "Approve. Only projects/libpng/docs/surface-area/types.md changed relative to the merge base (87a5ba8). `verify.sh` passes (sources, build, style, axioms, lint), `check_citations.py` passes (3832 citations checked), and `check_surface_doc.py types --only-docs` passes (415 of 415 names). The document covers every item the task lists: scalar and callback typedefs, the public structs, png_image and png_control field by field (who sets it, who reads it, what it means), the macro families with values and the function-like macros with their exact expansion and overflow behaviour, pnglibconf.h options (default set or unset), the private png_struct and png_info tables with their set-by and read-by lists, mode, flags and transformations, a zlib-state section, a discrepancies section and an open-items section.\n\nI spot-checked these claims against upstream/ and they all match the code:\n1. png_check_IHDR's MNG filter-64 logic and its 'Invalid filter method in IHDR' error when PNG_HAVE_PNG_SIGNATURE is set (png.c:2079-2118).\n2. The png_user_chunk_ptr return-value semantics: <0 is 'error in user chunk', 0 falls back to the keep setting, >0 means handled (pngrutil.c:2803-2840).\n3. png_set_text_2's max_text growth, the compression-range check and the text-compression error (pngset.c:970-1034).\n4. The PNG_CRC_* actions against png_set_crc_action and the flag-to-reaction logic in png_crc_error and png_crc_finish_critical (pngrtran.c:55-105, pngrutil.c:236-352).\n5. The PNG_get_int_32 macro and png_get_int_32 function both return 0 for 0x80000000.\n6. png_user_version_check compares up to the second '.' (png.c:206-246).\n7. The png_image_read_init and png_image_write_init asymmetry over a non-NULL opaque pointer.\n8. png_safe_warning's only-if-no-prior-message rule (pngerror.c:798-810).\n9. png_image_finish_read's row_stride and image-too-large checks.\n10. png_read_png ignores PNG_TRANSFORM_STRIP_FILLER*, and png_write_png's BEFORE+AFTER error (pngwrite.c:1460-1482).\n11. The PNG_INFO_*, PNG_FREE_* and PNG_FORMAT_* values.\n12. The mode-bit table against pngpriv.h:636-655.\n13. png_set_option's mask logic.\n14. PNG_EASY_ACCESS_SUPPORTED guarding png_get_image_width and the other easy-access getters.\n15. The list of options unset in the default prebuilt pnglibconf.h.\n\nUncertain items are marked as such and listed in section 10.\n\nMinor wording points, not blocking: line 13 spells the png-3.md citation convention as 'png-3.md, section sign, section number', which reads oddly, and line 298 starts a sentence with a lowercase letter.",
-    "worker": "imlvts/corey-sonnet1"
+    "merged_sha": "d83e458853a7ec318b95cebe8ce7dffaddbd0867",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/surface-area/types/e2",
     "draft": false,
