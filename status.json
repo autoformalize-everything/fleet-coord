@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/oracle/Png/Oracle/Zlib.lean (module Png.Oracle.Zlib) with Code (all nine zlib codes, Code.toInt, deriving DecidableEq, Repr), Step (code, used, out, msg), Impl (State, init, reset, inflate) and stored : Impl. stored follows zlib 1.2.13's inflate() one mode at a time (HEAD, DICTID, DICT, TYPE, STORED, COPY, CHECK, DONE, BAD), keeping zlib's bit buffer hold/bits as state. It consumes input eagerly, keeps the bytes of an incomplete field in hold, and applies inf_leave's Z_BUF_ERROR rule. It gives zlib's messages for a bad header, CM, CINFO, stored lengths, block type 11 and Adler-32, needDict for FDICT, and errno with 'compressed block: not supported by the reference' for BTYPE 01/10. The loop is total: termination_by (input.size - next)*512 + bits*8 + rank, proved with omega. The module doc cites png_inflate_claim (pngrutil.c:462-475, 482-501, 503-507), png_zlib_inflate (pngrutil.c:530-545), PNG_INFLATE (pngpriv.h:1729), png_process_IDAT_data (pngpread.c:515-598) and png_inflate (pngrutil.c:642-643). I read each of those ranges, and check_citations.py passes. Unit tests are in projects/libpng/tests/Png/Test/OracleZlib.lean: 17 #guards, each expected value measured with a C program on the container's zlib 1.2.13 (byte-by-byte feeding, zero room then Z_BUF_ERROR, an empty stored block, invalid block type, unknown compression method, CINFO 0, one-byte input, repeated calls after the end, after an error and at FDICT, a compressed block, reset). I also ran a differential check against the real zlib 1.2.13 (inflateInit2(s,0), Z_SYNC_FLUSH) outside the repository: 4500 random call sequences over stored-block streams with mutations (bit flips, truncation, trailing bytes, bad, FDICT and CM=9 headers, BTYPE 01/10/11), random chunking and output room. Every sequence gave the same code, used, output bytes and msg on every call, except compressed-block streams. In those, every call before the reference's errno also matched. Results: `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `verify: ok`, `check-task: oracle/zlib: ok`. These were run after merging origin/master (2 commits, unrelated spec files). git diff --stat origin/master...HEAD shows only the two allowed files, and git status is clean.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:15:56Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:15:56Z",
+    "kind": "review",
+    "nonce": "e020a2c2aa7a70cf",
+    "spec": "eb645d80946a4b14",
+    "spec_rev": "bb719316ad8bc327b52fcee7a97fb070090f0a02",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/oracle/zlib/e1",
