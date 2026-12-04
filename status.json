@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "952e6487-8995-4d8b-aac9-937cc4787960",
-      "turns": 2
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T16:09:50Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "0494746c16aa498e",
-    "summary": "Added projects/libpng/spec/Png/Spec/Crc.lean: crc32 (bitwise: crcBit, crcBits by structural recursion on the bit count, crcByte, crcUpdate; module doc says how and why, citing png-3.md \u00a75.5, \u00a75.3, \u00a7D and png.c:151-200), chunkCrc = crc32 (type ++ data), simp/append lemmas, and examples (empty = 0, \"123456789\" = 0xCBF43926 by decide +kernel, IEND = 0xAE426082). Added tests/Png/Test/SpecCrc.lean with #guards. The module has no imports (nothing needs Mathlib; an `import Mathlib` only added a module-system warning). Checked: `verify.sh && check-task.sh spec/crc` gave verify: packages/sources/build/style/axioms/lint/test: ok, 'verify: ok', 'check-task: spec/crc: ok'. git status clean; diff touches only the 3 allowed paths (2 files).",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T16:12:35Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T16:12:35Z",
-    "kind": "review",
-    "nonce": "a9f34ad27b553a0d",
-    "spec": "0494746c16aa498e",
-    "spec_rev": "4d0ab8766035a5d6f252353a6b502d5bd1b89cde",
+    "at": "2026-12-04T16:13:37Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "9b3c9054a567d2ee13a44120b58d503a7100f0e7",
+    "summary": "Approved. The change adds only Png/Spec/Crc.lean and tests/Png/Test/SpecCrc.lean, both inside the task's Files. I ran projects/libpng/tools/verify.sh and it printed: verify: packages: ok, sources: ok, build: ok, style: ok, axioms: ok, lint: ok, test: ok, then 'verify: ok'. tools/check-task.sh spec/crc printed 'check-task: spec/crc: ok'.\n\nSpot-checks against the sources:\n- png-3.md \u00a75.5: polynomial, init all ones, bits processed LSB to MSB, final complement. The module matches all four. The claim that the LSB of the register is the x^31 coefficient is stated in \u00a75.5.\n- png-3.md \u00a75.3: the CRC covers type and data, not length. chunkCrc = crc32 (type ++ data) matches.\n- png-3.md \u00a7D: make_crc_table's inner loop (`c & 1 ? 0xedb88320L ^ (c >> 1) : c >> 1`) and update_crc/crc() (init 0xffffffff, final xor) match crcBit, crcByte, crcUpdate and crc32. The doc's claim that 0xEDB88320 is the bit-reverse of 0x04C11DB7 holds.\n- png.c:151-200 is png_calculate_crc. I read it: it calls zlib crc32, and it skips the CRC for ancillary or ignored chunks depending on flags. So the doc's statement that when to compute it is not part of the function is accurate.\n- Examples: empty list gives 0, \"123456789\" gives 0xCBF43926 and IEND gives 0xAE426082, all by decide/decide +kernel and none rely on native_decide. The tests also pin crc32 [0] = 0xD202EF8D, which is the known value, and the IHDR CRC 0x57DD52F8, which check-task also checks.\n\nThe module doc says how the bit loop is written and why: crcBit, then crcBits by structural recursion, then crcByte xoring the byte in first, and that the proofs of libpng/proofs/crc unroll it. This is what the task asked for. The definitions are structural recursion/foldl over List, with doc strings, as STYLE.md asks.\n\nNot required, for the summary only: crcBits could take its count as the register width rather than a literal 8 in crcByte; that is taste and STYLE.md does not settle it.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/spec/crc/e1",
     "draft": false,
