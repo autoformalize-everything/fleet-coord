@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/oracle/Png/Oracle/State.lean (Png.Oracle.State) and tests/Png/Test/OracleState.lean. State.lean has Failure, Event, Config, PngStruct I with PngStruct.init (png_create_read_struct_2 plus the Config calls), M, run, error/warning/chunkError/chunkWarning/benignError/chunkBenignError/appError/appWarning, chunkNameString/formatBuffer (cut at 195 chars), RowInfo, HandleResult, and the Name/Mode/Flag/Transformation/ProcessMode (plus Info valid bits) namespaces. The module doc cites pngstruct.h:122-463, lists the kept fields and the left-out ones with reasons. Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/state'` printed 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok' and 'check-task: oracle/state: ok'. git status clean after the commit; git diff --stat origin/master...HEAD lists only State.lean (612 lines) and OracleState.lean (111 lines). I re-read the cited C lines (pngerror.c 307-335/337-361/379-420, pngset.c IHDR/PLTE/tRNS/benign/limits, pngread.c 40-80, png.c 258-362, pngpriv.h flags/modes/transformations, pngpread.c modes) and corrected citations I found off (png.c range, pngerror.c:415 for the cut).",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:26:32Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:26:32Z",
+    "kind": "review",
+    "nonce": "2c80ef543145d87a",
+    "spec": "a825696cef599ab9",
+    "spec_rev": "b72d687357f5732543691905b928c3088ab9ead9",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/oracle/state/e1",
