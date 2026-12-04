@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "e141f051-8923-4c13-8a59-0deacded8711",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T16:39:14Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "aaf85bae9a990a0d",
-    "summary": "Added projects/libpng/oracle/Png/Oracle/Interlace.lean (passStart/passInc/passYStart/passYInc, doReadInterlace for depths 1, 2, 4 and whole bytes with the PNG_PACKSWAP branch, setInterlaceHandling) and tests/Png/Test/OracleInterlace.lean (#guards for each depth, packswap, empty row, 8-byte pixels, bytes behind the row untouched, setInterlaceHandling). The 1/2/4-bit cases share two tail-recursive helpers (writeRepeated, expandPacked) parameterised by the C constants, stated in the module doc. Out-of-buffer reads give 0 and writes are dropped, so the function is total (module doc). Checked: sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/interlace' gives 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check-task: oracle/interlace: ok'. git status is clean (two commits); git diff --stat origin/master...HEAD lists only Interlace.lean (183 lines) and OracleInterlace.lean (72 lines). Re-read the C lines (pngrutil.c:3719-3959 case/loop bounds, pngpread.c:38-44, pngrutil.c:29-35, pngtrans.c:126-138, pngpriv.h:754-757) when citing; hand-checked two of my own initial test expectations against the C (they were wrong and were fixed).",
-    "worker": "imlvts/corey-sonnet3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T16:40:17Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T16:40:17Z",
-    "kind": "review",
-    "nonce": "1dd292afe3fe2a63",
-    "spec": "aaf85bae9a990a0d",
-    "spec_rev": "08aeefa4e13c10c53f27eb3dcfdb45c768e31c17",
+    "at": "2026-12-04T16:41:56Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "dbb6fd9a8243e8a19e64107f6ee5093fac8a1f10",
+    "summary": "Approved. Files changed are only Interlace.lean and tests/Png/Test/OracleInterlace.lean (diff against the merge base eed6bb0; the many deletions in a plain diff against origin/master are just master having moved on). `verify.sh` printed: `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, then `verify: ok`. `check-task.sh oracle/interlace` printed `check-task: oracle/interlace: ok`.\n\nSpot checks against the C source: (1) the four pass tables match pngpread.c:38-44 and pngrutil.c:29-35 exactly; (2) the packed-depth masks, starts, ends and steps for depths 1/2/4, in both the normal and PACKSWAP branches (including the wrapped -1/-2/-4 step), match pngrutil.c:3732-3918; the 4-bit mask 0x0f0f equals the C 0xf0f; (3) the default branch copies pixel_depth>>3 bytes via a temporary v before writing, as in the C; (4) row_info width/rowbytes update uses PNG_ROWBYTES as in pngpriv.h:754-757; (5) setInterlaceHandling matches pngtrans.c:126-138, and the PNG_INTERLACE 0x2 / PNG_PACKSWAP 0x10000 constants match pngpriv.h:659,674; (6) the PNG_READ_INTERLACING/PACKSWAP defines are at pnglibconf.h.prebuilt:68,73. The doc-comment line ranges I sampled (loop headers and ends) land on the stated lines.\n\nI also compiled the real png_do_read_interlace from upstream/pngrutil.c with gcc and compared it with doReadInterlace on 400 pseudo-random cases (pixel depths 1,2,4,8,16,24,32,48,64, all 7 passes, widths 1-9, PACKSWAP on and off, 1024-byte random buffers): the returned width, rowbytes and the whole buffer, including the untouched bytes after the expanded row, were byte-identical in all 400.\n\nNot requested, for the author: nothing blocking.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/oracle/interlace/e1",
     "draft": false,
