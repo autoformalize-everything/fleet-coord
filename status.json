@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-04T16:19:59Z",
-    "comments": [],
+    "at": "2026-12-04T16:20:21Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "cbef2b1a1cf5d819985b8ed4158805ab03e7dba6",
-    "summary": "Approved. The change adds only decoder/Png/Decoder/Crc.lean and tests/Png/Test/DecoderCrc.lean, both inside the task's Files list. (The three-dot diff against the current origin/master also lists oracle files, but those come from origin/master moving on, not from this branch; against the merge base only these two files change.)\n\nI ran `projects/libpng/tools/verify.sh` and it printed: verify: packages: ok, sources: ok, build: ok, style: ok, axioms: ok, lint: ok, test: ok, then `verify: ok`. `projects/libpng/tools/check-task.sh decoder/crc` printed `check-task: decoder/crc: ok`.\n\nSpot-checks against the standard and the spec:\n- png-3.md \u00a75.5: the register starts as all ones, bytes go LSB first, and the result is complemented. `crc32` does exactly that.\n- png-3.md \u00a75.3: the CRC covers the chunk type and data and not the length. `chunkCrc type data = crc32 (type ++ data)` matches.\n- png-3.md \u00a7D: the table-building code matches `crcBits 8 n` per entry, the constant 0xedb88320L matches `polynomial`, and `crc_table[(c ^ buf[n]) & 0xff] ^ (c >> 8)` matches `crcByte`. The quoted sentence \"Practical calculation of the CRC often employs a precalculated table\" is in \u00a75.5 as the module doc says.\n- The names and types match `Png.Spec.Crc` (`crcBit`, `crcBits`, `crcByte`, `crcUpdate`, `crc32`, `chunkCrc`). `crcBit` and `crcBits` are identical to the spec's definitions. `crcUpdate` is a `List.foldl` over `crcByte`, so the `crc32 = Png.Spec.Crc.crc32` proof is an induction on the list. The table is an `Array.ofFn` of the bitwise recurrence, as the task asks.\n- The decoder module imports nothing at all, and there are no C citations. That fits the rule that C is cited only for what `Quirks` changes, and no `Quirks` argument is needed.\n- The `#guard`s cover \"123456789\" (0xCBF43926), `IEND` (0xAE426082), the IHDR chunk (0x57DD52F8) and the empty list (0). The extra table-entry guards (0, 0x77073096, 0x2D02EF8D) and the agreement with the spec on all 256 single bytes and on a 300-byte run also hold. The test module importing `Png.Spec.Crc` is allowed, because STYLE.md restricts only the imports of `decoder/`.\n\nNot a request for changes: the module doc says `crcBit` and `crcBits` are \"private to the table's definition\", but they are ordinary public defs, which the proof needs and which STYLE.md allows. The wording could say \"internal\" instead.",
-    "worker": "imlvts/corey-sonnet3"
+    "merged_sha": "cbef2b1a1cf5d819985b8ed4158805ab03e7dba6",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/decoder/crc/e1",
     "draft": false,
