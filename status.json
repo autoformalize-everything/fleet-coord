@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 3,
+  "epoch": 4,
   "failed_at": "2026-12-04T03:00:59Z",
   "last": {
     "agent": {
@@ -46,7 +46,16 @@
     "summary": "Request changes. The check scripts pass (check_citations.py: ok, 584 citations; check_surface_doc.py format --only-docs: ok) and only format.md was added. I read the document against the C source and spot-checked about a dozen non-obvious claims, and most hold: check_chunk_name (reserved-bit rule, third byte not case-folded, pngrutil.c:153-177), the unreachable `buf[0] >= 0x80` test, the png_handle_chunk order (unknown/NULL-handler chunks bypass the missing-IHDR/position/duplicate/length checks, pngrutil.c:3132-3228), the PLTE errmsg chain and the colour-type-3-fatal / others-benign split, PLTE CRC ignored for non-palette images, PLTE count 0 fatal via png_set_PLTE, tRNS per-colour-type rules, bKGD range checks (no masking), cICP non-zero matrix coefficients not stored but chunk counted as seen, gAMA > 2^31-1, the MNG filter-64 conditions (png.c:2086-2110) and [prog] never setting PNG_HAVE_PNG_SIGNATURE (grep confirms), png_read_IDAT_data line citations (4201-4313), and the 998-chunk cache arithmetic. The table of ordering rules, the reader labelling ([seq]/[prog]/[simple]) and the \"check_* functions named in the task do not exist\" note are good.\n\nWhat must be fixed: the document contains several corrupted passages, i.e. sentences that stop mid-clause, duplicated half-lines, and stray punctuation, in places that carry real content. The task says this file is what the spec/decoder/mirror tasks read instead of the C code and that precision matters more than prose, so incomplete claims are a correctness defect, not a style one. Each is in the inline comments:\n 1. line 156: half-written clause about the manual vs. code.\n 2. lines 199-201: png_read_end IDAT handling is two overlapping unfinished sentences.\n 3. line 449: broken citation list for tRNS masking.\n 4. lines 575-576: the 'More IDAT chunks after the stream's end' claim is duplicated and has no content; fill it in with the real behaviour (silent skip unless a non-IDAT chunk intervened).\n 5. line 839: departure 9 is cut off mid-sentence and, as written, misstates when \"..Too many IDATs found\" is raised (it needs `PNG_HAVE_CHUNK_AFTER_IDAT`, or data in a not-yet-ended stream, pngread.c:744-751). Please re-derive this one from the code for [seq], [prog] and [simple], since it seeds Quirks.\n 6. line 173: a pointer to a non-existent Followups section.\nPlease also re-read the whole file once for any other broken sentences before re-submitting (I found these by reading; there may be more in passages I only skimmed, e.g. around 5.2 oFFs/pCAL and the end of departure 18).\n\nNot requested (preferences): the 'Sure/uncertain' markers are honest; several uncertain items (prog early zlib end, Adler-32 placement) could be settled by running a small program, but marking them uncertain is within the task.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T03:31:33Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T03:31:33Z",
+    "kind": "work",
+    "nonce": "1e4c3883fbad913a",
+    "spec": "52d3a98bcce4890c",
+    "spec_rev": "81dc3716eba1146ac675a74547581be5e72b546b",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/surface-area/format/e2",
