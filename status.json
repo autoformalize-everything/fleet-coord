@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -14,7 +14,16 @@
     "summary": "the subscription's usage limit refused the review; it resets 2026-12-04 20:40 UTC",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T20:40:31Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T20:40:31Z",
+    "kind": "review",
+    "nonce": "edc924d3475b75c9",
+    "spec": "efba2a5d4c53c6a6",
+    "spec_rev": "ad9a99a13ed4b8e7e7c3353f04c78f46c5191e9f",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/oracle/plte-trns/e1",
