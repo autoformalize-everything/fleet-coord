@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet1",
   "epoch": 3,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-04T20:41:47Z",
-    "comments": [],
+    "at": "2026-12-04T20:42:15Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "4896ec42b2cfb703a4c2c20dd6c64fdbae480f58",
-    "summary": "Approved. `verify.sh` passes every stage (verify: packages/sources/build/style/axioms/lint/test: ok, then `verify: ok`) and `check-task.sh oracle/plte-trns` prints `check-task: oracle/plte-trns: ok`. The PR touches only `oracle/Png/Oracle/PlteTrns.lean` and `tests/Png/Test/OraclePlteTrns.lean`, both within the task's Files.\n\nI compared the Lean with the C line by line, not from memory:\n- `handlePLTE` vs `pngrutil.c:987-1084`. The errmsg chain has the same order (duplicate, out of place for IDAT, grayscale, invalid, then out of place for tRNS/bKGD on a non-palette image). The bit-depth cut is the same, silent, with the remainder read through the CRC. The CRC is finished as ancillary for non-palette images. `PNG_HAVE_PLTE` is set before `setPLTE`. The error path is `chunkError` for palette images and a benign error plus `error` otherwise.\n- `handletRNS` vs `pngrutil.c:1695-1774`. The length tests per colour type match. The palette case needs PLTE first and a length of 1..num_palette (at most 256). `num_trans` is set before the CRC and reset to 0 only on a CRC error. `settRNS` is called with `png_ptr->num_trans` and the read struct's `trans_color`.\n- `handlebKGD` vs `pngrutil.c:1780-1885`: same checks, same order, same messages. The bit-depth tests use `info_ptr->num_palette`.\n- `setPLTE` vs `pngset.c:749-831`: max length, the error for a palette image and the warning-and-return for others, the empty-palette error, two 256-entry zero-filled copies, `valid`.\n- `settRNS` vs `pngset.c:1181-1271`: the 0xff-filled 256-byte buffers, the drop when num_trans is outside 1..256, the out-of-range warning, `num_trans` 0 becoming 1, and `valid`.\n- Constants and macros: `PNG_INDEX_bKGD` is 5 (`pngpriv.h:973`) and `PNG_INDEX_tRNS` is 26 (`pngpriv.h:994`). `png_chunk_flag_from_index` (`pngstruct.h:108`) and `PNG_get_uint_16` (`png.h:2831-2833`) match. The IHDR citations 935 and 937 are the bit_depth and color_type assignments. The handled>=saved rule at `pngrutil.c:3219-3223` is correct.\n- The module-doc choices (garbage `readbuf` unobservable because `png_get_tRNS` gives `trans_alpha` only for palette images, `pngget.c`; `free_me` not kept; bKGD colour not kept) are accurate. The citations I checked (`pngset.c:777-785, 815-818, 829, 1203, 1211-1215, 1228-1231, 1240-1258, 1260-1261, 1268`) land on the lines claimed.\n\nThe unit tests cover the edge cases the task names: bit-depth truncation, the tRNS/bKGD-before-PLTE drop for RGB but not palette images, the CRC behaviour for ancillary versus critical handling, benign errors turned into errors, num_trans surviving a CRC error in the grey case, and bKGD ranges.\n\nNo changes requested. One non-blocking remark: the module doc cites only C lines and not `png-3.md`. That is acceptable for an oracle, since STYLE.md says the oracle cites the C code.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "4896ec42b2cfb703a4c2c20dd6c64fdbae480f58",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/oracle/plte-trns/e1",
     "draft": false,
