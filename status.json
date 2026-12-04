@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/oracle/Png/Oracle/Filter.lean (Png.Oracle.Filter): readFilterRowSub/Up/Avg/Paeth1byte/PaethMultibyte, initFilterFunctions (png_init_filter_functions: Paeth by (pixel_depth+7)>>3 == 1) and readFilterRow (filter 0 and >=5 change nothing), each with its C function and lines in the doc comment, int (Int32) intermediates and byte truncation, rows returned as ByteArray of the input's size (doc says C works in place). Out-of-bounds reads give 0 and writes are dropped, so the functions are total (C is undefined there; stated in the module doc). Added tests/Png/Test/OracleFilter.lean (#guards, expected values checked against a separate Python transcription of the png-3.md \u00a79 filter definitions). Checked: every C line citation re-read against upstream/pngrutil.c and pngpread.c (several initial ones were off by 1-3 lines and were fixed). Ran a scratch cross-check of 300 random rows (pixel depths 1..64, filters 1-4) against the Python reference: 'cases 300 bad 0'. verify.sh output: 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok'; 'check-task: oracle/filter: ok'. git status clean after commit; git diff --stat origin/master...HEAD lists only Filter.lean (237 lines) and OracleFilter.lean (129 lines).",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:35:52Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:35:52Z",
+    "kind": "review",
+    "nonce": "7844246965d3dd9c",
+    "spec": "385fb453676ef7c8",
+    "spec_rev": "e758e1f3768aa0a3d2cb80e09c62723f96fa69ba",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/oracle/filter/e1",
