@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 4,
+  "epoch": 5,
   "failed_at": "2026-12-04T03:01:15Z",
   "last": {
     "agent": {
@@ -19,7 +19,16 @@
     "summary": "Addressed all four inline review comments and the three smaller points, all in projects/libpng/docs/surface-area/types.md. (1) Sections 8.1 and 8.5: the Set by / Read by columns were regenerated with a statement-level scanner and no cap, so every function (and #define macro body) in the reader-side sources is listed, once at its first line; the 'and N more' cuts are gone, including the five left in 8.3/8.4 (PNG_FLAG_ROW_INIT, PNG_INTERLACE, PNG_COMPOSE, PNG_EXPAND), which I completed by hand. (2) The scan caveat now covers whole-statement (split-line) assignments, &png_ptr->field out-parameters (gamma tables via png_build_8bit_table/png_build_16bit_table at png.c:3665-3757, zstream, info_ptr->signature), member/element writes, read-modify-write counted as set only, and macro-hidden accesses (png_file_has_chunk/add_chunk, png_chunk_max, PNG_INFLATE). gamma_table, gamma_16_table, gamma_to_1, gamma_from_1 and the 16-bit ones now list png_build_gamma_table as setter. (3) New 8.1.1 documents zstream, zowner, zstream_start and PNG_FLAG_ZSTREAM_INITIALIZED/ENDED together (claim/release, buffer members, inflateInit/Reset/End, msg), with the zstream setters named. (4) iccp_proflen is now a set in png_handle_iCCP (pngrutil.c:1482); iccp_name's read at 1478 is a real NULL test. Smaller points: png_set_text_2's (n+8)&~7 growth, the extra 'MNG features are not allowed in a PNG datastream' warning in png_check_IHDR (png.c:2089-2091), and the hIDAT/hCOL note for tRNS/bKGD (pngrutil.c:3058, 3073). Also fixed PNG_EXPAND_tRNS (the clear in png_init_read_transformations is at pngrtran.c:1499, a set not a read) and signature/time_buffer rows. Checked: `sh -c 'cd projects/libpng && python3 tools/check_citations.py && python3 tools/check_surface_doc.py types --only-docs'` prints 'citations: ok (3832 checked, 2057 against the name they cite)' and 'check_surface_doc: types: ok (415 of 415 names documented)'. git status is clean; git diff --stat origin/master...HEAD shows only projects/libpng/docs/surface-area/types.md. Re-read against source: mode setter functions compared with an independent grep of 'png_ptr->mode =|=|&=' (same function set); zlib lines in 8.1.1 re-read at pngrutil.c:405-520, 530-545, 548-600, 840-900, png.c:330-342, pngpread.c:266-280, 486-494.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T03:53:14Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T03:53:14Z",
+    "kind": "review",
+    "nonce": "98ebac2e17f4c161",
+    "spec": "57beff36077fba8f",
+    "spec_rev": "f9842687556a43fff06338445fc4e419d876b883",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/surface-area/types/e2",
