@@ -1,19 +1,42 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T21:53:50Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T22:08:59Z",
-    "kind": "work",
-    "nonce": "e0ee04c38961cfc7",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 1,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "0d107a5e-8b72-4f47-88c5-4034136a5c26",
+      "turns": 1
+    },
+    "at": "2026-12-04T22:09:36Z",
+    "debug": {
+      "detail": null,
+      "kind": "task",
+      "verify_log": "verify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\n.lake/audit/Axioms.lean:1:0: error: import Png.Test.SpecZlib failed, environment already contains 'eagerLoop._sunfold' from Png.Test.DecoderZlib\nverify: axioms: FAILED (python3 tools/lean_audit.py axioms)\n",
+      "verify_ok": false
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": null,
     "spec": "bc5fd9e39807fce2",
-    "spec_rev": "93d38a0f19953b80752122d1d66867108af03ecb",
+    "summary": "",
     "worker": "imlvts/corey-sonnet3"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/libpng/fuzz/ffi/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "c30fbc298c0a5b88efd1d90ae0ea06d0de19e3f0",
+    "number": 99,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "bc5fd9e39807fce2",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/99"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/fuzz/ffi",
