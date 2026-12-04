@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T21:19:27Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T21:19:27Z",
-    "kind": "work",
-    "nonce": "9372966fdb682fe7",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "23af30f6-be22-4d81-aba7-1d4e5174b757",
+      "turns": 1
+    },
+    "at": "2026-12-04T21:24:19Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "9a0966ea54d8bab5",
-    "spec_rev": "bd5b40178108a35b11b004dd9580fd4261e6f993",
+    "summary": "Added projects/libpng/oracle/Png/Oracle/Push.lean (Png.Oracle.Push: processData, processDataLoop, processSomeData, pushReadSig, pushReadChunk, handleAsUnknown = false with a comment why) and tests/Png/Test/OraclePush.lean (#guards: pieces of 1/3/5/13 bytes give the same events, signature messages incl. the wrapped num_to_check - 4 one byte at a time, chunk header across calls, IHDR length, Missing IHDR/PLTE before IDAT, empty IDAT in a run, Too many IDATs, data thrown away after IEND). Every C line cited was re-read against upstream/pngpread.c and png.c; the citation checker accepts them. Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/push'` exit 0, with 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok', 'check-task: oracle/push: ok'. git status clean after commit; git diff --stat origin/master...HEAD lists only Push.lean and OraclePush.lean. Choices (in the module doc): info_ptr->signature is a local 8-byte array since PngStruct has no field and png_sig_cmp reads only the bytes just written; processData's while loop is a partial tail-recursive function.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/oracle/push/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "f1a7cd4f6c7e50e97c5f640bd3ae2fefa7264df0",
+    "number": 88,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "9a0966ea54d8bab5",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/88"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/oracle/push",
