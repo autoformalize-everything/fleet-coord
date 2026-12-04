@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T16:19:54Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T16:25:01Z",
-    "kind": "work",
-    "nonce": "7fa4a519e2eed1b4",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "32f078ff-a643-4ac6-b67d-2d5a11eeee81",
+      "turns": 1
+    },
+    "at": "2026-12-04T16:26:11Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "a825696cef599ab9",
-    "spec_rev": "21fb5451e225b8ff34be101ead0d70b01117ab9d",
+    "summary": "Added projects/libpng/oracle/Png/Oracle/State.lean (Png.Oracle.State) and tests/Png/Test/OracleState.lean. State.lean has Failure, Event, Config, PngStruct I with PngStruct.init (png_create_read_struct_2 plus the Config calls), M, run, error/warning/chunkError/chunkWarning/benignError/chunkBenignError/appError/appWarning, chunkNameString/formatBuffer (cut at 195 chars), RowInfo, HandleResult, and the Name/Mode/Flag/Transformation/ProcessMode (plus Info valid bits) namespaces. The module doc cites pngstruct.h:122-463, lists the kept fields and the left-out ones with reasons. Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/state'` printed 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok' and 'check-task: oracle/state: ok'. git status clean after the commit; git diff --stat origin/master...HEAD lists only State.lean (612 lines) and OracleState.lean (111 lines). I re-read the cited C lines (pngerror.c 307-335/337-361/379-420, pngset.c IHDR/PLTE/tRNS/benign/limits, pngread.c 40-80, png.c 258-362, pngpriv.h flags/modes/transformations, pngpread.c modes) and corrected citations I found off (png.c range, pngerror.c:415 for the cut).",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/oracle/state/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "7161fad11e82e7747fc204764780597e04a960ff",
+    "number": 72,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "a825696cef599ab9",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/72"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/oracle/state",
