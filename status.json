@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet3",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/spec/Png/Spec/Filter.lean (bytesPerPixel, paeth on Int-exact arithmetic with ties a,b,c, reconByte, unfilterBytes, unfilterRow, unfilterRows, unfilter; structural recursion on lists, window of last bpp bytes for a and c) with png-3.md \u00a77.3/\u00a79.1-\u00a79.4/\u00a713.1 and pngpread.c:627 / pngread.c:456 citations (lines read: both are the png_error \"bad adaptive filter value\"), `example ... := by decide` for each filter type, filter type 5/255 rejected, wrong data length rejected, Paeth ties; and tests/Png/Test/SpecFilter.lean with #guards (hand-checked expected values, incl. multi-byte pixels and mod 256). Ran `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/filter'`: verify: packages/sources/build/style/axioms/lint/test: ok, `verify: ok`, `check-task: spec/filter: ok`. git status clean after commit; diff vs origin/master touches only the two allowed files.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:14:30Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:14:30Z",
+    "kind": "review",
+    "nonce": "199666c4cc1a13ae",
+    "spec": "2913d02e8e6abec7",
+    "spec_rev": "bb719316ad8bc327b52fcee7a97fb070090f0a02",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/spec/filter/e1",
