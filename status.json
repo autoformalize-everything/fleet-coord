@@ -1,58 +1,32 @@
 {
-  "author": "imlvts/corey-sonnet3",
+  "author": "imlvts/corey-sonnet2",
   "epoch": 4,
   "failed_at": "2026-12-04T03:01:15Z",
   "last": {
     "agent": {
       "effort": "high",
-      "model": "claude-sonnet-5-5"
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "285707cb-6999-4502-af40-40158984e0fa",
+      "turns": 1
     },
-    "at": "2026-12-04T03:46:57Z",
-    "comments": [
-      {
-        "body": "The task asks section 8 to name, for each field the reader uses (`mode`, `flags`, `transformations`, the row and zlib state), *which functions set and read it*, because the Lean mirror reproduces that state. The tables are a first-hit text scan, cut to the first four functions plus \"and N more\" (52 such truncations). For `mode` (rows 1083), `flags`, `transformations`, `zstream`, `row_buf`, `chunk_name`, `color_type`, `interlaced`, `zowner`, `palette`, `num_rows`, `row_number`, `pass` and the other row/zlib fields, the unnamed functions are the ones the mirror needs. Expected fix: list every setter and reader for at least those fields (rerun the scan without the cap, or grep by hand), and either drop the \"and N more\" cut for the rest or say it plainly in the table heading.",
-        "line": 1051,
-        "path": "projects/libpng/docs/surface-area/types.md"
-      },
-      {
-        "body": "Wrong \"Set by\": `gamma_table` is listed as set only by `png_destroy_gamma_table` (which stores NULL, `png.c:3548`). The real setter is `png_build_gamma_table`, which passes `&png_ptr->gamma_table` to `png_build_8bit_table` (`png.c:3665`). Likewise `gamma_16_table` (`png.c:3741`, `png.c:3744`), `gamma_to_1`/`gamma_from_1` and the 16-bit ones, which are filled by out-pointer calls in `png_build_gamma_table` (`png.c:3665-3757`). The caveat in section 8 does not mention the `&png_ptr->field` out-parameter pattern the scan misses. Please correct these rows and add that pattern to the caveat.",
-        "line": 1154,
-        "path": "projects/libpng/docs/surface-area/types.md"
-      },
-      {
-        "body": "`zstream` shows `-` under \"Set by\", and the text of section 8 says `-` in both columns means the field is not referenced. But `png_inflate_claim` assigns `png_ptr->zstream.next_in`, `avail_in`, `next_out` etc. (`pngrutil.c:414-416`) and `inflateInit`/`inflateReset` write the whole z_stream (`png.c:985`). Since the zlib state is named in the task, give the actual setters (member assignments included) and say what `zstream_start`/`zowner`/`PNG_FLAG_ZSTREAM_*` track together.",
-        "line": 1087,
-        "path": "projects/libpng/docs/surface-area/types.md"
-      },
-      {
-        "body": "`iccp_proflen` is listed as *read* by `png_handle_iCCP` (`pngrutil.c:1482`), but that is the assignment `info_ptr->iccp_proflen = profile_length;` (the `=` is on the previous line, which the line-based scan missed). It is a setter there. The same applies to `iccp_name`'s \"read\" at `pngrutil.c:1478` (the destination of a `memcpy`). Please fix these and re-check any other row whose assignment is split across lines.",
-        "line": 1363,
-        "path": "projects/libpng/docs/surface-area/types.md"
-      }
-    ],
-    "epoch": 3,
-    "outcome": "changes",
-    "reviewed_sha": "524654a71cbae4224951100476e983e3ef857381",
-    "summary": "Verdict: changes requested. Most of types.md is accurate and well cited, but the one part the task singles out for the Lean mirror (the private `png_struct`/`png_info` set/read tables) is incomplete and contains wrong entries.\n\nWhat I checked and found correct (all against `upstream/`, and the macros by compiling them):\n- Both checks pass: `check_surface_doc.py types --only-docs` (415 of 415 names), `check_citations.py` (1807 citations), and `verify.sh` ends `verify: ok`. The PR changes only `types.md` (against its merge base; the apparent deletion of `read.md` against current `origin/master` is only because the branch predates that merge).\n- `PNG_INFO_*` values and the three never-set APNG bits (`png.h:730-761`); `PNG_TRANSFORM_*` values and the read/write mapping, including `STRIP_FILLER*` being ignored by `png_read_png` (`pngread.c:1031`); all `PNG_FORMAT_*` values and the `PNG_IMAGE_*` expansions and their overflow guards (`pngread.c:4107-4196`, `pngwrite.c:2020-2053`).\n- `png_check_IHDR` filter-method logic (`png.c:2079-2118`); `png_set_unknown_chunks` `check_location` reduction to the top-most bit and its error (`pngset.c:1385-1418`); `png_set_text_2` rejection of out-of-range compression via `PNG_CHUNK_WRITE_ERROR`.\n- The CRC-action table against `png_set_crc_action` (`pngrtran.c:50-105`); the `read_chunks[]` `pos_before`/`pos_after` rules and the benign/critical error split (`pngrutil.c:3022-3225`); the `mode` bit values (`pngpriv.h:638-655`).\n- `PNG_get_int_32` of 0x80000000 giving 0; `png_composite` forms; `PNG_ROWBYTES`; `png_jmpbuf`; the interlace-pass macro values (compiled); the `PNG_FREE_*` masks.\n- The 186 `PNG_*_SUPPORTED` names of the prebuilt `pnglibconf.h` are all in 7.2, and the unset list matches it exactly.\n\nRequested changes (all in section 8; see the inline comments):\n1. The set/read lists are truncated to four functions plus \"and N more\", which falls short of the task's \"which functions set and read it\" for `mode`, `flags`, `transformations`, and the row and zlib state.\n2. Wrong setter for the gamma tables (`gamma_table`, `gamma_16_table`, `gamma_to_1`, `gamma_from_1`, 16-bit variants). The scan missed the `&png_ptr->field` out-parameter calls in `png_build_gamma_table`.\n3. `zstream` shown as unreferenced for set although it is assigned (`pngrutil.c:414-416`).\n4. `iccp_proflen` / `iccp_name` mis-attributed because of a split-line assignment in `png_handle_iCCP`.\n\nSmaller points, not blocking: `png_set_text_2` computes `(max_text + 8) & ~7`, so a count that is already a multiple of 8 grows by 8 (`pngset.c:985-986`), which \"rounded up to a multiple of 8\" does not say. The 6.3 text for `PNG_INTRAPIXEL_DIFFERENCING` omits the extra `MNG features are not allowed in a PNG datastream` warning (`png.c:2089-2091`). The note in 8.2 on `tRNS`/`bKGD` `hIDAT`/`hCOL` is vague: the table uses `hIDAT` for both (`pngrutil.c:3058`, `pngrutil.c:3073`) though the comment above `hCOL` says to use that.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T03:47:01Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T03:52:06Z",
-    "kind": "work",
-    "nonce": "1d42d9dc301bb35a",
+    "at": "2026-12-04T03:52:59Z",
+    "epoch": 4,
+    "outcome": "success",
+    "progress": "",
     "spec": "57beff36077fba8f",
-    "spec_rev": "f54ff0e9864a11b2c3bb8d04c6f3fe171ae81b72",
+    "summary": "Addressed all four inline review comments and the three smaller points, all in projects/libpng/docs/surface-area/types.md. (1) Sections 8.1 and 8.5: the Set by / Read by columns were regenerated with a statement-level scanner and no cap, so every function (and #define macro body) in the reader-side sources is listed, once at its first line; the 'and N more' cuts are gone, including the five left in 8.3/8.4 (PNG_FLAG_ROW_INIT, PNG_INTERLACE, PNG_COMPOSE, PNG_EXPAND), which I completed by hand. (2) The scan caveat now covers whole-statement (split-line) assignments, &png_ptr->field out-parameters (gamma tables via png_build_8bit_table/png_build_16bit_table at png.c:3665-3757, zstream, info_ptr->signature), member/element writes, read-modify-write counted as set only, and macro-hidden accesses (png_file_has_chunk/add_chunk, png_chunk_max, PNG_INFLATE). gamma_table, gamma_16_table, gamma_to_1, gamma_from_1 and the 16-bit ones now list png_build_gamma_table as setter. (3) New 8.1.1 documents zstream, zowner, zstream_start and PNG_FLAG_ZSTREAM_INITIALIZED/ENDED together (claim/release, buffer members, inflateInit/Reset/End, msg), with the zstream setters named. (4) iccp_proflen is now a set in png_handle_iCCP (pngrutil.c:1482); iccp_name's read at 1478 is a real NULL test. Smaller points: png_set_text_2's (n+8)&~7 growth, the extra 'MNG features are not allowed in a PNG datastream' warning in png_check_IHDR (png.c:2089-2091), and the hIDAT/hCOL note for tRNS/bKGD (pngrutil.c:3058, 3073). Also fixed PNG_EXPAND_tRNS (the clear in png_init_read_transformations is at pngrtran.c:1499, a set not a read) and signature/time_buffer rows. Checked: `sh -c 'cd projects/libpng && python3 tools/check_citations.py && python3 tools/check_surface_doc.py types --only-docs'` prints 'citations: ok (3832 checked, 2057 against the name they cite)' and 'check_surface_doc: types: ok (415 of 415 names documented)'. git status is clean; git diff --stat origin/master...HEAD shows only projects/libpng/docs/surface-area/types.md. Re-read against source: mode setter functions compared with an independent grep of 'png_ptr->mode =|=|&=' (same function set); zlib lines in 8.1.1 re-read at pngrutil.c:405-520, 530-545, 548-600, 840-900, png.c:330-342, pngpread.c:266-280, 486-494.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/libpng/surface-area/types/e2",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "524654a71cbae4224951100476e983e3ef857381",
+    "head_sha": "d83e458853a7ec318b95cebe8ce7dffaddbd0867",
     "number": 59,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "57beff36077fba8f",
