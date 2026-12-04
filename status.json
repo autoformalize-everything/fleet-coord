@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T20:46:18Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T20:51:25Z",
-    "kind": "work",
-    "nonce": "7ca10a99a4682897",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "30feacc4-a47c-4de0-a653-462472f8c5fe",
+      "turns": 1
+    },
+    "at": "2026-12-04T20:52:50Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "c27824bd29a63696",
-    "spec_rev": "fc05abac254b8027f6ae609be61c7709490d6638",
+    "summary": "Added projects/libpng/oracle/Png/Oracle/Dispatch.lean (ChunkInfo, chunkTable of the 28 PNG_KNOWN_CHUNKS in index order, chunkIndexFromName, chunkInfo, chunkMax, handleChunk, handleIEND, handleUnknown, handleSkipped, callHandler) and tests/Png/Test/OracleDispatch.lean (about 150 #guards: table values, check order, limits, seen-marking, IEND, unknown/APNG chunks, benign errors off). The module doc names the 19 chunks whose handler is handleSkipped and lists what libpng's handlers do beyond it (content checks returning handled_error so the chunk is not counted seen, info/colourspace storage, user_chunk_cache_max, zstream use by iCCP/zTXt/iTXt, tIME's AFTER_IDAT) and says the user-callback and keep-setting paths of png_handle_unknown are not mirrored. Checked: every citation in the module and tests re-read against upstream (several line ranges corrected after reading). Result: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/dispatch'` printed `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, `verify: ok` and `check-task: oracle/dispatch: ok`. git status clean; `git diff --stat origin/master...HEAD` shows only Dispatch.lean (297 lines) and OracleDispatch.lean (332 lines).",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/oracle/dispatch/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "2c50cea89769ab5e6c6469ce141325e1292e32eb",
+    "number": 85,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "c27824bd29a63696",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/85"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/oracle/dispatch",
