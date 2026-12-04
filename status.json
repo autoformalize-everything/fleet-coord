@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "max",
@@ -24,7 +24,16 @@
     "summary": "The proofs are complete and committed, but `verify.sh` does NOT pass at this base, for a reason outside this task's paths: its `axioms` stage (and `lint`) fail on origin/master itself, and the only fix is in a file this task may not touch.\n\nState of afe/afe/libpng_proofs_zlib/e2 (HEAD 77049b0, not pushed, worktree clean). `git diff --stat origin/master...HEAD` lists exactly the task's files: projects/libpng/proofs/Png/Proofs/Zlib.lean (827 lines), Zlib/Adler.lean (93), Zlib/Fields.lean (254).\n- 0c4c236: the proofs (no sorry/native_decide/set_option, no Mathlib import).\n- 5d91e7e and 77049b0: a 4-line namespace fix of tests/Png/Test/SpecZlib.lean (outside the task's paths) and its undo, after the scope check rejected the file. Net effect: none.\n\nWhat is in Png.Proofs.Zlib: toSpec (reducible; with statusToSpec, inflatedToSpec, afterToSpec) and\n- decoder_adler32_eq_spec: the decoder's unpacked a/b loop is the spec's fold of adlerStep over the packed sum (Zlib/Adler.lean; packing loses nothing because the sums are < 65521 < 65536).\n- decoder_stored_eq_spec: a simulation relation Stored.Related between the decoder's state (UInt32 hold + count, sums a/b) and the spec's (byte list, packed check), preserved by go (go_related, induction on the input, one case per mode) and lifted to feed by induction on the calls; the field tests (header method/window/check bits, FDICT, BFINAL/BTYPE, LEN/NLEN little-endian + complement check) are in Zlib/Fields.lean.\n- decoder_decompress_eq_spec for every Quirks, Inflate, rows, full, idat: Read.readLoop_eq (decoder readLoop = spec readFrom (toSpec i), all 11 cases, by Decoder.Zlib.readLoop.induct with the carried len = input.length invariant, Array vs List accumulator, Bool vs Prop failed, isEmpty vs = []) -> readImage_eq -> decompress (run is uncut on both sides; the three quirk branches go through afterToSpec).\n\nThe verify command at HEAD 77049b0, `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/zlib'`:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\n.lake/audit/Axioms.lean:1:0: error: import Png.Test.SpecZlib failed, environment already contains 'eagerLoop._sunfold' from Png.Test.DecoderZlib\nverify: axioms: FAILED (python3 tools/lean_audit.py axioms)\n`verify.sh lint` run alone fails with the same import error; `verify.sh test` passes (`verify: test: ok`); `check-task: proofs/zlib: ok`.\n\nEvidence that the task's own files are clean: the unmodified tools/lean_audit.py, run with only `Png.Test.SpecZlib` left out of its import list, gives `axioms: ok (2740 declarations use only [propext, Classical.choice, Quot.sound])` and `Found 0 errors in 1186 declarations (plus 1554 automatically generated ones) in Png with 4 linters / All linting checks passed!`; #print axioms of decoder_adler32_eq_spec, decoder_stored_eq_spec and decoder_decompress_eq_spec gives [propext, Classical.choice, Quot.sound], and toSpec none. With the namespace fix of 5d91e7e applied (tree before 77049b0) the whole command passed: verify: packages/sources/build/style/axioms/lint/test: ok, `verify: ok`, `check-task: proofs/zlib: ok`, with `axioms: ok (2753 declarations ...)` and 1194 declarations linted.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T22:59:48Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T22:59:48Z",
+    "kind": "work",
+    "nonce": "26f33a22658f1ab7",
+    "spec": "6c1fe3ab0b2290e7",
+    "spec_rev": "9974be936b93474d4ad31086f39c7927a506af2b",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/proofs/zlib/e2",
