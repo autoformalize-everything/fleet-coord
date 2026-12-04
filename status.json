@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "Png.Spec.Quirks (spec/Png/Spec/Quirks.lean, imports nothing): 21 Bool fields in the table's order, each with a doc string, deriving DecidableEq, Repr; Quirks.strict (all false) and Quirks.libpng (all true), one `field := value` line per field; the module doc says every field is about the progressive reader and Quirks.libpng says nothing about the sequential one, and lists the four settings that are not fields. docs/DEVIATIONS.md: `## Ledger` with one entry per field (C, Rule, C behaviour, Classification, Witness). #guard tests in tests/Png/Test/SpecQuirks.lean (modes, one-hot field order, independence, Repr). This epoch I read every C line and every png-3.md section cited in the ledger and the doc strings again. I ran all 21 witnesses of checks/spec/quirks.lean and 48 variant datastreams through a png_process_data harness built from upstream/ (zlib 1.2.13, default configuration, PLAN section 3's reference application). The variants cover empty, odd, duplicate and misplaced PLTE by colour type, reserved-bit and bad-type chunks before IHDR and after a last or late IDAT, tRNS/bKGD cases, and Adler-32 and trailing-IDAT cases. I also ran a sequential-reader harness for the three contrasts in the module doc. Where the ledger or the doc strings disagreed with libpng's actual behaviour I corrected them (commit c0656e8; details in debug). Witness results match the ledger: wRejectReservedBit gives 'tEst: bad header (invalid type)' and no image; the other 20 give the image (e.g. wIgnoreLateIdat: 'IDAT: Too many IDATs found' + 'Extra compression data in IDAT'; wIgnoreZlibErrorAfterImage: 'Truncated compressed data in IDAT'; wAllowIndexBeyondPalette: no message, indexes 00 05). Checks on the final commit c0656e8: sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/quirks' exited 0 with 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok', 'check-task: spec/quirks: ok'. python3 projects/libpng/tools/check_deviations.py: 'check_deviations: ok (21 quirks, 21 ledger entries)'. tools/check_citations.py (run from projects/libpng): 'citations: ok (5738 checked, 2472 against the name they cite)'. git status is clean, and git diff --stat origin/master...HEAD lists only docs/DEVIATIONS.md, spec/Png/Spec/Quirks.lean and tests/Png/Test/SpecQuirks.lean.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T21:11:03Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T21:11:03Z",
+    "kind": "review",
+    "nonce": "6c9ca4b97d1f2d33",
+    "spec": "490dd7da3637efb5",
+    "spec_rev": "05e6d9f816f798d54897aa2d804a9a0a260ec245",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/spec/quirks/e1",
