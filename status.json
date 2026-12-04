@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-04T21:44:58Z",
-    "comments": [],
+    "at": "2026-12-04T21:45:45Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "a0eb878790ee00db6fd73e9b698c40532abd1023",
-    "summary": "The change adds only Chunk.lean and DecoderChunk.lean, both within the task's Files. I found nothing wrong.\n\nI ran `projects/libpng/tools/verify.sh`. Every stage printed `verify: <stage>: ok` (packages, sources, build, style, axioms, lint, test), and the last line was `verify: ok`. `tools/check-task.sh decoder/chunk` printed `check-task: decoder/chunk: ok`, so the `#check`s and `#guard`s of checks/decoder/chunk.lean hold.\n\nSpot-checks against the standard and the C:\n- png-3.md \u00a75.2: the signature bytes 89 50 4E 47 0D 0A 1A 0A match `signature`.\n- png-3.md \u00a75.3 and \u00a77.1: a length above 2^31-1 is not allowed. `maxLength` is correct and is applied before the exemption, so the exemption does not reach the length. `Quirks` says libpng's `png_get_uint_31` agrees.\n- png-3.md \u00a75.4: the allowed type bytes are 41-5A and 61-7A, which matches `isLetter`. The reserved bit is the third letter, tested as `97 \u2264 c`, which is right for a letter.\n- png-3.md \u00a75.4 and \u00a713.5: a reserved-bit chunk is unknown under the standard, so it is rejected only under `rejectReservedBit`. The tests show both directions.\n- png-3.md \u00a715.3.1, items 2 and 3: IEND is the last chunk and nothing follows it. The decoder returns `none` on trailing bytes unless `ignoreTrailingData`.\n- pngpread.c:405-418, 190-199 and 125-140: the progressive reader reads the header of the chunk after IDAT itself. That matches exempting the first chunk after a run of IDAT chunks. The decoder keeps the length check there and treats IEND by its type bytes.\n\nTask requirements:\n- No allocation in proportion to a length field: `hasAtLeast (length+4)` stops at the end of the input, and only then does `splitAt` copy the data. The 2^31-1 claim in a short input is tested.\n- The loop is tail recursive with a reversed accumulator, so there is no `List.append`. Fuel is the input length, which is enough because every chunk takes at least 12 bytes.\n- The decoder imports only `Png.Spec.Quirks` and `Png.Decoder.Crc`, and cites `png-3.md` sections rather than libpng.\n- `Png.Spec.Chunk` does not yet exist on this base, so I could not compare `parse` against it. I checked against the task text and the checks file instead, and the names and types match.\n\nTests cover every prefix truncation, each rejection, the three quirks in both directions, CRC recorded but not judged, and trailing and second-IEND input.\n\nNot required for approval: `Chunk.lean` and `DecoderChunk.lean` repeat the `minimal` datastream, which is fine.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "a0eb878790ee00db6fd73e9b698c40532abd1023",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/decoder/chunk/e1",
     "draft": false,
