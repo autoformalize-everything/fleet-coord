@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T21:29:24Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T21:29:24Z",
-    "kind": "work",
-    "nonce": "a4113136f0d0987e",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "09df7310-63d9-4a1d-9cad-f7f7ca508fd1",
+      "turns": 1
+    },
+    "at": "2026-12-04T21:32:44Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "47fc6961d313e752",
-    "spec_rev": "af62e78eca11961bd6c9669aa5c131d31dcf5d68",
+    "summary": "Added decoder/Png/Decoder/Header.lean (Header, parse, Header.channels/bitsPerPixel/rowBytes), decoder/Png/Decoder/Palette.lean (Rgb, Disposition, plte, trns, bkgd with the six quirks truncatePalette, ignorePlteInGrey, ignoreInvalidPlteInRgb, ignoreInvalidTrns, keepUnmaskedTrns, ignoreUnmaskedBkgd) and tests/Png/Test/DecoderHeader.lean (#guards covering Table 12, dimension limits, chunk length, and each quirk both ways). Checked: `verify.sh` printed 'verify: packages: ok', 'sources: ok', 'build: ok', 'style: ok', 'axioms: ok', 'lint: ok', 'test: ok', 'verify: ok'; `check-task.sh decoder/header` printed 'check-task: decoder/header: ok'. git status clean after commit; `git diff --stat origin/master...HEAD` lists only the 3 files above, all within the task's Files. Cited standard sections (\u00a77.1, \u00a77.2, \u00a711.2.1, \u00a711.2.2, \u00a711.3.1.1, \u00a711.3.4.1, \u00a713.1) and pngrutil.c/pngset.c lines were read before citing (pngrutil.c:1005-1009, 1028-1041, 1068-1077, 1807-1812, 1849-1874; pngset.c:777-785, 1240-1258); the citation check passed in the sources stage. Note: Png.Spec.Header/Palette were not on master yet, so types were taken from the plan TASK.md and checks/spec/*.lean.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/decoder/header/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "55955e0b1df264b8c4ad94aa24e72bafeb15c54d",
+    "number": 89,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "47fc6961d313e752",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/89"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/decoder/header",
