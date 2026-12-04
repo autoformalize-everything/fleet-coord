@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "f783acbb-5b4e-4abf-989d-b2d9d171a233",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-04T16:33:42Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "656445937468f0d5",
-    "summary": "Added projects/libpng/oracle/Png/Oracle/Buffer.lean (namespace Png.Oracle.Buffer): restoreBuffer (png_push_restore_buffer, pngpread.c:393-401), fillBuffer (png_push_fill_buffer, pngpread.c:290-331: saved bytes first, then the current buffer, gives what there is), saveBuffer (png_push_save_buffer, pngpread.c:333-391: move to front, growth to save+current+256 with the 'Potential overflow of save_buffer' check in UInt64 against PNG_SIZE_MAX, the unreachable 'save_buffer error' kept, allocation never fails), readData (png_read_data, pngrio.c:30-40, = fillBuffer since png_set_progressive_read_fn installs png_push_fill_buffer, pngpread.c:934), saveBufferIfLt / saveBufferIfFull (pngpread.c:27-32; push_length + 4 wraps in UInt32 as in C). Buffers are ByteArrays, pointers UInt64 offsets; saveBuffer holds save_buffer_max bytes, an empty one is C's NULL. Unit tests in projects/libpng/tests/Png/Test/OracleBuffer.lean (#guards: ordering across save/restore, move-to-front on a second save, growth, no allocation when nothing to save, overflow error, both macros incl. the UInt32 wrap). Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/buffer'` exits 0 with 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok', 'check-task: oracle/buffer: ok'. git status clean; git diff --stat origin/master...HEAD touches only Buffer.lean and OracleBuffer.lean. Citations re-read against upstream/pngpread.c, pngrio.c and png.h:649.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T16:35:19Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T16:35:19Z",
-    "kind": "review",
-    "nonce": "d130a532acffe2fc",
-    "spec": "656445937468f0d5",
-    "spec_rev": "e758e1f3768aa0a3d2cb80e09c62723f96fa69ba",
+    "at": "2026-12-04T16:36:33Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "90b86bd72d11ab08cf2bf7611c3b5597beb60e14",
+    "summary": "Approved. verify.sh passes every stage (packages, sources, build, style, axioms, lint, test; `verify: ok`) and `check-task.sh oracle/buffer` prints `check-task: oracle/buffer: ok`. Only the two files in the task's Files list changed (Buffer.lean and tests/Png/Test/OracleBuffer.lean).\n\nI read each function against the C in upstream/ and spot-checked these claims:\n1. Line citations: fill_buffer 290-331, save_buffer 333-391, restore_buffer 393-401, the macros 27-32, png_read_data 30-40, and `png_set_read_fn(..., png_push_fill_buffer)` at pngpread.c:934 all match the vendored source.\n2. fillBuffer takes saved bytes first, then current bytes. The size, pointer and buffer_size updates match C. The `length != 0 && current_buffer_size != 0` guard is the same, and the C's non-checking of `n` is documented as returning a shorter array.\n3. saveBuffer keeps the C order: move unread bytes to the start (only if the pointer differs), the growth test `save_size + current_size > save_max`, the overflow check `save_size > SIZE_MAX - (cur + 256)`, new_max = size + cur + 256, the copy of old bytes, the `save_buffer error` branch (old buffer NULL but size nonzero), then the append, then `save_buffer_ptr = 0` and `buffer_size = 0`. The overflow test with a forged size exercises the error path.\n4. restoreBuffer sets buffer_size = len + save_buffer_size and resets the pointer, as at pngpread.c:393-401.\n5. saveBufferIfFull wraps `push_length + 4` in UInt32 before widening, as in C (`png_uint_32` + int, compared with size_t), and a test covers the wrap. saveBufferIfLt compares against `buffer_size` as in C.\n\nThe module doc names the mirrored C functions with lines, and the choices (offsets as UInt64, allocation never failing, `saveBuffer` sized to `save_buffer_max`) are stated. The tests cover growth, a second save, the overflow check and both macros. The only imports are Png.Oracle.State (via Png.Oracle), which the task allows.\n\nNote for the summary only, not a request: `fillBuffer` returning a short array when fewer than `n` bytes are available differs from C, which leaves the tail of the caller's buffer untouched. The doc states this, and the callers check `buffer_size` first.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/oracle/buffer/e1",
     "draft": false,
