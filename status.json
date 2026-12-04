@@ -1,21 +1,34 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T03:01:02Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T03:01:02Z",
-    "kind": "work",
-    "nonce": "2af819734e507dab",
+  "failed_at": "2026-12-04T03:01:09Z",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": null,
+      "model": "claude-sonnet-5-5",
+      "reason": "error",
+      "session": null,
+      "turns": 0
+    },
+    "at": "2026-12-04T03:01:09Z",
+    "debug": {
+      "detail": "cannot start the attempt: prepare failed (exit 2): sh: 0: cannot open projects/libpng/tools/use-image-packages.sh: No such file",
+      "kind": "infra",
+      "transcript_tail": ""
+    },
+    "epoch": 1,
+    "outcome": "failure",
+    "progress": null,
     "spec": "52268e0dfe040323",
-    "spec_rev": "69ff249b05d00aa254425765cffb795cba540260",
+    "summary": "",
     "worker": "imlvts/corey-sonnet1"
   },
+  "lease": null,
   "need": "work",
   "pr": null,
   "rounds": 0,
-  "strikes": 0,
+  "strikes": 1,
   "task": "libpng/surface-area/core",
   "v": 1
 }
