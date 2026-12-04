@@ -4,31 +4,24 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "23af30f6-be22-4d81-aba7-1d4e5174b757",
-      "turns": 1
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-04T21:24:19Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "9a0966ea54d8bab5",
-    "summary": "Added projects/libpng/oracle/Png/Oracle/Push.lean (Png.Oracle.Push: processData, processDataLoop, processSomeData, pushReadSig, pushReadChunk, handleAsUnknown = false with a comment why) and tests/Png/Test/OraclePush.lean (#guards: pieces of 1/3/5/13 bytes give the same events, signature messages incl. the wrapped num_to_check - 4 one byte at a time, chunk header across calls, IHDR length, Missing IHDR/PLTE before IDAT, empty IDAT in a run, Too many IDATs, data thrown away after IEND). Every C line cited was re-read against upstream/pngpread.c and png.c; the citation checker accepts them. Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/push'` exit 0, with 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok', 'check-task: oracle/push: ok'. git status clean after commit; git diff --stat origin/master...HEAD lists only Push.lean and OraclePush.lean. Choices (in the module doc): info_ptr->signature is a local 8-byte array since PngStruct has no field and png_sig_cmp reads only the bytes just written; processData's while loop is a partial tail-recursive function.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-04T21:24:35Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T21:24:35Z",
-    "kind": "review",
-    "nonce": "34d88d9ad21dc1ee",
-    "spec": "9a0966ea54d8bab5",
-    "spec_rev": "bd5b40178108a35b11b004dd9580fd4261e6f993",
+    "at": "2026-12-04T21:26:20Z",
+    "comments": [
+      {
+        "body": "This says `png_sig_cmp` reads only \"those just put there\". That is not what png.c:79-97 does in the second comparison. When `num_to_check < 4`, `num_to_check - 4` wraps, gets clamped to 8 and then to `8 - start` (png.c:85-95), so the call reads `signature[num_checked..8)`, including bytes that have not arrived yet. In C those bytes are 0 (png_create_info_struct clears the struct with memset, png.c:385), and they are 0 in the local array too. Also, the result cannot depend on them, because the range includes the mismatching new bytes. So the local array is still exact, but the justification needs correcting. Please reword it along these lines: \"png_sig_cmp reads only from `start` = `num_checked` on (png.c:79-97), so the bytes of earlier calls are never read. In the wrapped comparison it also reads the bytes not yet arrived, which are 0 both here and in the C (png.c:385), and that range already holds the mismatching new bytes.\"",
+        "line": 51,
+        "path": "projects/libpng/oracle/Png/Oracle/Push.lean"
+      }
+    ],
+    "epoch": 2,
+    "outcome": "changes",
+    "reviewed_sha": "f1a7cd4f6c7e50e97c5f640bd3ae2fefa7264df0",
+    "summary": "The code is a faithful mirror of pngpread.c:49-288 and both checks pass. `projects/libpng/tools/verify.sh`: 'verify: packages: ok', 'sources: ok', 'build: ok', 'style: ok', 'axioms: ok', 'lint: ok', 'test: ok', 'verify: ok'. `tools/check-task.sh oracle/push`: 'check-task: oracle/push: ok'. Only Push.lean and tests/Png/Test/OraclePush.lean are changed, and both are within the task's Files.\n\nWhat I checked against the sources:\n(1) processSomeData's switch and its `default:` that sets buffer_size to 0 (pngpread.c:107-139).\n(2) The text and error modes are only #defined at pngpread.c:21-25 and never assigned anywhere in upstream; the only process_mode assignment to DONE is at pngpread.c:254.\n(3) pushReadSig follows pngpread.c:147-178, with `num_to_check - 4` as UInt64 wrapping like size_t, and sigCmp follows png.c:79-97. In a scratch run, zeroing each signature byte k=0..7, fed whole or one byte at a time, gives 'Not a PNG file' for k<4 and 'ASCII conversion' for k>=4.\n(4) pushReadChunk keeps the C's order of checks. The IDAT checks run in the C order: AFTER_IDAT gives HAVE_CHUNK_AFTER_IDAT, then the IHDR and PLTE errors, then IDAT mode, then the early return for an empty IDAT in a run, then HAVE_IDAT and the 'Too many IDATs' benign error. After that come the non-IDAT flags, the IHDR length test before SAVE_BUFFER_IF_FULL, IEND then DONE mode then the end callback, the dead unknown-chunk branch as `false`, and the first IDAT's idat_size, info callback and avail_out with the (uInt) cast. Leaving next_out = row_buf implicit fits the Rows/Idat convention that next_out is derived from avail_out.\n(5) handleAsUnknown = false is justified correctly: with num_chunk_list == 0, png_handle_as_unknown returns PNG_HANDLE_CHUNK_AS_DEFAULT (png.c:936-937), and png_chunk_unknown_handling (png.c:966-973) relies on it.\n(6) The macros at pngpread.c:27-32 match saveBufferIfFull and saveBufferIfLt.\n(7) The 'Extra compression data in IDAT' warning is at pngpread.c:604-605, as the test comment cites.\nIn a scratch run, pieces of every size from 1 to 90 give the expected events for base, withText and split.\n\nOne change is needed. The module doc makes a claim that does not match png_sig_cmp (see the inline comment). Optional and not required: a word in pushReadChunk's IDAT branch noting that next_out = row_buf (pngpread.c:276) is implied by setting availOut, per the Rows convention.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/libpng/oracle/push/e1",
     "draft": false,
@@ -40,7 +33,7 @@
     "spec": "9a0966ea54d8bab5",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/88"
   },
-  "rounds": 0,
+  "rounds": 1,
   "strikes": 0,
   "task": "libpng/oracle/push",
   "v": 1
