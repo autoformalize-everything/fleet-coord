@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet3",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T16:20:03Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T16:25:09Z",
-    "kind": "work",
-    "nonce": "28bef5577db0b3f5",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "af733f09-f44b-47ac-83b9-d4041595fd0f",
+      "turns": 1
+    },
+    "at": "2026-12-04T16:26:29Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "4f19a8f49829c825",
-    "spec_rev": "21fb5451e225b8ff34be101ead0d70b01117ab9d",
+    "summary": "Added projects/libpng/fuzz/make_seeds.py (stdlib only: zlib, struct) and its 342 seeds in projects/libpng/fuzz/seeds/png/ (one commit). Kinds with counts are in the script's header table, which --check compares against the files: color 90 (15 colour type/depth pairs x plain/Adam7 x 1x1, 3x5, 17x9, rotating over the 15 level/strategy pairs, filter (row+k) mod 5), zlib 31, palette 17, trns 7, bkgd 11, chunk 16 (each section 11.3 chunk once), apng 2, idat 8 (one/many/empty between/ancillary between/split in header+Adler/trailing in final, inner and own IDAT), trailing 2, witness 42 (21 as read from checks/spec/quirks.lean, plus a -fixed variant of each), trunc 32, badsig 4, badcrc 5, ihdr 49, order 8, badzlib 10, data 8. Checked: (1) verify output: 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', then 'make_seeds: ok (342 seeds, the largest 1050 bytes)'. (2) git status clean; git diff --name-only origin/master...HEAD lists only make_seeds.py and seeds/png/*. (3) Built upstream libpng in /tmp and read every seed: all color/zlib/palette/trns/bkgd/chunk/apng/trailing seeds and all 21 -fixed witnesses decode with no warning (after fixing my first iCCP, tRNS-fixed and idat-trailing-inner versions), except the intended ones (idat-ancillary-between fails: IDATs must be consecutive per png-3.md section 11.2.3; idat-trailing-final/inner warn 'Extra compressed data'); the 21 as-is witnesses give the warnings or errors their doc strings describe; the broken seeds fail with the expected libpng errors. zlib seeds contain stored, fixed-Huffman and dynamic blocks.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/fuzz/seeds/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "4e86f789199af28b6d836f562f1f928e68b3d44c",
+    "number": 73,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "4f19a8f49829c825",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/73"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/fuzz/seeds",
