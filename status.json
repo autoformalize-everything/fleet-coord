@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added projects/libpng/spec/Png/Spec/Crc.lean: crc32 (bitwise: crcBit, crcBits by structural recursion on the bit count, crcByte, crcUpdate; module doc says how and why, citing png-3.md \u00a75.5, \u00a75.3, \u00a7D and png.c:151-200), chunkCrc = crc32 (type ++ data), simp/append lemmas, and examples (empty = 0, \"123456789\" = 0xCBF43926 by decide +kernel, IEND = 0xAE426082). Added tests/Png/Test/SpecCrc.lean with #guards. The module has no imports (nothing needs Mathlib; an `import Mathlib` only added a module-system warning). Checked: `verify.sh && check-task.sh spec/crc` gave verify: packages/sources/build/style/axioms/lint/test: ok, 'verify: ok', 'check-task: spec/crc: ok'. git status clean; diff touches only the 3 allowed paths (2 files).",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-04T16:12:35Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-04T16:12:35Z",
+    "kind": "review",
+    "nonce": "a9f34ad27b553a0d",
+    "spec": "0494746c16aa498e",
+    "spec_rev": "4d0ab8766035a5d6f252353a6b502d5bd1b89cde",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/spec/crc/e1",
