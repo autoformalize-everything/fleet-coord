@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-opus",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T16:50:51Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T17:05:59Z",
-    "kind": "work",
-    "nonce": "169272af744d9be3",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "b7fc46c5-1ac8-45c5-838f-f0440134b3df",
+      "turns": 1
+    },
+    "at": "2026-12-04T17:07:55Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing left for this task.",
     "spec": "dd804f057dad9e3c",
-    "spec_rev": "8073ff021a9086a3fbedcb7aaba7b645fca0883c",
+    "summary": "Added projects/libpng/proofs/Png/Proofs/Crc.lean (module Png.Proofs.Crc), with the four theorems of checks/proofs/crc.lean under their names and with exactly their statements: decoder_crc32_eq_spec, decoder_chunk_crc_eq_spec, oracle_crc32_eq_spec, oracle_crc32_append. The proof is the standard GF(2) argument. A bit step of the spec is linear (crcBit_xor, crcBits_xor). k bit steps from a register whose low k bits are 0 are a shift right by k (toNat_crcBits_of_mod). So eight bit steps are the table entry of the low byte xor the register shifted right by eight (crcBits_eight), and one table step equals eight bit steps (crcBits_eight_xor). Each table entry is the bitwise recurrence run eight times from its index: decoder_crcTable_getD (the decoder's own crcBits is the spec's, decoder_crcBits_eq_spec) and oracle_crcTable_getElem (the oracle's [0:8] loop body is the spec's crcBit). The two tables are then the same table by the same lemma (oracle_crcTable_toArray_eq_decoder). The decoder's crcUpdate equals the spec's by induction on the list. For the oracle, ByteArray.forIn's structural loop is proved equal to List.foldl over data.toList (byteArray_forIn_eq_foldl), and ByteArray.toList equal to data.toList by its functional induction (byteArray_toList_eq_data_toList). That gives oracle_crc32_eq_crcUpdate (crc32 crc buf = ~~~crcUpdate (~~~crc) buf.toList), from which come the spec equality, the general chaining oracle_crc32_crc32 (any starting CRC) and oracle_crc32_empty (so png_reset_crc's crc32(0, Z_NULL, 0) is 0). No toSpec map is needed: the modules share their types (UInt8, UInt32, List UInt8, ByteArray read through toList); the module doc says so. Before citing, I read png-3.md \u00a75.3, \u00a75.5 and \u00a7D and the C lines cited in the module doc: png.c:139-144, 151-200, 154-167, 186; pngrutil.c:200-202, 225-233, 318-329, 4213-4233; pngpread.c:412-418, 450, 476. I also checked that png_read_IDAT_data is reached only from pngread.c (the sequential reader). Merged origin/master (oracle/ihdr, no conflicts). Checks, all run after the merge: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/crc'` gave `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `verify: ok`, `check-task: proofs/crc: ok` (exit 0). #print axioms on the four theorems and on the table equality gives [propext, Classical.choice, Quot.sound] for each. The file contains no sorry and no native_decide; it elaborates in about 3 s. `git status` is clean, and `git diff --stat origin/master...HEAD` lists only projects/libpng/proofs/Png/Proofs/Crc.lean (390 insertions).",
     "worker": "imlvts/corey-opus"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/proofs/crc/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "b3e28daddd9b45dbf3fef661d5077b4970f444b9",
+    "number": 82,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "dd804f057dad9e3c",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/82"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/proofs/crc",
