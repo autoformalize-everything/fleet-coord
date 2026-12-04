@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-04T20:56:12Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-04T20:56:12Z",
-    "kind": "work",
-    "nonce": "b65e6b6c6e9092ab",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "1d70f574-6bd4-4820-8bbe-31964a9980a1",
+      "turns": 1
+    },
+    "at": "2026-12-04T21:00:59Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "ddbb87d4dfba15c5",
-    "spec_rev": "3a36a0b1f55d17fe7f71a72100ba085d50a9a0ba",
+    "summary": "Added projects/libpng/oracle/Png/Oracle/Idat.lean (processIDATData = png_process_IDAT_data pngpread.c:496-606, pushReadIDAT = png_push_read_IDAT pngpread.c:403-494, plus helpers nextOutOffset, rowsDone and the partial loop processIDATLoop) and tests/Png/Test/OracleIdat.lean (#guards: whole chunk, CRC error, two chunks, header/CRC split over calls, data in pieces, saved-bytes pass, non-IDAT chunk with and without ended stream, length >2^31-1, empty input, Z_DATA_ERROR benign warning/error, other zlib failure, truncation warning, extra compression data). All messages of pngpread.c:403-606 appear with C's conditions. C citations were re-read against pngpread.c and corrected line by line. Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh oracle/idat'` gave verify: packages/sources/build/style/axioms/lint/test: ok, `verify: ok`, `check-task: oracle/idat: ok`, exit 0. git status clean after commit; git diff --stat origin/master...HEAD lists only Idat.lean (200 lines) and OracleIdat.lean (183 lines).",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/oracle/idat/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "e7b82abb2cf6bb2e41c9693ba7113da7e3e24e9b",
+    "number": 86,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "ddbb87d4dfba15c5",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/86"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/oracle/idat",
