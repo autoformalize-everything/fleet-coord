@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 2,
+  "epoch": 3,
   "failed_at": "2026-12-09T09:50:53Z",
   "last": {
     "agent": {
@@ -19,7 +19,16 @@
     "summary": "Classification: harness_bug. Fast mode (d0) reports a cut-off run with BZ_DATA_ERROR before small mode (d1) has room to find it; d_end then ends d1, and the next d_step shows d0 skipped (BZ_DATA_ERROR) against d1 BZ_PARAM_ERROR. That is correct libbz2 behaviour (BZ2_bzDecompressEnd clears strm->state, bzlib.c:875; BZ2_bzDecompress then returns BZ_PARAM_ERROR, bzlib.c:814), matches VM_FORMAT.md ('Calls on a stream that is not initialised are made') and the oracle (StreamVM.lean:303-309 answers .paramError). Only the lockstep check in fuzz/stream_vm.c op_d_step was too strict. Fix: a pending d1 may answer BZ_PARAM_ERROR once ended, and stays pending until the next d_init. Updated the comments, VM_FORMAT.md and the oracle module doc (no oracle code change), and added the #guard earlyDataErrorEnded in tests/Bzip2/Test/StreamVMTrace.lean (d_end, two d_steps, d_init, d_step). Checked: the old harness aborts on that program with 'AFE-FUZZ: lockstep small=0/1: statuses differ'; the rebuilt oracle-linked harness exits 0 on it and on input.bin; a 61 s fuzz run from the seed corpus plus both inputs ended 'Done 588 runs' with exit 0; sh projects/bzip2/tools/verify.sh ended 'verify: ok' (packages, sources, build, style, axioms, lint, test all ok). git diff --stat origin/master...HEAD lists 4 files, all in the task's paths; git status clean.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-10T03:20:10Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-10T03:20:10Z",
+    "kind": "review",
+    "nonce": "4b3de2572ae76a41",
+    "spec": "31328ef26641829a",
+    "spec_rev": "b4a6ee7884938a991897070a76100f212a89aae2",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/fuzz-findings/stream_vm/fd87a3945d95-r1/e2",
