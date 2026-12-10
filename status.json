@@ -3,20 +3,14 @@
   "epoch": 3,
   "failed_at": "2026-12-09T09:50:53Z",
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-10T03:24:35Z",
-    "comments": [],
+    "at": "2026-12-10T03:24:42Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "1b502b3b3b5cafc48d2ca7bc6717020d30a60066",
-    "summary": "Approve. The harness_bug classification is right, the fix is narrow, and I found nothing that needs changing.\n\nThe cause, checked in upstream/bzlib.c: fast mode returns corrupt from inside its output loop (633-634). Small mode tests avail_out first (715, 764) and finds the overrun only on a later call with room (730-731, 779-780), returning BZ_OK until then (838). BZ2_bzDecompressEnd sets strm->state = NULL (875), after which BZ2_bzDecompress returns BZ_PARAM_ERROR (814). So d0 skipped with BZ_DATA_ERROR against d1 answering BZ_PARAM_ERROR is correct libbz2 behaviour.\n\nThe fix: op_d_step accepts BZ_PARAM_ERROR from d1 only while d1_pending is set, d0 has failed with BZ_DATA_ERROR, d1 is not initialised, and nothing is consumed or produced. An initialised d1 must still answer BZ_OK. d1_pending now survives these calls and is reset by the next d_init that makes its calls, as the comments, VM_FORMAT.md and the oracle module doc say. The oracle code did not need to change. All four changed files are within the task's paths.\n\nWhat I ran:\n- projects/bzip2/tools/verify.sh: verify: ok (packages, sources, build, style, axioms, lint and test; 53 golden tests passed).\n- libbz2-only harnesses (ASan + UBSan) built from origin/master and from this branch: the old one aborts with 'lockstep small=0/1: statuses differ' on both input.bin and the earlyDataErrorEnded program; the new one exits 0 on both.\n- The oracle's trace (lean --run on StreamVM.trace) is identical, line for line, to the new harness's AFE_VM_TRACE output on both inputs.\n\nI did not build the oracle-linked fuzz/build/stream_vm with build.sh (the machine was heavily loaded); the trace comparison above stands in for its oracle check. I did not rerun the fuzz campaign.",
-    "worker": "imlvts/corey-sonnet1"
+    "merged_sha": "1b502b3b3b5cafc48d2ca7bc6717020d30a60066",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/fuzz-findings/stream_vm/fd87a3945d95-r1/e2",
     "draft": false,
