@@ -5,31 +5,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "6004d2ff-9925-4732-a4be-902d94f25ab4",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-10T03:20:02Z",
-    "epoch": 2,
-    "outcome": "success",
-    "progress": "Nothing left.",
-    "spec": "31328ef26641829a",
-    "summary": "Classification: harness_bug. Fast mode (d0) reports a cut-off run with BZ_DATA_ERROR before small mode (d1) has room to find it; d_end then ends d1, and the next d_step shows d0 skipped (BZ_DATA_ERROR) against d1 BZ_PARAM_ERROR. That is correct libbz2 behaviour (BZ2_bzDecompressEnd clears strm->state, bzlib.c:875; BZ2_bzDecompress then returns BZ_PARAM_ERROR, bzlib.c:814), matches VM_FORMAT.md ('Calls on a stream that is not initialised are made') and the oracle (StreamVM.lean:303-309 answers .paramError). Only the lockstep check in fuzz/stream_vm.c op_d_step was too strict. Fix: a pending d1 may answer BZ_PARAM_ERROR once ended, and stays pending until the next d_init. Updated the comments, VM_FORMAT.md and the oracle module doc (no oracle code change), and added the #guard earlyDataErrorEnded in tests/Bzip2/Test/StreamVMTrace.lean (d_end, two d_steps, d_init, d_step). Checked: the old harness aborts on that program with 'AFE-FUZZ: lockstep small=0/1: statuses differ'; the rebuilt oracle-linked harness exits 0 on it and on input.bin; a 61 s fuzz run from the seed corpus plus both inputs ended 'Done 588 runs' with exit 0; sh projects/bzip2/tools/verify.sh ended 'verify: ok' (packages, sources, build, style, axioms, lint, test all ok). git diff --stat origin/master...HEAD lists 4 files, all in the task's paths; git status clean.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-10T03:20:10Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-10T03:20:10Z",
-    "kind": "review",
-    "nonce": "4b3de2572ae76a41",
-    "spec": "31328ef26641829a",
-    "spec_rev": "b4a6ee7884938a991897070a76100f212a89aae2",
+    "at": "2026-12-10T03:24:35Z",
+    "comments": [],
+    "epoch": 3,
+    "outcome": "approve",
+    "reviewed_sha": "1b502b3b3b5cafc48d2ca7bc6717020d30a60066",
+    "summary": "Approve. The harness_bug classification is right, the fix is narrow, and I found nothing that needs changing.\n\nThe cause, checked in upstream/bzlib.c: fast mode returns corrupt from inside its output loop (633-634). Small mode tests avail_out first (715, 764) and finds the overrun only on a later call with room (730-731, 779-780), returning BZ_OK until then (838). BZ2_bzDecompressEnd sets strm->state = NULL (875), after which BZ2_bzDecompress returns BZ_PARAM_ERROR (814). So d0 skipped with BZ_DATA_ERROR against d1 answering BZ_PARAM_ERROR is correct libbz2 behaviour.\n\nThe fix: op_d_step accepts BZ_PARAM_ERROR from d1 only while d1_pending is set, d0 has failed with BZ_DATA_ERROR, d1 is not initialised, and nothing is consumed or produced. An initialised d1 must still answer BZ_OK. d1_pending now survives these calls and is reset by the next d_init that makes its calls, as the comments, VM_FORMAT.md and the oracle module doc say. The oracle code did not need to change. All four changed files are within the task's paths.\n\nWhat I ran:\n- projects/bzip2/tools/verify.sh: verify: ok (packages, sources, build, style, axioms, lint and test; 53 golden tests passed).\n- libbz2-only harnesses (ASan + UBSan) built from origin/master and from this branch: the old one aborts with 'lockstep small=0/1: statuses differ' on both input.bin and the earlyDataErrorEnded program; the new one exits 0 on both.\n- The oracle's trace (lean --run on StreamVM.trace) is identical, line for line, to the new harness's AFE_VM_TRACE output on both inputs.\n\nI did not build the oracle-linked fuzz/build/stream_vm with build.sh (the machine was heavily loaded); the trace comparison above stands in for its oracle check. I did not rerun the fuzz campaign.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/fuzz-findings/stream_vm/fd87a3945d95-r1/e2",
     "draft": false,
