@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "failed_at": "2026-12-09T09:50:53Z",
   "last": {
     "agent": {
@@ -29,7 +29,16 @@
     "summary": "Classified as harness_bug (not oracle_bug, not upstream_c_bug). Rebuilt fuzz/build/stream_vm and reran input.bin with AFE_VM_TRACE=1: it reproduces ('AFE-FUZZ: lockstep small=0/1: statuses differ' at step 124). Sequence: step 118 d_step: fast lane d0 returns BZ_DATA_ERROR while small lane d1 returns BZ_OK (the documented 'early' cut-off-run case, bzlib.c:633-634 vs 715/730-731), so d1_pending=1 and d0.failed is set. Step 122 d_end ends both lanes (d1.init=0). Step 124 d_step: d0 is skipped (skip:after-error, reports stored BZ_DATA_ERROR, VM_FORMAT.md row 6) but d1 is called on an ended stream and libbz2 answers BZ_PARAM_ERROR (state NULL after End, VM_FORMAT.md 'Calls on a stream that is not initialised'). fuzz/stream_vm.c:564-566 only accepts the pending case when ret[1]==BZ_OK, so it fires fail(). libbz2 and the VM contract are both behaving as documented; the harness's lockstep status check is too strict. The Lean oracle already models this step the same way: oracle/Bzip2/Oracle/StreamVM.lean:303-326 (DLane.step: failed lane skipped, non-initialised lane -> paramError). Evidence: with a throwaway local patch to the harness that merely avoided the abort, libbz2's and the oracle's trace lines agreed through step 124 apart from the lockstep suffix that my throwaway patch itself changed (skip:oom-path vs quirk:unreported-output), so no oracle change is needed. I reverted that patch; the worktree is clean and I changed no files (git status empty, git diff --stat origin/master...HEAD empty). I did not run verify.sh since nothing changed.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-10T03:13:56Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-10T03:13:56Z",
+    "kind": "work",
+    "nonce": "ebdc89a7a3f8ef8d",
+    "spec": "31328ef26641829a",
+    "spec_rev": "b4a6ee7884938a991897070a76100f212a89aae2",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "work",
   "pr": null,
   "rounds": 0,
