@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -29,7 +29,16 @@
     "summary": "Took BZ2_hbAssignCodes on the prooflib track from L1 to L4 (3 commits, only fn/BZ2_hbAssignCodes/* and results/BZ2_hbAssignCodes.toml changed). L2: Bzip2ProofLib.HbAssignCodes.hbAssignCodes_refines (fn/BZ2_hbAssignCodes/Refines.lean) is an AbiCallOk contract for the code atom whose postcondition applies Bzip2.Oracle.Compress.Huffman.assignCodes itself: code ends holding codeBytes (assignCodes L minLen maxLen), with length unchanged and the frame preserved. Preconditions: alphaSize = L.size <= 258, c.size = alphaSize, minLen <= maxLen <= 20, every length in [minLen, maxLen]. The only caller, sendMTFValues (compress.c:480-491), meets all of them. The L2 theorem comes from round 0's machine-code theorem, renamed hbAssignCodes_folds (Proof.lean, spec renamed Spec.hbAssignCodesFoldSpec), plus a new pure lemma, Codes.outerFold_eq_assignCodes: the C's loops run from any initial codes end with the Oracle's codes when every length is in range. L3: no callees, uses = []. L4, by name as AGENTS.md prescribes: hbAssignCodes_refines_minMax is the L2 theorem at minLen = L.foldl min 32 and maxLen = L.foldl max 0, exactly the arguments of the Oracle-to-Spec theorem Bzip2.Proofs.Huffman.Codes.assignCodes_eq_spec (proofs/Bzip2/Proofs/Huffman/Codes.lean:194; no sorry in proofs/Bzip2/Proofs/Huffman or spec/Bzip2/Spec/Huffman.lean). The record has level L4, every precondition in words, uses = [], blocked = \"\", and terminates = true (AbiCallOk is total correctness for every onExit). Codes.lean and Refines.lean are plain (non-module) files: the Oracle's files are not modules, so a module cannot import them. The machine-code proof must stay in modules: Proof.lean with only its module header removed fails at every iApply ('got AtomSep.Entails_seal.1 ...'). Checked: (1) sh -c 'projects/bzip2/prooflib/check-task.sh BZ2_hbAssignCodes' on the committed branch prints 'check-task: FAIL BZ2_hbAssignCodes: results/BZ2_hbAssignCodes.toml: unknown field `terminates`' and 'check-task: BZ2_hbAssignCodes: FAILED'. (2) The same check with only the line 'terminates = true' removed (file restored afterwards) prints 'check-task: BZ2_hbAssignCodes: ok (L4)' in 10.4 s. That run covers the record, upstream sources, object bytes, atom/Decomp regeneration, a clean build of all 6 modules, no holes, and the theorem check: axioms only propext/Classical.choice/Quot.sound, atom mentioned, AbiCallOk conclusion, oracle involved. #print axioms on hbAssignCodes_refines, hbAssignCodes_refines_minMax and hbAssignCodes_folds gives [propext, Classical.choice, Quot.sound]. git status is clean, and git diff --stat origin/master...HEAD lists only the 5 allowed files. Every C citation (huffman.c:152-166, 160-165; compress.c:266, 109-113, 480-491, 482-487, 488; bzlib_private.h:259-260) was read at its line.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-15T21:40:35Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-15T21:40:35Z",
+    "kind": "work",
+    "nonce": "f14e6b37d2498918",
+    "spec": "b6a8bfae9d3611ad",
+    "spec_rev": "be9fe635eead7acc32a57a5dbf45c35a6981c16c",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/BZ2_hbAssignCodes/e1",
