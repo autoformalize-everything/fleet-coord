@@ -3,32 +3,19 @@
   "epoch": 2,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "3256b731-1807-4e22-8fdf-6be7a1252c77",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-15T12:20:27Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing left in this task. L2 (and so L3) counts in the trial only after the differential fuzzer has run its quota on Bzip2Spec.AssignCodes; that is outside the task. Follow-ups outside this task's files, recorded in the record's notes: (1) vst/README.md and the example record in vst/AGENTS.md still show round 0's hbAssignCodes_spec, the local assign_codes.v and oracle ...assign_codes.ac_before. (2) trial/setup/vst.md (Unfinished, first item) plans oracle = Bzip2Spec.AssignCodes.ac_before, but CONTRACT.md section 8 requires assign_codes. (3) Candidates for the shared library: bridge.v's lookup_Znth and insert_upd_Znth, and Verif.v's drop_empty_frame.",
-    "spec": "02a5e48cf6d19b67",
-    "summary": "Took BZ2_hbAssignCodes (huffman.c:152-166) on the vst track to L3 (the track's highest level), against the Oracle function itself. Spec.v: BZ2_hbAssignCodes_spec (renamed from round 0's hbAssignCodes_spec, as AGENTS.md names specs) now applies Bzip2Spec.AssignCodes.assign_codes, the shared Rocq copy that rocqspec/theories/AssignCodes.v's header names as the copy of Bzip2.Oracle.Compress.Huffman.assignCodes, to the first alphaSize lengths. The postcondition: length is unchanged; code ends as cv' with cv'[i] = Int.repr(assign_codes(length[0..alphaSize), minLen, maxLen)[i]) where the C writes (i < alphaSize, minLen <= length[i] <= maxLen), and the old contents elsewhere. Two preconditions are more general than round 0's. code's initial contents may be any values, including uninitialized: s->code sits in an EState that BZALLOC allocates (bzlib.c:168) and only this function writes it (compress.c:490), so round 0's 'code holds initialized ints' was a precondition sendMTFValues cannot meet. minLen <= maxLen is no longer required. Post.post_all_in_range: when every length is in [minLen, maxLen], as sendMTFValues ensures (compress.c:482-489), code = ints(assign_codes ...) ++ old tail, the oracle-map form. The local Oracle copy fn/BZ2_hbAssignCodes/assign_codes.v is deleted. bridge.v now imports Bzip2Spec.AssignCodes and adds zeros, assign_codes_before and Zlength_assign_codes. Verif.v has new invariants with an existential code array and a 'written' predicate. vec_shift_fits is kept: VST does not check << for overflow. uses = []: there are no callees, so L3 holds vacuously. terminates is not set: VST proves partial correctness only. Checked: `sh -c 'projects/bzip2/vst/check-task.sh BZ2_hbAssignCodes'` printed 'check-task: BZ2_hbAssignCodes: ok (L3)' (exit 0, 26 s cold). Print Assumptions: body_BZ2_hbAssignCodes rests on exactly the six allowed axioms. ingested, vec_shift_fits and post_all_in_range are closed under the global context. git status is clean. git diff --stat origin/master...HEAD touches only fn/BZ2_hbAssignCodes/{Post,Spec,Verif,bridge,assign_codes(deleted)}.v and results/BZ2_hbAssignCodes.toml.",
-    "worker": "imlvts/corey-trial1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-15T12:49:58Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-15T12:49:58Z",
-    "kind": "review",
-    "nonce": "9e2b9bfcf71b3785",
-    "spec": "02a5e48cf6d19b67",
-    "spec_rev": "069e68b233d3d2f95fc31ddbd01574af41b07faf",
+    "at": "2026-12-15T12:51:23Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "83c425422b010589b68c179a08b7dcf00f07e0a4",
+    "summary": "I ran `projects/bzip2/vst/check-task.sh BZ2_hbAssignCodes` from a clean build. It printed `check-task: BZ2_hbAssignCodes: ok (L3)` and exited 0. The diff touches only `fn/BZ2_hbAssignCodes/*` and `results/BZ2_hbAssignCodes.toml`.\n\nThe statement is about the C as compiled. `body_BZ2_hbAssignCodes` is a `semax_body Vprog Gprog f_BZ2_hbAssignCodes BZ2_hbAssignCodes_spec` over clightgen's `huffman.v`, and `Gprog` is `with_library prog [BZ2_hbAssignCodes_spec]`. The postcondition applies `Bzip2Spec.AssignCodes.assign_codes` itself, the definition that the header of `rocqspec/theories/AssignCodes.v` names as the copy of `Bzip2.Oracle.Compress.Huffman.assignCodes`. It applies it to `sublist 0 a L`, so alphaSize = length.size. No local transcription or loop helper is used, so the L2 form of CONTRACT section 8 holds.\n\nThe statement is not weakened. It fixes every entry of `cv'`: where the C writes (`i < alphaSize` and `minLen <= L[i] <= maxLen`, huffman.c:161-163) the entry is the Oracle's code, and elsewhere it is the old contents. That is exactly how the C and the Oracle differ: the Oracle starts from zeros and the C leaves those entries alone. `Post.post_all_in_range` derives the oracle-map form `code[0..alphaSize) = assignCodes ...` when every length is in range, which is the case for the only caller.\n\nThe preconditions are complete and the caller can meet them. Every PROP and SEP item of the funspec appears in `preconditions`. I checked them against the only caller, compress.c:478-491:\n- minLen >= 1 and maxLen <= 17 are enforced by AssertH, which ends the process on failure.\n- alphaSize = nInUse + 2 <= 258.\n- `len` and `code` are separate fields of EState (bzlib_private.h:259-260).\n- Only `len[t][0..alphaSize)` is known to be initialized (compress.c:267-269). The spec lets the caller pass an `L` of length alphaSize, so this is enough.\n- `code` may be uninitialized, and the spec now accepts any `cv`. Round 0's spec required `ints c`, which the caller could not meet; this change fixes that.\nDropping `minLen <= maxLen` makes the spec more general, and the proof still covers the case where minLen > maxLen.\n\nThe level, termination and blocked fields are right. The function has no callees (its Clight has no `Scall`), so `uses = []` and L3 holds vacuously. L4 is not defined for this track, so `blocked = \"\"` is correct. `terminates` is left out, which is correct because VST proves only partial correctness. `vec_shift_fits` together with the loop invariant, which ties `vec` to the Oracle's exact integer, covers the `<<` overflow that VST does not check.\n\nNot required, for the summary only: the follow-ups in `notes` are accurate. They are the stale round-0 example in vst/AGENTS.md and README.md, `trial/setup/vst.md` naming `ac_before`, and the lemmas `lookup_Znth`, `insert_upd_Znth` and `drop_empty_frame` as candidates for the shared library. As the notes say, L2 and L3 count only once the differential fuzzer has run its quota on `Bzip2Spec.AssignCodes`.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/vst/BZ2_hbAssignCodes/e1",
     "draft": false,
