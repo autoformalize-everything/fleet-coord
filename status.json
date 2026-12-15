@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "BZ2_hbAssignCodes (huffman.c:152-166) is now at L4 on the bridge track. Round 0's L2 had preconditions that the only caller cannot meet: code and length had to be byte 0 of two distinct objects that were exactly the arrays. sendMTFValues instead passes &(s->code[t][0]) and &(s->len[t][0]) (compress.c:490-491), two rows of the same EState object. Its lifted call (fn/sendMTFValues/Lifted.lean) passes offsets 39256 + 1032*t and 37708 + 258*t. I generalised and re-proved the statement. (1) hbAssignCodes_refines (L2): code and length can sit at any byte offsets, in the same object or not, as long as the two ranges are disjoint. The old contents of the code array are arbitrary because the C never reads them. minLen > maxLen is allowed. The memory after the call is given exactly: putSlots (Spec.lean) puts Oracle.Compress.Huffman.assignCodes L minLen maxLen in each slot whose length is in [minLen, maxLen], and every other byte is unchanged. The statement applies the Oracle function itself. The proof runs the IR loops against the Oracle's own fold state, so round 0's two-state simulation is gone. (2) hbAssignCodes_correct (L4): if every length is in [minLen, maxLen], every slot holds Bzip2.Spec.Huffman.code. This chains through Bzip2.Proofs.Huffman.Codes.assignCodes_eq_spec, plus a new Oracle lemma assignCodes_of_range for lengths that no symbol has. (3) Spec.lean gives Spec/Pre/Post in the AGENTS.md form, and entry_spec proves that entry meets Spec for any fuel >= fuelBound = 21738. (4) Example.lean lays out a small call the way sendMTFValues does (lengths unaligned, code bytes undef, one object). It proves Hyps for that call, applies the L4 theorem, and uses #guard to check that the lifted run writes [2, 0, 8, 3] and changes nothing else. The record has level L4, terminates = true, uses = [] (no callees: the lifted code has no E.call, and targets.tsv lists none), the top theorem's 8 preconditions in words, how sendMTFValues meets each (with file:line citations), and follow-ups. Checks run: `sh -c 'projects/bzip2/bridge/check-task.sh BZ2_hbAssignCodes'` printed `check-task: BZ2_hbAssignCodes: ok (L4)` (cold, about 15 s). Its theorem log shows hbAssignCodes_correct, hbAssignCodes_refines and entry_spec each as `theorem axioms [propext, Classical.choice, Quot.sound]`. The statements use Bzip2.Spec.Huffman.code (L4), Bzip2.Oracle.Compress.Huffman.assignCodes (L2), and lifted or entry. The check's clean build has no warnings in fn/BZ2_hbAssignCodes/; the 10 warnings in its log are module-system notices in shared files. `git status` is clean. `git diff --stat origin/master...HEAD` lists only fn/BZ2_hbAssignCodes/{Example,Proof,Spec}.lean and results/BZ2_hbAssignCodes.toml (4 files, +764/-347). Lifted.lean is unchanged. I checked every file:line cited in the record against upstream/: huffman.c:161-163; compress.c:109-114, 266, 269, 450, 482-491, 560, 586; bzlib.c:168; bzlib_private.h:259-260.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-15T16:40:39Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-15T16:40:39Z",
+    "kind": "review",
+    "nonce": "a24b246d4d9a7bc7",
+    "spec": "aff0445dda294e0e",
+    "spec_rev": "8edfe606e1a824dd5f0e1e3f318089cd4852b8e9",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_hbAssignCodes/e1",
