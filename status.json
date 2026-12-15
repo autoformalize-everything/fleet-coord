@@ -1,46 +1,31 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial2",
   "epoch": 4,
   "last": {
     "agent": {
       "effort": "max",
-      "exit": 143,
+      "exit": 0,
       "model": "claude-opus-5-5",
-      "reason": "cancelled",
-      "session": "a90d985f-ffd8-48d1-b2f6-9f77ca6cc187",
-      "turns": 0
+      "reason": "exit",
+      "session": "ec0fb175-bb34-487b-920f-043517aee338",
+      "turns": 1
     },
-    "at": "2026-12-15T22:06:17Z",
-    "debug": {
-      "detail": null,
-      "kind": "task",
-      "verify_log": "check-task: coqc fn/BZ2_hbCreateDecodeTables/L0.v\ncheck-task: coqc fn/BZ2_hbCreateDecodeTables/Spec.v\ncheck-task: coqc fn/BZ2_hbCreateDecodeTables/bridge.v\ncheck-task: coqc fn/BZ2_hbCreateDecodeTables/Verif.v\ncheck-task: BZ2_hbCreateDecodeTables: ok (L3)\n",
-      "verify_ok": true
-    },
-    "epoch": 3,
-    "outcome": "partial",
-    "progress": null,
+    "at": "2026-12-15T22:33:58Z",
+    "epoch": 4,
+    "outcome": "success",
+    "progress": "Nothing is left in this task. Outside it: the L2/L3 result counts in the trial only once the differential fuzzer (trial/difffuzz/BZ2_hbCreateDecodeTables.c) has run its quota on Bzip2Spec.CreateDecodeTables. The record's notes list shared-library follow-ups: the std++/VST list lemmas, the counting lemmas, the int-array lemmas, shl1_repr and drop_empty_frame. Termination is not shown (VST proves partial correctness), so the record has no terminates field.",
     "spec": "6fd61eb7e596a440",
-    "summary": "",
-    "worker": "imlvts/corey-trial1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-15T22:25:45Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-15T22:30:59Z",
-    "kind": "work",
-    "nonce": "f50fbf31533f75e5",
-    "spec": "6fd61eb7e596a440",
-    "spec_rev": "88094f2b05690beb7ca087b401c2bcde77840fc1",
+    "summary": "BZ2_hbCreateDecodeTables (huffman.c:170-200) is at L3 on the VST track. That is the track's highest level, since L4 is not defined for VST (AGENTS.md). The proof came from the previous attempt (commit 006a6c7). This attempt re-checked it after the merge of origin/master, reviewed it as the reviewer would, and fixed two inaccuracies in comments and in the record. Top theorem: Bzip2VST.Fn.BZ2_hbCreateDecodeTables.Verif.body_BZ2_hbCreateDecodeTables : semax_body Vprog Gprog f_BZ2_hbCreateDecodeTables BZ2_hbCreateDecodeTables_spec, with Gprog = [BZ2_hbCreateDecodeTables_spec]; the function calls nothing, so uses = []. The postcondition applies the oracle Bzip2Spec.CreateDecodeTables.create_decode_tables directly to the first alphaSize lengths. limit[0..23) and base[0..23) hold its dt_limit and dt_base. perm[0..pp) holds its first pp perm entries, where pp is the number of symbols whose length is in minLen..maxLen, and the rest of perm is unchanged, as the task's note asks. Every PROP and SEP assumption is listed in preconditions and checked against the only caller's C (decompress.c:345-351). This attempt's commit 3e3b326 makes no statement or proof changes. First, Spec.v's header claimed BZ2_decompress puts this spec in its Gprog, but BZ2_decompress is at L0 on this track, blocked by its gotos; the header and the record now say so. Second, it removes bridge.v's unused lemma Zlength_replicate and drops it from the follow-ups. Checks: (1) sh -c 'projects/bzip2/vst/check-task.sh BZ2_hbCreateDecodeTables', run after the merge and again after the edits, prints 'check-task: BZ2_hbCreateDecodeTables: ok (L3)', exit 0, about 62 s cold. (2) Print Assumptions on body_BZ2_hbCreateDecodeTables lists only sig_not_dec, sig_forall_dec, Axioms.prop_ext, functional_extensionality_dep, Classical_Prop.classic and Extensionality_Ensembles, all allowed. (3) git status is clean. git diff --stat origin/master...HEAD shows 4 files, all within the allowed paths: fn/BZ2_hbCreateDecodeTables/{Spec,Verif,bridge}.v and results/BZ2_hbCreateDecodeTables.toml. (4) Each citation in the record was re-read at its place: huffman.c:180-199; decompress.c:31-35, 283-284, 325-334, 327, 339-351; bzlib_private.h:115-116, 404-408; bzlib.c:508; oracle Huffman.lean:73 (alphaSize := length.size). The fuzzer harness header covers the statement's domain: a <= 258, minLen and maxLen in 0..21, lengths <= 21. A grep shows decompress.c only reads limit, base and perm through gLimit, gBase and gPerm; only this function writes them. targets.tsv lists no callee, and the function's Clight has no Scall. (5) The merge from master changed only trial/tools/gen-tasks.py among the bzip2 directories, which this proof does not use.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/vst/BZ2_hbCreateDecodeTables/e2",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "006a6c7864069f1d6d537d36ff27bcfaabbe3fe9",
+    "head_sha": "3e3b3265138b5fdb191c71b8d9bfb03fcfdb5e31",
     "number": 130,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "6fd61eb7e596a440",
