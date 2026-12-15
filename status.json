@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "BZ2_hbAssignCodes reaches L4 on the leanmlir track. The proof is about the imported program (sem X = fn.run (env X), fn from Program.lean), not round 0's hand transcription. New modules under fn/BZ2_hbAssignCodes/: Steps.lean has one Fn.step lemma per node of the imported CFG (8 IR blocks plus ret), load/store at any offset of a live block, and Reach, which composes runFuel. Loops.lean proves the inner/outer loops equal round 0's pure innerFold/outerFold by induction, carrying a memory invariant. Refines.lean has hbAssignCodes_refines (L2): sem X returns without UB and terminates; alloc and every other block are unchanged; code[0..alphaSize) as unsigned 32-bit words = Bzip2.Oracle.Compress.Huffman.assignCodes of length[0..alphaSize) as bytes; every other bit of code's block is unchanged. EndToEnd.lean has hbAssignCodes_spec (L4), which chains this with Bzip2.Proofs.Huffman.Codes.assignCodes_eq_spec, with minLen/maxLen the least/greatest length as sendMTFValues computes them (compress.c:482-487), giving Bzip2.Spec.Huffman.code. Spec.lean imports both for callers. Unlike round 0 and the bridge (distinct blocks at offset 0), code and length may be at any offsets, even in one block, provided the regions are disjoint. This is what the only caller passes: s->code[t] and s->len[t] of one EState (compress.c:490; bzlib_private.h:259-260; one BZALLOC at bzlib.c:168). results/BZ2_hbAssignCodes.toml: level L4, terminates = true, uses = [], blocked = \"\", every precondition in words, follow-ups in notes. Checked: `sh -c 'projects/bzip2/leanmlir/check-task.sh BZ2_hbAssignCodes'` from the repository root on the final commit c237467 printed `check-task: OK BZ2_hbAssignCodes (L4)`, exit 0, 39 s. Its theorems.log shows both theorems on [propext, Classical.choice, Quot.sound], and AFE-REACH is true for both targets (Bzip2LeanMLIR.Fn.BZ2_hbAssignCodes.fn and Bzip2.Oracle.Compress.Huffman.assignCodes). `git status` is clean. `git diff --stat origin/master...HEAD` lists 6 files, all allowed: fn/BZ2_hbAssignCodes/{Steps,Loops,Refines,EndToEnd,Spec}.lean and results/BZ2_hbAssignCodes.toml.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-15T13:28:05Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-15T13:28:05Z",
+    "kind": "review",
+    "nonce": "bef3aa7d7551fdee",
+    "spec": "b516357071c26195",
+    "spec_rev": "d043023fc60870ede0b83e9d20dc838c8e31b3fc",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/BZ2_hbAssignCodes/e1",
