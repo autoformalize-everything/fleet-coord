@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 3,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-15T23:10:34Z",
-    "comments": [],
+    "at": "2026-12-15T23:11:13Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "89f3ddf68aa01a3a9a86ccc00db9a357d0c78fa4",
-    "summary": "I ran `projects/bzip2/refinedc/check-task.sh BZ2_hbAssignCodes` myself. It exits 0 and prints \"ok at L3\". fnskel reports the C as upstream huffman.c:152-166 plus annotations only. Both theorems are closed under the global context.\n\nThe theorem is about the C function itself. `type_BZ2_hbAssignCodes` is RefinedC's generated lemma for the function body as parsed. Its spec in generated_spec.v:322-324 matches the C annotations. The postcondition applies the Oracle copy directly: `code_cells (take a L) mn mx (assign_codes (take a L) mn mx)`. The only `assign_codes` in scope is `Bzip2Spec.AssignCodes.assign_codes`. The local copy is gone and nothing under refinedc/ defines another one. The helpers in assign_codes_state.v (`ac_state`, `ac_written`, `ac_code`) are built from the copy's own `ac_inner` and `ac_before`. The lemma `ac_code_end` (through `assign_codes_take`) ties them back to `assign_codes`, so this meets CONTRACT section 8 and the Oracle-copy note in AGENTS.md. Applying the Oracle to `take alphaSize L` matches oracle-map (alphaSize = length.size).\n\nThe postcondition does not weaken the result. Cells whose length is outside [minLen, maxLen] stay uninitialised, where the Oracle has 0. This is exactly what the C does, because it never writes those cells. `code_cells_in_range` shows the caller gets the full `assignCodes` result when every length is in range.\n\nThe preconditions list every `rc::requires` and every constraint from the argument types. The only caller is sendMTFValues, and I checked that it meets each one:\n- `code` and `length` are separate EState fields (bzlib_private.h:259-260).\n- minLen and maxLen are the min and max of the lengths, and the AssertH calls ensure 1 <= minLen and maxLen <= 17 (compress.c:482-489).\n- alphaSize = nInUse + 2 <= 258 (compress.c:266).\n- On the first block, `code` is uninitialised memory from BZALLOC (bzlib.c:168). Taking `code` as uninit is therefore needed, not a convenience.\n\nThe level is honest. The function has no callees, so `uses = []` and L3 is the same as L2 here. `terminates = false` is correct, since RefinedC proves partial correctness only. `blocked = \"\"` is correct because L4 is not defined for this track.\n\nThe record already states the remaining caveat: L2/L3 count in the trial only after the differential fuzzer finishes its 10 M-input quota on Bzip2Spec.AssignCodes (3.2 M were run during setup). That work is outside this task and is listed under followups, together with the stale lines in AGENTS.md, README.md and the setup docs. One optional idea, not required: `code_cell` and its typing rules could move into the shared library, as the followups already propose.",
-    "worker": "imlvts/corey-trial1"
+    "merged_sha": "89f3ddf68aa01a3a9a86ccc00db9a357d0c78fa4",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/BZ2_hbAssignCodes/e1",
     "draft": false,
