@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-15T12:51:23Z",
-    "comments": [],
+    "at": "2026-12-15T12:51:50Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "83c425422b010589b68c179a08b7dcf00f07e0a4",
-    "summary": "I ran `projects/bzip2/vst/check-task.sh BZ2_hbAssignCodes` from a clean build. It printed `check-task: BZ2_hbAssignCodes: ok (L3)` and exited 0. The diff touches only `fn/BZ2_hbAssignCodes/*` and `results/BZ2_hbAssignCodes.toml`.\n\nThe statement is about the C as compiled. `body_BZ2_hbAssignCodes` is a `semax_body Vprog Gprog f_BZ2_hbAssignCodes BZ2_hbAssignCodes_spec` over clightgen's `huffman.v`, and `Gprog` is `with_library prog [BZ2_hbAssignCodes_spec]`. The postcondition applies `Bzip2Spec.AssignCodes.assign_codes` itself, the definition that the header of `rocqspec/theories/AssignCodes.v` names as the copy of `Bzip2.Oracle.Compress.Huffman.assignCodes`. It applies it to `sublist 0 a L`, so alphaSize = length.size. No local transcription or loop helper is used, so the L2 form of CONTRACT section 8 holds.\n\nThe statement is not weakened. It fixes every entry of `cv'`: where the C writes (`i < alphaSize` and `minLen <= L[i] <= maxLen`, huffman.c:161-163) the entry is the Oracle's code, and elsewhere it is the old contents. That is exactly how the C and the Oracle differ: the Oracle starts from zeros and the C leaves those entries alone. `Post.post_all_in_range` derives the oracle-map form `code[0..alphaSize) = assignCodes ...` when every length is in range, which is the case for the only caller.\n\nThe preconditions are complete and the caller can meet them. Every PROP and SEP item of the funspec appears in `preconditions`. I checked them against the only caller, compress.c:478-491:\n- minLen >= 1 and maxLen <= 17 are enforced by AssertH, which ends the process on failure.\n- alphaSize = nInUse + 2 <= 258.\n- `len` and `code` are separate fields of EState (bzlib_private.h:259-260).\n- Only `len[t][0..alphaSize)` is known to be initialized (compress.c:267-269). The spec lets the caller pass an `L` of length alphaSize, so this is enough.\n- `code` may be uninitialized, and the spec now accepts any `cv`. Round 0's spec required `ints c`, which the caller could not meet; this change fixes that.\nDropping `minLen <= maxLen` makes the spec more general, and the proof still covers the case where minLen > maxLen.\n\nThe level, termination and blocked fields are right. The function has no callees (its Clight has no `Scall`), so `uses = []` and L3 holds vacuously. L4 is not defined for this track, so `blocked = \"\"` is correct. `terminates` is left out, which is correct because VST proves only partial correctness. `vec_shift_fits` together with the loop invariant, which ties `vec` to the Oracle's exact integer, covers the `<<` overflow that VST does not check.\n\nNot required, for the summary only: the follow-ups in `notes` are accurate. They are the stale round-0 example in vst/AGENTS.md and README.md, `trial/setup/vst.md` naming `ac_before`, and the lemmas `lookup_Znth`, `insert_upd_Znth` and `drop_empty_frame` as candidates for the shared library. As the notes say, L2 and L3 count only once the differential fuzzer has run its quota on `Bzip2Spec.AssignCodes`.",
-    "worker": "imlvts/corey-trial2"
+    "merged_sha": "83c425422b010589b68c179a08b7dcf00f07e0a4",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/vst/BZ2_hbAssignCodes/e1",
     "draft": false,
