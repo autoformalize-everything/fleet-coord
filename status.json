@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "BZ2_hbCreateDecodeTables (huffman.c:170-200) proved to L4 on the bridge track, with terminates = true. hbCreateDecodeTables_refines (L2) shows that under Pre the lifted function returns without UB within 24000 blocks and leaves exactly tablesMem: the Oracle's createDecodeTables L minLen maxLen limit and base (23 Int32s each) and the first nPerm entries of its perm, written over the three regions, with every other byte of every object unchanged. The arrays can sit at any offset of any objects, including one shared object, because BZ2_decompress passes rows of DState (decompress.c:345-351, bzlib_private.h:404-408). hbCreateDecodeTables_spec (L4) chains this with Bzip2.Proofs.Huffman.DecodeTables.tablesOf_eq_spec: for 1..258 lengths in 1..20 (decompress.c:327) with minLen and maxLen their least and greatest (decompress.c:339-344), the regions hold Spec.Huffman.limit and base for n < 23 and Spec.Huffman.perm. Spec.lean gives Spec in AGENTS.md's form (forall args m, CallPre -> exists r m', run = ok and CallPost), and entry_spec proves that entry meets it with fuel >= 24000. Files: Mem.lean (byte-level array helpers), Layout.lean (memory as three regions, op lemmas), Folds.lean (the Oracle's loops pass by pass, Int32 bounds), Loops.lean (one lemma per C loop), Proof.lean, Spec.lean, plus the results record. Checks I ran: sh -c 'projects/bzip2/bridge/check-task.sh BZ2_hbCreateDecodeTables' on the final committed tree printed 'check-task: BZ2_hbCreateDecodeTables: ok (L4)' with exit 0, and its theorems.log shows all three listed theorems resting on [propext, Classical.choice, Quot.sound]. git status is clean with nothing untracked. git diff --stat origin/master...HEAD shows 7 files, all under projects/bzip2/bridge/fn/BZ2_hbCreateDecodeTables/ (Folds, Layout, Loops, Mem, Proof, Spec .lean) plus projects/bzip2/bridge/results/BZ2_hbCreateDecodeTables.toml; Lifted.lean is unchanged. I re-read every C citation in the files and the record against upstream (huffman.c:180-199 loop by loop, decompress.c:327, 339-344, 345-351, bzlib_private.h:404-408) and fixed one that was off by a line.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-15T22:06:53Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-15T22:06:53Z",
+    "kind": "review",
+    "nonce": "6b25bc056b918ee9",
+    "spec": "667b714887fa3fa0",
+    "spec_rev": "be9fe635eead7acc32a57a5dbf45c35a6981c16c",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_hbCreateDecodeTables/e1",
