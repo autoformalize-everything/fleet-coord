@@ -3,32 +3,19 @@
   "epoch": 2,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "d669ad0c-8a89-4fd2-993d-40c7f82e31c6",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-15T13:19:16Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing left for this function: L4 is the top level, and L3 is vacuous because there are no library callees. Follow-ups outside this task's paths, recorded in the results notes: (1) Bzip2LeanMLIR/CFG.lean's sllvm_denote should also unfold select and xor (and the other MOp.x \u2218 .concrete ops). Steps.lean's hb_denote does this locally. (2) Move the general lemmas into the shared library: load_live/store_live, ptradd_value, Reach, the Int32 facts, and getLsbD_storeBits_out. (3) Move RoundZero/Folds.lean and RoundZero/OracleLoops.lean out of RoundZero/ if round 0's files are retired.",
-    "spec": "b516357071c26195",
-    "summary": "BZ2_hbAssignCodes reaches L4 on the leanmlir track. The proof is about the imported program (sem X = fn.run (env X), fn from Program.lean), not round 0's hand transcription. New modules under fn/BZ2_hbAssignCodes/: Steps.lean has one Fn.step lemma per node of the imported CFG (8 IR blocks plus ret), load/store at any offset of a live block, and Reach, which composes runFuel. Loops.lean proves the inner/outer loops equal round 0's pure innerFold/outerFold by induction, carrying a memory invariant. Refines.lean has hbAssignCodes_refines (L2): sem X returns without UB and terminates; alloc and every other block are unchanged; code[0..alphaSize) as unsigned 32-bit words = Bzip2.Oracle.Compress.Huffman.assignCodes of length[0..alphaSize) as bytes; every other bit of code's block is unchanged. EndToEnd.lean has hbAssignCodes_spec (L4), which chains this with Bzip2.Proofs.Huffman.Codes.assignCodes_eq_spec, with minLen/maxLen the least/greatest length as sendMTFValues computes them (compress.c:482-487), giving Bzip2.Spec.Huffman.code. Spec.lean imports both for callers. Unlike round 0 and the bridge (distinct blocks at offset 0), code and length may be at any offsets, even in one block, provided the regions are disjoint. This is what the only caller passes: s->code[t] and s->len[t] of one EState (compress.c:490; bzlib_private.h:259-260; one BZALLOC at bzlib.c:168). results/BZ2_hbAssignCodes.toml: level L4, terminates = true, uses = [], blocked = \"\", every precondition in words, follow-ups in notes. Checked: `sh -c 'projects/bzip2/leanmlir/check-task.sh BZ2_hbAssignCodes'` from the repository root on the final commit c237467 printed `check-task: OK BZ2_hbAssignCodes (L4)`, exit 0, 39 s. Its theorems.log shows both theorems on [propext, Classical.choice, Quot.sound], and AFE-REACH is true for both targets (Bzip2LeanMLIR.Fn.BZ2_hbAssignCodes.fn and Bzip2.Oracle.Compress.Huffman.assignCodes). `git status` is clean. `git diff --stat origin/master...HEAD` lists 6 files, all allowed: fn/BZ2_hbAssignCodes/{Steps,Loops,Refines,EndToEnd,Spec}.lean and results/BZ2_hbAssignCodes.toml.",
-    "worker": "imlvts/corey-trial2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-15T13:28:05Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-15T13:28:05Z",
-    "kind": "review",
-    "nonce": "bef3aa7d7551fdee",
-    "spec": "b516357071c26195",
-    "spec_rev": "d043023fc60870ede0b83e9d20dc838c8e31b3fc",
+    "at": "2026-12-15T13:29:39Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "c237467e761fd55562e796a2d60670d58e2910d5",
+    "summary": "check-task.sh BZ2_hbAssignCodes passes from a clean state (`check-task: OK BZ2_hbAssignCodes (L4)`). Both theorems rest only on propext, Classical.choice and Quot.sound, and both reach `Bzip2LeanMLIR.Fn.BZ2_hbAssignCodes.fn` and `Bzip2.Oracle.Compress.Huffman.assignCodes`. Against the merge base, the PR touches only `fn/BZ2_hbAssignCodes/*` and `results/BZ2_hbAssignCodes.toml`. Program.lean is unchanged, and the working tree is clean after the check.\n\nWhat I checked beyond the script:\n- The theorems are about the imported C function. `hbAssignCodes_refines` and `hbAssignCodes_spec` state `sem X (args ...) s = .value (.nil, s')`, with `sem` the generated `fn.run (env X)` from Program.lean. Steps.lean steps the real `fn.nodes`. `Reach` is defined directly from `fn.runFuel`, and `Fn.run_of_runFuel` closes the run. Round 0's hand-written program is not used; only the pure Oracle-loop modules RoundZero/Folds.lean and OracleLoops.lean are imported.\n- The level matches what is proved. For L2, the conclusion is `words B code.offset a = assignCodes (bytes Lb len.offset a) mn mx`, which applies the Oracle function itself (CONTRACT \u00a78). `words` and `bytes` are plain little-endian decodings of the blocks. The frame conditions cover the whole memory afterwards: the allocator, every other block, and every other bit of code's block. L3 holds trivially, since there are no callees and `uses = []`. For L4, `hbAssignCodes_spec` chains this with `Bzip2.Proofs.Huffman.Codes.assignCodes_eq_spec`, which has no side conditions, to get `Bzip2.Spec.Huffman.code` per symbol.\n- The preconditions are complete and the real caller meets them. The top theorem's hypotheses are: live code and length blocks with the regions in bounds; non-overlap; non-poison arguments; alphaSize <= 258; minLen and maxLen equal to `foldl min 32` and `foldl max 0` of the lengths; and maxLen <= 20. All of them are listed in the record. They match the only caller, sendMTFValues (compress.c:481-491). It computes minLen and maxLen exactly that way and passes `&s->code[t][0]` and `&s->len[t][0]`, disjoint fields of one EState block, which this proof allows (offsets anywhere, same block allowed). It asserts maxLen <= 17 before the call (compress.c:488), and alphaSize = nInUse+2 <= 258. The refines-only hypotheses (minLen < 2^31, lengths within [minLen, maxLen]) are marked as such.\n- `terminates = true` is justified. `Fn.run` is UB on a run that never returns, and both theorems conclude `.value`.\n- `blocked` is empty, which is correct at L4. The notes record follow-ups for the shared library (`sllvm_denote` not unfolding select/xor, and general Steps/Loops lemmas), with no change made outside the task's files.\n\nNon-blocking remark: one subtle point is that the C leaves `code[i]` unwritten when `length[i]` is outside [minLen, maxLen], while the Oracle starts from zeros. The `hrange` hypothesis of `hbAssignCodes_refines` handles this correctly, and in `hbAssignCodes_spec` it is derived rather than assumed.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/BZ2_hbAssignCodes/e1",
     "draft": false,
