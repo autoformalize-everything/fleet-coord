@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -29,7 +29,16 @@
     "summary": "The proof is complete at L4 and check-task passes. The one thing missing is the `terminates = true` line, which the track's record check rejects. Proved: Bzip2ProofLib.Fn.BZ2_hbCreateDecodeTables.hbCreateDecodeTables_refines (fn/BZ2_hbCreateDecodeTables/Proof.lean). It is AbiCallOk, which is total correctness, for the 588 bytes of .text.BZ2_hbCreateDecodeTables with Spec.hbCreateDecodeTablesSpec. After the call, limit and base hold Bzip2.Oracle.Decompress.Huffman.createDecodeTables L minLen maxLen's tables (mod 2^32), length is unchanged, and perm holds permAfter: the Oracle's entries for the permCount symbols that huffman.c:183 writes, the old entries after them. Preconditions: minLen < 2^31; maxLen <= 21; alphaSize <= 258; every length <= 21; perm has at least alphaSize entries; limit and base own 23 entries each; the arrays are separate resources. decompress.c:284, 327 and 339-351 meet all of these. How: the 20 decompiled blocks are proved against fold models, with one lemma per loop (Perm, Count, Tables, Tail) and Machine.lean's model-level FnV2Ok/AbiCallOk. Proof.lean then shows the Oracle's loops are those folds, and that the perm loops write the same entries whatever perm held (permOuter_sim) and stop at pp = permCount. L3 holds vacuously: there are no callees. L4 chains by name to Bzip2.Proofs.Huffman.DecodeTables.tablesOf_eq_spec (proofs/Bzip2/Proofs/Huffman/DecodeTables.lean:651), which is in the record's notes. Checked: `sh -c 'projects/bzip2/prooflib/check-task.sh BZ2_hbCreateDecodeTables'` from a clean build prints `Build completed successfully (1122 jobs).` and `check-task: BZ2_hbCreateDecodeTables: ok (L4)`, exit 0, with no warnings from fn/BZ2_hbCreateDecodeTables. `#print axioms` on the top theorem gives [propext, Classical.choice, Quot.sound]. `git status` is clean. `git diff --stat origin/master...HEAD` touches only fn/BZ2_hbCreateDecodeTables/{Arith,Bytes,Count,Machine,Mem,Model,Perm,Proof,Spec,Tables,Tail}.lean and results/BZ2_hbCreateDecodeTables.toml (12 files, +2348/-5). I re-read every huffman.c:LINE citation in the docstrings against upstream/huffman.c:170-200 and fixed three: block 0 is `cmp w4, w5; b.le`, `vec = 0` is huffman.c:191, and the function is 588 bytes.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-15T22:11:16Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-15T22:11:16Z",
+    "kind": "work",
+    "nonce": "b4493e47682c9c1b",
+    "spec": "a89478b06c9401ef",
+    "spec_rev": "5abf8a6c10dc397d566031d92ee4ca311c564b4f",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/BZ2_hbCreateDecodeTables/e1",
