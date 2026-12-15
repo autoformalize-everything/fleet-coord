@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-15T16:42:48Z",
-    "comments": [],
+    "at": "2026-12-15T16:43:24Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "47ba1cc9d6ccb2cc6bc50d9ad0a1cea1bc87a2a4",
-    "summary": "I ran `projects/bzip2/bridge/check-task.sh BZ2_hbAssignCodes` in the image. It printed `check-task: BZ2_hbAssignCodes: ok (L4)` and exited 0. The diff against origin/master touches only fn/BZ2_hbAssignCodes/{Proof,Spec,Example}.lean and results/BZ2_hbAssignCodes.toml. Lifted.lean is unchanged.\n\nWhat the check cannot judge:\n- The statements are about the compiled function. hbAssignCodes_refines and hbAssignCodes_correct are about `lifted E (fuel + k) ...`, and entry_spec is about `entry E fuel`, in any Env. The lifted code has no E.call or E.glob, so uses = [] is right.\n- L2 applies the Oracle itself. The post-state applies `Bzip2.Oracle.Compress.Huffman.assignCodes L mn mx`, through putSlots, which is an exact description of the whole memory after the call: `m.set! cb {oc with bytes := putSlots ...}`. Slots are written only where minLen <= L[i] <= maxLen, which matches huffman.c:161-163. The C never reads code's old contents, so the statement correctly leaves them arbitrary.\n- L4 is a real chain. hbAssignCodes_correct ends in `Bzip2.Spec.Huffman.code L.toList`. It gets there through `Bzip2.Proofs.Huffman.Codes.assignCodes_eq_spec`, plus the new Oracle-side lemma assignCodes_of_range, which generalises from the least/greatest length to any [mn, mx] that contains every length. Its only extra hypothesis, hrange, is in the record and holds at the only call site: minLen and maxLen are computed as the min and max of the lengths (compress.c:482-487).\n- Preconditions are complete and callers can meet them. Every field of Hyps and the hrange hypothesis appears in the record's preconditions. I checked them against sendMTFValues's lifted call (fn/sendMTFValues/Lifted.lean:6691) and against compress.c:478-491:\n  - code and length are rows of one EState object at offsets 39256+1032t and 37708+258t. These are disjoint and 4-aligned for code.\n  - minLen >= 1 and maxLen <= 17 are asserted before the call.\n  - alphaSize = nInUse+2 <= 258.\n  - The lengths are integer bytes written before the call.\n  The generalisation from round 0's whole-object, distinct-object hypotheses to arrays at any offset, possibly in the same object, fixes exactly what round 0 noted sendMTFValues would need. Nothing is assumed for the proof's convenience. minLen > maxLen is even allowed.\n- `terminates = true` is justified. Every theorem is of the form `\u2203 k, \u2200 fuel, run (fuel + k) = .ok ...`, and run_bounded also bounds k by fuelBound = 21738. entry_spec uses that bound to show `Spec (entry E fuel)` for every fuel >= fuelBound.\n- Spec.lean has the form AGENTS.md asks for (Spec/Pre/Post). Post quantifies universally over every decomposition of the arguments that satisfies Hyps. That is sound, because the arguments together with Hyps determine cb, co, lb, lo, L, mn and mx.\n- `blocked` is empty, which is right at L4.\n- Example.lean is a useful sanity test. It runs the lifted code on a sendMTFValues-shaped call (one object, unaligned lengths, undef code bytes) and confirms with #guard that the result matches putSlots/assignCodes and Spec.Huffman.code.\n\nNon-blocking notes: the follow-ups in the record are appropriate and outside this task's files. They are moving putSlots and the mk lemmas into Bridge/Proofs/Ops.lean, moving assignCodes_of_range and its helpers next to assignCodes_eq_spec, and updating bridge/README.md and AGENTS.md, which still describe round 0's two theorems.",
-    "worker": "imlvts/corey-trial1"
+    "merged_sha": "47ba1cc9d6ccb2cc6bc50d9ad0a1cea1bc87a2a4",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_hbAssignCodes/e1",
     "draft": false,
