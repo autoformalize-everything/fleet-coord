@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 3,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-15T17:39:09Z",
-    "comments": [],
+    "at": "2026-12-15T17:39:42Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "2df6ff9c79820af3b917b2e35e91600c10b2dfd2",
-    "summary": "`check-task.sh BZ2_hbCreateDecodeTables` passes from a clean state: `check-task: OK BZ2_hbCreateDecodeTables (L4)`. Both theorems rest only on propext, Classical.choice and Quot.sound. Both reach the imported `fn` (Program.lean) and the Oracle's `Bzip2.Oracle.Decompress.Huffman.createDecodeTables`. The diff touches only fn/BZ2_hbCreateDecodeTables/* and results/BZ2_hbCreateDecodeTables.toml.\n\nWhat the theorems are about: both are about `sem X = fn.run (env X)` on `args`, which are the seven C arguments. They are not about a restatement of the function.\n\nLevel: L2 is `hbCreateDecodeTables_refines`. Its statement applies `createDecodeTables L mn mx` itself. limit[0..23) and base[0..23) are compared as Int32 words, and perm[0..nPerm) is compared entry by entry. A Frame clause says nothing outside those regions changes: the allocator is the same, every block is the same, and live blocks keep their length and all other bits. Not writing perm past nPerm matches the task's note. L4 is `hbCreateDecodeTables_spec`. It chains the L2 result with the project's `tablesOf_eq_spec` and yields the Spec's Huffman.limit, base and perm of `lensOf L`. There are no library callees, so `uses = []` is correct.\n\nPreconditions: every hypothesis of both theorems is listed in the record. Each one is forced by the C or met by its only caller:\n- lengths <= 21 and maxLen <= 21 when minLen <= maxLen: otherwise base[length+1] or base[maxLen+1] would be accessed out of bounds (huffman.c:186 and 194).\n- minLen + 1 < 2^31: huffman.c:198 adds with nsw.\n- alphaSize <= 258: this bounds vec so the shifts do not overflow.\n- The regions are live and do not overlap pairwise, and they may share one block.\n- minLen and maxLen are passed as non-negative Int32s.\n\nThe L4 hypotheses are exactly what BZ2_decompress guarantees, which I checked in decompress.c:\n- 0 < alphaSize = nInUse + 2 <= 258 (lines 282-284).\n- Every length is in 1..20 (line 327).\n- minLen and maxLen are the least and greatest length (lines 337-344).\n- limit, base, perm and len are disjoint fields of one DState, and the 23-word and alphaSize-word regions fit in their BZ_MAX_ALPHA_SIZE rows.\n\nTermination: `terminates = true` is correct. Fn.run is poison when no fuel bound finishes the run (CFG.lean:179-186), and the theorem concludes `.value (.nil, s')`.\n\n`blocked` is empty, which is right at L4.\n\nNot required, for the summary only: the follow-ups in `notes` (sllvm_denote not unfolding select/xor, and moving the Int32/Mem/Steps lemmas and the Oracle fold lemmas into shared libraries) are reasonable and correctly placed outside this task's paths.",
-    "worker": "imlvts/corey-trial1"
+    "merged_sha": "2df6ff9c79820af3b917b2e35e91600c10b2dfd2",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/BZ2_hbCreateDecodeTables/e1",
     "draft": false,
