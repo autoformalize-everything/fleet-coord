@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -23,7 +23,16 @@
     "summary": "",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-15T17:39:18Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-15T17:39:18Z",
+    "kind": "work",
+    "nonce": "0435ca587c78be49",
+    "spec": "6fd61eb7e596a440",
+    "spec_rev": "8a64da1282c090bd9ce78bd568a3027d8b53992b",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "work",
   "pr": null,
   "rounds": 0,
