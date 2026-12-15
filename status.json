@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-15T11:34:44Z",
-    "comments": [],
+    "at": "2026-12-15T11:35:13Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "c2fc8a07224cfa5606e42b60fa671f8694d30901",
-    "summary": "Approve. The copy computes the Oracle's createDecodeTables, the harness keeps to the C's preconditions and compares every value both sides define, and step 6 is recorded.\n\nThe copy (theories/CreateDecodeTables.v), read line by line against Huffman.lean:72-101 and huffman.c:170-200:\n- perm: the outer loop runs Z.to_nat (mx+1-mn) passes over i = mn+k, and the inner loop runs j = 0..a-1 in increasing order. The test is x = n on the byte as Z. The write is <[pp := j]>, which, like set!, does nothing past the end.\n- counts: modify (len+1) (+1) is written as insert of cdt_get+1. Both do nothing past the end, so the two agree even on a byte above 21.\n- sums: cdt_sums_before 23 is passes i = 1..22, the Oracle's [1:maxCodeLen].\n- limit: vec + (B[i+1] - B[i]), limit[i] := vec-1, then vec << 1. cdt_shiftl_1 proves vec << 1 = vec * 2. cdt_get gives the Oracle's 0 default for a[i]!.\n- base fix-up: i = mn+1..mx, ((lim[i-1]+1) << 1) - b[i], with lim the finished limit and b the summed base being updated in place. This is what the Oracle does.\n- create_decode_tables = cdt_loops L (length L) mn mx (replicate 258 0), with minLen = mn.\nEverything is in Z, which matches the Oracle's Int/Nat, so nothing wraps. With a <= 258 and lengths and mx <= 21, vec stays below 258*2^22 < 2^31, so the C's Int32 does not overflow either. The header names create_decode_tables as the Oracle function. The loops are keyed by the C loop variable, as ac_before is. createDecodeTables calls no other Oracle function, so there is nothing to reuse.\n\nThe harness:\n- Inputs stay within the preconditions: a <= 258, mn and mx in 0..21 in either order, length[i] <= 21 for i < a, and perm/length with a+e entries. Mode 0 is BZ2_decompress's own call.\n- Check 1 compares every word: sizes, minLen, limit, base and all 258 perm entries.\n- Check 2 compares cdt_loops on L' and an arbitrary initial perm against the Oracle on limit, base, minLen and perm[0..pp). It also checks that perm[pp..a+e) keeps its entry contents, as the C does.\n- The Lean FFI sends limit and base as two's-complement words. Every value fits within the preconditions, and if one did not it would show up as a mismatch, not hide one.\n\nWhat I ran myself:\n- build.sh BZ2_hbCreateDecodeTables printed 'extract.sh: ok: ocaml/ matches the extraction' and built the harness.\n- The harness ran from an empty corpus with -max_total_time=150 -timeout=60 -max_len=4096: 'Done 285280 runs in 151 second(s)', exit 0, no AFE-FUZZ line.\n- git diff --stat origin/master...HEAD lists only the seven allowed files.\n\nStep 6 is recorded in commit 1cb83d8 and the PR summary. The recorded mutant reads limit[i] for limit[i-1] in the base fix-up and was caught on the first input. Seven more mutants were also caught, including two only check 2 can see. A control mutant was correctly not caught. The PR's copy is the correct one.\n\nNot required, for later:\n(1) The harness draws mn only in 0..21. The C has no UB with mn > 21 when mn > mx (all loops empty). If a proof leaves mn unbounded above there, drawing mn up to, say, 40 now and then would cover it.\n(2) As the author says, the build on Rocq 9.3.0 with std++ dev (the RefinedC image) was not checked here. Someone with that image should run it.\n(3) Step 7 (the fuzz.toml campaign) is outside this task's paths.",
-    "worker": "imlvts/corey-trial1"
+    "merged_sha": "c2fc8a07224cfa5606e42b60fa671f8694d30901",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/rocqspec/BZ2_hbCreateDecodeTables/e1",
     "draft": false,
