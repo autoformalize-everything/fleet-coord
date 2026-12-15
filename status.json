@@ -1,19 +1,42 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-15T13:29:42Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-15T13:49:50Z",
-    "kind": "work",
-    "nonce": "8ba01a05f61e7fca",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 1,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "2b7cc367-a3e2-4bdf-b4d5-191b26788ac2",
+      "turns": 1
+    },
+    "at": "2026-12-15T13:49:56Z",
+    "debug": {
+      "detail": null,
+      "kind": "task",
+      "verify_log": "check-task: OK BZ2_hbCreateDecodeTables (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": null,
     "spec": "1fd3f31c4a048a7c",
-    "spec_rev": "d043023fc60870ede0b83e9d20dc838c8e31b3fc",
+    "summary": "",
     "worker": "imlvts/corey-trial1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/leanmlir/BZ2_hbCreateDecodeTables/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "526831779b48cca2ec7bf770917ae2ea8a322795",
+    "number": 128,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "1fd3f31c4a048a7c",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/128"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/leanmlir/BZ2_hbCreateDecodeTables",
