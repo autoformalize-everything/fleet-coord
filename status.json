@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-15T10:45:08Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-15T11:15:17Z",
-    "kind": "work",
-    "nonce": "0c3a12e320cda1a5",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "fdb3d4ad-7df1-4337-a31c-1b9943ffb443",
+      "turns": 1
+    },
+    "at": "2026-12-15T11:18:00Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "- Not checked: the copy's build on Rocq 9.3.0 with std++ dev, the RefinedC track's image afe-refinedc:e52b77f. This container has no docker and only Rocq 9.1.1. The file keeps to what AssignCodes.v uses to build there: plain Ltac, the tactics done and case_match, std++'s list operations by their definitions, and of std++'s lemmas only length_insert. The README asks for a check on both images before committing, and someone with docker should run it.\n- Left to the proof tracks, as the C proofs will need them: bound lemmas (pp <= alphaSize, the counts <= alphaSize, vec < 2^31), and the lemma that relates cdt_loops on the first a lengths to create_decode_tables (take a L).\n- Step 7, the fuzz.toml campaign, is outside this task's paths.",
     "spec": "369a57ee2d5e6f73",
-    "spec_rev": "8fcdc7e7c34c0edf26de14cb9418f048bfd0b1e4",
+    "summary": "Rocq copy of Bzip2.Oracle.Decompress.Huffman.createDecodeTables and its differential fuzzer, following trial/difffuzz/README.md steps 1-6 with F = BZ2_hbCreateDecodeTables, O = createDecodeTables and M = CreateDecodeTables.\n\nThe copy (rocqspec/theories/CreateDecodeTables.v):\n- create_decode_tables L mn mx is the Oracle function, and the header names it. It returns decode_tables {dt_limit; dt_base; dt_perm; dt_min_len}, the Oracle's Tables.\n- It is cdt_loops from the Oracle's initial state. cdt_loops L a mn mx p runs the C's and the Oracle's loops on the first a lengths, from an initial perm p.\n- Each loop is one Rocq function, keyed by the C loop variable as ac_before is: cdt_perm_before and cdt_perm_inner (huffman.c:180-183), cdt_count (186), cdt_sums_before (188), cdt_limit_before (191-197) and cdt_base_before (198-199).\n- Every number is Z, as the Oracle's Int and Nat are, and nothing wraps.\n- Two notations differ from the Lean, both documented in the header. The copy writes the C's x << 1 where the Oracle writes x * 2; lemma cdt_shiftl_1 proves them equal on every Z. Reads go through cdt_get, which is Lean's a[i]!: 0 past the end, where std++'s !!! on Z gives 1.\n- Lemmas: each loop keeps the array's length; each loop unfolds one pass at a time, including the empty range; cdt_get agrees with !!! and with insert.\n- createDecodeTables calls no other Oracle function, so no other copy is reused.\n- extraction/CreateDecodeTables.v extracts create_decode_tables and cdt_loops. ocaml/CreateDecodeTables.ml and .mli are what extract.sh generates.\n\nThe harness (trial/difffuzz/BZ2_hbCreateDecodeTables.c, with the glue BZ2_hbCreateDecodeTables.ml and ffi/Bzip2/DiffFuzz/BZ2_hbCreateDecodeTables.lean):\n- Neither track has a theorem about this function yet: both results records are at L0. So the header lists, in a proof's words, the conditions under which the C has no undefined behaviour and the Oracle accepts the arguments:\n  - limit and base are writable int arrays of 23 entries; they are cleared, so their contents on entry are never read;\n  - perm has at least alphaSize entries, with any contents;\n  - length has at least alphaSize bytes;\n  - the four arrays are disjoint;\n  - 0 <= alphaSize <= 258;\n  - minLen and maxLen are each in 0..21, in either order;\n  - length[i] <= 21 for every i < alphaSize.\n- The lengths are drawn in four modes. Mode 0 is how BZ2_decompress calls the function: lengths 1..20, with minLen and maxLen their least and greatest (decompress.c:339-352).\n- Check 1: create_decode_tables against createDecodeTables, on every word. That is the sizes (23, 23, 258), minLen, and every entry of limit, base and perm.\n- Check 2: cdt_loops, run on alphaSize + 0..3 lengths with an arbitrary initial perm, against the Oracle on every value both define: limit, base, minLen and perm[0..pp). perm[pp..] must keep its contents from entry, as the C leaves them.\n\nChecked:\n- The verify command passes: sh -c 'sh projects/bzip2/trial/difffuzz/build.sh BZ2_hbCreateDecodeTables && projects/bzip2/trial/difffuzz/build/BZ2_hbCreateDecodeTables -max_total_time=120 -timeout=60 -max_len=4096'. It printed \"extract.sh: ok: ocaml/ matches the extraction\" and \"build.sh: built .../build/BZ2_hbCreateDecodeTables\", and no AFE-FUZZ line. On the final commit it printed \"Done 234429 runs in 121 second(s)\" and exited 0. Two earlier runs, before comment-only commits, printed \"Done 225885 runs\" and \"Done 210800 runs in 121 second(s)\".\n- theories/CreateDecodeTables.v compiles on Rocq 9.1.1 with std++ 1.12.0 and prints nothing, so no warnings.\n- git status is clean. git diff --stat origin/master...HEAD lists exactly the seven allowed files: \"7 files changed, 1396 insertions(+)\".\n- A scratch replica of the decoding, over 200,000 random inputs: every length is within 0..21, and minLen and maxLen are within 0..21. About 9% of inputs have an empty minLen..maxLen range, and 10% have maxLen 21.\n- RSS grows during fuzzing because of ASan's quarantine, not a leak. With ASAN_OPTIONS=quarantine_size_mb=0, peak RSS stayed at 47 MB over 116,869 inputs.\n\nStep 6, the deliberately wrong copies. Each was extracted, built, fuzzed from an empty corpus, then restored with git checkout:\n- the base fix-up reads limit[i] instead of limit[i-1] (huffman.c:199). This is the recorded one. Check 1 caught it on the first input, in 0.1 s, with both the first and the final harness;\n- limit's loop uses i < maxLen: caught on the first input, 0.1 s;\n- the count goes to base[length[i]]: caught on the first input, 0.1 s;\n- the prefix sums stop at 21: caught on the first input, 0.1 s;\n- perm's test is negated: caught on the first input, 0.1 s;\n- perm's loop skips the last symbol: caught on the first input, 0.1 s;\n- the count includes lengths past alphaSize: only check 2 can see it; caught at input 8, 0.1 s;\n- perm is cleared before its loop: only check 2 can see it; caught on the first input, 0.1 s.\n- A fix-up starting at minLen never reached the fuzzer: lemma cdt_base_before_succ no longer compiles.\n- Control: cdt_get returning 1 past the end. No finding in 121 s (264,320 inputs), as expected, because within the preconditions no read goes past the end.\nThe commit 'rocqspec: CreateDecodeTables: say what cdt_loops' mn and mx are; record step 6' records the same.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/rocqspec/BZ2_hbCreateDecodeTables/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "c2fc8a07224cfa5606e42b60fa671f8694d30901",
+    "number": 117,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "369a57ee2d5e6f73",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/117"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/rocqspec/BZ2_hbCreateDecodeTables",
