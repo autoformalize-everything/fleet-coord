@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -29,7 +29,16 @@
     "summary": "Commit ee0553e (only fn/BZ2_hbAssignCodes/* and results/BZ2_hbAssignCodes.toml) replaces round 0's spec. (1) Round 0 required code to hold initialised Int32s, which the library's caller cannot meet: sendMTFValues passes s->code[t] (compress.c:490), inside the EState that BZALLOC returns (bzlib.c:168), and nothing writes it before the first block. The new spec takes code as alphaSize uninitialised cells (&own<uninit<mk_array_layout i32 a>>). (2) The postcondition applies the Oracle function: code = code_cells (take a L) mn mx (assign_codes (take a L) mn mx), i.e. code[i] is the Oracle's code when minLen <= length[i] <= maxLen and is not written otherwise. Lemma code_cells_in_range turns this into code = assign_codes (all Int32) when every length is in range, as compress.c:482-487 makes them. This is round 0's missing 'outerFold_eq_assignCodes' step. Preconditions: 0<=minLen<=maxLen<=20, 0<=alphaSize<=258, alphaSize<=|length|, length an initialised byte array, code and length disjoint. Files: AssignCodes.v is a byte-for-byte copy of rocqspec/theories/AssignCodes.v (cmp: identical); assign_codes_state.v has the C state at loop heads as the Oracle's state from zeros, masked to the cells already written, with the step lemmas; assign_codes.v has a cell type code_cell (Int32 once written, uninit before), two proved typing rules for it, and the tactic ac_solve. Checks run: `sh -c 'projects/bzip2/refinedc/check-task.sh BZ2_hbAssignCodes'` printed 'check-task: bzip2rc.fn.BZ2_hbAssignCodes.BZ2_hbAssignCodes.generated_proof_BZ2_hbAssignCodes.type_BZ2_hbAssignCodes: closed under the global context' and 'check-task: BZ2_hbAssignCodes: ok at L1'. fnskel.py check said the C file is upstream huffman.c:152-166 plus annotations. git status is clean, and git diff --stat origin/master...HEAD lists only the 5 allowed files. The record says L1 with oracle = Bzip2Spec.AssignCodes.assign_codes, terminates = false, a blocked that names the gap, and followups.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-15T22:34:09Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-15T22:34:09Z",
+    "kind": "work",
+    "nonce": "ffdec4c238ca365a",
+    "spec": "89d3f8b0f3f78ecb",
+    "spec_rev": "88094f2b05690beb7ca087b401c2bcde77840fc1",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/BZ2_hbAssignCodes/e1",
