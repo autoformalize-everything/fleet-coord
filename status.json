@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "Finished the switch that attempt 1 (afe-oss #125) left, now that #126 linked Bzip2Spec into the RefinedC dune project, and recorded L3. Commits 7fdce7c and 89f3ddf change only fn/BZ2_hbAssignCodes/* and results/BZ2_hbAssignCodes.toml. (1) assign_codes_state.v and assign_codes.v import AssignCodes from Bzip2Spec ('From Bzip2Spec Require Import/Export AssignCodes.'), and the C file gets '//@rc::import AssignCodes from Bzip2Spec'. The C file is still upstream huffman.c:152-166 plus annotation lines (fnskel check). (2) The local byte-for-byte copy fn/BZ2_hbAssignCodes/proofs/BZ2_hbAssignCodes/AssignCodes.v is deleted (before deleting it, cmp showed it identical to rocqspec/theories/AssignCodes.v). The spec, loop invariants and proof are otherwise unchanged. (3) The spec's assign_codes is Bzip2Spec.AssignCodes.assign_codes itself. A Rocq query against the build printed 'Locate assign_codes' -> 'Constant Bzip2Spec.AssignCodes.assign_codes' plus only the module of my file assign_codes.v (modules and terms are separate namespaces). 'Print All Dependencies type_of_BZ2_hbAssignCodes' lists AssignCodes.assign_codes. generated_spec.v:324's postcondition is cp \u25c1\u2097 array i32 (code_cells (take a L) mn mx (assign_codes (take a L) mn mx)). (4) The record: level L3 (the function calls nothing, so L3 = L2; L4 is not defined for RefinedC), uses = [], terminates = false (RefinedC proves partial correctness), blocked = ''. code_cells_in_range is added to theorems: when every length is in [minLen, maxLen], as in sendMTFValues (compress.c:482-489), code is assign_codes as Int32s. The preconditions are unchanged and match type_of_BZ2_hbAssignCodes one for one. Every C and doc line cited in the record was re-read; notes and followups are updated. Checks run: `sh -c 'projects/bzip2/refinedc/check-task.sh BZ2_hbAssignCodes'` on the final commit printed 'check-task: bzip2rc.fn.BZ2_hbAssignCodes.BZ2_hbAssignCodes.generated_proof_BZ2_hbAssignCodes.type_BZ2_hbAssignCodes: closed under the global context', 'check-task: bzip2rc.fn.BZ2_hbAssignCodes.BZ2_hbAssignCodes.assign_codes.code_cells_in_range: closed under the global context' and 'check-task: BZ2_hbAssignCodes: ok at L3' (exit 0, 48.6 s). git status is clean with nothing untracked, and git diff --stat origin/master...HEAD lists 4 files, all in the allowed paths: BZ2_hbAssignCodes.c, assign_codes.v, assign_codes_state.v, results/BZ2_hbAssignCodes.toml.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-15T23:08:33Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-15T23:08:33Z",
+    "kind": "review",
+    "nonce": "65aad9aea689d1fa",
+    "spec": "89d3f8b0f3f78ecb",
+    "spec_rev": "88094f2b05690beb7ca087b401c2bcde77840fc1",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/BZ2_hbAssignCodes/e1",
