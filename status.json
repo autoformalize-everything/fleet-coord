@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-15T22:09:09Z",
-    "comments": [],
+    "at": "2026-12-15T22:09:21Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "271e369f9df79b912861d265ce6f5424a6cf6350",
-    "summary": "Approve. I ran `projects/bzip2/bridge/check-task.sh BZ2_hbCreateDecodeTables` on 271e369. It printed `check-task: BZ2_hbCreateDecodeTables: ok (L4)` and exited 0. theorems.log shows all three theorems resting only on [propext, Classical.choice, Quot.sound]. The tree stayed clean, and against the merge base the PR touches only fn/BZ2_hbCreateDecodeTables/* and the results record.\n\nWhat the check cannot judge:\n- **About the C function.** Both hbCreateDecodeTables_refines and hbCreateDecodeTables_spec are about the generated `lifted`, which the check regenerates. entry_spec is about `entry`. The result memory is given exactly: `putBytes` is `writeBytes` from Semantics.lean, applied to one object, and the other objects stay as they were.\n- **L2.** The statement applies `Bzip2.Oracle.Decompress.Huffman.createDecodeTables L mn mx` itself, inside `tablesMem`. It writes all 23 entries of limit and of base, and the first nPerm entries of perm. The task note says the perm entries past those keep their bytes in C and are 0 in the Oracle; leaving them as they were is right and is stated.\n- **L4.** hbCreateDecodeTables_spec chains L2 with `Bzip2.Proofs.Huffman.DecodeTables.tablesOf_eq_spec`, and its statement mentions Spec.Huffman.limit, base, perm, minLen and maxLen. Spec.lean has AGENTS.md's form, and entry_spec proves it with fuel >= 24000. CallPost quantifies over every reading of the arguments, and tablesMem_of_callArgs shows those readings agree.\n- **Preconditions.** Each hypothesis of Pre, Regions and the L4 theorem is in `preconditions`. I checked the bounds against huffman.c:170-200:\n  - lengths <= 21, so `base[length[i]+1]` is in bounds;\n  - maxLen <= 21, so `base[i+1]` is in bounds;\n  - minLen < 2^31-1, so `minLen + 1` does not overflow (nsw);\n  - limit and base each hold 23 entries, which is BZ_MAX_CODE_LEN;\n  - offsets are 4-aligned.\n  BZ2_decompress can meet all of these: it passes rows of DState's separate len, limit, base and perm arrays, with lengths in 1..20 and minLen/maxLen their least and greatest. Requiring that the lengths not overlap limit is more than the C needs. The record says so, and the caller meets it.\n- **terminates = true** is justified: the result is `.ok` for every fuel >= k, with k <= 24000.\n- **blocked** is empty, which is correct at L4. `uses` is empty, which is correct because the function has no callees.\n\nNot required, for the summary only: the follow-ups in the record's notes look right. They are moving Mem.lean's general lemmas (putBytes, enc32s, run_sub_nsw, Apart, the BitVec overflow lemmas) and Spec.lean's run_asPtr/run_asInt32 into bridge/Bzip2/Bridge/Proofs/.",
-    "worker": "imlvts/corey-trial2"
+    "merged_sha": "271e369f9df79b912861d265ce6f5424a6cf6350",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_hbCreateDecodeTables/e1",
     "draft": false,
