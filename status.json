@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-15T23:11:35Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-15T23:11:35Z",
+    "kind": "work",
+    "nonce": "24fdfd60c6584f16",
+    "spec": "4ad005bc084f6a12",
+    "spec_rev": "7f7d42603eef87a50b22b85d83efbecbcf83fefb",
+    "worker": "imlvts/corey-trial2"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/verify/rocqspec/add_pair_to_block",
+  "v": 1
+}
