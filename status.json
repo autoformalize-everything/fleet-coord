@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-15T12:51:27Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-15T13:16:35Z",
-    "kind": "work",
-    "nonce": "6086518cd85a0747",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "d669ad0c-8a89-4fd2-993d-40c7f82e31c6",
+      "turns": 1
+    },
+    "at": "2026-12-15T13:19:16Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing left for this function: L4 is the top level, and L3 is vacuous because there are no library callees. Follow-ups outside this task's paths, recorded in the results notes: (1) Bzip2LeanMLIR/CFG.lean's sllvm_denote should also unfold select and xor (and the other MOp.x \u2218 .concrete ops). Steps.lean's hb_denote does this locally. (2) Move the general lemmas into the shared library: load_live/store_live, ptradd_value, Reach, the Int32 facts, and getLsbD_storeBits_out. (3) Move RoundZero/Folds.lean and RoundZero/OracleLoops.lean out of RoundZero/ if round 0's files are retired.",
     "spec": "b516357071c26195",
-    "spec_rev": "90be36e77c45abe985535d83c5b1b2c888a3e5f7",
+    "summary": "BZ2_hbAssignCodes reaches L4 on the leanmlir track. The proof is about the imported program (sem X = fn.run (env X), fn from Program.lean), not round 0's hand transcription. New modules under fn/BZ2_hbAssignCodes/: Steps.lean has one Fn.step lemma per node of the imported CFG (8 IR blocks plus ret), load/store at any offset of a live block, and Reach, which composes runFuel. Loops.lean proves the inner/outer loops equal round 0's pure innerFold/outerFold by induction, carrying a memory invariant. Refines.lean has hbAssignCodes_refines (L2): sem X returns without UB and terminates; alloc and every other block are unchanged; code[0..alphaSize) as unsigned 32-bit words = Bzip2.Oracle.Compress.Huffman.assignCodes of length[0..alphaSize) as bytes; every other bit of code's block is unchanged. EndToEnd.lean has hbAssignCodes_spec (L4), which chains this with Bzip2.Proofs.Huffman.Codes.assignCodes_eq_spec, with minLen/maxLen the least/greatest length as sendMTFValues computes them (compress.c:482-487), giving Bzip2.Spec.Huffman.code. Spec.lean imports both for callers. Unlike round 0 and the bridge (distinct blocks at offset 0), code and length may be at any offsets, even in one block, provided the regions are disjoint. This is what the only caller passes: s->code[t] and s->len[t] of one EState (compress.c:490; bzlib_private.h:259-260; one BZALLOC at bzlib.c:168). results/BZ2_hbAssignCodes.toml: level L4, terminates = true, uses = [], blocked = \"\", every precondition in words, follow-ups in notes. Checked: `sh -c 'projects/bzip2/leanmlir/check-task.sh BZ2_hbAssignCodes'` from the repository root on the final commit c237467 printed `check-task: OK BZ2_hbAssignCodes (L4)`, exit 0, 39 s. Its theorems.log shows both theorems on [propext, Classical.choice, Quot.sound], and AFE-REACH is true for both targets (Bzip2LeanMLIR.Fn.BZ2_hbAssignCodes.fn and Bzip2.Oracle.Compress.Huffman.assignCodes). `git status` is clean. `git diff --stat origin/master...HEAD` lists 6 files, all allowed: fn/BZ2_hbAssignCodes/{Steps,Loops,Refines,EndToEnd,Spec}.lean and results/BZ2_hbAssignCodes.toml.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/leanmlir/BZ2_hbAssignCodes/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "c237467e761fd55562e796a2d60670d58e2910d5",
+    "number": 124,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "b516357071c26195",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/124"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/leanmlir/BZ2_hbAssignCodes",
