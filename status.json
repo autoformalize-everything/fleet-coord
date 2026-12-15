@@ -1,5 +1,5 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial2",
   "epoch": 2,
   "last": {
     "agent": {
@@ -7,48 +7,28 @@
       "exit": 0,
       "model": "claude-opus-5-5",
       "reason": "exit",
-      "session": "ba7f4d29-67b9-46b8-8650-d1b6aefbe064",
+      "session": "1c266efc-cf33-40f1-bbbf-538fb028eb61",
       "turns": 1
     },
-    "at": "2026-12-15T12:43:56Z",
-    "debug": {
-      "detail": "The task's two 'Done when' conditions cannot both hold. TASK.md asks for `terminates = true` when the proof shows the function returns, which this one does, and trial/CONTRACT.md:114 defines that field. But the prooflib record check rejects any field outside its list. With the line added, `python3 scripts/prooflib.py record BZ2_hbCreateDecodeTables` prints `check-task: FAIL BZ2_hbCreateDecodeTables: results/BZ2_hbCreateDecodeTables.toml: unknown field `terminates`` and exits 1. record() then returns before printing the record's variables, so check-task.sh stops at `[ -n \"$object\" ]` without building or checking anything. scripts/ is outside this task's paths, so I committed the record without the field, which lets check-task pass and verify everything else.",
-      "kind": "spec_broken",
-      "spec_issue": {
-        "evidence": "projects/bzip2/prooflib/scripts/prooflib.py:34-35: FIELDS = function, level, theorems, oracle, preconditions, uses, blocked, notes, with no `terminates`. scripts/prooflib.py:197-199: any other key fails with \"unknown field\". With `terminates = true` appended to results/BZ2_hbCreateDecodeTables.toml, the output is `check-task: FAIL BZ2_hbCreateDecodeTables: results/BZ2_hbCreateDecodeTables.toml: unknown field `terminates``. On the other side, TASK.md 'Done when' asks for `terminates = true` if the proof shows that the function returns, and so does trial/CONTRACT.md:114-118 ('A results record may carry `terminates = true` ... Without the field, termination is not shown').",
-        "kind": "contradictory_check",
-        "suggested_fix": "In projects/bzip2/prooflib/scripts/prooflib.py record(), accept an optional boolean `terminates`. For example, add OPTIONAL = {\"terminates\": bool}, leave it out of the required-field loop, allow it in the unknown-field loop, and type-check it as bool. Then add `terminates = true` to projects/bzip2/prooflib/results/BZ2_hbCreateDecodeTables.toml. Nothing else on this branch needs to change: check-task already passes at L4."
-      },
-      "verify_log": "\u2714 [1111/1122] Built fn.BZ2_hbCreateDecodeTables.Bytes (1.1s)\n\u2714 [1112/1122] Built fn.BZ2_hbCreateDecodeTables.Arith (1.4s)\n\u2714 [1113/1122] Built fn.BZ2_hbCreateDecodeTables.Model (1.3s)\n\u2714 [1114/1122] Built fn.BZ2_hbCreateDecodeTables.Spec (1.4s)\n\u2714 [1115/1122] Built fn.BZ2_hbCreateDecodeTables.Mem (2.5s)\n\u2714 [1116/1122] Built fn.BZ2_hbCreateDecodeTables.Decomp (5.8s)\n\u2714 [1117/1122] Built fn.BZ2_hbCreateDecodeTables.Perm (3.5s)\n\u2714 [1118/1122] Built fn.BZ2_hbCreateDecodeTables.Tail (5.9s)\n\u2714 [1119/1122] Built fn.BZ2_hbCreateDecodeTables.Tables (20s)\n\u2714 [1120/1122] Built fn.BZ2_hbCreateDecodeTables.Count (10s)\n\u2714 [1121/1122] Built fn.BZ2_hbCreateDecodeTables.Machine (1.6s)\n\u2714 [1122/1122] Built fn.BZ2_hbCreateDecodeTables.Proof (1.9s)\nBuild completed successfully (1122 jobs).\ncheck-task: BZ2_hbCreateDecodeTables: ok (L4)\n",
-      "verify_ok": true
-    },
-    "epoch": 1,
-    "outcome": "partial",
-    "progress": "Only the `terminates` field is left. Once scripts/prooflib.py accepts it, add `terminates = true` to projects/bzip2/prooflib/results/BZ2_hbCreateDecodeTables.toml. The proof shows termination: AbiCallOk is total. The record's notes say so and say why the line is missing. Followups for the shared library are listed in the record's notes: Arith.lean's Int32 register lemmas, the Bytes.lean encodings, Mem.lean's ldp/stp split and merge, Perm.lean's addr_perm, and Proof.lean's Oracle-loop lemmas.",
-    "spec": "4813dfe4203e4a81",
-    "summary": "The proof is complete at L4 and check-task passes. The one thing missing is the `terminates = true` line, which the track's record check rejects. Proved: Bzip2ProofLib.Fn.BZ2_hbCreateDecodeTables.hbCreateDecodeTables_refines (fn/BZ2_hbCreateDecodeTables/Proof.lean). It is AbiCallOk, which is total correctness, for the 588 bytes of .text.BZ2_hbCreateDecodeTables with Spec.hbCreateDecodeTablesSpec. After the call, limit and base hold Bzip2.Oracle.Decompress.Huffman.createDecodeTables L minLen maxLen's tables (mod 2^32), length is unchanged, and perm holds permAfter: the Oracle's entries for the permCount symbols that huffman.c:183 writes, the old entries after them. Preconditions: minLen < 2^31; maxLen <= 21; alphaSize <= 258; every length <= 21; perm has at least alphaSize entries; limit and base own 23 entries each; the arrays are separate resources. decompress.c:284, 327 and 339-351 meet all of these. How: the 20 decompiled blocks are proved against fold models, with one lemma per loop (Perm, Count, Tables, Tail) and Machine.lean's model-level FnV2Ok/AbiCallOk. Proof.lean then shows the Oracle's loops are those folds, and that the perm loops write the same entries whatever perm held (permOuter_sim) and stop at pp = permCount. L3 holds vacuously: there are no callees. L4 chains by name to Bzip2.Proofs.Huffman.DecodeTables.tablesOf_eq_spec (proofs/Bzip2/Proofs/Huffman/DecodeTables.lean:651), which is in the record's notes. Checked: `sh -c 'projects/bzip2/prooflib/check-task.sh BZ2_hbCreateDecodeTables'` from a clean build prints `Build completed successfully (1122 jobs).` and `check-task: BZ2_hbCreateDecodeTables: ok (L4)`, exit 0, with no warnings from fn/BZ2_hbCreateDecodeTables. `#print axioms` on the top theorem gives [propext, Classical.choice, Quot.sound]. `git status` is clean. `git diff --stat origin/master...HEAD` touches only fn/BZ2_hbCreateDecodeTables/{Arith,Bytes,Count,Machine,Mem,Model,Perm,Proof,Spec,Tables,Tail}.lean and results/BZ2_hbCreateDecodeTables.toml (12 files, +2348/-5). I re-read every huffman.c:LINE citation in the docstrings against upstream/huffman.c:170-200 and fixed three: block 0 is `cmp w4, w5; b.le`, `vec = 0` is huffman.c:191, and the function is 588 bytes.",
-    "worker": "imlvts/corey-trial2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-15T22:11:16Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-15T22:21:41Z",
-    "kind": "work",
-    "nonce": "b4493e47682c9c1b",
+    "at": "2026-12-15T22:25:22Z",
+    "epoch": 2,
+    "outcome": "success",
+    "progress": "Nothing left for this task. The record's notes list follow-ups for the shared library: Arith.lean's Int32 register facts, Bytes.lean's array encodings, Mem.lean's ldp/stp split and its assembly of an array from the q0 stores, Perm.lean's addr_perm, and Proof.lean's Oracle-loop lemmas.",
     "spec": "a89478b06c9401ef",
-    "spec_rev": "5abf8a6c10dc397d566031d92ee4ca311c564b4f",
+    "summary": "BZ2_hbCreateDecodeTables stays at L4 on the prooflib track. Its results record now carries `terminates = true`, which scripts/prooflib.py accepts since afe-oss #122. The proof is unchanged from attempt 1 (Bzip2ProofLib.Fn.BZ2_hbCreateDecodeTables.hbCreateDecodeTables_refines, fn/BZ2_hbCreateDecodeTables/Proof.lean). Record changes (commit ad0cb2c): (1) The paragraph that explained why the field was missing is replaced by the reason for it, with references I read. AbiCallOk (vendor/code-verification/arm64-semantics/ProofLib/Logic/ABI.lean:271) is, for every 16-byte-aligned sp, a Reaches judgment from the entry to x30. The engine documents Reaches as a 'continuation-passing total-correctness Hoare judgment' (ProofLib/Logic/Core.lean:2241-2244). Its anchor ExecAtRaw (ProofLib/Core/Model.lean:728) requires SafeRunTrace (Model.lean:508), an inductive predicate, so every run is finite and never faults. The theorem holds for every onExit, including one that allows no exit, and the code makes no calls. (2) The preconditions now list everything the theorem assumes. Added: the 16-byte-aligned sp, CodeAtomLoaded, StackBelow with stackNeed = 48, the x0..x3 mapping and the length array. They also cite the sizes of the only caller's arrays: decompress.c:345 passes DState fields of 258 entries each (bzlib_private.h:404-408). (3) Fixed the block attribution. Machine.lean proves blocks 0 (from0) and 19 (ret19), and Tail.lean proves 14-18; the old notes said Tail.lean proved 14-19. (4) The L4 paragraph now shows why tablesOf_eq_spec's conditions (proofs/Bzip2/Proofs/Huffman/DecodeTables.lean:651; tablesOf at :643) meet every pure precondition here. Under them permCount = alphaSize, which is perm_length's count (:481). (5) Dropped the follow-up that #122 resolved. Docstrings (commit 52a0b26, comments only): Model.lean named a nonexistent Oracle.lean; the lemmas are in Proof.lean. Tail.lean claimed block 19. Count.lean, Tables.lean and Mem.lean said 'four 16-byte stores', but the code is stur q0, two 32-byte stp q0,q0 pairs and str q0 (0x1a4-0x1b0 and 0x1c-0x28). What I checked: I re-read every huffman.c:LINE citation in fn/BZ2_hbCreateDecodeTables/*.lean against upstream/huffman.c:170-200, and every file:line in the record at its place. I checked the record's facts against objects/build/huffman.o and `prooflib.py facts`: 147 instructions, section size 0x24c = 588 bytes, 20 blocks, no relocations, calls, data or blr, and Decomp.lean has 1123 lines. The check passed after the merge, before my edits: `check-task: BZ2_hbCreateDecodeTables: ok (L4)`. Final run on HEAD 52a0b26: `sh -c 'projects/bzip2/prooflib/check-task.sh BZ2_hbCreateDecodeTables'` printed `Build completed successfully (1122 jobs).` and `check-task: BZ2_hbCreateDecodeTables: ok (L4)`, exit 0, no warnings. `#print axioms` on the top theorem gives [propext, Classical.choice, Quot.sound], and its type has exactly the hypotheses the record lists. `git status` is clean. `git diff --stat origin/master...HEAD` shows 12 files, all fn/BZ2_hbCreateDecodeTables/*.lean plus results/BZ2_hbCreateDecodeTables.toml (+2354/-5).",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/BZ2_hbCreateDecodeTables/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "0d7b27cbb4c300902b4d62c1a935d13ac8b2c326",
+    "head_sha": "52a0b26f3885ed7ab9f8e03629ba58065408c265",
     "number": 123,
     "repo": "autoformalize-everything/afe-oss",
-    "spec": "4813dfe4203e4a81",
+    "spec": "a89478b06c9401ef",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/123"
   },
   "rounds": 0,
