@@ -1,5 +1,5 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial1",
   "epoch": 2,
   "last": {
     "agent": {
@@ -7,48 +7,28 @@
       "exit": 0,
       "model": "claude-opus-5-5",
       "reason": "exit",
-      "session": "3453f94c-2d74-461d-963b-89b551984cf3",
+      "session": "cecc1f1a-ed6a-4524-a31c-815e5d7d7e05",
       "turns": 1
     },
-    "at": "2026-12-15T11:58:13Z",
-    "debug": {
-      "detail": "The task's two 'Done when' conditions contradict each other for this track. TASK.md:17 and trial/CONTRACT.md:114-118 require the record to carry terminates = true when the proof shows the function returns. ProofLib's AbiCallOk does show that: it is total correctness ('Every L1+ record says which'). But the record check that check-task.sh runs first (scripts/prooflib.py record) accepts only the keys in FIELDS (prooflib.py:34-35) and fails on any other key (prooflib.py:197-199). check-task.sh then stops at line 35 before building anything. So a record that says what the proof shows fails the check, and a record that passes the check wrongly says termination is not shown. I did not edit the checker (outside the task's files) and did not drop the field to get past it.",
-      "kind": "spec_broken",
-      "spec_issue": {
-        "evidence": "projects/bzip2/prooflib/scripts/prooflib.py:34-35 (FIELDS has no `terminates`) and :197-199 (`unknown field`), versus TASK.md:17 and projects/bzip2/trial/CONTRACT.md:114-118 (a record carries `terminates = true` when the proof shows the function returns; ProofLib proves termination). Output of `sh -c 'projects/bzip2/prooflib/check-task.sh BZ2_hbAssignCodes'` on this branch: `check-task: FAIL BZ2_hbAssignCodes: results/BZ2_hbAssignCodes.toml: unknown field `terminates`` then `check-task: BZ2_hbAssignCodes: FAILED`. With only that line removed: `check-task: BZ2_hbAssignCodes: ok (L4)`.",
-        "kind": "contradictory_check",
-        "suggested_fix": "In projects/bzip2/prooflib/scripts/prooflib.py, accept an optional boolean `terminates`: add `OPTIONAL = {\"terminates\": bool}`, change line 198 to `if k not in FIELDS and k not in OPTIONAL:`, and fail when `terminates` is present but not a bool. The task's paths and this branch's files need no change."
-      },
-      "verify_log": "check-task: FAIL BZ2_hbAssignCodes: results/BZ2_hbAssignCodes.toml: unknown field `terminates`\ncheck-task: BZ2_hbAssignCodes: FAILED\n",
-      "verify_ok": false
-    },
-    "epoch": 1,
-    "outcome": "partial",
-    "progress": "Nothing is left in this task's files. Once scripts/prooflib.py accepts the terminates field, check-task passes on this branch as committed. Follow-ups outside this task's files, also listed in the record's notes: (1) the checker fix below; it affects every prooflib record at L1 or above, since every ProofLib statement is total. (2) AGENTS.md says to put the spec in Spec.lean and the main theorem in Proof.lean. From L2 on that cannot hold: the Oracle is not a module, so the L2 statement must go in a plain file next to the module proof, and AGENTS.md could say so. (3) prooflib/README.md (round 0's report) still calls the fold theorem hbAssignCodes_refines and its spec hbAssignCodesSpec; they are now hbAssignCodes_folds and hbAssignCodesFoldSpec. (4) Candidates for the shared library, once sendMTFValues needs them: the minLen/maxLen fold facts in Codes.lean, and codeBytes/lengthBytes with Bytes.lean.",
-    "spec": "eb92886a2e3667b2",
-    "summary": "Took BZ2_hbAssignCodes on the prooflib track from L1 to L4 (3 commits, only fn/BZ2_hbAssignCodes/* and results/BZ2_hbAssignCodes.toml changed). L2: Bzip2ProofLib.HbAssignCodes.hbAssignCodes_refines (fn/BZ2_hbAssignCodes/Refines.lean) is an AbiCallOk contract for the code atom whose postcondition applies Bzip2.Oracle.Compress.Huffman.assignCodes itself: code ends holding codeBytes (assignCodes L minLen maxLen), with length unchanged and the frame preserved. Preconditions: alphaSize = L.size <= 258, c.size = alphaSize, minLen <= maxLen <= 20, every length in [minLen, maxLen]. The only caller, sendMTFValues (compress.c:480-491), meets all of them. The L2 theorem comes from round 0's machine-code theorem, renamed hbAssignCodes_folds (Proof.lean, spec renamed Spec.hbAssignCodesFoldSpec), plus a new pure lemma, Codes.outerFold_eq_assignCodes: the C's loops run from any initial codes end with the Oracle's codes when every length is in range. L3: no callees, uses = []. L4, by name as AGENTS.md prescribes: hbAssignCodes_refines_minMax is the L2 theorem at minLen = L.foldl min 32 and maxLen = L.foldl max 0, exactly the arguments of the Oracle-to-Spec theorem Bzip2.Proofs.Huffman.Codes.assignCodes_eq_spec (proofs/Bzip2/Proofs/Huffman/Codes.lean:194; no sorry in proofs/Bzip2/Proofs/Huffman or spec/Bzip2/Spec/Huffman.lean). The record has level L4, every precondition in words, uses = [], blocked = \"\", and terminates = true (AbiCallOk is total correctness for every onExit). Codes.lean and Refines.lean are plain (non-module) files: the Oracle's files are not modules, so a module cannot import them. The machine-code proof must stay in modules: Proof.lean with only its module header removed fails at every iApply ('got AtomSep.Entails_seal.1 ...'). Checked: (1) sh -c 'projects/bzip2/prooflib/check-task.sh BZ2_hbAssignCodes' on the committed branch prints 'check-task: FAIL BZ2_hbAssignCodes: results/BZ2_hbAssignCodes.toml: unknown field `terminates`' and 'check-task: BZ2_hbAssignCodes: FAILED'. (2) The same check with only the line 'terminates = true' removed (file restored afterwards) prints 'check-task: BZ2_hbAssignCodes: ok (L4)' in 10.4 s. That run covers the record, upstream sources, object bytes, atom/Decomp regeneration, a clean build of all 6 modules, no holes, and the theorem check: axioms only propext/Classical.choice/Quot.sound, atom mentioned, AbiCallOk conclusion, oracle involved. #print axioms on hbAssignCodes_refines, hbAssignCodes_refines_minMax and hbAssignCodes_folds gives [propext, Classical.choice, Quot.sound]. git status is clean, and git diff --stat origin/master...HEAD lists only the 5 allowed files. Every C citation (huffman.c:152-166, 160-165; compress.c:266, 109-113, 480-491, 482-487, 488; bzlib_private.h:259-260) was read at its line.",
-    "worker": "imlvts/corey-trial1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-15T21:40:35Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-15T21:45:50Z",
-    "kind": "work",
-    "nonce": "f14e6b37d2498918",
+    "at": "2026-12-15T21:49:14Z",
+    "epoch": 2,
+    "outcome": "success",
+    "progress": "Nothing is left in this task's files. These follow-ups are outside them and are listed in the record's notes: (1) AGENTS.md says the spec goes in Spec.lean and the main theorem in Proof.lean. From L2 on, the statement names the Oracle, whose files are not modules, so it must go in a plain file next to the module proof. Every L2 task on this track will meet this, and AGENTS.md could say so. (2) README.md:39-47 (round 0's report) still calls the fold theorem hbAssignCodes_refines and its spec hbAssignCodesSpec; they are now hbAssignCodes_folds and hbAssignCodesFoldSpec. (3) Candidates for the shared library once sendMTFValues needs them: the minLen/maxLen fold facts in Codes.lean, and codeBytes/lengthBytes together with Bytes.lean.",
     "spec": "b6a8bfae9d3611ad",
-    "spec_rev": "be9fe635eead7acc32a57a5dbf45c35a6981c16c",
+    "summary": "BZ2_hbAssignCodes (huffman.c:152-166) is at L4 on the prooflib track, and its check passes now that master has #122, which lets the record check accept `terminates`. The proofs are attempt 1's (#120), unchanged. This attempt fixed the results record and made one commit (7f4db4b) that changes only results/BZ2_hbAssignCodes.toml. (a) It removes the stale follow-up saying scripts/prooflib.py rejects `terminates` (fixed by 78d7a3d) and moves `terminates = true` next to `uses` and `blocked`. (b) It corrects a claim that was not exact: removing only Proof.lean's `module` line fails earlier, at `public import` (\"cannot use `public import` without `module`\"). The iApply failure needs the `public` markers removed too; the record now says so. (c) It cites the engine definitions that make AbiCallOk total correctness. Theorems: Bzip2ProofLib.HbAssignCodes.hbAssignCodes_refines (L2: an AbiCallOk contract for the code atom whose postcondition is ptsTo code (codeBytes (Bzip2.Oracle.Compress.Huffman.assignCodes L minLen maxLen))) and hbAssignCodes_refines_minMax (L4: the same theorem at minLen = L.foldl min 32 and maxLen = L.foldl max 0, which are exactly the arguments of Bzip2.Proofs.Huffman.Codes.assignCodes_eq_spec, proofs/Bzip2/Proofs/Huffman/Codes.lean:194; the chain is by name, as AGENTS.md says). uses = [], blocked = \"\". Checked: (1) sh -c 'projects/bzip2/prooflib/check-task.sh BZ2_hbAssignCodes' at HEAD 7f4db4b with a clean tree: exit 0 in 11 s, all 6 modules under fn/BZ2_hbAssignCodes rebuilt, last line 'check-task: BZ2_hbAssignCodes: ok (L4)'. (2) #print axioms for hbAssignCodes_refines, hbAssignCodes_refines_minMax, hbAssignCodes_folds and Codes.outerFold_eq_assignCodes: each '[propext, Classical.choice, Quot.sound]'. (3) git status is clean with nothing untracked. git diff --stat origin/master...HEAD lists 5 files, all allowed: fn/BZ2_hbAssignCodes/{Codes,Proof,Refines,Spec}.lean and results/BZ2_hbAssignCodes.toml. (4) Each claim in the record was checked at its source. The C lines huffman.c:152-166, 160-165, 161-165, 162-163 and 163; compress.c:109-113, 266, 480-491, 482-487 and 488; bzlib_private.h:259-260 say what the record says. The only call site is compress.c:490. targets.tsv lists no callees. `prooflib.py facts` gives 25 instructions, 9 blocks, and no relocations, calls, data or blr. assignCodes_eq_spec is at Codes.lean:194 and has no hypotheses. proofs/Bzip2/Proofs/Huffman and spec/Bzip2/Spec/Huffman.lean contain no sorry, admit or axiom. Both lakefiles build Bzip2Oracle from oracle/. AbiCallOk (ABI.lean:271) is a Reaches judgment, which Core.lean:2241 calls total correctness, over the inductive SafeRunTrace (Model.lean:508), so terminates = true holds. A module that imports the Oracle fails with \"cannot import non-`module` Bzip2.Oracle.Compress.Huffman from `module`\". Proof.lean as a plain file fails at all 8 of its iApply calls (\"got `AtomSep.Entails_seal\u271d.1\"). ite_pure_yield is unknown in Lean 4.35. The copied innerFold/outerFold/assignStep match the bridge track's and the proofs project's definitions. Every precondition of both theorems is in the record, and sendMTFValues, the only caller, meets them: minLen and maxLen are the least and greatest length, maxLen <= 17 is asserted, alphaSize = nInUse + 2 <= 258, and code and length are separate EState fields.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/BZ2_hbAssignCodes/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "2cb44ba147bf792e5557bc3446eac3479250080d",
+    "head_sha": "7f4db4bc32b3c2432fc66631eeec7e76a90b77b0",
     "number": 120,
     "repo": "autoformalize-everything/afe-oss",
-    "spec": "eb92886a2e3667b2",
+    "spec": "b6a8bfae9d3611ad",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/120"
   },
   "rounds": 0,
