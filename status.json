@@ -3,32 +3,19 @@
   "epoch": 2,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "cca8a894-a20e-4a20-b0fb-4f1cb434d93a",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-15T17:37:36Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing is left for this task. Followups outside its files, also in the record's notes: move Mem.lean's general lemmas (putBytes, enc32s, writeBytes_get!, readBytes_encode32, the BitVec overflow lemmas, run_sub_nsw, Apart) and Spec.lean's run_asPtr and run_asInt32 into the shared library bridge/Bzip2/Bridge/Proofs/, along with Layout.lean's load and store lemmas for arrays at an offset once a second function needs them. One precondition is stronger than the C needs, and the record says so: the lengths must not overlap limit. BZ2_decompress meets it.",
-    "spec": "667b714887fa3fa0",
-    "summary": "BZ2_hbCreateDecodeTables (huffman.c:170-200) proved to L4 on the bridge track, with terminates = true. hbCreateDecodeTables_refines (L2) shows that under Pre the lifted function returns without UB within 24000 blocks and leaves exactly tablesMem: the Oracle's createDecodeTables L minLen maxLen limit and base (23 Int32s each) and the first nPerm entries of its perm, written over the three regions, with every other byte of every object unchanged. The arrays can sit at any offset of any objects, including one shared object, because BZ2_decompress passes rows of DState (decompress.c:345-351, bzlib_private.h:404-408). hbCreateDecodeTables_spec (L4) chains this with Bzip2.Proofs.Huffman.DecodeTables.tablesOf_eq_spec: for 1..258 lengths in 1..20 (decompress.c:327) with minLen and maxLen their least and greatest (decompress.c:339-344), the regions hold Spec.Huffman.limit and base for n < 23 and Spec.Huffman.perm. Spec.lean gives Spec in AGENTS.md's form (forall args m, CallPre -> exists r m', run = ok and CallPost), and entry_spec proves that entry meets it with fuel >= 24000. Files: Mem.lean (byte-level array helpers), Layout.lean (memory as three regions, op lemmas), Folds.lean (the Oracle's loops pass by pass, Int32 bounds), Loops.lean (one lemma per C loop), Proof.lean, Spec.lean, plus the results record. Checks I ran: sh -c 'projects/bzip2/bridge/check-task.sh BZ2_hbCreateDecodeTables' on the final committed tree printed 'check-task: BZ2_hbCreateDecodeTables: ok (L4)' with exit 0, and its theorems.log shows all three listed theorems resting on [propext, Classical.choice, Quot.sound]. git status is clean with nothing untracked. git diff --stat origin/master...HEAD shows 7 files, all under projects/bzip2/bridge/fn/BZ2_hbCreateDecodeTables/ (Folds, Layout, Loops, Mem, Proof, Spec .lean) plus projects/bzip2/bridge/results/BZ2_hbCreateDecodeTables.toml; Lifted.lean is unchanged. I re-read every C citation in the files and the record against upstream (huffman.c:180-199 loop by loop, decompress.c:327, 339-344, 345-351, bzlib_private.h:404-408) and fixed one that was off by a line.",
-    "worker": "imlvts/corey-trial1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-15T22:06:53Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-15T22:06:53Z",
-    "kind": "review",
-    "nonce": "6b25bc056b918ee9",
-    "spec": "667b714887fa3fa0",
-    "spec_rev": "be9fe635eead7acc32a57a5dbf45c35a6981c16c",
+    "at": "2026-12-15T22:09:09Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "271e369f9df79b912861d265ce6f5424a6cf6350",
+    "summary": "Approve. I ran `projects/bzip2/bridge/check-task.sh BZ2_hbCreateDecodeTables` on 271e369. It printed `check-task: BZ2_hbCreateDecodeTables: ok (L4)` and exited 0. theorems.log shows all three theorems resting only on [propext, Classical.choice, Quot.sound]. The tree stayed clean, and against the merge base the PR touches only fn/BZ2_hbCreateDecodeTables/* and the results record.\n\nWhat the check cannot judge:\n- **About the C function.** Both hbCreateDecodeTables_refines and hbCreateDecodeTables_spec are about the generated `lifted`, which the check regenerates. entry_spec is about `entry`. The result memory is given exactly: `putBytes` is `writeBytes` from Semantics.lean, applied to one object, and the other objects stay as they were.\n- **L2.** The statement applies `Bzip2.Oracle.Decompress.Huffman.createDecodeTables L mn mx` itself, inside `tablesMem`. It writes all 23 entries of limit and of base, and the first nPerm entries of perm. The task note says the perm entries past those keep their bytes in C and are 0 in the Oracle; leaving them as they were is right and is stated.\n- **L4.** hbCreateDecodeTables_spec chains L2 with `Bzip2.Proofs.Huffman.DecodeTables.tablesOf_eq_spec`, and its statement mentions Spec.Huffman.limit, base, perm, minLen and maxLen. Spec.lean has AGENTS.md's form, and entry_spec proves it with fuel >= 24000. CallPost quantifies over every reading of the arguments, and tablesMem_of_callArgs shows those readings agree.\n- **Preconditions.** Each hypothesis of Pre, Regions and the L4 theorem is in `preconditions`. I checked the bounds against huffman.c:170-200:\n  - lengths <= 21, so `base[length[i]+1]` is in bounds;\n  - maxLen <= 21, so `base[i+1]` is in bounds;\n  - minLen < 2^31-1, so `minLen + 1` does not overflow (nsw);\n  - limit and base each hold 23 entries, which is BZ_MAX_CODE_LEN;\n  - offsets are 4-aligned.\n  BZ2_decompress can meet all of these: it passes rows of DState's separate len, limit, base and perm arrays, with lengths in 1..20 and minLen/maxLen their least and greatest. Requiring that the lengths not overlap limit is more than the C needs. The record says so, and the caller meets it.\n- **terminates = true** is justified: the result is `.ok` for every fuel >= k, with k <= 24000.\n- **blocked** is empty, which is correct at L4. `uses` is empty, which is correct because the function has no callees.\n\nNot required, for the summary only: the follow-ups in the record's notes look right. They are moving Mem.lean's general lemmas (putBytes, enc32s, run_sub_nsw, Apart, the BitVec overflow lemmas) and Spec.lean's run_asPtr/run_asInt32 into bridge/Bzip2/Bridge/Proofs/.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_hbCreateDecodeTables/e1",
     "draft": false,
