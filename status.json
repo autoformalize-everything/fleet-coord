@@ -1,5 +1,5 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial2",
   "epoch": 2,
   "last": {
     "agent": {
@@ -7,48 +7,28 @@
       "exit": 0,
       "model": "claude-opus-5-5",
       "reason": "exit",
-      "session": "d579df71-a42a-420b-9210-7f17c502ea37",
+      "session": "9d0a2a67-5031-4c3a-88ea-1c928cf81785",
       "turns": 1
     },
-    "at": "2026-12-15T13:28:02Z",
-    "debug": {
-      "detail": "TASK.md says to prove against Bzip2Spec.AssignCodes.assign_codes and put it in oracle, and CONTRACT.md section 8 says a copy stays at L1. But the RefinedC dune project cannot load Bzip2Spec: refinedc/rc-project.toml:10 has extra_theories = [], rocqspec/theories has no dune theory, and refinedc/tools/check_task.py's rocq_query (lines 198-203) puts only bzip2rc.fn.* theories on the load path, so check_oracle (line 241, 'Require Bzip2Spec.AssignCodes.') fails at L2. refinedc/AGENTS.md:120-121 and trial/setup/refinedc.md:329-333 call this link an unfinished setup follow-up, and task.json has no dependency on it. Making the local copy the oracle at L2 would work around the gap, so I did not; the record stays at L1.",
-      "kind": "spec_broken",
-      "spec_issue": {
-        "evidence": "TASK.md: 'Its Rocq copy is Bzip2Spec.AssignCodes ...; prove against the definition its header names as the Oracle function, and put that constant in oracle'. projects/bzip2/refinedc/rc-project.toml:10 'extra_theories = []'; projects/bzip2/rocqspec/theories/ has no dune file; projects/bzip2/refinedc/tools/check_task.py:198-203 (rocq_query load path: only '-Q <build>/default/fn/<g>/proofs/<g> bzip2rc.fn.<g>.<g>') and :241 (check_oracle: 'Require Bzip2Spec.AssignCodes.'), so an L2 record with that oracle fails check-task; trial/setup/refinedc.md:329-333 (follow-up 8, 'Switch-over to Bzip2Spec', not done); refinedc/AGENTS.md:120-121; CONTRACT.md section 8 (a copy is L1). Allowed paths are only projects/bzip2/refinedc/fn/BZ2_hbAssignCodes/* and results/BZ2_hbAssignCodes.toml, and task.json meta.deps is [].",
-        "kind": "paths_too_narrow",
-        "suggested_fix": "Do trial/setup/refinedc.md follow-up 8 as setup work and make this task depend on it (or add these 4 paths to the task). (a) projects/bzip2/rocqspec/theories/dune: '(rocq.theory (name Bzip2Spec) (theories Stdlib stdpp))'. (b) A symlink projects/bzip2/refinedc/Bzip2Spec -> ../rocqspec/theories. (c) projects/bzip2/refinedc/rc-project.toml: extra_theories = [\"Bzip2Spec\"]. (d) projects/bzip2/refinedc/tools/check_task.py rocq_query, after the bzip2rc.fn loop: 'if (build / \"default\" / \"Bzip2Spec\").is_dir(): loadpath += [\"-Q\", str(build / \"default\" / \"Bzip2Spec\"), \"Bzip2Spec\"]'. Verified in a scratch copy (/tmp, not the repo) with (a)-(d) applied, this branch's proof importing AssignCodes from Bzip2Spec, its local copy deleted, and level = \"L3\": refinedc check succeeded, and check_task.py printed 'type_BZ2_hbAssignCodes: closed under the global context' and 'check-task: BZ2_hbAssignCodes: ok at L3'. Then re-run this task to make that switch."
-      },
-      "verify_log": "fnskel: BZ2_hbAssignCodes is upstream/huffman.c:152-166 plus annotations\nfnskel: include/*.h are upstream's plus annotations\ncheck-task: refinedc check fn/BZ2_hbAssignCodes/BZ2_hbAssignCodes.c: ingested and built (log: _build_check/BZ2_hbAssignCodes.log)\ncheck-task: bzip2rc.fn.BZ2_hbAssignCodes.BZ2_hbAssignCodes.generated_proof_BZ2_hbAssignCodes.type_BZ2_hbAssignCodes: closed under the global context\ncheck-task: BZ2_hbAssignCodes: ok at L1\n",
-      "verify_ok": true
-    },
-    "epoch": 1,
-    "outcome": "partial",
-    "progress": "Only the switch to Bzip2Spec is left, and it needs setup work outside this task's files first (spec_issue). After that, the task changes two import lines (assign_codes_state.v and assign_codes.v: From Bzip2Spec Require ... AssignCodes), deletes fn/BZ2_hbAssignCodes/proofs/BZ2_hbAssignCodes/AssignCodes.v, and sets level = \"L3\" (no library callees, so L3 = L2). I verified this in a scratch copy outside the repo. L2 also needs the differential fuzzer to run its quota on Bzip2Spec.AssignCodes.",
-    "spec": "448b30770d347d60",
-    "summary": "Commit ee0553e (only fn/BZ2_hbAssignCodes/* and results/BZ2_hbAssignCodes.toml) replaces round 0's spec. (1) Round 0 required code to hold initialised Int32s, which the library's caller cannot meet: sendMTFValues passes s->code[t] (compress.c:490), inside the EState that BZALLOC returns (bzlib.c:168), and nothing writes it before the first block. The new spec takes code as alphaSize uninitialised cells (&own<uninit<mk_array_layout i32 a>>). (2) The postcondition applies the Oracle function: code = code_cells (take a L) mn mx (assign_codes (take a L) mn mx), i.e. code[i] is the Oracle's code when minLen <= length[i] <= maxLen and is not written otherwise. Lemma code_cells_in_range turns this into code = assign_codes (all Int32) when every length is in range, as compress.c:482-487 makes them. This is round 0's missing 'outerFold_eq_assignCodes' step. Preconditions: 0<=minLen<=maxLen<=20, 0<=alphaSize<=258, alphaSize<=|length|, length an initialised byte array, code and length disjoint. Files: AssignCodes.v is a byte-for-byte copy of rocqspec/theories/AssignCodes.v (cmp: identical); assign_codes_state.v has the C state at loop heads as the Oracle's state from zeros, masked to the cells already written, with the step lemmas; assign_codes.v has a cell type code_cell (Int32 once written, uninit before), two proved typing rules for it, and the tactic ac_solve. Checks run: `sh -c 'projects/bzip2/refinedc/check-task.sh BZ2_hbAssignCodes'` printed 'check-task: bzip2rc.fn.BZ2_hbAssignCodes.BZ2_hbAssignCodes.generated_proof_BZ2_hbAssignCodes.type_BZ2_hbAssignCodes: closed under the global context' and 'check-task: BZ2_hbAssignCodes: ok at L1'. fnskel.py check said the C file is upstream huffman.c:152-166 plus annotations. git status is clean, and git diff --stat origin/master...HEAD lists only the 5 allowed files. The record says L1 with oracle = Bzip2Spec.AssignCodes.assign_codes, terminates = false, a blocked that names the gap, and followups.",
-    "worker": "imlvts/corey-trial1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-15T22:34:09Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-15T22:44:28Z",
-    "kind": "work",
-    "nonce": "ffdec4c238ca365a",
+    "at": "2026-12-15T22:47:50Z",
+    "epoch": 2,
+    "outcome": "success",
+    "progress": "Nothing is left in this task's files. Outside them (the record's followups): (a) The trial counts L2, and so L3, only after the differential fuzzer has run its quota on Bzip2Spec.AssignCodes. trial/setup/difffuzz.md:137-138 records 3.2 M of 10 M inputs at setup, and the campaign is not declared yet. The VST record notes the same condition. (b) Stale docs that still describe round 0's local copy or L1: refinedc/AGENTS.md:120-121 (and the round-0 recipe at 133-134, 139-141), refinedc/README.md:32, :45, :47-72, trial/setup/refinedc.md:329-333, trial/setup/difffuzz.md:139-140. (c) The code_cell type and its typing rules (assign_codes.v) are a candidate for the shared library.",
     "spec": "89d3f8b0f3f78ecb",
-    "spec_rev": "88094f2b05690beb7ca087b401c2bcde77840fc1",
+    "summary": "Finished the switch that attempt 1 (afe-oss #125) left, now that #126 linked Bzip2Spec into the RefinedC dune project, and recorded L3. Commits 7fdce7c and 89f3ddf change only fn/BZ2_hbAssignCodes/* and results/BZ2_hbAssignCodes.toml. (1) assign_codes_state.v and assign_codes.v import AssignCodes from Bzip2Spec ('From Bzip2Spec Require Import/Export AssignCodes.'), and the C file gets '//@rc::import AssignCodes from Bzip2Spec'. The C file is still upstream huffman.c:152-166 plus annotation lines (fnskel check). (2) The local byte-for-byte copy fn/BZ2_hbAssignCodes/proofs/BZ2_hbAssignCodes/AssignCodes.v is deleted (before deleting it, cmp showed it identical to rocqspec/theories/AssignCodes.v). The spec, loop invariants and proof are otherwise unchanged. (3) The spec's assign_codes is Bzip2Spec.AssignCodes.assign_codes itself. A Rocq query against the build printed 'Locate assign_codes' -> 'Constant Bzip2Spec.AssignCodes.assign_codes' plus only the module of my file assign_codes.v (modules and terms are separate namespaces). 'Print All Dependencies type_of_BZ2_hbAssignCodes' lists AssignCodes.assign_codes. generated_spec.v:324's postcondition is cp \u25c1\u2097 array i32 (code_cells (take a L) mn mx (assign_codes (take a L) mn mx)). (4) The record: level L3 (the function calls nothing, so L3 = L2; L4 is not defined for RefinedC), uses = [], terminates = false (RefinedC proves partial correctness), blocked = ''. code_cells_in_range is added to theorems: when every length is in [minLen, maxLen], as in sendMTFValues (compress.c:482-489), code is assign_codes as Int32s. The preconditions are unchanged and match type_of_BZ2_hbAssignCodes one for one. Every C and doc line cited in the record was re-read; notes and followups are updated. Checks run: `sh -c 'projects/bzip2/refinedc/check-task.sh BZ2_hbAssignCodes'` on the final commit printed 'check-task: bzip2rc.fn.BZ2_hbAssignCodes.BZ2_hbAssignCodes.generated_proof_BZ2_hbAssignCodes.type_BZ2_hbAssignCodes: closed under the global context', 'check-task: bzip2rc.fn.BZ2_hbAssignCodes.BZ2_hbAssignCodes.assign_codes.code_cells_in_range: closed under the global context' and 'check-task: BZ2_hbAssignCodes: ok at L3' (exit 0, 48.6 s). git status is clean with nothing untracked, and git diff --stat origin/master...HEAD lists 4 files, all in the allowed paths: BZ2_hbAssignCodes.c, assign_codes.v, assign_codes_state.v, results/BZ2_hbAssignCodes.toml.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/BZ2_hbAssignCodes/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "ee0553eeaf60fe2315985ca56a87c079e3e2418c",
+    "head_sha": "89f3ddf68aa01a3a9a86ccc00db9a357d0c78fa4",
     "number": 125,
     "repo": "autoformalize-everything/afe-oss",
-    "spec": "448b30770d347d60",
+    "spec": "89d3f8b0f3f78ecb",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/125"
   },
   "rounds": 0,
