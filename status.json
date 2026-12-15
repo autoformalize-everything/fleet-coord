@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-15T23:51:11Z",
-    "comments": [],
+    "at": "2026-12-15T23:51:55Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "be615b256c9b0b0dfa4a343a1a31d83384ac5a7f",
-    "summary": "The copy matches the Oracle, the harness is sound, and step 6 is recorded, so I'm approving.\n\nThe copy (rocqspec/theories/AddPairToBlock.v), read line by line against Blocks.lean:83-100 and Crc.lean:26-46:\n- The None case returns s.\n- The CRC loop runs `len` times over crc_update_byte. `c <<< 8` is `Z.shiftl c 8 mod 2^32`, and `>>>`, `^^^` and `&&&` stay in 32 bits.\n- `table[...]!` is crc_get, which gives 0 past the end, like Lean's default.\n- crc_table is generated as Crc.entry generates it, with `i <<< 24` reduced mod 2^32 and eight passes of the shift-and-xor step.\n- `inUse.set! ch` comes first, then `set! (len-4)` when len > 3. std++ insert, like set!, leaves the list unchanged past its end.\n- The block gets `ch` pushed `len` times, or 4 times and then `(len-4).toUInt8`, which is `(len-4) mod 256`.\n- ch and len are kept.\nThe widths and wrap-around agree everywhere. The header names add_pair_to_block as the Oracle function. The loop functions (apb_crc_loop and apb_crc_before, apb_push with apb_push_app) are in the ac_before style, and the lemmas give the proofs what they need. No earlier copy in rocqspec/theories had the CRC, so copying it here is correct.\n\nThe harness:\n- It draws only state_in_ch < 256, 1 <= state_in_len <= 255, any blockCRC, 256 inUse flags of 0/1, and nblock in 0..4095. These are exactly the task's preconditions plus the C's no-UB conditions, and the header lists each one in proof terms together with how the decoding keeps it.\n- The mode byte makes the important cases common: the len 3/4 switch boundary, long runs, ch = len-4, and the inUse and CRC presets.\n- Check 0 compares all 256 table entries once. Check 1 compares sizes, blockCRC, ch, len, every block byte and every inUse entry, so every value both sides define is compared.\n- The OCaml glue and the Lean export use the same word layout.\n\nWhat I ran:\n- `build.sh add_pair_to_block` reports that ocaml/ matches the extraction, and the harness builds.\n- The harness ran from an empty corpus with -max_total_time=150 -timeout=60 -max_len=4096 and 2 jobs: 110294 and 122741 runs, with no AFE-FUZZ line.\n\nStep 6 is recorded in commit be615b2. There are three deliberate mistakes, each caught within about 0.1-0.3 s:\n- the switch boundary at len <= 4, caught by check 1 at state_in_len 4;\n- the second inUse write at len-3, caught by check 1;\n- the table built over seq 1 256, caught by check 0 at startup.\nThe committed copy is the correct one.\n\nOnly the seven allowed files are changed.\n\nNot required, for the record:\n- The theory has not been compiled on the RefinedC image (Rocq 9.3.0 / std++ dev). The header says so, and it keeps to the subset AssignCodes.v uses.\n- The step-6 record is in the commit message. Repeating it in the PR description would make it easier to find.",
-    "worker": "imlvts/corey-trial1"
+    "merged_sha": "be615b256c9b0b0dfa4a343a1a31d83384ac5a7f",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/rocqspec/add_pair_to_block/e1",
     "draft": false,
