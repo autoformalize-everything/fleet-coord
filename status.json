@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "max",
@@ -24,7 +24,16 @@
     "summary": "",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-15T22:25:45Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-15T22:25:45Z",
+    "kind": "work",
+    "nonce": "f50fbf31533f75e5",
+    "spec": "6fd61eb7e596a440",
+    "spec_rev": "88094f2b05690beb7ca087b401c2bcde77840fc1",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/vst/BZ2_hbCreateDecodeTables/e2",
