@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial1",
   "epoch": 3,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-15T23:11:31Z",
-    "comments": [],
+    "at": "2026-12-15T23:13:12Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "62a0f3ec68543bf004bbbf4ae1be3c0b97f6ebdd",
-    "summary": "Approved. I found nothing the task requires that is wrong or missing.\n\nCheck: I ran `projects/bzip2/refinedc/check-task.sh BZ2_hbCreateDecodeTables` from a clean state. It exited 0: the fnskel checks pass for the function and the headers, the file is ingested and built, `type_BZ2_hbCreateDecodeTables` is closed under the global context, and the result is ok at L3. The diff against origin/master touches only the four files the task allows.\n\nStatement: the theorem is RefinedC's generated `type_BZ2_hbCreateDecodeTables` for the upstream C plus annotation lines (fnskel check). In generated_spec.v the ensures apply `create_decode_tables (take a L) mn mx` with `dt_limit`, `dt_base` and `dt_perm`. These are Bzip2Spec.CreateDecodeTables, re-exported through cdt_facts and cdt_rc, which define no constants of their own under those names. This is the Rocq copy named in `oracle`, applied to the first alphaSize lengths, matching the Oracle's alphaSize = length.size.\n- limit and base: all 23 entries equal the Oracle's.\n- perm: the first `cdt_nperm` entries equal the Oracle's. `cdt_nperm` is honestly defined as the count of j < a with mn <= L[j] <= mx. The rest of perm[0..a) is returned as uninit, which is exactly what it was on entry, and this matches the task note that the C leaves those entries as they were.\n- `cdt_nperm_all` proves nPerm = alphaSize under the real caller's conditions.\n\nNo restatement: cdt_lens_ok appears only in loop invariants, and the sealed loop states are tied to create_decode_tables by the proved cdt_oracle_* lemmas. The only things the proof adds are `Global Opaque`, hint rewrites and an `enrich_context_hook` redefinition. These are tactic-level, and Print Assumptions confirms they do not affect soundness.\n\nPreconditions: the record lists every rc::args/rc::requires item:\n- the four owned arrays, disjoint;\n- 0 <= minLen < max_int;\n- maxLen <= 21;\n- 0 <= alphaSize <= 258 and alphaSize <= |L|;\n- length[j] <= 21 for j < alphaSize.\nEach one is needed by a specific C line, and I checked each against the only caller, decompress.c:283-284 and 320-351. There, lengths are in 1..20, minLen and maxLen are the least and greatest of them, alphaSize = nInUse+2 <= 258, and the arrays are separate DState fields of 258 entries. The caller meets all of them.\n\nLevel: L3 with `uses = []` is right, because the function has no library callees. The record honestly notes that L2, and so L3, counts only once the differential fuzzer has run its quota, which the fleet tracks. `terminates` is correctly absent, since RefinedC proves partial correctness only, and `blocked` is empty, which is correct at the top level.\n\nNon-blocking: the follow-ups in the notes are reasonable and should be carried out by setup or the rocqspec tasks:\n- moving the copy lemmas next to CreateDecodeTables.v, after checking them on the VST image's std++;\n- moving cdt_clear_step and the cdt_total_* lemmas into the shared library;\n- updating the difffuzz harness header, which still says this record is at L0.",
-    "worker": "imlvts/corey-trial2"
+    "merged_sha": "62a0f3ec68543bf004bbbf4ae1be3c0b97f6ebdd",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/BZ2_hbCreateDecodeTables/e1",
     "draft": false,
