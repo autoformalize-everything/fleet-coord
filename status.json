@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "Took BZ2_hbAssignCodes (huffman.c:152-166) on the vst track to L3 (the track's highest level), against the Oracle function itself. Spec.v: BZ2_hbAssignCodes_spec (renamed from round 0's hbAssignCodes_spec, as AGENTS.md names specs) now applies Bzip2Spec.AssignCodes.assign_codes, the shared Rocq copy that rocqspec/theories/AssignCodes.v's header names as the copy of Bzip2.Oracle.Compress.Huffman.assignCodes, to the first alphaSize lengths. The postcondition: length is unchanged; code ends as cv' with cv'[i] = Int.repr(assign_codes(length[0..alphaSize), minLen, maxLen)[i]) where the C writes (i < alphaSize, minLen <= length[i] <= maxLen), and the old contents elsewhere. Two preconditions are more general than round 0's. code's initial contents may be any values, including uninitialized: s->code sits in an EState that BZALLOC allocates (bzlib.c:168) and only this function writes it (compress.c:490), so round 0's 'code holds initialized ints' was a precondition sendMTFValues cannot meet. minLen <= maxLen is no longer required. Post.post_all_in_range: when every length is in [minLen, maxLen], as sendMTFValues ensures (compress.c:482-489), code = ints(assign_codes ...) ++ old tail, the oracle-map form. The local Oracle copy fn/BZ2_hbAssignCodes/assign_codes.v is deleted. bridge.v now imports Bzip2Spec.AssignCodes and adds zeros, assign_codes_before and Zlength_assign_codes. Verif.v has new invariants with an existential code array and a 'written' predicate. vec_shift_fits is kept: VST does not check << for overflow. uses = []: there are no callees, so L3 holds vacuously. terminates is not set: VST proves partial correctness only. Checked: `sh -c 'projects/bzip2/vst/check-task.sh BZ2_hbAssignCodes'` printed 'check-task: BZ2_hbAssignCodes: ok (L3)' (exit 0, 26 s cold). Print Assumptions: body_BZ2_hbAssignCodes rests on exactly the six allowed axioms. ingested, vec_shift_fits and post_all_in_range are closed under the global context. git status is clean. git diff --stat origin/master...HEAD touches only fn/BZ2_hbAssignCodes/{Post,Spec,Verif,bridge,assign_codes(deleted)}.v and results/BZ2_hbAssignCodes.toml.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-15T12:49:58Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-15T12:49:58Z",
+    "kind": "review",
+    "nonce": "9e2b9bfcf71b3785",
+    "spec": "02a5e48cf6d19b67",
+    "spec_rev": "069e68b233d3d2f95fc31ddbd01574af41b07faf",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/vst/BZ2_hbAssignCodes/e1",
