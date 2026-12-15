@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "BZ2_hbCreateDecodeTables (huffman.c:170-200) reaches L4 on the leanmlir track, proved about the imported program fn (Program.lean), with terminates = true. hbCreateDecodeTables_refines (L2, Refines.lean): sem X returns .value (.nil, s') with no UB. s' differs from s only inside limit[0..23), base[0..23) and perm[0..nPerm) (Frame: same allocator and blocks, live ones with the same length and every other bit). limit and base hold, as Int32s, the limit and base of Bzip2.Oracle.Decompress.Huffman.createDecodeTables L minLen maxLen, and perm[0..nPerm) holds its perm[0..nPerm). perm entries past nPerm are left as they were, matching the task note. The four regions may lie anywhere in live blocks, including one block (BZ2_decompress passes four fields of one DState, decompress.c:345-351), as long as no two overlap. The run's hypotheses: lengths <= 21 (huffman.c:186), alphaSize <= 258, minLen + 1 < 2^31, maxLen < 2^31, and maxLen <= 21 when minLen <= maxLen. Overflow freedom is proved: the counts are at most alphaSize, and vec is at most 2^21 * 258 before each shift. hbCreateDecodeTables_spec (L4, EndToEnd.lean) applies it the way BZ2_decompress calls it: 0 < alphaSize <= 258, lengths in 1..20 (decompress.c:327, 333), and minLen/maxLen the least and greatest length (decompress.c:339-344). Then nPerm = alphaSize, and through Bzip2.Proofs.Huffman.DecodeTables.tablesOf_eq_spec the words are the Spec's Huffman.limit, Huffman.base and Huffman.perm. Files: Basic, Mem, Steps (one Fn.step lemma per node), Folds (the Oracle's loops as partial folds, with bounds), Loops (the seven loops by induction), Refines, EndToEnd, and Spec (for callers). The results record lists every hypothesis in words, with the caller lines that meet it, and lists the shared-library follow-ups in notes. Checked: `sh -c 'projects/bzip2/leanmlir/check-task.sh BZ2_hbCreateDecodeTables'` printed `check-task: OK BZ2_hbCreateDecodeTables (L4)` (exit 0, after the last commit). Its log shows all 9 modules rebuilt and both theorems on [propext, Classical.choice, Quot.sound]; both reach Bzip2LeanMLIR.Fn.BZ2_hbCreateDecodeTables.fn and Bzip2.Oracle.Decompress.Huffman.createDecodeTables (AFE-REACH ... true). `git status --short` is empty. `git diff --stat origin/master...HEAD` lists only fn/BZ2_hbCreateDecodeTables/{Basic,EndToEnd,Folds,Loops,Mem,Refines,Spec,Steps}.lean and results/BZ2_hbCreateDecodeTables.toml (9 files, 2389 insertions, 5 deletions).",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-15T17:37:41Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-15T17:37:41Z",
+    "kind": "review",
+    "nonce": "f0fdfcffe27c0cb4",
+    "spec": "1fd3f31c4a048a7c",
+    "spec_rev": "8a64da1282c090bd9ce78bd568a3027d8b53992b",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/BZ2_hbCreateDecodeTables/e1",
