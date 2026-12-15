@@ -1,17 +1,29 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-15T13:48:24Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-15T13:48:24Z",
-    "kind": "work",
-    "nonce": "4b5cdc4d0fd66c2d",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 1,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "be4085e4-82d2-4678-845d-8b7ca09cd364",
+      "turns": 1
+    },
+    "at": "2026-12-15T13:48:56Z",
+    "debug": {
+      "detail": "agent ended: exit",
+      "kind": "usage_limit",
+      "transcript_tail": "f-90f6-4077-b85c-977ee477a219\",\"session_id\":\"be4085e4-82d2-4678-845d-8b7ca09cd364\",\"written_at\":\"2026-12-15T13:48:50.721Z\"}\n{\"type\":\"assistant\",\"message\":{\"diagnostics\":null,\"id\":\"08fb918c-2141-4eac-aca2-8fd8288a70ca\",\"container\":null,\"model\":\"<synthetic>\",\"role\":\"assistant\",\"stop_details\":null,\"stop_reason\":\"stop_sequence\",\"stop_sequence\":\"\",\"type\":\"message\",\"usage\":{\"output_tokens_details\":null,\"input_tokens\":0,\"output_tokens\":0,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":null,\"cache_creation\":{\"ephemeral_1h_input_tokens\":0,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":null,\"iterations\":null,\"speed\":null,\"fallback_credit\":null},\"content\":[{\"type\":\"text\",\"text\":\"You've hit your 5-hour limit \u00b7 resets 4:40pm (UTC)\"}],\"context_management\":null},\"parent_tool_use_id\":null,\"session_id\":\"be4085e4-82d2-4678-845d-8b7ca09cd364\",\"uuid\":\"ea284c85-aa31-4f02-893b-cd6fdfd5093c\",\"timestamp\":\"2026-12-15T13:48:50.720Z\",\"error\":\"rate_limit\",\"request_id\":\"req_011Ci3ckekvmvWHf7RWgptvd\",\"is_api_error_message\":true,\"api_error_status\":429,\"api_error\":\"usage_limit_reached\",\"api_error_params\":{\"rate_limit_info\":{\"status\":\"rejected\",\"resetsAt\":1797352800,\"rateLimitType\":\"five_hour\",\"overageStatus\":\"rejected\",\"overageDisabledReason\":\"org_level_disabled\",\"isUsingOverage\":false},\"plan_limit_line\":\"You've hit your 5-hour limit \u00b7 resets 4:40pm (UTC)\"},\"api_error_type\":\"rate_limit_error\",\"api_error_origin\":\"first_party\"}\n{\"duration_api_ms\":16337,\"stop_reason\":\"stop_sequence\",\"session_id\":\"be4085e4-82d2-4678-845d-8b7ca09cd364\",\"total_cost_usd\":0.4264712,\"usage\":{\"input_tokens\":16,\"cache_creation_input_tokens\":44379,\"cache_read_input_tokens\":192976,\"output_tokens\":1639,\"output_tokens_details\":{\"thinking_tokens\":130},\"server_tool_use\":{\"web_search_requests\":0,\"web_fetch_requests\":0},\"service_tier\":\"standard\",\"cache_creation\":{\"ephemeral_1h_input_tokens\":44379,\"ephemeral_5m_input_tokens\":0},\"inference_geo\":\"global\",\"iterations\":[{\"input_tokens\":2,\"output_tokens\":272,\"cache_read_input_tokens\":41638,\"cache_creation_input_tokens\":2741,\"cache_creation\":{\"ephemeral_5m_input_tokens\":0,\"ephemeral_1h_input_tokens\":2741},\"type\":\"message\"}],\"speed\":\"standard\",\"fallback_credit\":null},\"modelUsage\":{\"claude-opus-5-5\":{\"inputTokens\":16,\"outputTokens\":1639,\"cacheReadInputTokens\":192976,\"cacheCreationInputTokens\":44379,\"webSearchRequests\":0,\"costUSD\":0.4264712,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":130,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":44379,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"permission_denials\":[],\"terminal_reason\":\"api_error\",\"fast_mode_state\":\"off\",\"fast_mode_disabled_reason\":\"sdk_opt_in_required\",\"subagent_stats\":{\"spawned\":0,\"requested\":{\"background\":0,\"foreground\":0,\"unset\":0},\"started_in_background\":0,\"max_depth\":0,\"spawned_by_subagents\":0,\"completed\":0,\"failed\":0,\"killed\":{\"parent\":0,\"user\":0,\"system\":0},\"refused\":{\"depth_limit\":0,\"concurrency_limit\":0,\"budget\":0},\"by_type\":{}},\"safety_stops\":0,\"is_error\":true,\"num_turns\":11,\"subtype\":\"success\",\"api_error_status\":429,\"api_error_type\":\"rate_limit_error\",\"api_error_origin\":\"first_party\",\"api_error\":\"usage_limit_reached\",\"result\":\"You've hit your 5-hour limit \u00b7 resets 4:40pm (UTC)\",\"type\":\"result\",\"duration_ms\":17256,\"uuid\":\"a7169218-80d4-4d1c-b944-fdd57aeb12b3\",\"queued_turn_count\":0,\"result_index\":0,\"model_usage_since_last_result\":{\"claude-opus-5-5\":{\"inputTokens\":16,\"outputTokens\":1639,\"cacheReadInputTokens\":192976,\"cacheCreationInputTokens\":44379,\"webSearchRequests\":0,\"costUSD\":0.4264712,\"contextWindow\":1000000,\"maxOutputTokens\":128000,\"thinkingTokens\":130,\"cacheCreationEphemeral5mInputTokens\":0,\"cacheCreationEphemeral1hInputTokens\":44379,\"canonicalModel\":\"claude-opus-5-5\",\"provider\":\"firstParty\",\"costBasis\":\"list\"}},\"credential_expires_at\":\"2026-12-18T13:12:05.197Z\",\"written_at\":\"2026-12-15T13:48:50.723Z\"}\n"
+    },
+    "epoch": 1,
+    "outcome": "released",
+    "progress": null,
     "spec": "6fd61eb7e596a440",
-    "spec_rev": "8edfe606e1a824dd5f0e1e3f318089cd4852b8e9",
+    "summary": "",
     "worker": "imlvts/corey-trial2"
   },
+  "lease": null,
   "need": "work",
   "pr": null,
   "rounds": 0,
