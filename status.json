@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 3,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-15T23:08:25Z",
-    "comments": [],
+    "at": "2026-12-15T23:09:02Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "52a0b26f3885ed7ab9f8e03629ba58065408c265",
-    "summary": "Approve. I ran `projects/bzip2/prooflib/check-task.sh BZ2_hbCreateDecodeTables` on 52a0b26 in the image. It rebuilt from clean, the object and Decomp.lean regenerated to what is committed, and it printed `check-task: BZ2_hbCreateDecodeTables: ok (L4)`. The PR changes only `fn/BZ2_hbCreateDecodeTables/*` and `results/BZ2_hbCreateDecodeTables.toml`.\n\nWhat the check cannot judge:\n- **The theorem is about the compiled code.** `hbCreateDecodeTables_refines` (Proof.lean:262) is `AbiCallOk` for `bZ2_hbCreateDecodeTablesAtom` at any placement. It is obtained from `hbCreateDecodeTables_model` (Machine.lean:136), which goes through `liftFn_abiCallOk_decompiled_noRelocs` with `hbCreateDecodeTables_decompiled`, the kernel-checked certificate that the blocks are the bytes. The spec is not a restatement of the C.\n- **L2 is met.** The postcondition of `hbCreateDecodeTablesSpec` (Spec.lean) applies `Bzip2.Oracle.Decompress.Huffman.createDecodeTables L mn mx` itself for `limit`, `base` and the written prefix of `perm`. The model folds appear only inside the proof (`spec_eq`, which rewrites with `limit_eq`, `base_eq` and `permAfter_eq`), not in the statement. `permAfter` keeps the old `perm` entries past `permCount`. That is an exact description of the C, which writes only `perm[0..pp-1]` (huffman.c:181-183), and the task note allows it.\n- **L3 and L4.** L3 holds trivially: there are no callees, relocations or calls, and `uses = []`. For L4 the notes cite `Bzip2.Proofs.Huffman.DecodeTables.tablesOf_eq_spec` (proofs/Bzip2/Proofs/Huffman/DecodeTables.lean:651), which exists and covers `createDecodeTables` with the least and greatest lengths as `minLen` and `maxLen`. That is exactly what decompress.c:339-351 passes. The chain by name is what AGENTS.md asks for.\n- **Preconditions.** Every hypothesis of the top theorem (`hmn`, `hmx`, `h258`, `hL`, `hP`) and every part of the spec's precondition (register mapping, `ptsToUninit` of 92 bytes for `limit` and `base`, `perm` owning `P`, `length` under fraction `dq`, separate resources, `stackNeed = 48`, `CodeAtomLoaded`) is listed in `preconditions`. Each one can be met by the only caller, decompress.c:345:\n  - `minLen` and `maxLen` are the least and greatest of lengths in 1..20 (decompress.c:327, :339-344).\n  - `alphaSize = nInUse + 2 <= 258`.\n  - The DState arrays `len`, `limit`, `base` and `perm` have 258 entries each and are separate fields (bzlib_private.h:404-408).\n  - The caller's extra entries are framed.\n  None of these narrows the function's real use.\n- **terminates = true is justified.** `AbiCallOk` unfolds to `Reaches`, documented as a total-correctness judgment (ProofLib/Logic/Core.lean:2241). Its runs are `SafeRunTrace`, an inductive predicate (Core/Model.lean:508). The theorem holds for every `onExit`.\n- `blocked` is empty, which is correct at L4.\n\nNon-blocking remarks:\n- The Machine.lean docstring for `hbCreateDecodeTables_model` states `alphaSize < 2^31`, where the top theorem uses `<= 258`. That is consistent, since the top theorem derives one from the other.\n- The shared-library follow-ups listed in `notes` (the Arith, Bytes and Mem lemmas, `addr_perm`, the Oracle-loop lemmas) look like the right candidates to move.",
-    "worker": "imlvts/corey-trial1"
+    "merged_sha": "52a0b26f3885ed7ab9f8e03629ba58065408c265",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/BZ2_hbCreateDecodeTables/e1",
     "draft": false,
