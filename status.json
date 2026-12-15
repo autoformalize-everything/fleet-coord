@@ -3,32 +3,19 @@
   "epoch": 2,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "b5e1447c-b30d-46c6-851b-3c0e27c28531",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-15T13:48:21Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing is left for this task. Follow-ups outside its files, also listed in the record's notes: (1) Move putSlots and its lemmas, lt_size_of_get?/get!_of_get?, and the mk memory-shape lemmas into bridge/Bzip2/Bridge/Proofs/Ops.lean; the M2+ struct-field proofs will need a 32-bit array view at an offset. (2) Move assignCodes_of_range, innerFold_skip, outerFold_append and outerFold_skip next to assignCodes_eq_spec in proofs/Bzip2/Proofs/Huffman/Codes.lean. (3) Update bridge/README.md (Round 0, and the 'Not yet: Arrays at an offset' item) and the example in bridge/AGENTS.md's L2 paragraph, which still describe round 0's two theorems. hbAssignCodes_refines is now the L2 statement and hbAssignCodes_correct the L4 one. (4) There is still no lemma that Library.link meets the callees' Specs (fuel monotonicity). entry_spec states the fuel this function needs.",
-    "spec": "aff0445dda294e0e",
-    "summary": "BZ2_hbAssignCodes (huffman.c:152-166) is now at L4 on the bridge track. Round 0's L2 had preconditions that the only caller cannot meet: code and length had to be byte 0 of two distinct objects that were exactly the arrays. sendMTFValues instead passes &(s->code[t][0]) and &(s->len[t][0]) (compress.c:490-491), two rows of the same EState object. Its lifted call (fn/sendMTFValues/Lifted.lean) passes offsets 39256 + 1032*t and 37708 + 258*t. I generalised and re-proved the statement. (1) hbAssignCodes_refines (L2): code and length can sit at any byte offsets, in the same object or not, as long as the two ranges are disjoint. The old contents of the code array are arbitrary because the C never reads them. minLen > maxLen is allowed. The memory after the call is given exactly: putSlots (Spec.lean) puts Oracle.Compress.Huffman.assignCodes L minLen maxLen in each slot whose length is in [minLen, maxLen], and every other byte is unchanged. The statement applies the Oracle function itself. The proof runs the IR loops against the Oracle's own fold state, so round 0's two-state simulation is gone. (2) hbAssignCodes_correct (L4): if every length is in [minLen, maxLen], every slot holds Bzip2.Spec.Huffman.code. This chains through Bzip2.Proofs.Huffman.Codes.assignCodes_eq_spec, plus a new Oracle lemma assignCodes_of_range for lengths that no symbol has. (3) Spec.lean gives Spec/Pre/Post in the AGENTS.md form, and entry_spec proves that entry meets Spec for any fuel >= fuelBound = 21738. (4) Example.lean lays out a small call the way sendMTFValues does (lengths unaligned, code bytes undef, one object). It proves Hyps for that call, applies the L4 theorem, and uses #guard to check that the lifted run writes [2, 0, 8, 3] and changes nothing else. The record has level L4, terminates = true, uses = [] (no callees: the lifted code has no E.call, and targets.tsv lists none), the top theorem's 8 preconditions in words, how sendMTFValues meets each (with file:line citations), and follow-ups. Checks run: `sh -c 'projects/bzip2/bridge/check-task.sh BZ2_hbAssignCodes'` printed `check-task: BZ2_hbAssignCodes: ok (L4)` (cold, about 15 s). Its theorem log shows hbAssignCodes_correct, hbAssignCodes_refines and entry_spec each as `theorem axioms [propext, Classical.choice, Quot.sound]`. The statements use Bzip2.Spec.Huffman.code (L4), Bzip2.Oracle.Compress.Huffman.assignCodes (L2), and lifted or entry. The check's clean build has no warnings in fn/BZ2_hbAssignCodes/; the 10 warnings in its log are module-system notices in shared files. `git status` is clean. `git diff --stat origin/master...HEAD` lists only fn/BZ2_hbAssignCodes/{Example,Proof,Spec}.lean and results/BZ2_hbAssignCodes.toml (4 files, +764/-347). Lifted.lean is unchanged. I checked every file:line cited in the record against upstream/: huffman.c:161-163; compress.c:109-114, 266, 269, 450, 482-491, 560, 586; bzlib.c:168; bzlib_private.h:259-260.",
-    "worker": "imlvts/corey-trial2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-15T16:40:39Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-15T16:40:39Z",
-    "kind": "review",
-    "nonce": "a24b246d4d9a7bc7",
-    "spec": "aff0445dda294e0e",
-    "spec_rev": "8edfe606e1a824dd5f0e1e3f318089cd4852b8e9",
+    "at": "2026-12-15T16:42:48Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "47ba1cc9d6ccb2cc6bc50d9ad0a1cea1bc87a2a4",
+    "summary": "I ran `projects/bzip2/bridge/check-task.sh BZ2_hbAssignCodes` in the image. It printed `check-task: BZ2_hbAssignCodes: ok (L4)` and exited 0. The diff against origin/master touches only fn/BZ2_hbAssignCodes/{Proof,Spec,Example}.lean and results/BZ2_hbAssignCodes.toml. Lifted.lean is unchanged.\n\nWhat the check cannot judge:\n- The statements are about the compiled function. hbAssignCodes_refines and hbAssignCodes_correct are about `lifted E (fuel + k) ...`, and entry_spec is about `entry E fuel`, in any Env. The lifted code has no E.call or E.glob, so uses = [] is right.\n- L2 applies the Oracle itself. The post-state applies `Bzip2.Oracle.Compress.Huffman.assignCodes L mn mx`, through putSlots, which is an exact description of the whole memory after the call: `m.set! cb {oc with bytes := putSlots ...}`. Slots are written only where minLen <= L[i] <= maxLen, which matches huffman.c:161-163. The C never reads code's old contents, so the statement correctly leaves them arbitrary.\n- L4 is a real chain. hbAssignCodes_correct ends in `Bzip2.Spec.Huffman.code L.toList`. It gets there through `Bzip2.Proofs.Huffman.Codes.assignCodes_eq_spec`, plus the new Oracle-side lemma assignCodes_of_range, which generalises from the least/greatest length to any [mn, mx] that contains every length. Its only extra hypothesis, hrange, is in the record and holds at the only call site: minLen and maxLen are computed as the min and max of the lengths (compress.c:482-487).\n- Preconditions are complete and callers can meet them. Every field of Hyps and the hrange hypothesis appears in the record's preconditions. I checked them against sendMTFValues's lifted call (fn/sendMTFValues/Lifted.lean:6691) and against compress.c:478-491:\n  - code and length are rows of one EState object at offsets 39256+1032t and 37708+258t. These are disjoint and 4-aligned for code.\n  - minLen >= 1 and maxLen <= 17 are asserted before the call.\n  - alphaSize = nInUse+2 <= 258.\n  - The lengths are integer bytes written before the call.\n  The generalisation from round 0's whole-object, distinct-object hypotheses to arrays at any offset, possibly in the same object, fixes exactly what round 0 noted sendMTFValues would need. Nothing is assumed for the proof's convenience. minLen > maxLen is even allowed.\n- `terminates = true` is justified. Every theorem is of the form `\u2203 k, \u2200 fuel, run (fuel + k) = .ok ...`, and run_bounded also bounds k by fuelBound = 21738. entry_spec uses that bound to show `Spec (entry E fuel)` for every fuel >= fuelBound.\n- Spec.lean has the form AGENTS.md asks for (Spec/Pre/Post). Post quantifies universally over every decomposition of the arguments that satisfies Hyps. That is sound, because the arguments together with Hyps determine cb, co, lb, lo, L, mn and mx.\n- `blocked` is empty, which is right at L4.\n- Example.lean is a useful sanity test. It runs the lifted code on a sendMTFValues-shaped call (one object, unaligned lengths, undef code bytes) and confirms with #guard that the result matches putSlots/assignCodes and Spec.Huffman.code.\n\nNon-blocking notes: the follow-ups in the record are appropriate and outside this task's files. They are moving putSlots and the mk lemmas into Bridge/Proofs/Ops.lean, moving assignCodes_of_range and its helpers next to assignCodes_eq_spec, and updating bridge/README.md and AGENTS.md, which still describe round 0's two theorems.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_hbAssignCodes/e1",
     "draft": false,
