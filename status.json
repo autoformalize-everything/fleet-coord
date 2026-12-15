@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-15T23:13:37Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-15T23:43:55Z",
-    "kind": "work",
-    "nonce": "d83592796c5afe85",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "57c5ac8e-6826-4a17-9593-ab04478e00b4",
+      "turns": 1
+    },
+    "at": "2026-12-15T23:46:26Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Left for later, outside this task's files:\n(a) Step 7: add the campaign to the bzip2 difffuzz fleet project's fuzz.toml, which is not in this repository. Copy difffuzz-BZ2_hbAssignCodes with name difffuzz-bsW, build [sh, projects/bzip2/trial/difffuzz/build.sh, bsW], target projects/bzip2/trial/difffuzz/build/bsW, flags [-timeout=60, -max_len=4096], paths rocqspec/theories/WriteBits.v and rocqspec/ocaml/WriteBits.ml(i), and in the fix text the C lines compress.c:58-78. At about 22k inputs/s the 10-million-input quota takes about 8 minutes.\n(b) WriteBits.v has not been compiled on Rocq 9.3.0 with std++ dev, because this container has neither docker nor the afe-refinedc image. Since RefinedC's dune theory loads every file in theories/, compile it there with the loop in rocqspec/README.md. It is written like AssignCodes.v (plain Ltac; no std++ list lemma), but its one real proof, bs_writer_push, also uses Stdlib's Z bit lemmas (Z.bits_inj', Z.mod_pow2_bits_low/high, Z.shiftl_spec, Z.shiftr_spec).\n(c) The main refinement lemma, bs_writer after bsW = write_bits of bs_writer before, is only tested (check 2), not proved. It is the tracks' L2 work.",
     "spec": "2bdde369fe7a6c6d",
-    "spec_rev": "1074b5e4a471c9097a8d7f11d5bca5d220c80a23",
+    "summary": "Rocq copy of Bzip2.Oracle.BitIO.BitWriter.writeBits (module WriteBits) and its differential fuzzer for bsW, following trial/difffuzz/README.md steps 1-6.\n\n1. rocqspec/theories/WriteBits.v. write_bits w n v is the Oracle function itself; the file's header names it. The other definitions are bit_writer (the Oracle's BitWriter: buf, acc, nbits) and bw_flush (its private flush, with the same fuel of 5). Integers keep the Oracle's widths. acc is a UInt64, v a UInt32, bytes UInt8, n and nbits Nat, all as Z. Lean's Nat.toUInt64, <<<, >>>, - and toUInt8 on UInt64 are u64_of_nat, u64_shl, u64_shr, u64_sub and u64_to_u8. As in Lean, the shifts take their amount mod 64, and the results are reduced mod 2^64 or 2^8. I checked these against the Lean 4.36 sources (Init/Data/UInt/Basic.lean:673,680). writeBits calls no other Oracle function, so no other copy is reused. For the proofs to state bsW naturally there is bs_writer zbits numZ bsBuff bsLive. It is the BitWriter that a C state holds: zbits[0..numZ) followed by the top bsLive bits of bsBuff (the oracle-map's abstraction), with the whole bytes in buf in the order bsNEEDW stores them (bs_bytes) and the rest in acc. With it, the statement is: bs_writer of the state bsW leaves = write_bits of bs_writer of the state it starts from. One lemma is proved: bs_writer_push, that one pass of bsNEEDW leaves bs_writer unchanged, which is the loop invariant. The header lists the preconditions under which that statement holds and the C has no undefined behaviour. The file builds with no output (no warnings) on Rocq 9.1.1 with std++ 1.12.0.\n2. extraction/WriteBits.v extracts write_bits and bs_writer, with no Extract Inductive or Extract Constant. ocaml/WriteBits.ml(i) are what extract.sh generates.\n3. ffi/Bzip2/DiffFuzz/bsW.lean has @[export bzip2_difffuzz_lean_write_bits]: writeBits on a writer given as bytes plus acc, nbits, n and v as UInt32 words. 4. bsW.ml is the OCaml glue (template conversions, closures bsW.write_bits and bsW.bs_writer).\n5. bsW.c. The header lists the preconditions in a proof's words, each with how the decoding keeps it: 0 <= bsLive <= 32; bsBuff mod 2^(32-bsLive) = 0; 0 <= numZ with numZ + bsLive/8 <= length zbits; 0 <= n and 0 < bsLive mod 8 + n <= 32 (the shift at compress.c:76 stays in 0..31); 0 <= v < 2^n. Every call in compress.c has 1 <= n <= 24, the oracle-map's bound. That is a subset of these, and half the inputs draw n that way. Check 1 compares write_bits with writeBits on the writer that the decoded state holds: nbits, acc, buf size and every byte. Check 2 compares bs_writer with that writer on the state before. It then compares bs_writer on the state that compress.c:58-78 leaves with the Oracle's writeBits; those lines are copied verbatim into the harness (diff-checked against upstream) and run on an EState, because bsW is static. This tests the statement the proofs will make.\n6. Step 6 (recorded in commit dd7a7ef's message). Each deliberate mistake was fuzzed from an empty corpus and then reverted with git checkout. Timings include the fuzzer's start-up:\n- flush's nb >= 8 made nb > 8: caught by check 1 at input 19, 0.09 s;\n- clamp at 31 instead of 32: check 1, input 30, 0.10 s;\n- flush fuel 3 instead of 5: check 1, input 9, 0.09 s;\n- byte taken at bit nb-7 instead of nb-8: check 1, first input, 0.10 s;\n- final mask nb+1 bits: check 1, first input, 0.09 s;\n- bs_writer's acc offset by one: check 2, first input, 0.09 s.\nA wrong byte in bs_bytes (bsBuff >> 16) never reached the fuzzer, because bs_writer_push no longer compiles with it.\n\nWhat I checked. The verify command on the final HEAD dd7a7ef printed 'extract.sh: ok: ocaml/ matches the extraction', then 'build.sh: built .../build/bsW', then 'Done 2643663 runs in 121 second(s)', exit 0, no AFE-FUZZ line. An earlier run printed 'Done 2618257 runs in 121 second(s)'. git status is clean. git diff --stat origin/master...HEAD shows '7 files changed, 1408 insertions(+)', all seven on the task's list. Every file:line reference was re-read at its place. No line is over 100 columns.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/rocqspec/bsW/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "dd7a7ef30cd8983bfa11a7e1f81f577e64e03976",
+    "number": 135,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "2bdde369fe7a6c6d",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/135"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/rocqspec/bsW",
