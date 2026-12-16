@@ -1,19 +1,42 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-16T18:12:23Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-16T23:12:48Z",
-    "kind": "work",
-    "nonce": "9d1faaa95cf26bcd",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "1d0efb4a-dcee-4857-86bd-f60d0490e851",
+      "turns": 1
+    },
+    "at": "2026-12-16T23:13:59Z",
+    "debug": {
+      "detail": "The slowness came from RefinedC's array read rule (typing/array.v:329-358): it puts the array back as <[i := y @ int u8]> (B `at_type` int u8) behind the pointer local (arg_block \u25c1\u2097 blk @ &own<array ...>) and never drops the insert, so each read and side condition carried all earlier ones. A SimplifyHyp on a bare `array` never fired, because the array sits inside frac_ptr; the instance on `l \u25c1\u2097 p @ frac_ptr \u03b2 (array ly tys)` does fire. The remaining blocker to a capped run is Rocq's memory. Optimize Proof drops the evar map that Lithium builds (on the loop variant, live heap fell from 4.9 GB to 0.6 GB), but rc::tactics cannot place it between the generated bullets or before RefinedC's side-condition line.",
+      "kind": "task",
+      "verify_log": "verify timed out after 3600s\n",
+      "verify_ok": false
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "Memory: the check peaks at about 14.5 GiB RSS. It passes in the fleet container (16 GiB), but trial/tools/collect.py:217 measures under a 12 GB docker cap, and check-task.sh's docker fallback defaults to RC_MEMORY=12g; there it would be killed. The record says so in its notes. A fix was found but not applied to the committed proof. Replace the rc::tactics string in mainGtU.c with `all: idtac. Optimize Proof. Optimize Heap. all: try mgt_solve. Optimize Proof. Optimize Heap.` A string that does not start with `all:` is emitted as a `+` bullet. On the loop-only test variant this gave a 5.27 GB peak, 5:43 wall and a 10.5 s Qed, against 10.4 GB and 17:00 for the older loop-only run, which also lacked the array instance. In the full run, Qed alone took about 40 minutes and caused the final rise from 14.1 to 15.2 GB. The commands can only follow RefinedC's own side-condition line, so the full proof's peak with them is unconfirmed (it could stay near 14 GB if that line is where memory peaks); a full rerun (about 45 to 80 minutes) is needed before committing the change and updating the record's check-time paragraph. Also left as followups in the record: moving mgt_facts.v's lemmas into rocqspec Gt.v, and the array-normalising instance/hint into the track's shared library.",
     "spec": "ae0888f0ca0fe412",
-    "spec_rev": "fe9d10827c47c3b9709aa4348253f45cd4548997",
+    "summary": "mainGtU (blocksort.c:345-469) is proved at L3 on the RefinedC track against Bzip2Spec.Gt.main_gt (the Rocq copy of Bzip2.Oracle.Compress.MainSort.gt). The spec and loop invariant are annotation lines in fn/mainGtU/mainGtU.c (lines 113-123 and 189-193). The return value is (main_gt B Q nblock i1 i2 bv).1 as boolean<u8>, *budget ends as (main_gt ...).2, and block and quadrant come back unchanged. Preconditions: 0 <= i1, i2 <= nblock + 14 (i1 = i2 allowed); arrays of at least nblock + 34 entries; 8 <= nblock and nblock + 8 <= 2^31 - 1; the exact budget condition -2^31 <= (main_gt ...).2, which main_gt_budget implies from -2^31 + nblock/8 + 2 <= bv; three disjoint owned pointers. The proof files are mgt_facts.v (one lemma per C step of main_gt, plus budget monotonicity), mgt_tac.v (mgt_solve, the rc::tactics) and mgt_rc.v (opacity, a list_insert_id rewrite hint, and a SimplifyHyp instance, simplify_hyp_own_array_norm). That instance removes the identity inserts RefinedC leaves in an array's type behind its &own pointer after every read; without it the proof did not finish (earlier check runs went 30+ minutes without completing). Checked: `sh -c 'projects/bzip2/refinedc/check-task.sh mainGtU'` printed `fnskel: mainGtU is upstream/blocksort.c:345-469 plus annotations`, `check-task: refinedc check fn/mainGtU/mainGtU.c: ingested and built`, `check-task: bzip2rc.fn.mainGtU.mainGtU.generated_proof_mainGtU.type_mainGtU: closed under the global context`, `check-task: mainGtU: ok at L3` (exit 0; /usr/bin/time -v: 1:22:44 wall, 4952 s user, peak RSS 15,190,620 kB). That run used the committed proof files (e02f6c5); 14095cb then committed only the results record, which check_task.read_record accepts at L3. `git status` is clean, and `git diff --stat origin/master...HEAD` shows only fn/mainGtU/mainGtU.c, fn/mainGtU/proofs/mainGtU/{mgt_facts,mgt_rc,mgt_tac}.v and results/mainGtU.toml. terminates = false, because RefinedC proves partial correctness.",
     "worker": "imlvts/corey-trial1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/refinedc/mainGtU/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "14095cb43e2fec212d5534a55f74ce145b6f701d",
+    "number": 160,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "ae0888f0ca0fe412",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/160"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/refinedc/mainGtU",
