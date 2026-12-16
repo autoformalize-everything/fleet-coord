@@ -1,46 +1,31 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial1",
   "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
-      "exit": 1,
+      "exit": 0,
       "model": "claude-opus-5-5",
       "reason": "exit",
-      "session": "fd08f151-dcb6-4f63-91ae-a36274dc7615",
+      "session": "3f40c493-b29c-4af2-bac8-5932e99fecae",
       "turns": 1
     },
-    "at": "2026-12-16T00:17:23Z",
-    "debug": {
-      "detail": null,
-      "kind": "task",
-      "verify_log": "not run: the usage limit stopped the agent before it finished",
-      "verify_ok": false
-    },
-    "epoch": 1,
-    "outcome": "partial",
-    "progress": null,
+    "at": "2026-12-16T03:05:03Z",
+    "epoch": 2,
+    "outcome": "success",
+    "progress": "Nothing left for this task. Follow-ups outside its files, recorded in the record's notes: move into the shared library (1) the Oracle bit-writer lemmas (Writer.lean: view, WF, writeBits_spec, view_inj, written_inj) and the abstraction writerOf/view_writerOf/wf_writerOf, which bsPutUInt32, bsPutUChar, bsFinishWrite, sendMTFValues and BZ2_compressBlock will need; (2) the oraclePrivate% elaborator; (3) the Int32 register facts in Machine.lean that repeat fn/BZ2_hbCreateDecodeTables/Arith.lean. Note: origin/master moved again after the provided merge (7066de3, rocqspec/ and trial/difffuzz/ only, nothing under prooflib/ or oracle/); not merged here, and it cannot affect this check.",
     "spec": "62ab9432f65a5459",
-    "summary": "",
+    "summary": "bsW is at L4 on the prooflib track (results/bsW.toml: level L4, terminates = true, uses = [], blocked = \"\"). Top theorem Bzip2ProofLib.Fn.bsW.bsW_refines (fn/bsW/Proof.lean): AbiCallOk for the 112 bytes of .text.bsW (bsWAtom) at any placement, with Spec.bsWSpec whose postcondition applies the Oracle itself: writerOf Z' buff' live' = (writerOf Z buff live).writeBits n v, plus bsBuffOk of the new state and the frame (Z' = Z ++ D written over the first D.length bytes of R, the rest of R unchanged). writerOf (fn/bsW/Spec.lean) is the abstraction the oracle map asks for: the Oracle BitWriter holding zbits[0..numZ) then the top bsLive bits of bsBuff (view_writerOf), and the only well-formed one that does (view_inj). Preconditions (7, all listed in words): AAPCS64 call; ownership of the four EState fields (zbits read-only) and of zbits = Z ++ R; bsBuffOk; bsLive % 8 + n <= 32 (the exact bound of the code, weaker than the task's n <= 24, which every call in compress.c meets); v < 2^n; room live/8 <= |R|; numZ + live/8 < 2^31. Work: kept the previous attempt's machine proof (renamed Proof.lean->Machine.lean, Spec.lean->Model.lean, modules) and generalised its n bound; added the plain files Spec.lean (writerOf, bsWSpec), Writer.lean (a Lean 4.35 port of Bzip2.Proofs.Compress.Writer.writeBits_spec with view/WF and an oraclePrivate% elaborator for the private flush, view_writerOf, view_inj, the step writerOf_bsW) and Proof.lean (bsWSpec_eq by rfl, bsW_refines). L4 by name (track rule, trial/setup/prooflib.md:233-235): Bzip2.Proofs.Compress.Writer.writeBits_spec (proofs/Bzip2/Proofs/Compress/Writer.lean:156), whose hypotheses hold at writerOf (wf_writerOf, n <= 32), and Bzip2.Proofs.Compress.Parse.reads_readNat (Parse.lean:122) for the Spec's readNat. Checked: `sh -c 'projects/bzip2/prooflib/check-task.sh bsW'` from the repo root prints `check-task: bsW: ok (L4)` (exit 0; clean build of all 7 modules, no warnings); #print axioms bsW_refines: [propext, Classical.choice, Quot.sound]; git status clean; git diff --stat origin/master...HEAD lists only fn/bsW/{Bits,Machine,Model,Proof,Spec,Writer}.lean and results/bsW.toml; disassembly confirms all callers (bsPutUChar, bsPutUInt32, sendMTFValues x91, BZ2_compressBlock x2) call the .text.bsW atom; every cited file:line was re-read.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": {
-    "claimed_at": "2026-12-16T02:40:31Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-16T03:00:43Z",
-    "kind": "work",
-    "nonce": "6f6bd127f2afd14b",
-    "spec": "62ab9432f65a5459",
-    "spec_rev": "43a82660af7a2f89b1e1bc5b5ff77e96cd408f4d",
-    "worker": "imlvts/corey-trial1"
-  },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/bsW/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "ed6daf70d314edb87d318a45274fbdce877aa727",
+    "head_sha": "3833860eb7d432c0ab970bad60bb98e119991819",
     "number": 136,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "62ab9432f65a5459",
