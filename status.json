@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-16T07:42:30Z",
-    "comments": [],
+    "at": "2026-12-16T07:42:58Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "c06f2e731fc7d6ff29454812bc45689f28c66b7e",
-    "summary": "`projects/bzip2/leanmlir/check-task.sh add_pair_to_block` passes from a clean state: `check-task: OK add_pair_to_block (L4)`. Both theorems rest only on propext, Classical.choice and Quot.sound, and both reach `Fn.add_pair_to_block.fn` and `Bzip2.Oracle.Compress.Blocks.addPairToBlock`. The diff touches only `fn/add_pair_to_block/*` and `results/add_pair_to_block.toml`.\n\nWhat I checked beyond the script:\n- **The theorems are about the imported program.** Both are stated on `sem X (args p) = fn.run (env X)`, with `fn` the generated Program.lean (a CFG with no call nodes; it reads only the global BZ2_crc32Table). Nothing is a hand copy of the C.\n- **L2 applies the Oracle function itself.** `add_pair_to_block_refines` concludes `Fields E' p.offset (addPairToBlock S)`, so nblock, inUse, blockCRC, state_in_ch and state_in_len hold the Oracle's result. The bytes `block[S.block.size ..< (addPairToBlock S).block.size]` equal the Oracle block's bytes at those indices. Every other bit of the EState's block and of the data block is unchanged, as are all other blocks and the allocator. `Fields` covers nblock but not the block's earlier bytes, which live in another object. The conclusion still pins those bytes down: they are unchanged, and the new ones match the Oracle's. So this is a full refinement, not a weakened one.\n- **L4 is chained honestly.** `add_pair_to_block_spec` reuses `add_pair_to_block_refines` and the project's existing Oracle-to-Spec theorems: `Proofs.Rle.Split.addPairToBlock_block`, `addPairToBlock_crc_inUse` and `Proofs.Crc.updateByte_eq_spec`. From them it derives `Spec.Rle1.pair` for the appended bytes and `Spec.Crc.crcUpdate` for the CRC. This is the same chain as the bridge track's L4 for this function.\n- **Preconditions are all listed, and callers can meet them.** Every hypothesis of the two theorems (hE, hEsz, hE64, hF, hc, hlen1/hlen255, hbp, hB/hBne, hroom, hovf, hT/hTm/hTne/hTsz/hT64, hTab) appears in `preconditions` in words, with C citations. Each is one the callers can meet:\n  - state_in_ch < 256 is tested by both callers (bzlib.c:254, bzlib.c:277).\n  - 1 <= state_in_len <= 255 is the RLE invariant, which the task note itself requires.\n  - s->block = arr2 is a separate allocation.\n  - The room and nsw bounds follow from nblockMAX.\n  - The inUse bytes are 0/1 and inUse has 256 entries.\n- **The CRC table is a hypothesis, and that is justified.** I checked the reason given: ir.ll has `@BZ2_crc32Table = external global`, and CFG.lean's `Env.global` gives only an address, so the track has no model of global initializers. libbz2 only reads the table, so callers meet this precondition. The record says so and lists the missing model as a follow-up rather than working around it.\n- **`terminates = true` is backed by the proof.** A `.value` result of `Fn.run` means termination without UB (it goes through Fn.run_of_runFuel).\n- **The rest of the record is correct.** `uses = []` is right (no library callees), and `blocked = \"\"` is right at L4.\n\nNon-blocking notes:\n- The follow-ups (moving Bits/Frame/Stored and the Int32 lemmas into the shared library, sllvm_denote not unfolding select/xor, and a model of global initializers to discharge hTab) are good to file.\n- The L2 statement could more directly hand callers the full block contents, as the L4 statement does with its 'if it held S.block' conjunct. That is not required.",
-    "worker": "imlvts/corey-trial2"
+    "merged_sha": "c06f2e731fc7d6ff29454812bc45689f28c66b7e",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/add_pair_to_block/e1",
     "draft": false,
