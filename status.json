@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 2,
+  "epoch": 3,
   "failed_at": "2026-12-16T03:43:34Z",
   "last": {
     "agent": {
@@ -19,7 +19,16 @@
     "summary": "BZ2_bzlibVersion (bzlib.c:1369-1372, `return BZ_VERSION;`) is proved at L1 on the VST track, the highest level for a function with no Oracle function (trial/oracle-map.tsv:19; CONTRACT.md section 8). Commit 6f0d94a adds three files under fn/BZ2_bzlibVersion/. Spec.v: BZ2_bzlibVersion_spec takes no argument and no memory (PROP and SEP empty), with GLOBALS (gv), and returns exactly gv ___stringlit_6. That global is what clightgen makes of BZ_VERSION, and the Clight body is Sreturn (Some (Evar ___stringlit_6 (tarray tschar 19))). Verif.v: body_BZ2_bzlibVersion : semax_body Vprog Gprog f_BZ2_bzlibVersion BZ2_bzlibVersion_spec, proved by start_function; forward, with Gprog = with_library prog [own spec] since the function calls nothing. Literal.v: version_literal says ___stringlit_6 is a read-only char[19] holding \"1.0.8, 13-Jul-2019\" (bzlib_private.h:39) and a NUL; vm_compute checks this against the Clight. results/BZ2_bzlibVersion.toml records level L1, three theorems, the preconditions in words, uses = [], an empty blocked, and no terminates field. What I checked: `sh -c 'projects/bzip2/vst/check-task.sh BZ2_bzlibVersion'` exits 0 and prints `check-task: BZ2_bzlibVersion: ok (L1)`. The axioms check-task recorded: for body_BZ2_bzlibVersion, only the six allowed ones (sig_not_dec, sig_forall_dec, prop_ext, functional_extensionality_dep, classic, Extensionality_Ensembles); ingested and version_literal are `Closed under the global context`. I wrote two scratch copies of Literal.v, one with \"13-Jul-2018\" and one with gvar_readonly := false; both fail to check, so version_literal pins the bytes. A scratch check confirms that Vprog's only entry for ___stringlit_6 has type tarray tschar 19. `git status` is clean. `git diff --stat origin/master...HEAD` lists only fn/BZ2_bzlibVersion/{Literal,Spec,Verif}.v and results/BZ2_bzlibVersion.toml. I re-read every file:line cited in the record at its location.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-16T04:28:56Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-16T04:28:56Z",
+    "kind": "review",
+    "nonce": "8f3e39e296b37bd4",
+    "spec": "015d9791ca528de4",
+    "spec_rev": "9684f768426fc18a1f468039084b5558ce9b3fbd",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/vst/BZ2_bzlibVersion/e2",
