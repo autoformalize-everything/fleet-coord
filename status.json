@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "bsW (compress.c:71-78, with bsNEEDW compress.c:58-67) is proved at L3 on the RefinedC track against Bzip2Spec.WriteBits.write_bits, the constant that rocqspec/theories/WriteBits.v's header names as the Oracle function. The spec in fn/bsW/bsW.c (type_of_bsW) says that bs_writer of the state bsW leaves equals write_bits (bs_writer zb (length zb) bsBuff bsLive) n v, applying write_bits in rc::ensures. It also gives back the well-formedness of bsBuff/bsLive for the next call, and length D = bsLive / 8 for the bytes stored. The previous attempt had written the annotations and the three proof files (bsw_facts.v, bsw_rc.v, bsw_shl.v) but no results record, and its last change (dropping bsw_shl.v's type_options import) had never been built. This attempt built it (refinedc check: \"File fn/bsW/bsW.c successfully checked.\"). It then reviewed the statement against the callers: every bsW call site in compress.c has 1 <= n <= 24 with v < 2^n; numZ is reset at bzlib.c:121 and compress.c:609; bsFinishWrite runs only after the last bsW (compress.c:657-665); and the EState and arr2 are separate allocations (bzlib.c:168, 178). So every precondition is one the library's callers can meet. Re-checking every file:line in the comments against the code found three wrong comments, now fixed: bsw_facts.v listed bs_bytes_0 as an exception to a range it is not in; bsw_shl.v cited AGENTS.md:40 for a sentence spanning 40-41; and a sentence of bsw_shl.v did not parse. The RefinedC citations were confirmed at RefinedC e52b77f: lang.v:327 and 336, int.v:141-170, lifting.v:555-568. results/bsW.toml is written with level L3, theorems [type_bsW], oracle Bzip2Spec.WriteBits.write_bits, 12 preconditions in words, uses = [] (bsW has no callees, targets.tsv:6), blocked = \"\", and no `terminates` (RefinedC proves partial correctness; the notes say termination is not proved). It also has notes on the statement and the proof, and 5 followups. Final check on the committed tree, sh -c 'projects/bzip2/refinedc/check-task.sh bsW': \"check-task: bzip2rc.fn.bsW.bsW.generated_proof_bsW.type_bsW: closed under the global context\" and \"check-task: bsW: ok at L3\", exit 0 (57 s). git status is clean, and git diff --stat origin/master...HEAD touches only fn/bsW/bsW.c, fn/bsW/proofs/bsW/{bsw_facts,bsw_rc,bsw_shl}.v and results/bsW.toml.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-16T13:32:14Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-16T13:32:14Z",
+    "kind": "review",
+    "nonce": "50d8a638f815a470",
+    "spec": "09b5cd8b6cb6fc07",
+    "spec_rev": "612b02f3515e9c0972673440ff5094b84c02ae46",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/bsW/e1",
