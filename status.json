@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-16T03:56:57Z",
-    "comments": [],
+    "at": "2026-12-16T03:57:41Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "9b9ec473d6e8bd81e9025bfef96a4b09fd541034",
-    "summary": "Approve. I ran `projects/bzip2/prooflib/check-task.sh BZ2_bzlibVersion` and it ends with `check-task: BZ2_bzlibVersion: ok (L1)`. The PR changes only the files the task allows: fn/BZ2_bzlibVersion/Spec.lean, fn/BZ2_bzlibVersion/Proof.lean and results/BZ2_bzlibVersion.toml. decompile.toml and Decomp.lean are unchanged.\n\nThe theorems are about the compiled function. Both are `AbiCallOk` at `pl.atomAddr bZ2_bzlibVersionAtom.id`, and they go through the kernel-checked certificate `bzlibVersion_decompiled` with `liftFn_abiCallOk_decompiled_noCallRelocs`. The object really is adrp/add of `.rodata.str1.1+0x607` and then ret, with only the ADR_PREL_PG_HI21 and ADD_ABS_LO12_NC relocations and no call26, so that bridge is the right one.\n\nThe level is right. oracle-map.tsv:19 gives no Oracle for this function, so under CONTRACT.md section 8 L1 is the highest level it can reach. `bzlibVersion_safe` has the L1 form: `CallSpec.fn0` with pre `emp` and post `fun _ => emp`, and the default stackNeed of 0. The code reads and writes no memory, so this covers exactly the memory it touches. The extra theorem `bzlibVersion_returns_version` goes further, and it is honest. Its result is the string atom's address, and the bytes there are `versionBytes`, built from the literal at bzlib_private.h:39. `str1_1_off607Atom_bytes` checks those bytes against the atom by `decide`, so the claim is not just a restatement.\n\nThe preconditions are the ones the theorems use and are listed: the AAPCS64 call, CodeAtomLoaded at any placement, and, for the second theorem only, RODataAtomLoaded of the string atom. `.rodata.str1.1` has flags AMS (not writable), so any real link meets that last one, and so can callers. `terminates = true` follows from AbiCallOk, which is total correctness and holds for every onExit. `blocked` is empty, which is correct at the top level for this function, and `uses = []` is correct because there are no callees.\n\nI checked the followup about targets.tsv:37 against the disassembly and it is true. `.text.unlikely.BZ2_bz__AssertH__fail` loads `.rodata.str1.1+0x607` itself at 0x1c-0x20, and its only CALL26 relocations are fprintf, fwrite and exit. So its proof on this track will not need this spec. That is worth passing on to whoever takes that task.",
-    "worker": "imlvts/corey-trial2"
+    "merged_sha": "9b9ec473d6e8bd81e9025bfef96a4b09fd541034",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/BZ2_bzlibVersion/e1",
     "draft": false,
