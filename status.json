@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "BZ2_bzlibVersion (bzlib.c:1369-1372, `return BZ_VERSION;`) is now at L1 on the prooflib track, the highest level for a function with no Oracle function (oracle-map.tsv:19; CONTRACT.md section 8). It has terminates = true. fn/BZ2_bzlibVersion/Spec.lean defines two CallSpec.fn0 contracts: bzlibVersionSafeSpec, the L1 form from AGENTS.md (pre emp, post emp, no claim about the result), and bzlibVersionSpec pl, where on return x0 = pl.atomAddr str1_1_off607Atom.id and those 19 bytes are versionBytes, read only (.discarded). versionBytes is built from the literal \"1.0.8, 13-Jul-2019\" of bzlib_private.h:39 plus the NUL, and `decide` proves it equals the string atom's bytes. fn/BZ2_bzlibVersion/Proof.lean proves bzlibVersion_safe (AbiCallOk, context CodeAtomLoaded) and bzlibVersion_returns_version (AbiCallOk, context CodeAtomLoaded plus RODataAtomLoaded of the string atom). Both theorems are about the code atom at any placement and use the kernel-checked Decomp certificate and liftFn_abiCallOk_decompiled_noCallRelocs, because the only relocations are the adrp/add pair to the string. results/BZ2_bzlibVersion.toml lists both theorems, the preconditions in words, why terminates holds (AbiCallOk is total correctness: ABI.lean:271, Core.lean:2241-2244, Model.lean:508/728, re-read in the engine), uses = [] (no calls), and blocked = \"\". What I checked: `sh -c 'projects/bzip2/prooflib/check-task.sh BZ2_bzlibVersion'` prints `check-task: BZ2_bzlibVersion: ok (L1)` and exits 0, last run after the final commit. `#print axioms` gives [propext, Classical.choice, Quot.sound] for both theorems and for str1_1_off607Atom_bytes. A scratch file outside the repo elaborated `fnSpecAt_of_abiCallOk (bzlibVersion_returns_version onExit pl) : bzlibVersionCtx pl \u22a2 FnSpecAt ...`, which is the form a caller's proof would use. `git status` is clean, and `git diff --stat origin/master...HEAD` lists only fn/BZ2_bzlibVersion/Proof.lean, fn/BZ2_bzlibVersion/Spec.lean and results/BZ2_bzlibVersion.toml. Every file:line cited in the record was re-read at that line.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-16T03:55:46Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-16T03:55:46Z",
+    "kind": "review",
+    "nonce": "b2a0c577bf9071d1",
+    "spec": "483c23a4f58d2b11",
+    "spec_rev": "a5c6d6daa8e4f19e164204433d5fe1d9ad8a1fcf",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/BZ2_bzlibVersion/e1",
