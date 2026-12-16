@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-16T08:54:01Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-16T09:39:11Z",
-    "kind": "work",
-    "nonce": "7930b96a361fe044",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "ecbd4878-e344-40f4-936e-2757ff83320a",
+      "turns": 1
+    },
+    "at": "2026-12-16T09:39:25Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing left for this task: L4 is the highest level. Follow-ups outside the task's files are listed in the record's notes: (1) machine-word and memory lemmas that repeat fn/BZ2_hbCreateDecodeTables and fn/bsW (toInt_ofNat32, slt_ofNat32, sext_ofNat32, word64_pair, trunc_append, addr_back4, ofNat32_succ, ofNat64_succ, wordsBytes), plus the new pair_join/pair_split and chain1-chain4; (2) the CRC-table facts (crcTableWords, crcTableBytes, updateByte_bv, crcTableBytes_eq_atom, crcStep); (3) the Lean 4.35 Oracle lemmas apb_block, apb_size, apb_crc and apb_inUse, for the callers flush_RL and copy_input_until_stop. All three should move into the shared library.",
     "spec": "0d5f6ab094c76ed8",
-    "spec_rev": "a2e21b6da345f81e028ea9362f5c33298b160fa7",
+    "summary": "add_pair_to_block (bzlib.c:215-247) is proved at L4 on the prooflib track (L0 before). Top theorem: Bzip2ProofLib.Fn.add_pair_to_block.add_pair_to_block_refines (fn/add_pair_to_block/Proof.lean). It is an AbiCallOk (total correctness) contract for the 312 bytes of .text.add_pair_to_block at any placement, with Spec.addPairToBlockSpec as pre- and postcondition. Before the call the six EState fields (block 0x40, state_in_ch 0x5c, state_in_len 0x60, nblock 0x6c, inUse 0x80, blockCRC 0x288) hold an Oracle Blocks.State st, as trial/oracle-map.tsv:16 maps it. After the call they hold Bzip2.Oracle.Compress.Blocks.addPairToBlock st, and the buffer at s->block holds its block followed by the untouched rest. The postcondition is exactly the Oracle's result, with nothing existential. Preconditions: st.ch = some c (state_in_ch < 256, tested by both callers, bzlib.c:254, 277); 1 <= st.len <= 255; 256 inUse flags; room in the buffer; the new nblock < 2^31; BZ2_crc32Table holds the Oracle's Crc.table, at any fraction. The record explains why the callers flush_RL and copy_input_until_stop meet each one. Supporting lemma crcTableBytes_eq_atom proves, by decide +kernel, that the library's data atom bytes are the Oracle's table. Files: fn/add_pair_to_block/Model.lean (module; model contract and the values the C code leaves); Machine.lean (module; the 12 lifted blocks, the CRC loop by induction, the 4 switch cases, FnV2Ok, the AbiCallOk lift via liftFn_abiCallOk_decompiled_noCallRelocs); Spec.lean and Proof.lean (plain files, because they import the Oracle; Oracle lemmas, spec_eq, the top theorem); results/add_pair_to_block.toml (level L4, terminates = true, uses = [], blocked = \"\"). L4 is by name, as in results/bsW.toml, through Bzip2.Proofs.Rle.Split.addPairToBlock_block (proofs/Bzip2/Proofs/Rle/Split.lean:105), addPairToBlock_crc_inUse (Split.lean:143) and Bzip2.Proofs.Crc.updateByte_eq_spec (proofs/Bzip2/Proofs/Crc.lean:183); ../proofs is Lean 4.36 + Mathlib and cannot be imported into this Lean 4.35 package. Checks run: (1) sh -c 'projects/bzip2/prooflib/check-task.sh add_pair_to_block' from the worktree root printed 'check-task: add_pair_to_block: ok (L4)', exit 0; all five modules were rebuilt from clean with no warnings. (2) #print axioms add_pair_to_block_refines in scratch gave [propext, Classical.choice, Quot.sound]. (3) git status: 'nothing to commit, working tree clean'. (4) git diff --stat origin/master...HEAD lists only fn/add_pair_to_block/{Machine,Model,Proof,Spec}.lean and results/add_pair_to_block.toml (5 files, +1484 -5). (5) Every file:line reference in the docs and the record was re-read at its place. That covers bzlib.c, bzlib_private.h, crctable.c, Blocks.lean, Split.lean, Crc.lean, Rle1.lean, Atoms/Bzlib.lean, Atoms/Crctable.lean, vendor ABI.lean:271, Core.lean:2241-2244, Model.lean:508, targets.tsv and oracle-map.tsv, plus the disassembly and Decomp.lean for the instruction claims. Two commits: 87cac42 (model + machine proof) and a114442 (Oracle spec, refinement, record).",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/prooflib/add_pair_to_block/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "a11444207ff8f105da9c69860f7818302b2f2c70",
+    "number": 151,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "0d5f6ab094c76ed8",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/151"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/prooflib/add_pair_to_block",
