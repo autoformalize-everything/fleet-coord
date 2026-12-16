@@ -3,32 +3,19 @@
   "epoch": 3,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "2afe490b-f2f2-4e24-bba4-c65f77326490",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-16T07:47:40Z",
-    "epoch": 2,
-    "outcome": "success",
-    "progress": "Nothing is left for this function: L1 is its highest level. Follow-ups outside this task's files are in the record's notes. (1) The importer and CFG.lean give a constant global only an address (tools/import_c.py:35-36; CFG.lean:80, 131-134). So no theorem can prove what the returned pointer points at, and the same holds for the tables BZ2_crc32Table and BZ2_rNums. (2) Two general lemmas belong in CFG.lean: Fn.callee at the callee's own types is Fn.run, and Fn.init on a global's slot. (3) tools/check_task.py:226-234 requires every `uses` entry to be at L2+, but CONTRACT.md section 8 (trial/CONTRACT.md:111-113) allows L1 when that callee's oracle is empty.",
-    "spec": "d5742282f1e260e8",
-    "summary": "BZ2_bzlibVersion (bzlib.c:1369-1372, `return BZ_VERSION;`) is at L1 on the leanmlir track. That is its highest level: trial/oracle-map.tsv:19 gives it no Oracle function, and CONTRACT.md section 8 caps such functions at L1. The record has terminates = true and the theorems have no hypotheses. This attempt kept the previous attempt's proof (fn/BZ2_bzlibVersion/Safe.lean, Spec.lean) and re-checked it after the merge of origin/master (fa3625b, which only added fn/bsW and results/bsW.toml). The proof is about the imported program, sem X = fn.run (env X), from Program.lean. bzlibVersion_returns proves (sem X args) s = .value (X.global \"bzlib.c:.str.5\" ::h .nil, s) for every Env X, args (= .nil) and memory s: no UB, the result is the address of @.str.5 (ir.ll:5), and the memory is unchanged. bzlibVersion_safe is AGENTS.md's L1 form (exists r s', ... = .value (r, s')). runFuel_two gives the fuel: two steps. Fn.run is .poison unless some fuel reaches ret (Finishes, CFG.lean:167-170; run, CFG.lean:179-186), so a .value result shows that the function returns. callee_eq covers the one library caller, BZ2_bz__AssertH__fail (bzlib.c:53), which calls it through Fn.callee at the types [] -> [ptr] (fn/BZ2_bz__AssertH__fail/Program.lean:100; slot 2 is ptr, line 31). Change in this attempt (commit da1b199, results/BZ2_bzlibVersion.toml only): the one preconditions entry now opens \"any Env X, any memory s, and args = .nil ...\", the form of the track's other records (bsW, BZ2_hbAssignCodes, BZ2_hbCreateDecodeTables), instead of \"none: ...\". It still says that the theorems have no hypotheses. The notes now say the 19-byte constant is BZ_VERSION's 18 characters and a NUL; I counted them from ir.ll:5's [19 x i8] c\"1.0.8, 13-Jul-2019\\00\". Checks: `sh -c 'projects/bzip2/leanmlir/check-task.sh BZ2_bzlibVersion'` printed `check-task: OK BZ2_bzlibVersion (L1)` (exit 0, about 12 s). That was before the edit, after it, and last on the committed HEAD da1b199. In theorems.log, both theorems show `AFE-AXIOMS ... [propext, Classical.choice, Quot.sound]` and `AFE-REACH ... Bzip2LeanMLIR.Fn.BZ2_bzlibVersion.fn true`. import.log says `Program.lean and ir.ll regenerate identically`. build.log has no warning from this function's modules. `git status` is clean with nothing untracked. `git diff --stat origin/master...HEAD` lists only fn/BZ2_bzlibVersion/Safe.lean, fn/BZ2_bzlibVersion/Spec.lean and results/BZ2_bzlibVersion.toml, all within the allowed paths. I re-read every file:line cited in the record and in the Lean docstrings, and each one matches. Those are bzlib.c:1369-1372 and 53, bzlib_private.h:39, ir.ll:5, 7-10 and 8-9, CFG.lean:80, 131-134, 179-186 and 312-316, tools/import_c.py:35-36, tools/check_task.py:226-234, trial/oracle-map.tsv:19, trial/targets.tsv:19, CONTRACT.md:111-113 and 81, AGENTS.md:99-101 and 130, and fn/BZ2_bz__AssertH__fail/Program.lean:100. I also checked these claims: the vst and prooflib BZ2_bzlibVersion records do state the string's bytes. The functions that read BZ2_crc32Table are exactly add_pair_to_block, copy_input_until_stop and unRLE_obuf_to_output_FAST/SMALL, and those that read BZ2_rNums are BZ2_decompress and unRLE_obuf_to_output_FAST/SMALL (from the globals in their Program.lean). CFG.lean has no lemma about Fn.callee or init yet. GlobalState is alloc plus mem.",
-    "worker": "imlvts/corey-trial2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-16T08:41:12Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-16T08:41:12Z",
-    "kind": "review",
-    "nonce": "7a0fcc5291a63a92",
-    "spec": "d5742282f1e260e8",
-    "spec_rev": "ba859c0af7d2b3d0d5f13693f68419d4782e44bd",
+    "at": "2026-12-16T08:42:41Z",
+    "comments": [],
+    "epoch": 3,
+    "outcome": "approve",
+    "reviewed_sha": "da1b199e7528c18c3cd7e0302bf9112a41c14051",
+    "summary": "Approve. I ran `projects/bzip2/leanmlir/check-task.sh BZ2_bzlibVersion` at da1b199. It printed `check-task: OK BZ2_bzlibVersion (L1)` and exited with 0. The check also enforces no sorry/axiom under fn/ and only the standard axioms in the theorems.\n\nWhat the check cannot see:\n- The theorems are about the function itself. `bzlibVersion_returns` is stated about `sem X = fn.run (env X)` from the generated Program.lean, and that program matches ir.ll (`ret ptr @.str.5`) and bzlib.c:1369-1372. The proof steps through the real nodes with `Fn.step_code` / `Fn.step_ret` and passes from `runFuel` to `run` with `Fn.run_of_runFuel`. Nothing is restated.\n- The level is right. trial/oracle-map.tsv:19 gives no Oracle function, so CONTRACT.md section 8 caps the function at L1. `oracle = \"\"`, `uses = []` (it calls nothing; `env X = X`) and an empty `blocked` are all correct.\n- The preconditions are complete. Neither theorem has a hypothesis (any X, any s, args = .nil), and the record says exactly that. Nothing is placed on callers. `callee_eq` covers the call through `Fn.callee` at [] -> [ptr], which is how BZ2_bz__AssertH__fail calls it.\n- `terminates = true` is justified. `Fn.run` (CFG.lean:179-186) is `.poison` unless some fuel finishes with `some r`, so the `.value` result proves the function returns, with fuel 2.\n- The statement is no weaker than the toolchain allows. The record and Safe.lean say openly that the bytes at the returned address (`\"1.0.8, 13-Jul-2019\"`) are not stated, because the importer gives globals only an address (Env.global, Fn.init0). I checked this against CFG.lean and the generated Program.lean, and it is accurate.\n\nThe follow-ups in the notes are accurate and belong outside this task's files:\n- constant globals' contents in the importer and CFG.lean;\n- the general `Fn.callee` and `init` lemmas;\n- tools/check_task.py:226-234 requires L2 for every `uses` entry, while CONTRACT.md:111-113 allows L1 when that callee's oracle is empty. I confirmed this mismatch in the code.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/BZ2_bzlibVersion/e1",
     "draft": false,
