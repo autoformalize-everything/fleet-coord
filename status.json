@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "mainGtU (blocksort.c:345-469) is proved at L3 on the VST track. fn/mainGtU/Verif.v proves body_mainGtU : semax_body Vprog Gprog f_mainGtU mainGtU_spec, about clightgen's f_mainGtU, with blocksort_env's Vprog and CompSpecs. The funspec (fn/mainGtU/Spec.v) applies the Oracle copy Bzip2Spec.Gt.main_gt (rocqspec/theories/Gt.v, which its header names as the Oracle function) directly. mainGtU returns Val.of_bool (fst (main_gt B Q nblock i1 i2 budget)) and leaves *budget = snd (main_gt ...); block and quadrant are unchanged. The proof uses two step tactics for the twelve leading comparisons and the eight of each round. The do-while loop has invariant, continue: and break: assertions stated in bridge.v's terms (mgt_rest12, mgt_rest8, mgt_loop). VST checks every read for bounds and initialization, and checks k -= 8 and (*budget)-- for signed overflow. Preconditions (all in the record): readable shares of block and quadrant, nblock + 34 entries each, in byte and UInt16 range; a writable share of *budget; the three regions disjoint; 8 <= nblock; nblock + 8 <= Int.max_signed; 0 <= i1, i2 <= nblock + 14. The budget precondition is the exact no-overflow condition, Int.min_signed <= (main_gt ...).2; the fuzzer's bound -2^31 + nblock/8 + 2 <= budget implies it (Gt.main_gt_budget). i1 <> i2 is not assumed. The record shows from the C that mainSimpleSort meets each precondition. mainGtU calls nothing, so uses = [] and L3 = L2. terminates is not set, because VST proves partial correctness. The previous attempt's Spec.v and bridge.v were kept; Spec.v changed only in the budget precondition and its documentation, and bridge.v gained mgt_loop_budget_le. Checked: `sh -c 'projects/bzip2/vst/check-task.sh mainGtU'` printed `check-task: mainGtU: ok (L3)` and exited 0 (2:01.93 elapsed, 1.8 GB peak RSS), run from clean after the last change. Print Assumptions on body_mainGtU lists only the six allowed axioms: ClassicalDedekindReals.sig_not_dec, sig_forall_dec, Axioms.prop_ext, functional_extensionality_dep, Classical_Prop.classic and Ensembles.Extensionality_Ensembles. `git diff --stat origin/master...HEAD` touches only projects/bzip2/vst/fn/mainGtU/{Spec.v,Verif.v,bridge.v} and projects/bzip2/vst/results/mainGtU.toml, and `git status` is clean. I re-read each C line cited in the record and the Spec.v comment against upstream.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-16T23:14:03Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-16T23:14:03Z",
+    "kind": "review",
+    "nonce": "3a0522c7a7ec0fc7",
+    "spec": "0bf70c348edf21a1",
+    "spec_rev": "db17cbccf2a97bf43518ac69c00b678ac6b2ff29",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/vst/mainGtU/e1",
