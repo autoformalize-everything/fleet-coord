@@ -1,19 +1,42 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-16T13:53:23Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-16T14:23:32Z",
-    "kind": "work",
-    "nonce": "4c49fd05dad28ef1",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 1,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "f341e107-4cec-4b2f-8f72-f2cc4d648d68",
+      "turns": 1
+    },
+    "at": "2026-12-16T14:28:09Z",
+    "debug": {
+      "detail": null,
+      "kind": "task",
+      "verify_log": "not run: the usage limit stopped the agent before it finished",
+      "verify_ok": false
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": null,
     "spec": "c418bcf527126099",
-    "spec_rev": "e0f71ae8a94be58c455ce80e8d6c07aed98991e0",
+    "summary": "",
     "worker": "imlvts/corey-trial2"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/prooflib/mainGtU/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "a6acb4c54ce82ffc3beec1f86c055cb270f1b04c",
+    "number": 158,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "c418bcf527126099",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/158"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/prooflib/mainGtU",
