@@ -3,32 +3,19 @@
   "epoch": 2,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "ecbd4878-e344-40f4-936e-2757ff83320a",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-16T09:39:25Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing left for this task: L4 is the highest level. Follow-ups outside the task's files are listed in the record's notes: (1) machine-word and memory lemmas that repeat fn/BZ2_hbCreateDecodeTables and fn/bsW (toInt_ofNat32, slt_ofNat32, sext_ofNat32, word64_pair, trunc_append, addr_back4, ofNat32_succ, ofNat64_succ, wordsBytes), plus the new pair_join/pair_split and chain1-chain4; (2) the CRC-table facts (crcTableWords, crcTableBytes, updateByte_bv, crcTableBytes_eq_atom, crcStep); (3) the Lean 4.35 Oracle lemmas apb_block, apb_size, apb_crc and apb_inUse, for the callers flush_RL and copy_input_until_stop. All three should move into the shared library.",
-    "spec": "0d5f6ab094c76ed8",
-    "summary": "add_pair_to_block (bzlib.c:215-247) is proved at L4 on the prooflib track (L0 before). Top theorem: Bzip2ProofLib.Fn.add_pair_to_block.add_pair_to_block_refines (fn/add_pair_to_block/Proof.lean). It is an AbiCallOk (total correctness) contract for the 312 bytes of .text.add_pair_to_block at any placement, with Spec.addPairToBlockSpec as pre- and postcondition. Before the call the six EState fields (block 0x40, state_in_ch 0x5c, state_in_len 0x60, nblock 0x6c, inUse 0x80, blockCRC 0x288) hold an Oracle Blocks.State st, as trial/oracle-map.tsv:16 maps it. After the call they hold Bzip2.Oracle.Compress.Blocks.addPairToBlock st, and the buffer at s->block holds its block followed by the untouched rest. The postcondition is exactly the Oracle's result, with nothing existential. Preconditions: st.ch = some c (state_in_ch < 256, tested by both callers, bzlib.c:254, 277); 1 <= st.len <= 255; 256 inUse flags; room in the buffer; the new nblock < 2^31; BZ2_crc32Table holds the Oracle's Crc.table, at any fraction. The record explains why the callers flush_RL and copy_input_until_stop meet each one. Supporting lemma crcTableBytes_eq_atom proves, by decide +kernel, that the library's data atom bytes are the Oracle's table. Files: fn/add_pair_to_block/Model.lean (module; model contract and the values the C code leaves); Machine.lean (module; the 12 lifted blocks, the CRC loop by induction, the 4 switch cases, FnV2Ok, the AbiCallOk lift via liftFn_abiCallOk_decompiled_noCallRelocs); Spec.lean and Proof.lean (plain files, because they import the Oracle; Oracle lemmas, spec_eq, the top theorem); results/add_pair_to_block.toml (level L4, terminates = true, uses = [], blocked = \"\"). L4 is by name, as in results/bsW.toml, through Bzip2.Proofs.Rle.Split.addPairToBlock_block (proofs/Bzip2/Proofs/Rle/Split.lean:105), addPairToBlock_crc_inUse (Split.lean:143) and Bzip2.Proofs.Crc.updateByte_eq_spec (proofs/Bzip2/Proofs/Crc.lean:183); ../proofs is Lean 4.36 + Mathlib and cannot be imported into this Lean 4.35 package. Checks run: (1) sh -c 'projects/bzip2/prooflib/check-task.sh add_pair_to_block' from the worktree root printed 'check-task: add_pair_to_block: ok (L4)', exit 0; all five modules were rebuilt from clean with no warnings. (2) #print axioms add_pair_to_block_refines in scratch gave [propext, Classical.choice, Quot.sound]. (3) git status: 'nothing to commit, working tree clean'. (4) git diff --stat origin/master...HEAD lists only fn/add_pair_to_block/{Machine,Model,Proof,Spec}.lean and results/add_pair_to_block.toml (5 files, +1484 -5). (5) Every file:line reference in the docs and the record was re-read at its place. That covers bzlib.c, bzlib_private.h, crctable.c, Blocks.lean, Split.lean, Crc.lean, Rle1.lean, Atoms/Bzlib.lean, Atoms/Crctable.lean, vendor ABI.lean:271, Core.lean:2241-2244, Model.lean:508, targets.tsv and oracle-map.tsv, plus the disassembly and Decomp.lean for the instruction claims. Two commits: 87cac42 (model + machine proof) and a114442 (Oracle spec, refinement, record).",
-    "worker": "imlvts/corey-trial2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-16T09:39:56Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-16T09:39:56Z",
-    "kind": "review",
-    "nonce": "05f1a063325ad47c",
-    "spec": "0d5f6ab094c76ed8",
-    "spec_rev": "9d150b887fe6aee2a4c66547530230197a50ec9a",
+    "at": "2026-12-16T09:41:39Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "a11444207ff8f105da9c69860f7818302b2f2c70",
+    "summary": "I ran projects/bzip2/prooflib/check-task.sh add_pair_to_block on a11444207 and it printed `check-task: add_pair_to_block: ok (L4)`. The diff touches only fn/add_pair_to_block/* and results/add_pair_to_block.toml.\n\nAbout the compiled function: add_pair_to_block_refines is an AbiCallOk contract over add_pair_to_blockAtom at any placement pl. Machine.add_pair_to_block_model proves it from the kernel-checked Decomp blocks through liftFn_abiCallOk_decompiled_noCallRelocs. The CRC table address is pl.symAddr \"BZ2_crc32Table\", which is where the code's relocations point. The field offsets (block 0x40, state_in_ch 0x5c, state_in_len 0x60, nblock 0x6c, inUse 0x80, blockCRC 0x288) match the EState layout in bzlib_private.h.\n\nL2: Spec.addPairToBlockSpec applies Bzip2.Oracle.Compress.Blocks.addPairToBlock itself. Its postcondition is fields s bp (addPairToBlock st) together with the Oracle block's bytes, with nothing existential. spec_eq rewrites the Oracle contract into the model contract using apb_block, apb_size, apb_crc and apb_inUse, which are proved in this package. The statement is not a restatement of the C. crcTableBytes_eq_atom shows by decide +kernel that the Oracle's Crc.table bytes are the library's data atom.\n\nL3: the function has no callees (no bl/blr; its only relocations are adrp/add to BZ2_crc32Table), so `uses = []` is correct.\n\nL4: Bzip2.Proofs.Rle.Split.addPairToBlock_block, Split.addPairToBlock_crc_inUse and Bzip2.Proofs.Crc.updateByte_eq_spec exist under those names in ../proofs and state what the notes say. The other tracks' add_pair_to_block records use the same chain.\n\nPreconditions: every hypothesis of the top theorem is listed in the record (hc, hlen1, hlen, hU, hroom, hnb, plus the ownership and table in the spec). None of them excludes a real caller. state_in_ch < 256 is tested at bzlib.c:254 and bzlib.c:277. When ch < 256 the run length is 1..255: init_RL pairs 256 with 0, the fast path needs len == 1, and the run grows only below 255. inUse holds only True and False. arr2's size and nblockMAX = 100000*k - 19 keep both the room and the Int32 bound far from their limits. The table is never written.\n\nterminates = true is justified because AbiCallOk is total correctness for every onExit. blocked = \"\" is correct at L4.\n\nNon-blocking: the duplicated word/memory lemmas and the CRC-table and Oracle lemmas are already listed in notes as follow-ups for the shared library. That is the right place for them.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/add_pair_to_block/e1",
     "draft": false,
