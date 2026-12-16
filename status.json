@@ -1,5 +1,5 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial2",
   "epoch": 2,
   "last": {
     "agent": {
@@ -7,48 +7,28 @@
       "exit": 0,
       "model": "claude-opus-5-5",
       "reason": "exit",
-      "session": "5413acee-7c6b-4760-9af3-b0b6ff42767f",
+      "session": "ae638b3a-3118-4853-bed1-ee25a996efca",
       "turns": 1
     },
-    "at": "2026-12-16T13:49:50Z",
-    "debug": {
-      "detail": "check-task cannot accept the oracle that this task prescribes, at any level from L2 up. The oracle is private (oracle/Bzip2/Oracle/Compress/MainSort.lean:27 'private def gt'; TASK.md:7 says so). Its constant is _private.Bzip2.Oracle.Compress.MainSort.0.Bzip2.Oracle.Compress.MainSort.gt. check_task.py:192-193 writes the record's oracle into the generated Lean as a name literal, and CHECK_LEAN (check_task.py:124-125) looks it up by exactly that name with reach.contains and env.getModuleIdxFor?. The user-facing name finds no constant, and the mangled name cannot be written as a name literal (its numeric component 0 gives 'unexpected identifier after decimal point'). So no oracle string passes, and neither recording a lower level than the one proved nor defining a public copy of gt would be honest.",
-      "kind": "spec_broken",
-      "spec_issue": {
-        "evidence": "TASK.md:7 names the oracle `Bzip2.Oracle.Compress.MainSort.gt` and notes it is private; oracle/Bzip2/Oracle/Compress/MainSort.lean:27 is `private def gt`. projects/bzip2/leanmlir/tools/check_task.py:192-193 puts the record's oracle into the generated check as the name literal `Bzip2.Oracle.Compress.MainSort.gt; check_task.py:124-125 tests reach.contains t and env.getModuleIdxFor? t on that name, which is not the private constant _private.Bzip2.Oracle.Compress.MainSort.0.Bzip2.Oracle.Compress.MainSort.gt (and that name cannot be written as a literal). Output of `sh -c 'projects/bzip2/leanmlir/check-task.sh mainGtU'` with the L4 record: 'check-task: FAIL mainGtU: Bzip2LeanMLIR.Fn.mainGtU.mainGtU_spec is not about the oracle `Bzip2.Oracle.Compress.MainSort.gt`' / '... mainGtU_refines is not about the oracle ...' / 'the oracle `Bzip2.Oracle.Compress.MainSort.gt` is not defined in the Oracle (a module Bzip2.Oracle.*), but in none'. build/check/mainGtU/theorems.log: 'AFE-REACH Bzip2LeanMLIR.Fn.mainGtU.mainGtU_spec Bzip2.Oracle.Compress.MainSort.gt false', 'AFE-MODULE Bzip2.Oracle.Compress.MainSort.gt none'. Everything else passes (axioms, reach of fn, regeneration, build).",
-        "kind": "contradictory_check",
-        "suggested_fix": "In projects/bzip2/leanmlir/tools/check_task.py, CHECK_LEAN, resolve a target that names no constant to the private constant with that user-facing name before the reach and module tests, keeping t in the printed lines: replace `logInfo m!\"AFE-REACH {thm} {t} {reach.contains t}\"` / `let mod := (env.getModuleIdxFor? t).map ...` with `let c := if env.contains t then t else ((env.constants.toList.find? fun (c, _) => isPrivateName c && privateToUserName c == t).map (\u00b7.1)).getD t` then `logInfo m!\"AFE-REACH {thm} {t} {reach.contains c}\"` and `let mod := (env.getModuleIdxFor? c).map ...`. Applied to a copy of the generated build/check/mainGtU/theorems.lean, this gives 'AFE-REACH ... mainGtU_spec Bzip2.Oracle.Compress.MainSort.gt true', the same for mainGtU_refines, and 'AFE-MODULE Bzip2.Oracle.Compress.MainSort.gt Bzip2.Oracle.Compress.MainSort'. With it the record on this branch passes unchanged. The same applies to the other tasks whose oracle is private: MainSort.simpleSort for mainSimpleSort and MainSort.quickSort for mainQSort3."
-      },
-      "verify_log": "check-task: FAIL mainGtU: Bzip2LeanMLIR.Fn.mainGtU.mainGtU_spec is not about the oracle `Bzip2.Oracle.Compress.MainSort.gt`\ncheck-task: FAIL mainGtU: Bzip2LeanMLIR.Fn.mainGtU.mainGtU_refines is not about the oracle `Bzip2.Oracle.Compress.MainSort.gt`\ncheck-task: FAIL mainGtU: the oracle `Bzip2.Oracle.Compress.MainSort.gt` is not defined in the Oracle (a module Bzip2.Oracle.*), but in none\n",
-      "verify_ok": false
-    },
-    "epoch": 1,
-    "outcome": "partial",
-    "progress": "Nothing is left in the proof. What remains is outside this task's files: check_task.py has to resolve private oracle names (fix below). Once it does, the record should pass as it is, since everything else already passes. Follow-ups in the record's notes: move Mem.lean's facts, gtu_denote's select/xor unfolding, and Run.lean's write_ne/Final.step/Final.step_if into the shared library.",
-    "spec": "2441601a4fdc39c3",
-    "summary": "mainGtU (blocksort.c:345-469) is proved at L4 on the leanmlir track, against the oracle the task names, the private Bzip2.Oracle.Compress.MainSort.gt, used with open private. mainGtU_refines (L2, fn/mainGtU/Refines.lean): sem X (args a b pB pQ n pU) s = .value (retv (gt B Q n a b budget).1, s'), with the budget afterwards (gt ...).2 and nothing else changed (Frame); there is no UB and the run terminates. mainGtU_spec (L4, EndToEnd.lean) chains it through the project's gt_sound and Fallback.Sort.key_rotation: the answer orders the rotations at x and y as Bzip2.Spec.Bwt.le does, and the budget does not rise. L3 holds trivially: mainGtU has no callees. Files are all under fn/mainGtU/: Mem (a copy of bsW's memory facts), Basic, Steps (a step lemma for each of the 60 nodes), Oracle (gt one comparison at a time, plus gt_budget_ge: the budget falls by at most (n+8)/8+1), Run (the run matched with gt: pre0..pre12, rnd0..rnd7, and loop by induction on k), Refines, EndToEnd and Spec. results/mainGtU.toml records L4 with 12 preconditions in words, uses = [], terminates = true. Checked: `sh -c 'projects/bzip2/leanmlir/check-task.sh mainGtU'` on HEAD 4c9d82b. Its build/check logs show Program.lean and ir.ll regenerate identically, 'Build completed successfully (2177 jobs)', AFE-AXIOMS [propext, Classical.choice, Quot.sound] for both theorems, and AFE-REACH ... Bzip2LeanMLIR.Fn.mainGtU.fn true for both. It still exits 1 with only these three lines: 'FAIL mainGtU: Bzip2LeanMLIR.Fn.mainGtU.mainGtU_spec is not about the oracle `Bzip2.Oracle.Compress.MainSort.gt`', the same for mainGtU_refines, and 'the oracle `Bzip2.Oracle.Compress.MainSort.gt` is not defined in the Oracle (a module Bzip2.Oracle.*), but in none'. That is the spec issue below. git status is clean, and git diff --stat origin/master...HEAD lists only fn/mainGtU/{Basic,EndToEnd,Mem,Oracle,Refines,Run,Spec,Steps}.lean and results/mainGtU.toml. The C references in the record and the docstrings were re-read at their lines.",
-    "worker": "imlvts/corey-trial2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-16T18:25:17Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-16T18:30:24Z",
-    "kind": "work",
-    "nonce": "3beca7aa7f543387",
+    "at": "2026-12-16T18:33:57Z",
+    "epoch": 2,
+    "outcome": "success",
+    "progress": "Nothing is left for this task. Follow-ups outside its files are in the record's notes. (1) Move Mem.lean's memory facts into the shared library. (2) Make CFG.lean's sllvm_denote unfold select and xor. (3) Move Run.lean's write_ne, Final.step and Final.step_if into the shared library. mainSimpleSort's L3 proof will need mainGtU_spec/refines's hlo precondition: the budget gt returns is at least -2^31. gt_budget_ge gives it from a budget of at least -2^31 + (nblock + 8) / 8 + 1 before the call.",
     "spec": "8114c0d0e5f037ec",
-    "spec_rev": "b173e5d47b34cdc6714abb13b1a9111d760bf309",
+    "summary": "mainGtU (blocksort.c:345-469) is at L4 on the leanmlir track, and check-task now accepts it. The proof is unchanged from the previous attempt (afe-oss #154). mainGtU_refines (L2, fn/mainGtU/Refines.lean) shows that sem X (args a b pB pQ n pU) s = .value (retv (gt B Q n a b budget).1, s'). It applies the Oracle's private gt itself (oracle/Bzip2/Oracle/Compress/MainSort.lean:27, via open private). The budget afterwards is (gt ...).2 and nothing else changes (Frame). mainGtU_spec (L4, EndToEnd.lean) chains this through the project's gt_sound and Fallback.Sort.key_rotation to Bzip2.Spec.Bwt.le on Bzip2.Spec.Bwt.rotation. L3 holds trivially because there are no callees (uses = []). terminates = true because Fn.run is poison on a run that never finishes. The previous attempt was blocked only because check_task.py could not resolve a private oracle. afe-oss #155 fixed that (check_task.py:124-125, privateToUserName?). This attempt: (1) Ran `sh -c 'projects/bzip2/leanmlir/check-task.sh mainGtU'` on the merged branch. It printed `check-task: OK mainGtU (L4)` and exited 0. (2) Updated results/mainGtU.toml. The notes said check-task cannot pass and asked for the check fix as follow-up (4). They now say how the private oracle is matched (since #155), and that follow-up is dropped. (3) Made the wording exact where it was loose. Mem.lean is fn/bsW/Mem.lean's definitions and lemmas, copied unchanged except for the namespace. The import and the docstring also differ. bsW's file is hbCreateDecodeTables's general memory facts without Words, Bytes and Syms, plus Disj.of_le. The return is two nodes, 58 and 59. pre12 is node 24, which enters the rounds. Mem.lean's docstring now says the same. What I checked: the final run of check-task on HEAD 65fa3c5 printed `check-task: OK mainGtU (L4)` and exited 0. In build/check/mainGtU: import.log says 'import_c: mainGtU: Program.lean and ir.ll regenerate identically'. build.log has all nine mainGtU modules rebuilt and 'Build completed successfully (2177 jobs)'. theorems.log has 'AFE-AXIOMS ... [propext, Classical.choice, Quot.sound]' for both theorems. It also has AFE-REACH ... true for both Bzip2LeanMLIR.Fn.mainGtU.fn and Bzip2.Oracle.Compress.MainSort.gt, for each theorem, and 'AFE-MODULE Bzip2.Oracle.Compress.MainSort.gt Bzip2.Oracle.Compress.MainSort'. git status is clean. git diff --name-only origin/master...HEAD lists only fn/mainGtU/{Basic,EndToEnd,Mem,Oracle,Refines,Run,Spec,Steps}.lean and results/mainGtU.toml. I re-read every C citation in the record and in the step-lemma docstrings at its line. These are blocksort.c:358, 360-468, 514/528/542, 617, 649-651, 692, 704, 795-797, 897-900, 1000-1001, 1034-1068, bzlib_private.h:70 and 186-189, and bzlib.c:194 and 198. I also checked the other claims against the code. Program.lean has 60 nodes, env X := X, globals = [], and ir.ll has no calls. ir.ll:622-623 has the add nsw -1 and its store. Ext, QuadOk and GtSound in Bzip2.Proofs.Compress.MainSort.Basic match the record, as does Frame in Mem.lean. mainSimpleSort's env binds mainGtU to fn.callee (env X). Every theorem name the record cites exists (step0..step59 with step57_go and step57_exit, pre0..pre12, rnd0..rnd7, loop, write_ne, Final.step, Final.step_if, gt_eq, bsw_denote, hb_denote, sllvm_denote).",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/mainGtU/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "4c9d82b8ec99ba914521dfa6720df0cd44100eb4",
+    "head_sha": "65fa3c5872d7c788ad34ef32a4a2422db0a546ba",
     "number": 154,
     "repo": "autoformalize-everything/afe-oss",
-    "spec": "2441601a4fdc39c3",
+    "spec": "8114c0d0e5f037ec",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/154"
   },
   "rounds": 0,
