@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "Took add_pair_to_block (bzlib.c:215-247) to L3 on the VST track. Verif.body_add_pair_to_block proves semax_body Vprog Gprog f_add_pair_to_block add_pair_to_block_spec: when s's six fields (block, nblock, blockCRC, inUse, state_in_ch, state_in_len) and the block array hold the Oracle state S = mk_rl_state B crc IU (Some c) n (rl_at, Spec.v) and BZ2_crc32Table holds crc_table, the function returns with them holding Bzip2Spec.AddPairToBlock.add_pair_to_block S (the Rocq copy of the Oracle's addPairToBlock) and the table unchanged. Preconditions: 0 <= c < 256, 1 <= n <= 255, crc a UInt32, 256 inUse flags, room in the block array for the run's bytes (n for n <= 3, else 5) and that count under Int.max_signed, plus the ownership above. The record says in words why the library's callers meet each one. The function calls nothing, so uses = [] and L3 is L2. Table.crc32Table_init (vm_compute) proves that the clightgen initializer of BZ2_crc32Table (crctable.c:31-99) is crc_table. Termination is not proved, so the record has no terminates. Only fn/add_pair_to_block/{Spec,bridge,Verif,Table}.v and results/add_pair_to_block.toml changed; L0.v is untouched. Checked: sh -c 'projects/bzip2/vst/check-task.sh add_pair_to_block' prints 'check-task: add_pair_to_block: ok (L3)' (exit 0, 1m34s, run after the last edit, on the tree with origin/master merged). Its Print Assumptions: body_add_pair_to_block uses only sig_not_dec, sig_forall_dec, prop_ext, functional_extensionality_dep, classic and Extensionality_Ensembles; L0.ingested and Table.crc32Table_init are 'Closed under the global context'. No admit/Admitted/Axiom in the function's files. git status is clean and git diff --stat origin/master...HEAD lists only those five files. The C, Clight and Oracle citations in the files and the record were re-read against upstream/bzlib.c, bzlib_private.h, crctable.c, clight/bzlib.v, clight/crctable.v and Blocks.lean/Crc.lean. Commits: ebfdc7b (proof), 9fb5894 (record, Table.v, comments).",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-16T08:42:33Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-16T08:42:33Z",
+    "kind": "review",
+    "nonce": "b260aa6f92077230",
+    "spec": "47c650e00dc73fd7",
+    "spec_rev": "ba859c0af7d2b3d0d5f13693f68419d4782e44bd",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/vst/add_pair_to_block/e1",
