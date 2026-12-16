@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial1",
   "epoch": 3,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-16T18:25:14Z",
-    "comments": [],
+    "at": "2026-12-16T18:25:34Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "188b7924f9157677f526c0356c71bc4c7f0b3642",
-    "summary": "Approve: mainGtU at L4 is correctly proved and honestly recorded.\n\nWhat I checked:\n- `projects/bzip2/prooflib/check-task.sh mainGtU` passes on 188b792 and prints `check-task: mainGtU: ok (L4)`. The diff touches only fn/mainGtU/*.lean and results/mainGtU.toml. decompile.toml and Decomp.lean are the same as on master.\n- The theorem is about the compiled code. Bzip2ProofLib.Fn.mainGtU.mainGtU_refines is an AbiCallOk on pl.atomAddr mainGtUAtom.id / CodeAtomLoaded mainGtUAtom pl, at any placement. `#print axioms` gives only [propext, Classical.choice, Quot.sound]. There is no native_decide, implemented_by or unsafe code, and the only set_option is a linter.\n- The spec applies the Oracle function itself. oracle_gt% is mkConst of _private.Bzip2.Oracle.Compress.MainSort.0.Bzip2.Oracle.Compress.MainSort.gt. I checked in the environment that this constant comes from the module Bzip2.Oracle.Compress.MainSort and that mainGtUSpec's value uses it. Lean core 4.35 has no `open private`, and proofs/ gets it from Batteries.Tactic.OpenPrivate, which this package does not have. So the elaborator is a fair way to name the private gt, not a restatement of it. The C Bool is boolRet (1/0). The budget is stored as BitVec.ofInt 32 of gt's .2. Quadrant is the little-endian UInt16 layout (qBytes), and block and quadrant are given back unchanged.\n- The preconditions match the theorem's hypotheses: 8 <= n, n + 8 < 2^31, a, b <= n + 14, |B| and |Q| >= n + 34, any fractions for block and quadrant, budget owned in full with any value, and the upper halves of the argument registers left arbitrary. All of them are met by the real call chain, and I checked the cited lines:\n  - mainSort runs only when nblock >= 10000 (blocksort.c:1044).\n  - nblock <= 900000 (bzlib.c:160, 176).\n  - d <= 15 at mainSimpleSort, because MAIN_QSORT_DEPTH_THRESH = 14 (blocksort.c:617, 650) and ptr[.] < nblock, so i1, i2 <= nblock + 14 (blocksort.c:514).\n  - There are 34 overshoot entries (blocksort.c:795-797).\n  - The quadrant follows the block inside arr2, and budget is a stack local, so the regions really are disjoint.\n  No precondition limits the budget value, and none requires i1 != i2.\n- terminates = true is justified, because AbiCallOk is total correctness. The loop is handled by induction on the rounds left (Round.rounds_loop).\n- L3 has nothing to prove: there are no callees, and uses = [].\n- L4 is chained by name to Bzip2.Proofs.Compress.MainSort.Gt.gt_sound, which exists at proofs/Bzip2/Proofs/Compress/MainSort/Gt.lean:549 and states Basic.GtSound about the same Oracle gt. Its hypotheses (w.size >= 10000, Ext, QuadOk, x, y < w.size, d <= 15) imply this record's preconditions, except nblock + 8 < 2^31, which the notes justify by the 900000-byte bound.\n\nNon-blocking suggestions (the follow-ups are already in the notes):\n- Move Arith.lean's 32-bit lemmas and Model.lean's qBytes lemmas into the shared library.\n- Add one shared way for the track to name the Oracle's private constants.",
-    "worker": "imlvts/corey-trial2"
+    "merged_sha": "188b7924f9157677f526c0356c71bc4c7f0b3642",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/mainGtU/e1",
     "draft": false,
