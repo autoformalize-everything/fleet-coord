@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -24,7 +24,16 @@
     "summary": "BZ2_bzlibVersion (bzlib.c:1369-1372, `return BZ_VERSION;`) is at L1 on the leanmlir track, its highest level (no Oracle function: trial/oracle-map.tsv:19, CONTRACT.md section 8), with terminates = true and no preconditions. fn/BZ2_bzlibVersion/Safe.lean proves, about the imported program (sem X = fn.run (env X), Program.lean): bzlibVersion_returns, that for every Env X, the (empty) argument list and every memory s, (sem X args) s = .value (X.global \"bzlib.c:.str.5\" ::h .nil, s). That means no UB, the result is the address of @.str.5 (the literal BZ_VERSION, ir.ll:5), and the memory is unchanged. bzlibVersion_safe is AGENTS.md's L1 form of the same result (exists r s', ... = .value (r, s')). runFuel_two shows the run returns in two steps; Fn.run is UB on a run that never returns, which is why terminates = true. callee_eq gives the same result through Fn.callee at the types [] -> [ptr], which are the types at the one library call site (BZ2_bz__AssertH__fail, bzlib.c:53; its Program.lean:100). Spec.lean imports Safe.lean for callers. results/BZ2_bzlibVersion.toml: level L1, theorems [bzlibVersion_returns, bzlibVersion_safe], oracle \"\", preconditions [\"none: ...\"], uses [], terminates = true, blocked \"\", and notes covering what is proved, termination, callers, what is not stated (the bytes at the returned address) and follow-ups. Checks run: `sh -c 'projects/bzip2/leanmlir/check-task.sh BZ2_bzlibVersion'` printed `check-task: OK BZ2_bzlibVersion (L1)` (exit 0, about 9 s; last run after the final commit). Its theorems.log shows `AFE-AXIOMS ...bzlibVersion_returns [propext, Classical.choice, Quot.sound]` and `AFE-REACH ...bzlibVersion_returns Bzip2LeanMLIR.Fn.BZ2_bzlibVersion.fn true`, and the same two lines for bzlibVersion_safe. import.log: `Program.lean and ir.ll regenerate identically`. `git status` is clean with nothing untracked. `git diff --stat origin/master...HEAD` lists only fn/BZ2_bzlibVersion/Safe.lean, fn/BZ2_bzlibVersion/Spec.lean and results/BZ2_bzlibVersion.toml, all within the task's allowed paths. Every file:line cited in the Lean docstrings and the record was re-read at that place.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-16T07:42:34Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-16T07:42:34Z",
+    "kind": "work",
+    "nonce": "895416fbb3956651",
+    "spec": "d5742282f1e260e8",
+    "spec_rev": "4e3f078e86e32c1cba5543d7a552720b4bcd8d9c",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/BZ2_bzlibVersion/e1",
