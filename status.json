@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-16T09:14:30Z",
-    "comments": [],
+    "at": "2026-12-16T09:14:51Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "753d44f7db1638098a456119290093f67a07a70e",
-    "summary": "Approve. The record keeps BZ2_bzlibVersion at level \"none\" (not ingested), and the blocker it gives is specific and true. I checked it myself:\n- `check-task.sh BZ2_bzlibVersion` exits 0 with \"ok at none\" (\"not ingested, as recorded: Not implemented: expr str\"), and fnskel confirms the skeleton is upstream's text.\n- The function body is `return BZ_VERSION;` (bzlib.c:1369-1372), where BZ_VERSION is the literal \"1.0.8, 13-Jul-2019\" (bzlib_private.h:39). Skeleton line 224 is that return.\n- In /opt/refinedc/frontend/ail_to_coq.ml:642 the frontend maps `AilEstr(s)` to `not_impl loc \"expr str\"`. not_impl is panic (ail_to_coq.ml:41), and panic exits with status 1 (panic.ml:42-44). So a function task can't get past this, since it may only add annotations and must not change the C or the toolchain. Per CONTRACT section 8 the right outcome is to stop and record the blocker.\n- trial/oracle-map.tsv:19 says there is no oracle, so L1 is the ceiling and `oracle = \"\"` is correct.\n- There is no theorem, so `preconditions = []` and leaving out `terminates` are both correct.\n- The cited setup note (trial/setup/refinedc.md:305-313) does say string literals need Caesium support. The note that -DBZ_NO_STDIO would not help is right: the function sits between the #ifndef BZ_NO_STDIO blocks at lines 881 and 1375.\n- In the library, BZ2_bzlibVersion is called only at bzlib.c:53 (BZ2_bz__AssertH__fail), as the notes say.\n\nThe only new field is `followups`, which other refinedc records already use. The string-literal follow-up is setup work and is correctly reported rather than worked around. Nothing outside the task's allowed files changed.",
-    "worker": "imlvts/corey-trial1"
+    "merged_sha": "753d44f7db1638098a456119290093f67a07a70e",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/BZ2_bzlibVersion/e1",
     "draft": false,
