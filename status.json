@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-16T09:41:39Z",
-    "comments": [],
+    "at": "2026-12-16T09:42:01Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "a11444207ff8f105da9c69860f7818302b2f2c70",
-    "summary": "I ran projects/bzip2/prooflib/check-task.sh add_pair_to_block on a11444207 and it printed `check-task: add_pair_to_block: ok (L4)`. The diff touches only fn/add_pair_to_block/* and results/add_pair_to_block.toml.\n\nAbout the compiled function: add_pair_to_block_refines is an AbiCallOk contract over add_pair_to_blockAtom at any placement pl. Machine.add_pair_to_block_model proves it from the kernel-checked Decomp blocks through liftFn_abiCallOk_decompiled_noCallRelocs. The CRC table address is pl.symAddr \"BZ2_crc32Table\", which is where the code's relocations point. The field offsets (block 0x40, state_in_ch 0x5c, state_in_len 0x60, nblock 0x6c, inUse 0x80, blockCRC 0x288) match the EState layout in bzlib_private.h.\n\nL2: Spec.addPairToBlockSpec applies Bzip2.Oracle.Compress.Blocks.addPairToBlock itself. Its postcondition is fields s bp (addPairToBlock st) together with the Oracle block's bytes, with nothing existential. spec_eq rewrites the Oracle contract into the model contract using apb_block, apb_size, apb_crc and apb_inUse, which are proved in this package. The statement is not a restatement of the C. crcTableBytes_eq_atom shows by decide +kernel that the Oracle's Crc.table bytes are the library's data atom.\n\nL3: the function has no callees (no bl/blr; its only relocations are adrp/add to BZ2_crc32Table), so `uses = []` is correct.\n\nL4: Bzip2.Proofs.Rle.Split.addPairToBlock_block, Split.addPairToBlock_crc_inUse and Bzip2.Proofs.Crc.updateByte_eq_spec exist under those names in ../proofs and state what the notes say. The other tracks' add_pair_to_block records use the same chain.\n\nPreconditions: every hypothesis of the top theorem is listed in the record (hc, hlen1, hlen, hU, hroom, hnb, plus the ownership and table in the spec). None of them excludes a real caller. state_in_ch < 256 is tested at bzlib.c:254 and bzlib.c:277. When ch < 256 the run length is 1..255: init_RL pairs 256 with 0, the fast path needs len == 1, and the run grows only below 255. inUse holds only True and False. arr2's size and nblockMAX = 100000*k - 19 keep both the room and the Int32 bound far from their limits. The table is never written.\n\nterminates = true is justified because AbiCallOk is total correctness for every onExit. blocked = \"\" is correct at L4.\n\nNon-blocking: the duplicated word/memory lemmas and the CRC-table and Oracle lemmas are already listed in notes as follow-ups for the shared library. That is the right place for them.",
-    "worker": "imlvts/corey-trial1"
+    "merged_sha": "a11444207ff8f105da9c69860f7818302b2f2c70",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/add_pair_to_block/e1",
     "draft": false,
