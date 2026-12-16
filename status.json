@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 3,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-16T23:19:31Z",
-    "comments": [],
+    "at": "2026-12-16T23:19:51Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "65fa3c5872d7c788ad34ef32a4a2422db0a546ba",
-    "summary": "Approve. mainGtU is at L4, and the record matches what is proved.\n\nCheck: I ran `projects/bzip2/leanmlir/check-task.sh mainGtU` on 65fa3c5. It printed `check-task: OK mainGtU (L4)` and exited 0. The PR changes only fn/mainGtU/* and results/mainGtU.toml. Program.lean and ir.ll are the setup's, unchanged, and check-task regenerates them.\n\nThe theorems are about the compiled C. Both are about `sem X = fn.run (env X)` with the imported `fn`, run on `args a b pB pQ n pU`. X is any Env, with no hypothesis on it; the function calls nothing.\n\nThe level is right.\n- L2: mainGtU_refines applies the Oracle's own private `gt` through `open private gt from Bzip2.Oracle.Compress.MainSort`. fn/mainGtU defines no `gt` of its own. It states the returned byte as `retv (gt ...).1` and the budget afterwards as `(gt ...).2`, and Frame says that nothing else changes.\n- L3: uses = [] is right, since there are no library callees.\n- L4: mainGtU_spec chains through the project's existing Oracle \u2291 Spec theorem `Gt.gt_sound`, used with exactly its hypotheses (10000 <= w.size, Ext, QuadOk, x, y < nblock, d <= 15, pre agreement), and through `Fallback.Sort.key_rotation`. The conclusion is in terms of `Bzip2.Spec.Bwt.le` on `Bzip2.Spec.Bwt.rotation`. Nothing is weakened: the result is the oracle's pair itself, not a relation written for the proof.\n\nPreconditions: I matched every hypothesis of mainGtU_spec, including each field of Inp.Ok, against an entry of `preconditions`, and all are listed. The callers can meet them.\n- I checked the cited C. nblock >= 10000 on the mainSort path: blocksort.c:1044. d <= 15: blocksort.c:617, 649-651, 692, 704. The 34 overshoot entries: blocksort.c:795-797. The budget is a local Int32: blocksort.c:1040, 1063-1068.\n- The arrays may overlap; only the budget must be disjoint from them, which holds because it is a stack local.\n- hb1/hb2 only pick the Int representative of the stored Int32.\n- hlo, that the budget gt returns is at least -2^31, is exactly the condition under which no `add nsw` in the rounds overflows. The budget only falls, and each round decrements it once. Without hlo the C has UB, so this is not a convenience assumption.\n\nterminates = true is justified: Fn.run is poison on a run that never returns, and both theorems conclude `.value`.\n\nFor the summary only, no change requested:\n- mainSimpleSort's L3 proof must discharge hlo at every call, through gt_budget_ge. Between two `if (*budget < 0)` checks (blocksort.c:552), one insertion can make many mainGtU calls, so that bound is real work for that task. The record says so.\n- Mem.lean duplicates fn/bsW/Mem.lean, and gtu_denote duplicates other functions' denote macros. Both are correctly reported as shared-library follow-ups.\n",
-    "worker": "imlvts/corey-trial1"
+    "merged_sha": "65fa3c5872d7c788ad34ef32a4a2422db0a546ba",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/mainGtU/e1",
     "draft": false,
