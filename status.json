@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-16T09:41:21Z",
-    "comments": [],
+    "at": "2026-12-16T09:41:54Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "f7c5e581b871838918a5173f5c2b521a4499d995",
-    "summary": "Approve. `projects/bzip2/bridge/check-task.sh bsW` passes when I run it: `check-task: bsW: ok (L4)`, exit 0. Against `origin/master...HEAD`, the PR touches only `fn/bsW/*` and `results/bsW.toml`.\n\nWhat I checked beyond the script:\n- **The theorems are about the compiled C.** `bsW_refines`, `bsW_spec` and `entry_spec` run the generated `lifted` / `entry` code. The field offsets used in `Layout.lean` match the IR header in `Lifted.lean` and `bzlib_private.h`: zbits = field 11 at +80, numZ = 19 at +116, bsBuff = 24 at +640 (align 8, which is why `so % 8 = 0`), bsLive = 25 at +644. The memory after the call is given exactly, as `est` / `zbk` over `m.set!`.\n- **L2 uses the Oracle function itself.** The statement is `writer Z' buff' live' = (writer Z buff live).writeBits n v`, with `Bzip2.Oracle.BitIO.BitWriter.writeBits` applied directly. `writer` follows the abstraction in `oracle-map.tsv`: zbits[0..numZ) followed by the top bsLive bits of bsBuff, with whole bytes in `buf` and the last `live % 8` bits in `acc`. The `#guard`s in `Example.lean` check it on a concrete state.\n- **L4 is real.** `bsW_spec` chains the result through `Bzip2.Proofs.Compress.Writer.writeBits_spec` to `Bzip2.Spec.Format.bits` and `Spec.Format.readNat` (via `reads_readNat`), which are Spec constants.\n- **L3 needs nothing.** The lifted code has no `E.call` and no `E.glob`, so `uses = []` is correct.\n- **Preconditions.** Every field of `Hyps` appears in `preconditions`, and so does the fuel bound for `entry_spec`. The real callers can meet all of them:\n  - The EState comes from BZALLOC and zbits points into the separately allocated arr2.\n  - `v < 2^n` and `n <= 24` hold at every call site, and the task's oracle note already requires them.\n  - The condition `1 <= live%8 + n <= 32` is the exact no-UB condition for the shift at `compress.c:76`.\n  - The invariant `live <= 32`, with the bits below the live ones zero, is set up by `BZ2_bsInitWrite`, and `hyps_after` proves that every call preserves it.\n  - `Example.lean` proves `Hyps` for a concrete memory, so the statement is not vacuous.\n- **`terminates = true` is justified.** The theorem gives `.ok` for every fuel above k <= 11.\n- **`blocked = \"\"` is right at L4.**\n\nNotes that do not block this PR (follow-ups outside the task's files, already listed in the record):\n- Move the shared Mem/Layout lemmas and the `Writer.lean` abstraction into a module that both tracks can import.\n- The 'n <= 24' wording in `oracle-map.tsv` does not rule out the shift-by-32 case when n = 0.",
-    "worker": "imlvts/corey-trial2"
+    "merged_sha": "f7c5e581b871838918a5173f5c2b521a4499d995",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/bsW/e1",
     "draft": false,
