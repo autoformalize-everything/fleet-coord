@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "add_pair_to_block (bzlib.c:215-247) is proved at L4 on the leanmlir track, with terminates = true and uses = []. Both theorems are about the imported program (sem X = fn.run (env X), fn from Program.lean). Bzip2LeanMLIR.Fn.add_pair_to_block.add_pair_to_block_refines (L2, fn/add_pair_to_block/Refines.lean): from a memory whose EState holds an Oracle state S (Fields: the state_in_ch/state_in_len/nblock/inUse/blockCRC bytes, plus s->block pointing to a separate live block with room) with a run pending (S.ch = some c, 1 <= S.len <= 255), and with BZ2_crc32Table holding the Oracle's Crc.table, the function returns with no UB (and therefore terminates). Afterwards the EState holds Bzip2.Oracle.Compress.Blocks.addPairToBlock S, the block's new bytes are those of (addPairToBlock S).block, and every other bit of memory is unchanged. add_pair_to_block_spec (L4, EndToEnd.lean) chains this with Proofs.Rle.Split.addPairToBlock_block, addPairToBlock_crc_inUse and Proofs.Crc.updateByte_eq_spec: the appended bytes are Spec.Rle1.pair c S.len (so a block that held S.block holds S.block ++ pair), and blockCRC is the fold of Spec.Crc.crcUpdate. Files: Mem, Steps (one step lemma per CFG node), Writes, Run (the loop by induction), Facts, Refines, EndToEnd, Spec (for callers), and results/add_pair_to_block.toml (9 preconditions in words, each with how flush_RL and ADD_CHAR_TO_BLOCK meet it, plus follow-ups). Checks run: `sh -c 'projects/bzip2/leanmlir/check-task.sh add_pair_to_block'` on the final commit c06f2e7 printed `check-task: OK add_pair_to_block (L4)` (exit 0, 54 s). Its theorems.log shows both theorems with AFE-AXIOMS [propext, Classical.choice, Quot.sound] and AFE-REACH ... fn true / ... addPairToBlock true. Its clean build.log has no warnings from fn/add_pair_to_block. `git status`: nothing to commit, working tree clean. `git diff --stat origin/master...HEAD`: 9 files, all under projects/bzip2/leanmlir/fn/add_pair_to_block/ plus results/add_pair_to_block.toml. Every bzlib.c / bzlib_private.h / crctable.c line cited in the Lean files and the record was re-read at that line.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-16T07:40:31Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-16T07:40:31Z",
+    "kind": "review",
+    "nonce": "ea38616c7818a0f3",
+    "spec": "cd19104056e0a6ff",
+    "spec_rev": "4e3f078e86e32c1cba5543d7a552720b4bcd8d9c",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/add_pair_to_block/e1",
