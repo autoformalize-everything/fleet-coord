@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "add_pair_to_block (upstream/bzlib.c:215-247) is proved at L3 on the RefinedC track, against Bzip2Spec.AddPairToBlock.add_pair_to_block, the Rocq copy of the Oracle function Bzip2.Oracle.Compress.Blocks.addPairToBlock. Spec (annotations only, fn/add_pair_to_block/add_pair_to_block.c): s owns an EState whose block/nblock/blockCRC/inUse/state_in_ch/state_in_len stand for the Oracle's rl_state S = mk_rl_state B crc IU (Some c) n, and the other 33 fields are a frame of any types. It requires 0 <= c < 256, 1 <= n <= 255, 256 inUse entries each 0/1, block room nblock + k <= cap and nblock + k <= 2^31-1 (k = n if n <= 3 else 5), and BZ2_crc32Table shared and holding crc_table. It ensures the EState stands for add_pair_to_block S. The loop invariant gives blockCRC as apb_crc_before c i crc. Proof files in fn/add_pair_to_block/proofs/add_pair_to_block/: apb_shl.v proves a wrapping typing rule for << on unsigned ints from Caesium's semantics (RefinedC's own rule, theories/typing/int.v:141-170 via lifting.v:563, asks the unsigned result to be <= max_int, which the CRC's blockCRC << 8 breaks); apb_facts.v has plain-Rocq lemmas (CRC step, the Oracle's two cases, the block array); apb_rc.v has the EState/table types, opaque constants, rewrite hints and the side-condition tactic apb_solve. results/add_pair_to_block.toml records level L3, the theorem, the oracle, 11 preconditions in words with where the library's callers meet each (bzlib.c line references re-read), uses = [], no `terminates` (termination not proved: partial correctness), and 4 follow-ups. Checked: `sh -c 'projects/bzip2/refinedc/check-task.sh add_pair_to_block'` exits 0 with output: 'fnskel: add_pair_to_block is upstream/bzlib.c:215-247 plus annotations', 'fnskel: include/*.h are upstream's plus annotations', 'check-task: refinedc check fn/add_pair_to_block/add_pair_to_block.c: ingested and built', 'check-task: bzip2rc.fn.add_pair_to_block.add_pair_to_block.generated_proof_add_pair_to_block.type_add_pair_to_block: closed under the global context', 'check-task: add_pair_to_block: ok at L3'. `git status` is clean, and `git diff --stat origin/master...HEAD` lists only add_pair_to_block.c, apb_facts.v, apb_rc.v, apb_shl.v (under fn/add_pair_to_block/) and results/add_pair_to_block.toml. Two commits: 0f75700 (spec and proof) and a39755b (record and documentation).",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-16T03:57:34Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-16T03:57:34Z",
+    "kind": "review",
+    "nonce": "4bfdd30ef3bca925",
+    "spec": "c4204e505c8407d9",
+    "spec_rev": "a5c6d6daa8e4f19e164204433d5fe1d9ad8a1fcf",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/add_pair_to_block/e1",
