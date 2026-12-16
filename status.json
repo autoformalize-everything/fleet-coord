@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 3,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-16T23:17:08Z",
-    "comments": [],
+    "at": "2026-12-16T23:17:32Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "bf07af54f73468b1f164032bc46f2bb18564a1b7",
-    "summary": "I ran `projects/bzip2/vst/check-task.sh mainGtU` at bf07af5. It printed `check-task: mainGtU: ok (L3)` and exited 0. Relative to the merge-base, the PR changes only the four files the task allows: fn/mainGtU/{Spec,Verif,bridge}.v and results/mainGtU.toml. The larger diff against the current origin/master comes from master having moved on since the branch was cut; the PR does not touch those files.\n\nStatement: body_mainGtU is `semax_body Vprog Gprog f_mainGtU mainGtU_spec`. Here f_mainGtU is clightgen's Clight from blocksort_env, so the theorem is about the C function itself and does not restate it. The postcondition applies Bzip2Spec.Gt.main_gt directly to the C arguments. Gt.v's header names main_gt as the Oracle function itself (gt block quadrant n a b budget). The return value is Val.of_bool (fst ...), *budget ends as snd ..., and both arrays are unchanged. That matches the task's (Bool, *budget) = Bool x Int, with block and quadrant carrying the 34 overshoot entries. The `oracle` field names that constant. bridge.v only restates the copy's loops in Znth/Z.gtb terms and proves lemmas that unfold them. It does not redefine main_gt.\n\nLevel: mainGtU has no callees. Gprog is `with_library prog [mainGtU_spec]` and `uses = []`, so L3 holds with no callee specs to discharge, as the record says. L4 is not defined for this track, so leaving `blocked` empty is correct.\n\nPreconditions: every PROP of the funspec is listed in the record. That covers the three shares, 8 <= nblock, nblock + 8 <= max_signed, the bounds 0 <= i1, i2 <= nblock + 14, both lengths of nblock + 34, both entry ranges, budget <= max_signed, and min_signed <= (main_gt ...).2. Disjointness comes from the three separate SEP conjuncts and is also listed. I checked each one against the caller:\n- nblock >= 10000 (fallbackSort handles shorter blocks) and nblock < 900000.\n- d <= 15 when mainSimpleSort is called. I confirmed this at blocksort.c:648-650: the test is d > MAIN_QSORT_DEPTH_THRESH, the start is d = 2 and pushes are d + 1. So i1, i2 <= nblock + 14.\n- mainSort initializes the overshoot and the quadrant before sorting.\nThe budget condition is exactly the condition for `(*budget)--` not to overflow, so any call without UB meets it. It is not a convenience assumption, and the record also gives the sufficient bound from main_gt_budget. i1 <> i2 is not assumed, which is weaker than the Gt.v header allows.\n\nTermination: the record has no `terminates` field, and the notes say semax_body is partial correctness. That is correct for VST.\n\nThe proof is a real walk through the C with forward and forward_loop. Every load checks bounds and initialization through VST, and the k -= 8 and budget-decrement overflow side conditions are discharged. I found nothing to change.\n\nNon-blocking notes. The follow-ups are reasonable: move the Znth_ints-style lemmas to the shared library, add the AGENTS.md recipes, and update the stale header of difffuzz/mainGtU.c. A future proof of mainSimpleSort will need to bound the budget consumed between its `*budget < 0` tests to discharge the budget precondition. The notes already say so.",
-    "worker": "imlvts/corey-trial1"
+    "merged_sha": "bf07af54f73468b1f164032bc46f2bb18564a1b7",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/vst/mainGtU/e1",
     "draft": false,
