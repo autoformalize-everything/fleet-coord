@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-16T04:30:17Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-16T04:30:17Z",
+    "kind": "work",
+    "nonce": "f500ba9902c81167",
+    "spec": "47c650e00dc73fd7",
+    "spec_rev": "9684f768426fc18a1f468039084b5558ce9b3fbd",
+    "worker": "imlvts/corey-trial2"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/verify/vst/add_pair_to_block",
+  "v": 1
+}
