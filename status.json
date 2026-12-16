@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -24,7 +24,16 @@
     "summary": "",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-16T17:42:27Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-16T17:42:27Z",
+    "kind": "work",
+    "nonce": "e063d1a87ed2e508",
+    "spec": "0bf70c348edf21a1",
+    "spec_rev": "9e736380c5d95c59e67fdac12470c3063aa3d8c5",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/vst/mainGtU/e1",
