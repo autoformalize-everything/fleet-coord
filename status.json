@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "bsW (compress.c:71-78, with bsNEEDW compress.c:58-67) is proved at L4 on the bridge track. Files: projects/bzip2/bridge/fn/bsW/{Mem,Writer,Layout,Proof,Spec,Example}.lean and projects/bzip2/bridge/results/bsW.toml (level L4, terminates = true, uses = [], blocked = \"\"). Theorems: bsW_refines (L2): in any Env, under Hyps (the EState at a multiple-of-8 offset of a live writable object of >= so+648 bytes; zbits pointing into another live writable object; numZ = Z.length with zbits[0..numZ) = Z; room for live/8 more bytes; numZ + live/8 < 2^31; bsLive = live <= 32 with the bits of bsBuff below the live ones zero; 1 <= live%8 + n <= 32; v < 2^n), there is k <= 11 such that for every fuel the lifted code returns without UB and leaves an exactly given memory (numZ, bsBuff, bsLive and zbits[numZ..numZ+live/8) change, nothing else), which holds the new writer (Holds), and writer Z' buff' live' = (writer Z buff live).writeBits n v, i.e. the Oracle function Bzip2.Oracle.BitIO.BitWriter.writeBits applied to the oracle-map abstraction of the old state. bsW_spec (L4): additionally Bzip2.Spec.Format.bits Z' ++ (top live' bits) = Spec.Format.bits Z ++ (top live bits) ++ written n v, via Bzip2.Proofs.Compress.Writer.writeBits_spec, and Spec.Format.readNat n reads those bits back as v (Bzip2.Proofs.Compress.Parse.reads_readNat). entry_spec: entry meets Spec (AGENTS.md form) with fuel >= 11; Spec.lean also gives hyps_after so callers (bsPutUInt32 etc.) can chain calls. Example.lean proves Hyps for a concrete call (non-vacuity) and #guards the lifted run against after and the Oracle's writeBits. The record lists every precondition in words and how each caller meets it, with compress.c/bzlib.c/blocksort.c line citations re-read against the source. Checks run: `sh -c 'projects/bzip2/bridge/check-task.sh bsW'` printed `check-task: bsW: ok (L4)` (exit 0), run last after the final commit; its theorem check reports all three theorems as theorems resting on [propext, Classical.choice, Quot.sound]; the build log has no warnings for fn/bsW. git status is clean (nothing untracked) and `git diff --stat origin/master...HEAD` lists only projects/bzip2/bridge/fn/bsW/{Example,Layout,Mem,Proof,Spec,Writer}.lean and projects/bzip2/bridge/results/bsW.toml.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-16T09:39:29Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-16T09:39:29Z",
+    "kind": "review",
+    "nonce": "ffde3feae51bab18",
+    "spec": "cccc924800c01934",
+    "spec_rev": "9d150b887fe6aee2a4c66547530230197a50ec9a",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/bsW/e1",
