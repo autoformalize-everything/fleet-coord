@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-16T02:45:39Z",
-    "comments": [],
+    "at": "2026-12-16T02:45:52Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "dd7a7ef30cd8983bfa11a7e1f81f577e64e03976",
-    "summary": "The change does what the task asks. I approve it.\n\nThe copy. I read theories/WriteBits.v line by line against BitIO.lean:101-114. bw_flush has the same fuel (5) and the same nb >= 8 test. Its byte is u64_to_u8 (u64_shr acc (u64_of_nat (nb - 8))), which is (acc >>> (nb - 8).toUInt64).toUInt8; nb - 8 is taken only when nb >= 8, so Nat and Z subtraction agree there. write_bits has the clamp at 32, masked = v &&& ((1 <<< n) - 1), acc = (w.acc <<< n) ||| masked, flush of nbits + n, and the final mask by nb. The widths match Lean's UInt64: the shift amount is taken mod 64, shl and sub are reduced mod 2^64, and toUInt8 is mod 2^8. land and lor need no reduction, because both operands are below 2^64. No Oracle callees exist, so nothing needed reusing. The header names write_bits as the Oracle function. bs_writer gives the proofs a natural statement: bs_writer after = write_bits (bs_writer before) n v. The bs_writer_push loop-invariant lemma is a useful start for that proof.\n\nThe harness. It decodes into bsLive in 0..32 with bsBuff's low 32-bsLive bits zero, numZ in 0..63 with room for bsNEEDW's bytes, and n with 0 < bsLive%8 + n <= 32 (so the shift at compress.c:76 is in 0..31 and there is no UB). v is drawn below 2^n. Modes 0 and 1 draw exactly the oracle-map's 1 <= n <= 24. Modes 2 and 3 widen n to everything the C accepts without UB, up to n = 32. That superset is still within the copy's obligation (the same results on every input the C can be given), and the clamp-at-31 mutation in step 6 needed it. Check 1 compares nbits, acc, buf size and every byte. Check 2 tests the refinement statement itself on compress.c:58-78, copied verbatim. Checks 1 and 2 together compare every value both sides define. The header states the preconditions in a proof's words, each with how the decoding keeps it.\n\nRuns. `build.sh bsW` succeeded and printed 'extract.sh: ok: ocaml/ matches the extraction'. From an empty corpus, the harness ran 3,428,463 inputs in 151 s with no AFE-FUZZ line.\n\nStep 6 is recorded in commit dd7a7ef and in the PR. Six deliberate mistakes are listed with the check that caught each and the time, all within 0.1 s. A seventh broke bs_writer_push's proof, so it never reached the fuzzer. The committed copy is the correct one, and all 7 changed files are on the task's list.\n\nNotes, which don't block this PR:\n(1) WriteBits.v has not been compiled on the RefinedC image (Rocq 9.3 with std++ dev), and rocqspec/README.md requires every file to build there. The author disclosed this. The extra Stdlib lemmas it uses (Z.bits_inj', Z.mod_pow2_bits_low/high, Z.shiftl_spec, Z.shiftr_spec) are long-standing, so the risk looks low. It should still be compiled there when the RefinedC track picks it up.\n(2) RSS grows steadily during fuzzing: about 510 MB after 3.4M runs. BZ2_hbAssignCodes grows faster per run (100 MB by 65k runs), so this is the shared difffuzz/OCaml/Lean framework, not this harness. Long campaigns (step 7) may hit libFuzzer's default -rss_limit_mb=2048 after roughly 15 minutes at this harness's rate.\n(3) Check 1 never gives write_bits a v >= 2^n, n > 32, or a non-canonical writer, so the copy's mask and clamp-above-32 paths go untested. That is consistent with the preconditions, and line-by-line reading confirms those paths.",
-    "worker": "imlvts/corey-trial2"
+    "merged_sha": "dd7a7ef30cd8983bfa11a7e1f81f577e64e03976",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/rocqspec/bsW/e1",
     "draft": false,
