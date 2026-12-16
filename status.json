@@ -3,32 +3,19 @@
   "epoch": 3,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "8f8123b6-a80b-47d0-99ce-5a14164f4f8a",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-16T08:41:09Z",
-    "epoch": 2,
-    "outcome": "success",
-    "progress": "Nothing is left within the task's paths. As the record notes, L2/L3 counts in the trial only after the differential fuzzer (trial/difffuzz/add_pair_to_block.c) has run its quota, which is outside this task. The record's followups: move the general list/integer lemmas and the BZ_UPDATE_CRC and table lemmas (crc_idx_int, crc_step_int, crc_update_byte_Znth, crc32Table_init) into the shared library; add two vst/AGENTS.md recipes (make Int.shru opaque for BZ_UPDATE_CRC loads; write EX loop invariants over struct fields with %assert); update trial/difffuzz/add_pair_to_block.c's header (lines 12-14), which says this record is at L0.",
-    "spec": "47c650e00dc73fd7",
-    "summary": "Took add_pair_to_block (bzlib.c:215-247) to L3 on the VST track. Verif.body_add_pair_to_block proves semax_body Vprog Gprog f_add_pair_to_block add_pair_to_block_spec: when s's six fields (block, nblock, blockCRC, inUse, state_in_ch, state_in_len) and the block array hold the Oracle state S = mk_rl_state B crc IU (Some c) n (rl_at, Spec.v) and BZ2_crc32Table holds crc_table, the function returns with them holding Bzip2Spec.AddPairToBlock.add_pair_to_block S (the Rocq copy of the Oracle's addPairToBlock) and the table unchanged. Preconditions: 0 <= c < 256, 1 <= n <= 255, crc a UInt32, 256 inUse flags, room in the block array for the run's bytes (n for n <= 3, else 5) and that count under Int.max_signed, plus the ownership above. The record says in words why the library's callers meet each one. The function calls nothing, so uses = [] and L3 is L2. Table.crc32Table_init (vm_compute) proves that the clightgen initializer of BZ2_crc32Table (crctable.c:31-99) is crc_table. Termination is not proved, so the record has no terminates. Only fn/add_pair_to_block/{Spec,bridge,Verif,Table}.v and results/add_pair_to_block.toml changed; L0.v is untouched. Checked: sh -c 'projects/bzip2/vst/check-task.sh add_pair_to_block' prints 'check-task: add_pair_to_block: ok (L3)' (exit 0, 1m34s, run after the last edit, on the tree with origin/master merged). Its Print Assumptions: body_add_pair_to_block uses only sig_not_dec, sig_forall_dec, prop_ext, functional_extensionality_dep, classic and Extensionality_Ensembles; L0.ingested and Table.crc32Table_init are 'Closed under the global context'. No admit/Admitted/Axiom in the function's files. git status is clean and git diff --stat origin/master...HEAD lists only those five files. The C, Clight and Oracle citations in the files and the record were re-read against upstream/bzlib.c, bzlib_private.h, crctable.c, clight/bzlib.v, clight/crctable.v and Blocks.lean/Crc.lean. Commits: ebfdc7b (proof), 9fb5894 (record, Table.v, comments).",
-    "worker": "imlvts/corey-trial1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-16T08:42:33Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-16T08:42:33Z",
-    "kind": "review",
-    "nonce": "b260aa6f92077230",
-    "spec": "47c650e00dc73fd7",
-    "spec_rev": "ba859c0af7d2b3d0d5f13693f68419d4782e44bd",
+    "at": "2026-12-16T08:44:58Z",
+    "comments": [],
+    "epoch": 3,
+    "outcome": "approve",
+    "reviewed_sha": "9fb5894b0e160146ae7eb4f93f09ccd6c0240624",
+    "summary": "Ran `projects/bzip2/vst/check-task.sh add_pair_to_block` on 9fb5894. It printed `check-task: add_pair_to_block: ok (L3)` and exited 0. The PR changes only fn/add_pair_to_block/{Spec,Table,bridge,Verif}.v and results/add_pair_to_block.toml. L0.v is untouched.\n\nThe statement is about the C function. Verif.body_add_pair_to_block is `semax_body Vprog Gprog f_add_pair_to_block add_pair_to_block_spec`, over the clightgen Clight of bzlib.c, using bzlib_env's Vprog and CompSpecs. The postcondition is `rl_at ... (add_pair_to_block S)`. That applies Bzip2Spec.AddPairToBlock.add_pair_to_block, the constant that AddPairToBlock.v's header names as the Oracle function, to the state S itself, so this is not a restatement. rl_at fixes the layout of all six fields (block, nblock = Zlength block, blockCRC, inUse as 0/1 flags, state_in_ch, state_in_len) and of the block array. The bytes past the run are kept as `sublist (run_bytes n) ... rest`, so the frame is exact.\n\nLevel: the function calls nothing, so with `uses = []` and Gprog = with_library prog [add_pair_to_block_spec], L3 is the same as L2. The record cites round 0's BZ2_hbAssignCodes for this convention.\n\nPreconditions: every PROP and SEP conjunct of the funspec is in `preconditions`. The ownership and separation of the six fields, the block array and the table are each stated. Each bound is one the task names or one the library guarantees:\n- `0 <= c < 256` holds because of the tests at bzlib.c:254 and 277.\n- `1 <= n <= 255` holds because init_RL sets ch = 256 together with len = 0, and ADD_CHAR_TO_BLOCK caps len at 255.\n- crc is a UInt32, and inUse has 256 entries.\n- Room in the block: `Zlength B + run_bytes n <= cap` and `<= Int.max_signed`. I checked the record's argument against bzlib.c:194 and 298-320: nblockMAX = 100000*bs - 19, the loop stops once nblock >= nblockMAX after an ADD_CHAR_TO_BLOCK that adds at most 5 bytes, and flush_RL adds at most 5 more. arr2 is far larger than that.\n\nThe table precondition (`ints crc_table` at gv _BZ2_crc32Table) is backed by Table.crc32Table_init. It proves by vm_compute that clightgen's initializer of BZ2_crc32Table is exactly crc_table, so the precondition can be met.\n\nTermination: the record has no `terminates` field, which is correct for a semax_body proof. The record says so in notes. `blocked` is empty, which is right at L3, the track's top level.\n\nThe proof's toolchain workarounds do not weaken the statement:\n- `Local Opaque Int.shru` is backed by crc_idx_int.\n- The `%assert` scope on the loop invariant only affects how it elaborates.\n\nNot required, possible follow-ups:\n- The CRC loop runs at most 255 times, so a termination argument could be added later if the track ever records one.\n- The followups about moving the BZ_UPDATE_CRC lemmas and the general list lemmas into the shared library are reasonable.\n- The difffuzz header update is outside this task and correctly listed under followups.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/vst/add_pair_to_block/e1",
     "draft": false,
