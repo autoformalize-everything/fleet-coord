@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 3,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-16T03:07:31Z",
-    "comments": [],
+    "at": "2026-12-16T03:08:06Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "fdfc9f08d2e0b37ac9ff3ab2eba91e42bdd3d6c3",
-    "summary": "I ran `bridge/check-task.sh add_pair_to_block` from a clean state. It passes: `check-task: add_pair_to_block: ok (L4)`, exit 0. The PR changes only `bridge/fn/add_pair_to_block/{CrcTable,Layout,Mem,Proof,Spec}.lean` and `results/add_pair_to_block.toml`. `Lifted.lean` and everything outside the task's paths are unchanged.\n\nWhat I checked beyond the script:\n\n- **The theorems are about the lifted C.** `add_pair_to_block_refines` and `add_pair_to_block_spec` are statements about `(lifted E (fuel + k) (.mem sb so)).run m`. `entry_spec` is about `entry E fuel`, which is what `Env.call` runs. The final memory is given exactly as `m.set! sb {os with est ...} |>.set! bk {ob with blk ...}`. `est` changes only nblock (so+108..111), inUse (so+128..383) and blockCRC (so+648..651). `blk` changes only block[S.block.size ..< new size]. Every other byte and object stays as it was. This matches bzlib.c:215-247, which writes exactly those fields and those bytes of the block.\n- **L2.** The statement applies `Bzip2.Oracle.Compress.Blocks.addPairToBlock S` itself: its block size, its inUse, its crc and its block data. It is not a restatement.\n- **L4.** `add_pair_to_block_spec` is proved from `add_pair_to_block_refines` together with `Proofs.Rle.Split.addPairToBlock_block`, `addPairToBlock_crc_inUse` and `Proofs.Crc.updateByte_eq_spec`. Its statement is written with `Bzip2.Spec.Rle1.pair` and `Bzip2.Spec.Crc.crcUpdate`, and it adds no hypotheses.\n- **Preconditions.** Every field of `Hyps` and `Table` appears in the record in words, and so does `entry_spec`'s fuel bound. I checked each one against the real callers: `flush_RL` (bzlib.c:254) and `ADD_CHAR_TO_BLOCK` inside `copy_input_until_stop` (bzlib.c:277, 298, 314).\n  - The EState and arr2 are separate BZALLOC'd objects, so `so = 0`, `bo = 0` and `bk != sb` hold.\n  - Both callers test `state_in_ch < 256`. When that test passes, `state_in_len` is between 1 and 255 (init_RL and the macro's assignments).\n  - nblock is at most nblockMAX + 9 = 100000*blockSize100k - 10. That keeps the writes inside arr2 and nblock below 2^31.\n  - The inUse bytes are always 0 or 1.\n  - `table_of_obj` proves the table precondition for the library's own `BZ2_crc32Table` where `globalAddr`/`globalMem` place it. It uses `decide +kernel` against the Oracle's generated `Crc.table`.\n\n  None of the preconditions is narrower than what the callers guarantee.\n- **terminates = true is justified.** The theorems give a k <= 515 such that the run returns `.ok` for every fuel on top of k.\n- `blocked = \"\"` is correct for L4.\n\nNot required by the task, for the track to decide: `Spec` takes `glob` (`Spec E.glob (E.call ...)`) instead of the `Spec (call)` form in AGENTS.md. This is needed because the function's behaviour depends on where `BZ2_crc32Table` is. The record documents it and raises it as follow-up (4). The shared-library moves in follow-ups (1)-(2), including the duplicated byte/Int32 lemmas and CrcTable.lean, are reasonable.",
-    "worker": "imlvts/corey-trial1"
+    "merged_sha": "fdfc9f08d2e0b37ac9ff3ab2eba91e42bdd3d6c3",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/add_pair_to_block/e1",
     "draft": false,
