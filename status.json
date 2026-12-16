@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-16T07:47:44Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-16T08:17:52Z",
-    "kind": "work",
-    "nonce": "87f1959a8d34a643",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "3f2bcf5e-2690-4b46-8359-0f6c10b0a0d7",
+      "turns": 1
+    },
+    "at": "2026-12-16T08:20:09Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing left inside this task. Outside it (in the record's follow-ups): the L2 counts in the trial only once trial/difffuzz/bsW.c has run its quota; bridge.v's WriteBits lemmas could move next to bs_writer_push in rocqspec/ for RefinedC and the bsPutUInt32/bsPutUChar/bsFinishWrite tasks; AGENTS.md could gain two recipes (write invariants with field_at as (EX ...)%assert; drop the (fun _ => emp) stack frame at the end of a void function); a shared t_EState name for compress.c.",
     "spec": "312eadaff2488365",
-    "spec_rev": "ba859c0af7d2b3d0d5f13693f68419d4782e44bd",
+    "summary": "bsW (compress.c:71-78) is proved at L3 on the VST track. fn/bsW/Spec.v: bsW_spec owns the four EState fields bsW touches (field_at: zbits under a readable share, numZ/bsBuff/bsLive under a writable one) and the zbits array as zb (zbits[0..numZ), numZ = Zlength zb) followed by room (any values, possibly uninitialized). Its postcondition applies the Oracle copy directly: bs_writer (zb ++ D) (Zlength (zb ++ D)) bsBuff' (bsLive mod 8 + n) = write_bits (bs_writer zb (Zlength zb) bsBuff bsLive) n v, with Zlength D = bsLive / 8, numZ/bsLive set concretely, the rest of room unchanged, and bsBuff' well formed again, so callers can chain calls. fn/bsW/bridge.v (std++, no VST logic) proves the arithmetic: bs_bytes_snoc (a bsNEEDW pass appends the next byte), flush_bytes (the Oracle's flush pushes the same top bytes), bsw_buff_eq, bsw_buff_wf, and bsw_writer, the main equation, which is closed under the global context. fn/bsW/Verif.v proves body_bsW : semax_body Vprog Gprog f_bsW bsW_spec, with a loop invariant indexed by the passes of bsNEEDW; Print Assumptions lists only the six allowed VST axioms. results/bsW.toml: level L3 (bsW calls nothing, uses = []), oracle Bzip2Spec.WriteBits.write_bits, 10 preconditions in words with why each caller (bsPutUInt32, bsPutUChar, sendMTFValues, BZ2_compressBlock) can meet them, cited against the C, no terminates (VST is partial correctness), blocked empty, and three follow-ups. Checked: `sh -c 'projects/bzip2/vst/check-task.sh bsW'` from clean prints `check-task: bsW: ok (L3)` and exits 0 (34 s). `git status` is clean with nothing untracked; `git diff --stat origin/master...HEAD` lists only projects/bzip2/vst/fn/bsW/{Spec.v,Verif.v,bridge.v} and projects/bzip2/vst/results/bsW.toml (4 files, 564 insertions, 5 deletions).",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/vst/bsW/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "a012e5bd686e96e825669f1a627a5d6d8559a900",
+    "number": 147,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "312eadaff2488365",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/147"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/vst/bsW",
