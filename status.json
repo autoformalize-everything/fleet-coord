@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -24,7 +24,16 @@
     "summary": "mainGtU (blocksort.c:345-469) is proved at L3 on the RefinedC track against Bzip2Spec.Gt.main_gt (the Rocq copy of Bzip2.Oracle.Compress.MainSort.gt). The spec and loop invariant are annotation lines in fn/mainGtU/mainGtU.c (lines 113-123 and 189-193). The return value is (main_gt B Q nblock i1 i2 bv).1 as boolean<u8>, *budget ends as (main_gt ...).2, and block and quadrant come back unchanged. Preconditions: 0 <= i1, i2 <= nblock + 14 (i1 = i2 allowed); arrays of at least nblock + 34 entries; 8 <= nblock and nblock + 8 <= 2^31 - 1; the exact budget condition -2^31 <= (main_gt ...).2, which main_gt_budget implies from -2^31 + nblock/8 + 2 <= bv; three disjoint owned pointers. The proof files are mgt_facts.v (one lemma per C step of main_gt, plus budget monotonicity), mgt_tac.v (mgt_solve, the rc::tactics) and mgt_rc.v (opacity, a list_insert_id rewrite hint, and a SimplifyHyp instance, simplify_hyp_own_array_norm). That instance removes the identity inserts RefinedC leaves in an array's type behind its &own pointer after every read; without it the proof did not finish (earlier check runs went 30+ minutes without completing). Checked: `sh -c 'projects/bzip2/refinedc/check-task.sh mainGtU'` printed `fnskel: mainGtU is upstream/blocksort.c:345-469 plus annotations`, `check-task: refinedc check fn/mainGtU/mainGtU.c: ingested and built`, `check-task: bzip2rc.fn.mainGtU.mainGtU.generated_proof_mainGtU.type_mainGtU: closed under the global context`, `check-task: mainGtU: ok at L3` (exit 0; /usr/bin/time -v: 1:22:44 wall, 4952 s user, peak RSS 15,190,620 kB). That run used the committed proof files (e02f6c5); 14095cb then committed only the results record, which check_task.read_record accepts at L3. `git status` is clean, and `git diff --stat origin/master...HEAD` shows only fn/mainGtU/mainGtU.c, fn/mainGtU/proofs/mainGtU/{mgt_facts,mgt_rc,mgt_tac}.v and results/mainGtU.toml. terminates = false, because RefinedC proves partial correctness.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-16T23:15:31Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-16T23:15:31Z",
+    "kind": "work",
+    "nonce": "3bd95c7b00d639e1",
+    "spec": "ae0888f0ca0fe412",
+    "spec_rev": "db17cbccf2a97bf43518ac69c00b678ac6b2ff29",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/mainGtU/e1",
