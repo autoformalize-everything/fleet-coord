@@ -3,32 +3,19 @@
   "epoch": 3,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "0c9b4148-673f-4a59-b39a-6172a4eb4315",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-16T12:54:45Z",
-    "epoch": 2,
-    "outcome": "success",
-    "progress": "Nothing is left within the task. L3 is the RefinedC track's top level (L4 is not defined for the Rocq tracks). L2, and so L3, counts in the trial once the differential fuzzer trial/difffuzz/bsW.c has run its quota, which the fleet tracks. The followups in the record are outside this task's files: (1) move the wrapping << typing rule (bsw_shl.v, the same rule as add_pair_to_block's apb_shl.v) into the shared library; (2) move bsw_facts.v's lemmas about the copy next to rocqspec/theories/WriteBits.v (they duplicate vst/fn/bsW/bridge.v); (3) add a shared annotated EState type; (4) WriteBits.v's header says it was never compiled on Rocq 9.3.0, but this build compiles it there with no warning; (5) trial/difffuzz/bsW.c's header still says both Rocq records are at L0.",
-    "spec": "09b5cd8b6cb6fc07",
-    "summary": "bsW (compress.c:71-78, with bsNEEDW compress.c:58-67) is proved at L3 on the RefinedC track against Bzip2Spec.WriteBits.write_bits, the constant that rocqspec/theories/WriteBits.v's header names as the Oracle function. The spec in fn/bsW/bsW.c (type_of_bsW) says that bs_writer of the state bsW leaves equals write_bits (bs_writer zb (length zb) bsBuff bsLive) n v, applying write_bits in rc::ensures. It also gives back the well-formedness of bsBuff/bsLive for the next call, and length D = bsLive / 8 for the bytes stored. The previous attempt had written the annotations and the three proof files (bsw_facts.v, bsw_rc.v, bsw_shl.v) but no results record, and its last change (dropping bsw_shl.v's type_options import) had never been built. This attempt built it (refinedc check: \"File fn/bsW/bsW.c successfully checked.\"). It then reviewed the statement against the callers: every bsW call site in compress.c has 1 <= n <= 24 with v < 2^n; numZ is reset at bzlib.c:121 and compress.c:609; bsFinishWrite runs only after the last bsW (compress.c:657-665); and the EState and arr2 are separate allocations (bzlib.c:168, 178). So every precondition is one the library's callers can meet. Re-checking every file:line in the comments against the code found three wrong comments, now fixed: bsw_facts.v listed bs_bytes_0 as an exception to a range it is not in; bsw_shl.v cited AGENTS.md:40 for a sentence spanning 40-41; and a sentence of bsw_shl.v did not parse. The RefinedC citations were confirmed at RefinedC e52b77f: lang.v:327 and 336, int.v:141-170, lifting.v:555-568. results/bsW.toml is written with level L3, theorems [type_bsW], oracle Bzip2Spec.WriteBits.write_bits, 12 preconditions in words, uses = [] (bsW has no callees, targets.tsv:6), blocked = \"\", and no `terminates` (RefinedC proves partial correctness; the notes say termination is not proved). It also has notes on the statement and the proof, and 5 followups. Final check on the committed tree, sh -c 'projects/bzip2/refinedc/check-task.sh bsW': \"check-task: bzip2rc.fn.bsW.bsW.generated_proof_bsW.type_bsW: closed under the global context\" and \"check-task: bsW: ok at L3\", exit 0 (57 s). git status is clean, and git diff --stat origin/master...HEAD touches only fn/bsW/bsW.c, fn/bsW/proofs/bsW/{bsw_facts,bsw_rc,bsw_shl}.v and results/bsW.toml.",
-    "worker": "imlvts/corey-trial2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-16T13:32:14Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-16T13:32:14Z",
-    "kind": "review",
-    "nonce": "50d8a638f815a470",
-    "spec": "09b5cd8b6cb6fc07",
-    "spec_rev": "612b02f3515e9c0972673440ff5094b84c02ae46",
+    "at": "2026-12-16T13:34:00Z",
+    "comments": [],
+    "epoch": 3,
+    "outcome": "approve",
+    "reviewed_sha": "edb45aa61e0c747ba64f8ad3e34000f97ff2d4fd",
+    "summary": "I approve this PR. I ran `projects/bzip2/refinedc/check-task.sh bsW` on edb45aa. It exited 0 and printed \"type_bsW: closed under the global context\" and \"bsW: ok at L3\". The diff only touches fn/bsW/* and results/bsW.toml.\n\nWhat the theorem is about: type_bsW is the lemma that refinedc check generates for the real compress.c:71-78 body, including the bsNEEDW macro (compress.c:58-67). fnskel confirms the file is upstream code plus annotation lines only. The spec's rc::ensures applies Bzip2Spec.WriteBits.write_bits itself: bs_writer (zb ++ D) (length (zb ++ D)) b2 (bl mod 8 + n) = write_bits (bs_writer zb (length zb) b bl) n v. bs_writer, the abstraction of the C state, is the one in rocqspec/theories/WriteBits.v, not a helper of the author's. Together with length D = bl/8 and the zero low bits of b2, the postcondition pins down the state bsW leaves, and it gives back the preconditions on bsBuff and bsLive for the next call. bsW has no callees (targets.tsv), so uses = [] and L3 is the same as L2. That is recorded honestly.\n\nThe new << typing rule (bsw_shl.v) is proved from Caesium's semantics through wp_binop_det_pure and ArithOpII, not assumed. No file has Admitted, admit or Axiom.\n\nPreconditions: the record lists all of them: the EState ownership with an arbitrary frame for the other 35 fields, the separately owned zbits cells, the C types of n and v, the range and zero-low-bits conditions on bsBuff, 0 <= bsLive <= 32, both bounds for numZ + bsLive/8, 0 <= n, 0 < bsLive mod 8 + n <= 32, and v < 2^n. Each one is needed to rule out UB or to make the oracle equation hold, and the library's callers can meet them. I checked every bsW call in compress.c (85-88, 96, 505, 510, 519-537, 564, 584, 648, 650). Each has 1 <= n <= 24 and v < 2^n. numZ is reset at bzlib.c:121 and compress.c:609, zbits = &arr2[nblock] (compress.c:619), and BZ2_bsInitWrite sets bsBuff and bsLive to 0. The condition 0 < bsLive mod 8 + n <= 32 is weaker than the task's n <= 24, which is fine.\n\nTermination: the record has no `terminates` and its notes say termination is not proved. That is correct, since RefinedC proves partial correctness only. `blocked` is empty, which is right at L3.\n\nNot required, for the summary only: the followups are reasonable. They are moving the wrapping-shl rule into the shared library (it duplicates apb_shl.v), moving bsw_facts.v's lemmas next to WriteBits.v, adding a shared EState type, and fixing stale header comments in WriteBits.v and difffuzz/bsW.c.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/bsW/e1",
     "draft": false,
