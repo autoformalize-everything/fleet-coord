@@ -1,46 +1,31 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial1",
   "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
-      "exit": 1,
+      "exit": 0,
       "model": "claude-opus-5-5",
       "reason": "exit",
-      "session": "a8259d71-2193-40fe-bf00-d929935269d9",
+      "session": "b0b41475-8a8e-4ffb-bacc-852ce0e007fa",
       "turns": 1
     },
-    "at": "2026-12-16T10:19:27Z",
-    "debug": {
-      "detail": null,
-      "kind": "task",
-      "verify_log": "not run: the usage limit stopped the agent before it finished",
-      "verify_ok": false
-    },
-    "epoch": 1,
-    "outcome": "partial",
-    "progress": null,
+    "at": "2026-12-16T13:32:10Z",
+    "epoch": 2,
+    "outcome": "success",
+    "progress": "Nothing left for this task. Outside it: Gt.v has not been compiled on the RefinedC track's Rocq 9.3.0 / std++ dev. This container has only Rocq 9.1.1, no docker and no network; the header says so, as the sibling copies' headers do. It uses of std++ only what AssignCodes.v and cdt_facts.v already build with there. Step 7 (the fuzz campaign in fuzz.toml) is outside this task's paths. The README's example campaign flags (-timeout=60, -max_len=4096 for this harness) fit: the slowest correct call takes about 0.2 s.",
     "spec": "122e353341891f46",
-    "summary": "",
-    "worker": "imlvts/corey-trial2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-16T12:40:31Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-16T13:30:44Z",
-    "kind": "work",
-    "nonce": "6cf928c231980aa3",
-    "spec": "122e353341891f46",
-    "spec_rev": "612b02f3515e9c0972673440ff5094b84c02ae46",
+    "summary": "The branch holds the Rocq copy of Bzip2.Oracle.Compress.MainSort.gt and its differential fuzzer: rocqspec/theories/Gt.v (main_gt block quadrant n a b budget is the Oracle function itself, named in the header; one definition per loop of gt: mgt_cmp12, mgt_cmp8, mgt_wrap, mgt_rounds with an exact fuel, mgt_loop for the C's do-while from its variables; one-step lemmas, mgt_wrap_range, main_gt_budget; gt calls no other Oracle function, so no other copy is reused), extraction/Gt.v and ocaml/Gt.ml(i), the glue mainGtU.ml, the Lean side ffi/Bzip2/DiffFuzz/mainGtU.lean (gt is private, so it is called through its compiled ___boxed symbol) and the harness mainGtU.c (check 1: main_gt = gt, answer and budget; check 2: the C mainGtU, under ASan/UBSan on exact-size arrays, = gt). Its header lists the preconditions as a proof would state them: 8 <= nblock, nblock + 8 <= 2^31 - 1; length block = length quadrant = nblock + 34 with entries in 0..255 and 0..65535; 0 <= i1, i2 <= nblock + 14, i1 <> i2; -2^31 + nblock / 8 + 2 <= budget <= 2^31 - 1.\n\nThis attempt: I read Gt.v against MainSort.lean:27-54 line by line (same function on every Oracle argument: Z for the Nats and Ints, no operation wraps, the fuel is exactly the number of rounds the loop can run) and checked every file:line reference in Gt.v and mainGtU.c against blocksort.c and MainSort.lean. Changes (commit cafd0be): (1) the harness drew nblock <= 1024 only, so no place passed 1057, while every caller has nblock >= 10000; a copy reading places modulo 2^16 (M4) ran 313474 inputs in 121 s without a finding. One input in 4096 (4+ bytes, chosen by its FNV-1a hash) now gets nblock = 2^16 + u % 256, with a difference forced by comparison 19 so the call ends in the first round (40-180 ms). Choosing large blocks by input bytes made libFuzzer run 177 inputs/s, and without the 4-byte minimum the 1-byte input 05 was a large block; both are explained in the header. (2) Gt.v's header claimed no place leaves [0, nblock + 34); i1 and i2 do reach nblock + 34 before the wrap. Now it says every read is in [0, nblock + 34). (3) The 106-character @[extern] line in mainGtU.lean is split with a Lean string gap; the generated C calls the same symbol.\n\nChecks: the verify command (sh projects/bzip2/trial/difffuzz/build.sh mainGtU && build/mainGtU -max_total_time=120 -timeout=60 -max_len=4096) on the final tree: 'extract.sh: ok: ocaml/ matches the extraction', 'Done 312389 runs in 121 second(s)', exit 0, no finding, 158 calls on large blocks. Before the change the same command gave 350003 runs. Side by side (60 s, two seeds) the new harness runs 76% as many inputs, so large blocks cost between a tenth and a quarter of the throughput. Gt.v compiles on Rocq 9.1.1 / std++ 1.12.0 with no output (no warnings). git diff --stat origin/master...HEAD: 7 files, all on the task's list; git status clean, nothing untracked. tools/lint_style.py on mainGtU.lean: no line-length finding (only the namespace findings every difffuzz Lean file gets, because the tool is outside its directories).\n\nStep 6, on the final harness: each wrong copy was built in a copy of the tree outside the repository and fuzzed from an empty corpus, seeds 1-5, with the verify flags. M1, mgt_wrap's i >= n made i > n: all 5 aborted at check 1 ('AFE-FUZZ: mainGtU: main_gt and gt differ') in 0.10-0.43 s (29-1275 inputs). M2, the loop exit k < 0 made k <= 0: all 5 in 0.10-0.16 s (23-326 inputs), e.g. nblock 88, where the copy runs 12 rounds and the Oracle and C 13. M3, the quadrant answer qx > qy made qy > qx: all 5 in 0.09-0.10 s (3-16 inputs). M4, places read modulo 2^16: seeds 2-5 at check 1 in 3.6, 15.4, 21.2 and 88.1 s; seed 1 as a libFuzzer timeout after 62 s (on a large block the wrong reads miss the difference and the copy runs thousands of rounds; the correct copy answers that input in the first round). In all 19 disagreements the C agreed with the Oracle. The copy in the tree is the correct one. The full record is in commit cafd0be's message (the earlier commit 9c8ac1f recorded M1-M3 on the previous harness).",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/rocqspec/mainGtU/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "9c8ac1f1ebb2d94504e7e885fbee3a7977920097",
+    "head_sha": "cafd0be0eb2e8d37ac978d4fb44dde013c8e7b3a",
     "number": 152,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "122e353341891f46",
