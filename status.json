@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "mainGtU reaches L4 on the prooflib track. Bzip2ProofLib.Fn.mainGtU.mainGtU_refines (fn/mainGtU/Proof.lean) is AbiCallOk (total correctness: no fault, termination, return to x30, callee-saved regs/sp preserved, other memory unchanged) for the 684 bytes of .text.mainGtU at any placement, with Spec.mainGtUSpec: x0 is the C Bool of the Oracle's own private Bzip2.Oracle.Compress.MainSort.gt on the decoded block/quadrant, *budget holds gt's budget mod 2^32, block and quadrant unchanged. Preconditions (all met by the only caller chain mainSort->mainQSort3->mainSimpleSort, with C lines in the record): 8 <= nblock, nblock + 8 < 2^31, i1, i2 <= nblock + 14, block and quadrant with >= nblock + 34 entries (read-only fractions), budget owned in full; no precondition on the budget value and none for i1 != i2. New files: Arith.lean (32-bit value lemmas), First.lean (blocks 0-11 + returns 30/31, composed against cmpRun), Round.lean (blocks 13-29, eight places per round against cmpRound, round end with wrap/budget/k, loop by induction on rounds left), Machine.lean (block 12, mainGtU_model against gtRun via liftFn_abiCallOk_decompiled_noRelocs), Proof.lean (spec_eq via the earlier attempt's Oracle.gt_eq_gtRun_mem). L3 is vacuous (no callees, uses = []); L4 chains by name to Bzip2.Proofs.Compress.MainSort.Gt.gt_sound (projects/bzip2/proofs/Bzip2/Proofs/Compress/MainSort/Gt.lean:549), whose hypotheses imply this record's except nblock + 8 < 2^31, which every library block meets. The record's oracle is the private gt's kernel name _private.Bzip2.Oracle.Compress.MainSort.0.Bzip2.Oracle.Compress.MainSort.gt (check-task compares a constant name; the source name is not a constant). Checked: `sh -c 'projects/bzip2/prooflib/check-task.sh mainGtU'` from the worktree root prints `check-task: mainGtU: ok (L4)` (final run on commit 188b792: 29.1 s; all nine fn.mainGtU modules build without warnings); #print axioms mainGtU_refines = [propext, Classical.choice, Quot.sound]; mainGtUSpec's value uses the constant _private.Bzip2.Oracle.Compress.MainSort.0.Bzip2.Oracle.Compress.MainSort.gt; core Lean 4.35 rejects `open private` and no Batteries is in the image (so Spec.lean's term elaborator is needed); git status clean and `git diff --stat origin/master...HEAD` lists only fn/mainGtU/* and results/mainGtU.toml. Every file:line cited in the record was re-read at that line.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-16T18:23:20Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-16T18:23:20Z",
+    "kind": "review",
+    "nonce": "a5ce043841e72408",
+    "spec": "c418bcf527126099",
+    "spec_rev": "b173e5d47b34cdc6714abb13b1a9111d760bf309",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/mainGtU/e1",
