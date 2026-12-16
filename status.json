@@ -3,32 +3,19 @@
   "epoch": 2,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "b9873513-6b3f-4d20-b2d9-437c0317eb6f",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-16T14:15:52Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing left for this task. Follow-ups outside its files are recorded in the notes: (1) check_task.py:172 matches the oracle by its exact constant name, so the private Oracle function is recorded under its full name _private.Bzip2.Oracle.Compress.MainSort.0.Bzip2.Oracle.Compress.MainSort.gt (same constant as Bzip2.Oracle.Compress.MainSort.gt in oracle-map.tsv:23). The check could compare privateToUserName? instead; the same applies to mainSimpleSort, mmed3, mainQSort3, fallbackSimpleSort and fallbackQSort3. (2) Mem.lean's general byte/BitVec lemmas belong in bridge/Bzip2/Bridge/Proofs/. (3) gt_budget, verdict_le/ge and the unrolled forms of gt belong in proofs/.../MainSort/Gt.lean. (4) Library.link fuel monotonicity. mainSimpleSort's proof must show that the budget does not overflow between its checks (it checks once per three insertions, blocksort.c:552); the record says so.",
-    "spec": "0d68f3b9ee3746be",
-    "summary": "mainGtU (blocksort.c:345-469) is proved at L4 on the bridge track, with terminates = true and blocked empty. Files: bridge/fn/mainGtU/{Spec,Mem,Oracle,Loops,Proof}.lean and bridge/results/mainGtU.toml. mainGtU_refines (L2): for every call meeting Hyps, the lifted run returns within 17*(nblock/8)+49 blocks, with no UB, the Oracle's gt answer as 1/0, and changes only the budget's 4 bytes, to gt's budget. mainGtU_correct (L4): for mainSimpleSort's comparison (rotations of w agreeing on their first d<=15 bytes, Ext, QuadOk, nblock>=10000), the answer is right for Bzip2.Spec.Bwt.le on Bzip2.Spec.Bwt.rotation (via gt_sound and key_rotation), and the budget is not raised. entry_spec: entry meets Spec with fuel >= fuelBound = 17*2^28+49. Oracle.lean also has gt_budget: budget-((n+8)/8+1) <= gt's budget <= budget, so callers can meet the no-overflow precondition from a plain bound. The record lists every precondition in words, how mainSimpleSort/mainQSort3/mainSort/BZ2_blockSort meet each one (C lines re-read and cited), and the follow-ups. Checks run: `sh -c 'projects/bzip2/bridge/check-task.sh mainGtU'` printed \"check-task: mainGtU: ok (L4)\" (rc=0, 21.8 s). Its theorems.log shows all three theorems resting only on [propext, Classical.choice, Quot.sound]. Its clean build of fn/mainGtU has 0 warnings. `git status` is clean; `git diff --stat origin/master...HEAD` lists only fn/mainGtU/{Loops,Mem,Oracle,Proof,Spec}.lean and results/mainGtU.toml. Lifted.lean and upstream are unchanged.",
-    "worker": "imlvts/corey-trial1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-16T17:40:32Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-16T17:40:32Z",
-    "kind": "review",
-    "nonce": "a2bd72818411e813",
-    "spec": "0d68f3b9ee3746be",
-    "spec_rev": "9e736380c5d95c59e67fdac12470c3063aa3d8c5",
+    "at": "2026-12-16T17:42:23Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "d7a98db51489d1e84e241b1355db13f90820a4d2",
+    "summary": "I approve this PR: it proves mainGtU at L4, and the record matches what is proved.\n\nThe check: I ran `projects/bzip2/bridge/check-task.sh mainGtU` myself. It printed `check-task: mainGtU: ok (L4)` with rc=0 in 45 s. theorems.log shows that mainGtU_refines, mainGtU_correct and entry_spec rest only on propext, Classical.choice and Quot.sound. The diff touches only fn/mainGtU/{Spec,Mem,Oracle,Loops,Proof}.lean and results/mainGtU.toml. Lifted.lean is unchanged (the check regenerates it and compares). None of the new files contain set_option, axiom, native_decide, implemented_by or unsafe.\n\nWhat the theorems are about: every theorem runs the generated `lifted` or `entry` on concrete memory. mainGtU_refines states that the run returns exactly (ret8 (gt ...).1, withBudget m kd od obd (gt ...).2). That is the Oracle's private gt itself, not a restatement of it. The memory after the run is given exactly: only the budget's 4 bytes change. The result is the Oracle's Bool as 1 or 0.\n\nThe oracle field: it gives the `_private.` name. This is the constant the statement applies, and check_task.py:172 compares names exactly, so it cannot be avoided. The note explains it, and the follow-up to compare with privateToUserName? is the right fix outside this task.\n\nL2, L3 and L4: L2 holds as described above. For L3, mainGtU's lifted code has no E.call, so `uses = []` is correct. mainGtU_correct chains mainGtU_refines with the proofs library's Gt.gt_sound (GtSound, Basic.lean:106) and Fallback.Sort.key_rotation. Its statement mentions Bzip2.Spec.Bwt.le and Bzip2.Spec.Bwt.rotation, which is a real L4 chain. Its extra hypotheses are exactly the ones GtSound assumes: 10000 <= w.size, Ext, QuadOk, x and y below w.size, d <= 15, and agreement on the first d bytes (pre).\n\nPreconditions: the record lists every field of Hyps and every extra hypothesis of the L4 theorem and entry_spec. I checked them against the C, and the real call chain meets each one:\n- d <= 15: mainQSort3 calls mainSimpleSort as soon as d > MAIN_QSORT_DEPTH_THRESH = 14 (blocksort.c:617, 650-651), so i1 and i2 are below n + 15.\n- quadrant offset is even: blocksort.c:1052-1054.\n- budget has its own object: it is BZ2_blockSort's local variable (blocksort.c:1040, 1068).\n- n >= 10000 and n + 8 < 2^31 both hold.\n- block and quadrant may share an object. Hyps allows this and does not require them to be disjoint, which is fine because mainGtU only reads them.\n- budget_ge is stated in terms of the budget gt leaves. It is exactly the C's own no-overflow condition: `(*budget)--` is `add nsw`, Lifted.lean:637. No weaker precondition could work. gt_budget turns it into a plain lower bound that callers can use. The record states correctly that bounding the decrements between mainSimpleSort's once-per-three-insertions checks is mainSimpleSort's proof obligation.\n\nterminates = true is justified: mainGtU_refines gives a run that returns .ok within k <= 17*(n/8)+49 blocks for every fuel. blocked is empty, which is correct at L4.\n\nNot required, for the follow-ups: the general byte and BitVec lemmas in Mem.lean, and gt_budget, verdict_le and verdict_ge in Oracle.lean, belong in the shared or proofs library, as the notes already say.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/mainGtU/e1",
     "draft": false,
