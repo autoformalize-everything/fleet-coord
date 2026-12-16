@@ -1,46 +1,31 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial1",
   "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
-      "exit": 1,
+      "exit": 0,
       "model": "claude-opus-5-5",
       "reason": "exit",
-      "session": "f341e107-4cec-4b2f-8f72-f2cc4d648d68",
+      "session": "f5c7ca55-ddca-475b-81a0-cd9fee46172d",
       "turns": 1
     },
-    "at": "2026-12-16T14:28:09Z",
-    "debug": {
-      "detail": null,
-      "kind": "task",
-      "verify_log": "not run: the usage limit stopped the agent before it finished",
-      "verify_ok": false
-    },
-    "epoch": 1,
-    "outcome": "partial",
-    "progress": null,
+    "at": "2026-12-16T18:12:20Z",
+    "epoch": 2,
+    "outcome": "success",
+    "progress": "Nothing left for this task. Follow-ups outside its files are in the record's notes: move Arith.lean's 32-bit lemmas, Model.lean's qBytes layout lemmas and ret31/ret31n into the shared library; one shared elaborator for the private main-sort Oracle functions (gt, simpleSort, med3, quickSort); check-task could resolve private Oracle names with Lean.privateToUserName? so records may use the source name.",
     "spec": "c418bcf527126099",
-    "summary": "",
-    "worker": "imlvts/corey-trial2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-16T17:40:31Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-16T18:10:40Z",
-    "kind": "work",
-    "nonce": "3bd6b648e2ee711a",
-    "spec": "c418bcf527126099",
-    "spec_rev": "9e736380c5d95c59e67fdac12470c3063aa3d8c5",
+    "summary": "mainGtU reaches L4 on the prooflib track. Bzip2ProofLib.Fn.mainGtU.mainGtU_refines (fn/mainGtU/Proof.lean) is AbiCallOk (total correctness: no fault, termination, return to x30, callee-saved regs/sp preserved, other memory unchanged) for the 684 bytes of .text.mainGtU at any placement, with Spec.mainGtUSpec: x0 is the C Bool of the Oracle's own private Bzip2.Oracle.Compress.MainSort.gt on the decoded block/quadrant, *budget holds gt's budget mod 2^32, block and quadrant unchanged. Preconditions (all met by the only caller chain mainSort->mainQSort3->mainSimpleSort, with C lines in the record): 8 <= nblock, nblock + 8 < 2^31, i1, i2 <= nblock + 14, block and quadrant with >= nblock + 34 entries (read-only fractions), budget owned in full; no precondition on the budget value and none for i1 != i2. New files: Arith.lean (32-bit value lemmas), First.lean (blocks 0-11 + returns 30/31, composed against cmpRun), Round.lean (blocks 13-29, eight places per round against cmpRound, round end with wrap/budget/k, loop by induction on rounds left), Machine.lean (block 12, mainGtU_model against gtRun via liftFn_abiCallOk_decompiled_noRelocs), Proof.lean (spec_eq via the earlier attempt's Oracle.gt_eq_gtRun_mem). L3 is vacuous (no callees, uses = []); L4 chains by name to Bzip2.Proofs.Compress.MainSort.Gt.gt_sound (projects/bzip2/proofs/Bzip2/Proofs/Compress/MainSort/Gt.lean:549), whose hypotheses imply this record's except nblock + 8 < 2^31, which every library block meets. The record's oracle is the private gt's kernel name _private.Bzip2.Oracle.Compress.MainSort.0.Bzip2.Oracle.Compress.MainSort.gt (check-task compares a constant name; the source name is not a constant). Checked: `sh -c 'projects/bzip2/prooflib/check-task.sh mainGtU'` from the worktree root prints `check-task: mainGtU: ok (L4)` (final run on commit 188b792: 29.1 s; all nine fn.mainGtU modules build without warnings); #print axioms mainGtU_refines = [propext, Classical.choice, Quot.sound]; mainGtUSpec's value uses the constant _private.Bzip2.Oracle.Compress.MainSort.0.Bzip2.Oracle.Compress.MainSort.gt; core Lean 4.35 rejects `open private` and no Batteries is in the image (so Spec.lean's term elaborator is needed); git status clean and `git diff --stat origin/master...HEAD` lists only fn/mainGtU/* and results/mainGtU.toml. Every file:line cited in the record was re-read at that line.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/mainGtU/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "a6acb4c54ce82ffc3beec1f86c055cb270f1b04c",
+    "head_sha": "188b7924f9157677f526c0356c71bc4c7f0b3642",
     "number": 158,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "c418bcf527126099",
