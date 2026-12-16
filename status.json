@@ -3,20 +3,14 @@
   "epoch": 3,
   "failed_at": "2026-12-16T03:43:34Z",
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-16T04:30:11Z",
-    "comments": [],
+    "at": "2026-12-16T04:30:22Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "6f0d94a4846a5ea86fbfa0199737ec595e207b3e",
-    "summary": "Approve. I ran `projects/bzip2/vst/check-task.sh BZ2_bzlibVersion` on 6f0d94a: it exits 0 and prints `check-task: BZ2_bzlibVersion: ok (L1)`. The diff against origin/master changes only fn/BZ2_bzlibVersion/{Literal,Spec,Verif}.v and results/BZ2_bzlibVersion.toml, so it stays inside the task's paths.\n\nWhat the check cannot judge:\n- The theorem is about the C function as clightgen parsed it. body_BZ2_bzlibVersion is `semax_body Vprog Gprog f_BZ2_bzlibVersion BZ2_bzlibVersion_spec` against the committed clight/bzlib.v (f_BZ2_bzlibVersion at line 14976: no params, no temps, returning `tptr tschar`). It is not a restatement of the function. Literal.version_literal pins the returned global ___stringlit_6 to the Clight `prog_defmap` entry. That entry is a read-only char[19] holding \"1.0.8, 13-Jul-2019\" and a NUL, which matches bzlib_private.h:39, and the lemma is checked by vm_compute.\n- The recorded level is the level proved. trial/oracle-map has no Oracle for this function, so `oracle = \"\"` and L1 is the ceiling (CONTRACT.md section 8). `blocked = \"\"` is correct. `uses = []` is correct because the body calls nothing.\n- The preconditions are complete and do not burden callers. PRE has no PROP, no PARAMS and an empty SEP. The only assumption is GLOBALS (gv), which the record lists, and any caller (bzlib.c:53, bzip2.c) meets it. The postcondition is stronger than L1 requires: it returns exactly gv ___stringlit_6. That strengthens the result and does not weaken it.\n- Termination is recorded honestly. The record has no `terminates` field, and the notes explain why: semax_body is partial correctness, and a Clight.step theorem would depend on CompCert's Events Parameters, which are not among the allowed axioms. This matches CONTRACT.md's \"without the field, termination is not shown\".\n- The citations are correct. bzlib.c:1369-1372 is the function, bzlib.c:1371 is `return BZ_VERSION;`, bzlib_private.h:39 is the #define, and bzlib.c:53 is the call in BZ2_bz__AssertH__fail.\n\nNon-blocking notes for the trial, not required by this task: (1) Follow-up (1) in the notes, on whether Events.external_functions_sem and Events.inline_assembly_sem may be allowed so VST records can carry `terminates = true` for straight-line functions, is a fair question for the people running the trial. (2) literal_init could go to the shared library for BZ2_bzerror, as the notes suggest.",
-    "worker": "imlvts/corey-trial2"
+    "merged_sha": "6f0d94a4846a5ea86fbfa0199737ec595e207b3e",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/vst/BZ2_bzlibVersion/e2",
     "draft": false,
