@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -29,7 +29,16 @@
     "summary": "mainGtU (blocksort.c:345-469) is proved at L4 on the leanmlir track, against the oracle the task names, the private Bzip2.Oracle.Compress.MainSort.gt, used with open private. mainGtU_refines (L2, fn/mainGtU/Refines.lean): sem X (args a b pB pQ n pU) s = .value (retv (gt B Q n a b budget).1, s'), with the budget afterwards (gt ...).2 and nothing else changed (Frame); there is no UB and the run terminates. mainGtU_spec (L4, EndToEnd.lean) chains it through the project's gt_sound and Fallback.Sort.key_rotation: the answer orders the rotations at x and y as Bzip2.Spec.Bwt.le does, and the budget does not rise. L3 holds trivially: mainGtU has no callees. Files are all under fn/mainGtU/: Mem (a copy of bsW's memory facts), Basic, Steps (a step lemma for each of the 60 nodes), Oracle (gt one comparison at a time, plus gt_budget_ge: the budget falls by at most (n+8)/8+1), Run (the run matched with gt: pre0..pre12, rnd0..rnd7, and loop by induction on k), Refines, EndToEnd and Spec. results/mainGtU.toml records L4 with 12 preconditions in words, uses = [], terminates = true. Checked: `sh -c 'projects/bzip2/leanmlir/check-task.sh mainGtU'` on HEAD 4c9d82b. Its build/check logs show Program.lean and ir.ll regenerate identically, 'Build completed successfully (2177 jobs)', AFE-AXIOMS [propext, Classical.choice, Quot.sound] for both theorems, and AFE-REACH ... Bzip2LeanMLIR.Fn.mainGtU.fn true for both. It still exits 1 with only these three lines: 'FAIL mainGtU: Bzip2LeanMLIR.Fn.mainGtU.mainGtU_spec is not about the oracle `Bzip2.Oracle.Compress.MainSort.gt`', the same for mainGtU_refines, and 'the oracle `Bzip2.Oracle.Compress.MainSort.gt` is not defined in the Oracle (a module Bzip2.Oracle.*), but in none'. That is the spec issue below. git status is clean, and git diff --stat origin/master...HEAD lists only fn/mainGtU/{Basic,EndToEnd,Mem,Oracle,Refines,Run,Spec,Steps}.lean and results/mainGtU.toml. The C references in the record and the docstrings were re-read at their lines.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-16T18:25:17Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-16T18:25:17Z",
+    "kind": "work",
+    "nonce": "3beca7aa7f543387",
+    "spec": "8114c0d0e5f037ec",
+    "spec_rev": "b173e5d47b34cdc6714abb13b1a9111d760bf309",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/mainGtU/e1",
