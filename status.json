@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "mainGtU (blocksort.c:345-469) is at L4 on the leanmlir track, and check-task now accepts it. The proof is unchanged from the previous attempt (afe-oss #154). mainGtU_refines (L2, fn/mainGtU/Refines.lean) shows that sem X (args a b pB pQ n pU) s = .value (retv (gt B Q n a b budget).1, s'). It applies the Oracle's private gt itself (oracle/Bzip2/Oracle/Compress/MainSort.lean:27, via open private). The budget afterwards is (gt ...).2 and nothing else changes (Frame). mainGtU_spec (L4, EndToEnd.lean) chains this through the project's gt_sound and Fallback.Sort.key_rotation to Bzip2.Spec.Bwt.le on Bzip2.Spec.Bwt.rotation. L3 holds trivially because there are no callees (uses = []). terminates = true because Fn.run is poison on a run that never finishes. The previous attempt was blocked only because check_task.py could not resolve a private oracle. afe-oss #155 fixed that (check_task.py:124-125, privateToUserName?). This attempt: (1) Ran `sh -c 'projects/bzip2/leanmlir/check-task.sh mainGtU'` on the merged branch. It printed `check-task: OK mainGtU (L4)` and exited 0. (2) Updated results/mainGtU.toml. The notes said check-task cannot pass and asked for the check fix as follow-up (4). They now say how the private oracle is matched (since #155), and that follow-up is dropped. (3) Made the wording exact where it was loose. Mem.lean is fn/bsW/Mem.lean's definitions and lemmas, copied unchanged except for the namespace. The import and the docstring also differ. bsW's file is hbCreateDecodeTables's general memory facts without Words, Bytes and Syms, plus Disj.of_le. The return is two nodes, 58 and 59. pre12 is node 24, which enters the rounds. Mem.lean's docstring now says the same. What I checked: the final run of check-task on HEAD 65fa3c5 printed `check-task: OK mainGtU (L4)` and exited 0. In build/check/mainGtU: import.log says 'import_c: mainGtU: Program.lean and ir.ll regenerate identically'. build.log has all nine mainGtU modules rebuilt and 'Build completed successfully (2177 jobs)'. theorems.log has 'AFE-AXIOMS ... [propext, Classical.choice, Quot.sound]' for both theorems. It also has AFE-REACH ... true for both Bzip2LeanMLIR.Fn.mainGtU.fn and Bzip2.Oracle.Compress.MainSort.gt, for each theorem, and 'AFE-MODULE Bzip2.Oracle.Compress.MainSort.gt Bzip2.Oracle.Compress.MainSort'. git status is clean. git diff --name-only origin/master...HEAD lists only fn/mainGtU/{Basic,EndToEnd,Mem,Oracle,Refines,Run,Spec,Steps}.lean and results/mainGtU.toml. I re-read every C citation in the record and in the step-lemma docstrings at its line. These are blocksort.c:358, 360-468, 514/528/542, 617, 649-651, 692, 704, 795-797, 897-900, 1000-1001, 1034-1068, bzlib_private.h:70 and 186-189, and bzlib.c:194 and 198. I also checked the other claims against the code. Program.lean has 60 nodes, env X := X, globals = [], and ir.ll has no calls. ir.ll:622-623 has the add nsw -1 and its store. Ext, QuadOk and GtSound in Bzip2.Proofs.Compress.MainSort.Basic match the record, as does Frame in Mem.lean. mainSimpleSort's env binds mainGtU to fn.callee (env X). Every theorem name the record cites exists (step0..step59 with step57_go and step57_exit, pre0..pre12, rnd0..rnd7, loop, write_ne, Final.step, Final.step_if, gt_eq, bsw_denote, hb_denote, sllvm_denote).",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-16T23:17:12Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-16T23:17:12Z",
+    "kind": "review",
+    "nonce": "317dc08a20354b0e",
+    "spec": "8114c0d0e5f037ec",
+    "spec_rev": "db17cbccf2a97bf43518ac69c00b678ac6b2ff29",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/mainGtU/e1",
