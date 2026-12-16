@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "BZ2_bzlibVersion (bzlib.c:1369-1372; `return BZ_VERSION;` at bzlib.c:1371) is proved at L1 on the bridge track. That is its highest level: trial/oracle-map.tsv:19 has no Oracle function for it, so CONTRACT.md section 8 caps it at L1, and blocked is empty. Files: bridge/fn/BZ2_bzlibVersion/Proof.lean, bridge/fn/BZ2_bzlibVersion/Spec.lean, and the record bridge/results/BZ2_bzlibVersion.toml (level L1, terminates = true, oracle = \"\", uses = []). Theorems (namespace Bzip2.Bridge.Fn.BZ2_bzlibVersion): (1) bzlibVersion_returns: for every Env E, memory m and fuel, (lifted E (fuel + 1)).run m = .ok (E.glob \"bzlib.c:.str.5\", m). It has no hypotheses. So: no UB, the function returns after its one block, the result is the address of BZ_VERSION's literal, and the memory is unchanged. (2) bzlibVersion_safe: the L1 form from AGENTS.md (exists k, forall fuel, exists r m', ...), with k = 1. (3) bzlibVersion_version: if E.glob = globalAddr Globals.all ext (the differential test's layout, any ext), the result is .mem 30 0. Object 30 of globalMem Globals.all ext is a live, read-only global holding cString \"1.0.8, 13-Jul-2019\" (18 characters and a NUL). This is checked by rfl against the lifted Globals.bzlib__str_5. Scratch variants with 2018, with writable := true, or with object 29 fail that check. (4) entry_spec: for fuel >= 1, entry E fuel meets Spec E.glob. Pre is args = []; Post is r = .ptr (glob \"bzlib.c:.str.5\") and m' = m. This gives the library's one caller, BZ2_bz__AssertH__fail (bzlib.c:53), a proved assumption for its hcallees. Checks run: `sh -c 'projects/bzip2/bridge/check-task.sh BZ2_bzlibVersion'` printed `check-task: BZ2_bzlibVersion: ok (L1)` (exit 0), also after merging origin/master. The check's theorems.log lists each theorem as a theorem resting on allowed axioms only (bzlibVersion_safe and bzlibVersion_returns: [propext]; bzlibVersion_version: [propext, Classical.choice, Quot.sound]; entry_spec: [propext, Quot.sound]), and each mentions lifted or entry. Its clean build shows no warning from bridge/fn. tools/lint_style.py on the two Lean files reports only the namespace-vs-module-path finding. Every bridge fn file gets that finding, round 0's included, because AGENTS.md requires namespace Bzip2.Bridge.Fn.<f>. tools/check_citations.py's checks, run on the two files and the record, printed `citations: ok (12 checked, 4 against the name)`. `git diff --stat origin/master...HEAD` lists only Proof.lean, Spec.lean and the results record, and git status is clean. I re-read every file:line reference in the record and the module docs at its place.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-16T09:41:25Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-16T09:41:25Z",
+    "kind": "review",
+    "nonce": "b4a64b77d743cd17",
+    "spec": "d5dc265c45b86b64",
+    "spec_rev": "9d150b887fe6aee2a4c66547530230197a50ec9a",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzlibVersion/e1",
