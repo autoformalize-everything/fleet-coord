@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "Took bsW (compress.c:71-78) on the leanmlir track from L0 to L4; results/bsW.toml records level L4, terminates = true, uses = [], blocked = \"\". Both theorems are about sem X = fn.run (env X), the imported fn in fn/bsW/Program.lean. The abstraction is the one in trial/oracle-map.tsv: Writer.lean's writer Z buff live is the Oracle BitWriter of zbits[0..numZ) followed by the top bsLive bits of bsBuff (whole bytes in buf, in bsNEEDW's order; bsLive % 8 bits in acc). L2, Bzip2LeanMLIR.Fn.bsW.bsW_refines: sem X (args p n v) returns .value (.nil, s'), so there is no UB and it terminates. It changes nothing but zbits[numZ..numZ+bsLive/8) and the fields numZ, bsBuff and bsLive (Frame). The new state's writer is (writer Z buff live).writeBits n v, the Oracle function itself, and the theorem gives back the fields, the bytes and the invariants a caller needs for the next call. L4, Bzip2LeanMLIR.Fn.bsW.bsW_spec: adds, through the project's Bzip2.Proofs.Compress.Writer.writeBits_spec, that the state's bits in the Spec's bit order (Bzip2.Spec.Format.bits of zbits[0..numZ), then the top bsLive bits of bsBuff) become the old bits followed by the low n bits of v. Preconditions (11, in words in the record): the four EState fields and zbits[0..numZ+bsLive/8) are in live blocks and do not overlap; the zbits pointer has patch 0004's encoding; p.offset + 648 <= 2^64; numZ + bsLive/8 < 2^31; bsLive <= 32 with the bits of bsBuff below the live ones zero (BZ2_bsInitWrite sets this up and bsW keeps it); 1 <= bsLive%8 + n <= 32; v < 2^n. I checked every bsW call site in compress.c (85-88, 96, 505-537, 564, 584, 648-650) against the n and v bounds, with the line numbers cited in the record. Checked: `sh -c 'projects/bzip2/leanmlir/check-task.sh bsW'` prints `check-task: OK bsW (L4)`, and its theorems.log shows `AFE-AXIOMS ... [propext, Classical.choice, Quot.sound]` for both theorems and `AFE-REACH ... true` for Bzip2LeanMLIR.Fn.bsW.fn and Bzip2.Oracle.BitIO.BitWriter.writeBits. `git status` is clean. `git diff --stat origin/master...HEAD` lists only projects/bzip2/leanmlir/fn/bsW/{Basic,EndToEnd,Mem,Refines,Spec,Steps,Writer}.lean and results/bsW.toml (8 files, +1417/-5). As a sanity check outside the repository, I ran the imported program (Fn.runBounded, on an EState memory like Bzip2LeanMLIR/ImportTests.lean's) over 30 random sequences of 12 writes. writer of the decoded state matched the Oracle's writeBits chain every time, and a control with v flipped failed all 30.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-16T05:03:38Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-16T05:03:38Z",
+    "kind": "review",
+    "nonce": "35b001b142c8407c",
+    "spec": "fa88d898eca29daa",
+    "spec_rev": "412235bf47a5a3c8b980c9ac5c7a73193b159202",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/bsW/e1",
