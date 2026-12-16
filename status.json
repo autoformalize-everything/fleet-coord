@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-16T08:44:29Z",
-    "comments": [],
+    "at": "2026-12-16T08:45:31Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "a012e5bd686e96e825669f1a627a5d6d8559a900",
-    "summary": "Ran `projects/bzip2/vst/check-task.sh bsW` from this head: it prints `check-task: bsW: ok (L3)` and exits 0. The diff only touches fn/bsW/{Spec.v,Verif.v,bridge.v} and results/bsW.toml.\n\nThe theorem is about the C function. body_bsW is `semax_body Vprog Gprog f_bsW bsW_spec`, run on the clightgen output of compress.c:71-78. The proof follows the real Clight: the bsNEEDW loop through forward_loop with an invariant indexed by pass count j, then lines 76-77. Nothing in it restates the C.\n\nThe level holds. bsW_spec's postcondition applies Bzip2Spec.WriteBits.write_bits directly: `bs_writer (zb ++ D) (Zlength (zb ++ D)) bsBuff' (bsLive mod 8 + n) = write_bits (bs_writer zb (Zlength zb) bsBuff bsLive) n v`. It also states Zlength D = bsLive / 8 and that the low bits of bsBuff' are zero. Taken together, these fix D (the buf prefix of known length) and bsBuff' (its top bits through bs_bytes/acc, the rest zero), so the existentials do not weaken the statement. The post-state again has the shape the precondition requires, so calls can be chained. bsW has no Scall and targets.tsv lists no callee, so `uses = []`, and Gprog = with_library prog [bsW_spec] makes L3 the same as L2 here. Whether the L2 counts in the trial depends on the fuzzer quota, which is outside this task, and the record says so.\n\nThe preconditions are complete and fair. The ten entries in `preconditions` cover every PROP: the three shares, bsLive range, bsBuff range, zero low bits, room, the numZ bound, n >= 0, 0 < bsLive mod 8 + n <= 32, and v < 2^n. They also cover the SEP resources and their disjointness. Each is weaker than or equal to what the oracle header in WriteBits.v and the task text state (the task asks for n <= 24; the spec only needs bsLive mod 8 + n <= 32). The caller analysis checks out against compress.c. bsPutUInt32 and bsPutUChar call with n = 8 and a masked byte. sendMTFValues calls with n in 1..17, or with n = 3 or 15 and bounded values. BZ2_compressBlock calls with n = 24 and origPtr < 2^24. BZ2_bsInitWrite sets bsBuff = bsLive = 0, and the postcondition gives the invariant back. The other bounds rest on the arr2 sizing. Owning only four field_ats plus the array is something a caller holding the whole EState can supply.\n\n`terminates` is correctly left out: VST proves partial correctness and the proof does not show the loop ends. `blocked` is correctly empty at L3, the highest level this track defines.\n\nOptional, not required: the follow-ups (moving bridge.v's WriteBits lemmas next to bs_writer_push in rocqspec, the two AGENTS.md recipes, and a shared t_EState name) are reasonable things to pick up outside this task.",
-    "worker": "imlvts/corey-trial1"
+    "merged_sha": "a012e5bd686e96e825669f1a627a5d6d8559a900",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/vst/bsW/e1",
     "draft": false,
