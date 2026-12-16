@@ -3,32 +3,19 @@
   "epoch": 2,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "a81370a7-74de-406c-b900-8a89de0afba2",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-16T03:55:41Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing left in this task's files. L2 (and so L3) counts in the trial once the differential fuzzer has run its quota on add_pair_to_block, which the fleet tracks. Follow-ups outside this task's paths, listed in the record: move type_shl_int_int_wrap (apb_shl.v) into the track's shared library, since every BZ_UPDATE_CRC user needs it; move apb_facts.v's lemmas about the copy into rocqspec/theories/AddPairToBlock.v; a shared RefinedC EState type for flush_RL and copy_input_until_stop; update the header of trial/difffuzz/add_pair_to_block.c, which still says the refinedc record is at L0.",
-    "spec": "c4204e505c8407d9",
-    "summary": "add_pair_to_block (upstream/bzlib.c:215-247) is proved at L3 on the RefinedC track, against Bzip2Spec.AddPairToBlock.add_pair_to_block, the Rocq copy of the Oracle function Bzip2.Oracle.Compress.Blocks.addPairToBlock. Spec (annotations only, fn/add_pair_to_block/add_pair_to_block.c): s owns an EState whose block/nblock/blockCRC/inUse/state_in_ch/state_in_len stand for the Oracle's rl_state S = mk_rl_state B crc IU (Some c) n, and the other 33 fields are a frame of any types. It requires 0 <= c < 256, 1 <= n <= 255, 256 inUse entries each 0/1, block room nblock + k <= cap and nblock + k <= 2^31-1 (k = n if n <= 3 else 5), and BZ2_crc32Table shared and holding crc_table. It ensures the EState stands for add_pair_to_block S. The loop invariant gives blockCRC as apb_crc_before c i crc. Proof files in fn/add_pair_to_block/proofs/add_pair_to_block/: apb_shl.v proves a wrapping typing rule for << on unsigned ints from Caesium's semantics (RefinedC's own rule, theories/typing/int.v:141-170 via lifting.v:563, asks the unsigned result to be <= max_int, which the CRC's blockCRC << 8 breaks); apb_facts.v has plain-Rocq lemmas (CRC step, the Oracle's two cases, the block array); apb_rc.v has the EState/table types, opaque constants, rewrite hints and the side-condition tactic apb_solve. results/add_pair_to_block.toml records level L3, the theorem, the oracle, 11 preconditions in words with where the library's callers meet each (bzlib.c line references re-read), uses = [], no `terminates` (termination not proved: partial correctness), and 4 follow-ups. Checked: `sh -c 'projects/bzip2/refinedc/check-task.sh add_pair_to_block'` exits 0 with output: 'fnskel: add_pair_to_block is upstream/bzlib.c:215-247 plus annotations', 'fnskel: include/*.h are upstream's plus annotations', 'check-task: refinedc check fn/add_pair_to_block/add_pair_to_block.c: ingested and built', 'check-task: bzip2rc.fn.add_pair_to_block.add_pair_to_block.generated_proof_add_pair_to_block.type_add_pair_to_block: closed under the global context', 'check-task: add_pair_to_block: ok at L3'. `git status` is clean, and `git diff --stat origin/master...HEAD` lists only add_pair_to_block.c, apb_facts.v, apb_rc.v, apb_shl.v (under fn/add_pair_to_block/) and results/add_pair_to_block.toml. Two commits: 0f75700 (spec and proof) and a39755b (record and documentation).",
-    "worker": "imlvts/corey-trial2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-16T03:57:34Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-16T04:02:43Z",
-    "kind": "review",
-    "nonce": "4bfdd30ef3bca925",
-    "spec": "c4204e505c8407d9",
-    "spec_rev": "a5c6d6daa8e4f19e164204433d5fe1d9ad8a1fcf",
+    "at": "2026-12-16T04:03:44Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "a39755bd5215d4ebec1ce4b38445ad499ce0ed84",
+    "summary": "Approved. I ran `projects/bzip2/refinedc/check-task.sh add_pair_to_block` from a clean state and it exits 0. fnskel reports upstream bzlib.c:215-247 plus annotations only, and the headers are upstream's. refinedc check ingests and builds the file. type_add_pair_to_block is closed under the global context. The check ends with 'ok at L3'. Checking the generated proof takes about 5 minutes cold.\n\nWhat the check cannot judge:\n- The theorem is about the C as parsed. type_add_pair_to_block is the lemma RefinedC generates: `typed_function (impl_add_pair_to_block ...) type_of_add_pair_to_block`. Its only hypothesis is `global_locs !! \"BZ2_crc32Table\" = Some _`, which is listed first in preconditions.\n- The level is right. The rc::ensures applies Bzip2Spec.AddPairToBlock.add_pair_to_block itself to mk_rl_state B crc IU (Some c) n, and gives back all six refined fields (block contents and nblock, blockCRC, inUse, state_in_ch, state_in_len). It is not a restatement: apb_oracle_small/big are proved lemmas about the copy, used only to rewrite it inside the proof. The function has no callees (targets.tsv), so uses = [] and L3 is the same as L2. This matches the precedent of the other records.\n- Preconditions. Every assumption in type_of_add_pair_to_block is in the list: ownership of the EState with a frame of any types, the block's cap bytes, 0<=c<256, 1<=n<=255, length IU = 256, the room nblock+k <= cap, nblock+k <= max_int i32, and the shared BZ2_crc32Table holding crc_table. Some are implicit in the types: crc and the block bytes in range, inUse entries 0/1. None is chosen for the proof's convenience:\n  - Both callers test state_in_ch < 256 (bzlib.c:254, 277).\n  - state_in_len is in 1..255 by init_RL and ADD_CHAR_TO_BLOCK.\n  - prepare_new_block writes only False to inUse, and bzlib.c writes only True after that (I grepped every write).\n  - The room needed is exactly the k bytes the run writes. In the library this is bounded by nblockMAX+9.\n  The block is owned through s->block, separate from *s. A caller can meet this by typing the aliasing arr2 field with a non-owning frame type, since F is universally quantified.\n- terminates is absent. That is correct: RefinedC proves partial correctness, and the notes say so.\n- blocked is empty, which is right at the top level of the track.\n- apb_shl.v's type_shl_int_int_wrap is a proved typing rule (Qed, from Caesium's semantics, as in RefinedC's wrapping_add example), not a trusted workaround. Moving it to the shared library is correctly listed under followups.\n\nNon-blocking notes:\n- The postcondition gives the block bytes past the new nblock back as uninit, although the C leaves them unchanged. The Oracle's state has no such bytes, so the statement is not weaker than L2 requires. A caller that later needs those bytes would need a stronger spec.\n- `Global Opaque crc_table add_pair_to_block apb_crc_before` in apb_rc.v is exported to anything that imports it. A caller's proof at L3 that wants to compute the copy would have to undo it with Transparent.\n- L2 counts in the trial only once the difffuzz quota has run, as the notes say.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/add_pair_to_block/e1",
     "draft": false,
