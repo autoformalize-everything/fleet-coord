@@ -1,19 +1,42 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-16T04:30:17Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-16T05:15:32Z",
-    "kind": "work",
-    "nonce": "f500ba9902c81167",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 1,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "35f99beb-79d1-4ba9-abcd-87a612b937b0",
+      "turns": 1
+    },
+    "at": "2026-12-16T05:16:42Z",
+    "debug": {
+      "detail": null,
+      "kind": "task",
+      "verify_log": "not run: the usage limit stopped the agent before it finished",
+      "verify_ok": false
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": null,
     "spec": "47c650e00dc73fd7",
-    "spec_rev": "9684f768426fc18a1f468039084b5558ce9b3fbd",
+    "summary": "",
     "worker": "imlvts/corey-trial2"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/vst/add_pair_to_block/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "9c809ddbb1429c84d0c1cc1a899b1fa806bf7dc7",
+    "number": 146,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "47c650e00dc73fd7",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/146"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/vst/add_pair_to_block",
