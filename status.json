@@ -1,46 +1,31 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial1",
   "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
-      "exit": 1,
+      "exit": 0,
       "model": "claude-opus-5-5",
       "reason": "exit",
-      "session": "35f99beb-79d1-4ba9-abcd-87a612b937b0",
+      "session": "8f8123b6-a80b-47d0-99ce-5a14164f4f8a",
       "turns": 1
     },
-    "at": "2026-12-16T05:16:42Z",
-    "debug": {
-      "detail": null,
-      "kind": "task",
-      "verify_log": "not run: the usage limit stopped the agent before it finished",
-      "verify_ok": false
-    },
-    "epoch": 1,
-    "outcome": "partial",
-    "progress": null,
+    "at": "2026-12-16T08:41:09Z",
+    "epoch": 2,
+    "outcome": "success",
+    "progress": "Nothing is left within the task's paths. As the record notes, L2/L3 counts in the trial only after the differential fuzzer (trial/difffuzz/add_pair_to_block.c) has run its quota, which is outside this task. The record's followups: move the general list/integer lemmas and the BZ_UPDATE_CRC and table lemmas (crc_idx_int, crc_step_int, crc_update_byte_Znth, crc32Table_init) into the shared library; add two vst/AGENTS.md recipes (make Int.shru opaque for BZ_UPDATE_CRC loads; write EX loop invariants over struct fields with %assert); update trial/difffuzz/add_pair_to_block.c's header (lines 12-14), which says this record is at L0.",
     "spec": "47c650e00dc73fd7",
-    "summary": "",
-    "worker": "imlvts/corey-trial2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-16T07:40:33Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-16T08:40:43Z",
-    "kind": "work",
-    "nonce": "4b5c7449f7bf73d5",
-    "spec": "47c650e00dc73fd7",
-    "spec_rev": "4e3f078e86e32c1cba5543d7a552720b4bcd8d9c",
+    "summary": "Took add_pair_to_block (bzlib.c:215-247) to L3 on the VST track. Verif.body_add_pair_to_block proves semax_body Vprog Gprog f_add_pair_to_block add_pair_to_block_spec: when s's six fields (block, nblock, blockCRC, inUse, state_in_ch, state_in_len) and the block array hold the Oracle state S = mk_rl_state B crc IU (Some c) n (rl_at, Spec.v) and BZ2_crc32Table holds crc_table, the function returns with them holding Bzip2Spec.AddPairToBlock.add_pair_to_block S (the Rocq copy of the Oracle's addPairToBlock) and the table unchanged. Preconditions: 0 <= c < 256, 1 <= n <= 255, crc a UInt32, 256 inUse flags, room in the block array for the run's bytes (n for n <= 3, else 5) and that count under Int.max_signed, plus the ownership above. The record says in words why the library's callers meet each one. The function calls nothing, so uses = [] and L3 is L2. Table.crc32Table_init (vm_compute) proves that the clightgen initializer of BZ2_crc32Table (crctable.c:31-99) is crc_table. Termination is not proved, so the record has no terminates. Only fn/add_pair_to_block/{Spec,bridge,Verif,Table}.v and results/add_pair_to_block.toml changed; L0.v is untouched. Checked: sh -c 'projects/bzip2/vst/check-task.sh add_pair_to_block' prints 'check-task: add_pair_to_block: ok (L3)' (exit 0, 1m34s, run after the last edit, on the tree with origin/master merged). Its Print Assumptions: body_add_pair_to_block uses only sig_not_dec, sig_forall_dec, prop_ext, functional_extensionality_dep, classic and Extensionality_Ensembles; L0.ingested and Table.crc32Table_init are 'Closed under the global context'. No admit/Admitted/Axiom in the function's files. git status is clean and git diff --stat origin/master...HEAD lists only those five files. The C, Clight and Oracle citations in the files and the record were re-read against upstream/bzlib.c, bzlib_private.h, crctable.c, clight/bzlib.v, clight/crctable.v and Blocks.lean/Crc.lean. Commits: ebfdc7b (proof), 9fb5894 (record, Table.v, comments).",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/vst/add_pair_to_block/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "9c809ddbb1429c84d0c1cc1a899b1fa806bf7dc7",
+    "head_sha": "9fb5894b0e160146ae7eb4f93f09ccd6c0240624",
     "number": 146,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "47c650e00dc73fd7",
