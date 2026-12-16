@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 3,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-16T13:34:00Z",
-    "comments": [],
+    "at": "2026-12-16T13:34:22Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "edb45aa61e0c747ba64f8ad3e34000f97ff2d4fd",
-    "summary": "I approve this PR. I ran `projects/bzip2/refinedc/check-task.sh bsW` on edb45aa. It exited 0 and printed \"type_bsW: closed under the global context\" and \"bsW: ok at L3\". The diff only touches fn/bsW/* and results/bsW.toml.\n\nWhat the theorem is about: type_bsW is the lemma that refinedc check generates for the real compress.c:71-78 body, including the bsNEEDW macro (compress.c:58-67). fnskel confirms the file is upstream code plus annotation lines only. The spec's rc::ensures applies Bzip2Spec.WriteBits.write_bits itself: bs_writer (zb ++ D) (length (zb ++ D)) b2 (bl mod 8 + n) = write_bits (bs_writer zb (length zb) b bl) n v. bs_writer, the abstraction of the C state, is the one in rocqspec/theories/WriteBits.v, not a helper of the author's. Together with length D = bl/8 and the zero low bits of b2, the postcondition pins down the state bsW leaves, and it gives back the preconditions on bsBuff and bsLive for the next call. bsW has no callees (targets.tsv), so uses = [] and L3 is the same as L2. That is recorded honestly.\n\nThe new << typing rule (bsw_shl.v) is proved from Caesium's semantics through wp_binop_det_pure and ArithOpII, not assumed. No file has Admitted, admit or Axiom.\n\nPreconditions: the record lists all of them: the EState ownership with an arbitrary frame for the other 35 fields, the separately owned zbits cells, the C types of n and v, the range and zero-low-bits conditions on bsBuff, 0 <= bsLive <= 32, both bounds for numZ + bsLive/8, 0 <= n, 0 < bsLive mod 8 + n <= 32, and v < 2^n. Each one is needed to rule out UB or to make the oracle equation hold, and the library's callers can meet them. I checked every bsW call in compress.c (85-88, 96, 505, 510, 519-537, 564, 584, 648, 650). Each has 1 <= n <= 24 and v < 2^n. numZ is reset at bzlib.c:121 and compress.c:609, zbits = &arr2[nblock] (compress.c:619), and BZ2_bsInitWrite sets bsBuff and bsLive to 0. The condition 0 < bsLive mod 8 + n <= 32 is weaker than the task's n <= 24, which is fine.\n\nTermination: the record has no `terminates` and its notes say termination is not proved. That is correct, since RefinedC proves partial correctness only. `blocked` is empty, which is right at L3.\n\nNot required, for the summary only: the followups are reasonable. They are moving the wrapping-shl rule into the shared library (it duplicates apb_shl.v), moving bsw_facts.v's lemmas next to WriteBits.v, adding a shared EState type, and fixing stale header comments in WriteBits.v and difffuzz/bsW.c.",
-    "worker": "imlvts/corey-trial1"
+    "merged_sha": "edb45aa61e0c747ba64f8ad3e34000f97ff2d4fd",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/bsW/e1",
     "draft": false,
