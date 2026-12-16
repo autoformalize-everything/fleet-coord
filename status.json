@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "BZ2_bzlibVersion stays at level \"none\" (not ingested) on the refinedc track, the accepted outcome TASK.md allows for a level below L1 that is honestly recorded. This attempt checked setup's blocker and made it exact; it proved nothing new. Checked: (1) `refinedc check fn/BZ2_bzlibVersion/BZ2_bzlibVersion.c` fails at once with `[fn/BZ2_bzlibVersion/BZ2_bzlibVersion.c:224:11-31] Not implemented: expr str`. Line 224 is bzlib.c:1371, `return BZ_VERSION;`, and BZ_VERSION is the literal \"1.0.8, 13-Jul-2019\" (bzlib_private.h:39). (2) In RefinedC e52b77f's frontend, the case for a string literal is `AilEstr(s) -> not_impl loc \"expr str\"` (frontend/ail_to_coq.ml:642), and not_impl calls panic, which runs exit 1 (ail_to_coq.ml:41, frontend/panic.ml:42-44). (3) The frontend translates every function body whatever its annotations (ail_to_coq.ml:1530-1594), and rc::skip and rc::trust_me only drop the spec or the proof (frontend/rc_annot.ml:555-563), so no annotation line gets past the literal. (4) The image carries no local frontend patch. (5) Caesium has no string-literal expression (theories/caesium/lang.v:28-42) and no read-only allocation (heap.v:188-191; the store rule, lang.v:502-510, ignores the kind). (6) A diagnostic, not committed: in a scratch copy of the RefinedC project in /tmp, with BZ_VERSION replaced by NULL and nothing else changed, refinedc check passes ('successfully checked', 35 s). So the literal is the only obstacle to L0, and the global bzerrorstrings is not one. I rewrote results/BZ2_bzlibVersion.toml: level none; a `blocked` giving the exact cause and the error; notes with this evidence, the next-level requirements and the caller (BZ2_bz__AssertH__fail, bzlib.c:53); and a follow-up for string-literal support in the frontend, which also notes that -DBZ_NO_STDIO would not help, since bzlib.c:1369-1372 is outside both BZ_NO_STDIO blocks. Final checks: `sh -c 'projects/bzip2/refinedc/check-task.sh BZ2_bzlibVersion'` printed 'check-task: BZ2_bzlibVersion is not ingested, as recorded: Not implemented: expr str' and 'check-task: BZ2_bzlibVersion: ok at none' and exited 0. `git status` is clean. `git diff --stat origin/master...HEAD` shows only projects/bzip2/refinedc/results/BZ2_bzlibVersion.toml (18 insertions, 2 deletions), committed as 753d44f.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-16T09:13:49Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-16T09:13:49Z",
+    "kind": "review",
+    "nonce": "7cb47f1ac3226bb3",
+    "spec": "da687f7dd6d35f1b",
+    "spec_rev": "a2e21b6da345f81e028ea9362f5c33298b160fa7",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/BZ2_bzlibVersion/e1",
