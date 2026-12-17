@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Committed an L3 LeanMLIR proof for the imported BZ2_bzCompressEnd (bzlib.c:468-484). With the documented bzfree contract it terminates without UB, frees exactly four live allocations on an initialized stream, clears strm->state, returns BZ_OK and matches Bzip2.Oracle.Stream.Compress.close. Separate proofs cover null arrays and all three BZ_PARAM_ERROR paths with unchanged memory on rejection. Ran sh -c 'projects/bzip2/leanmlir/check-task.sh BZ2_bzCompressEnd' and got \"check-task: OK BZ2_bzCompressEnd (L3)\". Checked regeneration, allowed axioms, C and Oracle references, git diff --check and git diff --stat origin/master...HEAD. All six changed files are in scope. Git reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T20:53:30Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T20:53:30Z",
+    "kind": "review",
+    "nonce": "e206f75b9072dff3",
+    "spec": "69fbbdb2f3ed2a33",
+    "spec_rev": "31a7b03fa123630130a86d372fd1b93ad0fba475",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/BZ2_bzCompressEnd/e1",
