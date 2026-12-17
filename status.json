@@ -6,37 +6,39 @@
     "agent": {
       "cli": "codex",
       "effort": "xhigh",
-      "exit": 1,
+      "exit": 0,
       "model": null,
       "reason": "exit",
-      "session": "01a285ba-4f61-7af1-af1a-7265d39e3ffc",
-      "turns": 0
+      "session": "01a285cb-b8cd-7732-b4fe-e1871808667a",
+      "turns": 1
     },
-    "at": "2026-12-17T20:39:06Z",
+    "at": "2026-12-17T21:10:50Z",
     "debug": {
-      "detail": "agent ended: exit",
-      "kind": "infra",
-      "transcript_tail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n{\"type\":\"thread.started\",\"thread_id\":\"01a285ba-4f61-7af1-af1a-7265d39e3ffc\"}\nError: Daybreak is unavailable for model gpt-6.2-sol; turn it off or choose a compatible model\n"
+      "detail": "In the scratch annotated proof, split_blocks timed out before symbolic execution. A smaller probe isolated the timeout to the repeated fmap_insert rewrite in liRIntroduceTypedStmt (RefinedC theories/typing/automation.v:191-194). Rocq reported 'Error: Timeout!' with a 12-second cap on that rewrite.",
+      "kind": "task",
+      "verify_log": "fnskel: unRLE_obuf_to_output_FAST is upstream/bzlib.c:535-682 plus annotations\nfnskel: include/*.h are upstream's plus annotations\ncheck-task: refinedc check fn/unRLE_obuf_to_output_FAST/unRLE_obuf_to_output_FAST.c: ingested and built (log: _build_check/unRLE_obuf_to_output_FAST.log)\ncheck-task: unRLE_obuf_to_output_FAST: ok at L0\n",
+      "verify_ok": true
     },
-    "epoch": 1,
-    "outcome": "failure",
-    "progress": null,
+    "epoch": 2,
+    "outcome": "partial",
+    "progress": "The whole-function safety proof remains. Carry ownership and arithmetic invariants through both branches, including the plain path's single-byte write and save targets. Functional refinement against OutputRun.output_run remains open.",
     "spec": "f0b1714b4e25f118",
-    "summary": "",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T20:57:20Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:07:29Z",
-    "kind": "work",
-    "nonce": "bf0756265e984a47",
-    "spec": "f0b1714b4e25f118",
-    "spec_rev": "35b2f59abe71fd8e1a3bfb046539bf03e9e70d7c",
+    "summary": "Retained L0, proved table-walk and run-counter bounds and a wrapping UInt32 addition typing rule, and documented the L1 blocker. Commits 5f4b0da and be17007. The requested clean check exited 0 and printed 'check-task: unRLE_obuf_to_output_FAST: ok at L0'. Rocq printed 'Closed under the global context' for all four support lemmas. The working tree is clean and the diff against origin/master contains only the three permitted files.",
     "worker": "imlvts/corey-sol1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/refinedc/unRLE_obuf_to_output_FAST/e2",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "be170071b43f4b1b28f4679f2bace3f648239dcd",
+    "number": 183,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "f0b1714b4e25f118",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/183"
+  },
   "rounds": 0,
   "strikes": 1,
   "task": "bzip2/verify/refinedc/unRLE_obuf_to_output_FAST",
