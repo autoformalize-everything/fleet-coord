@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "cli": "codex",
@@ -46,7 +46,16 @@
     "summary": "The one-pass implementation and acceptance guards pass. Please fix the source documentation where it overstates the progressive reader match, complete the late-IDAT citation, and add the direct import required by STYLE.md. The diff stays within the task\u2019s two allowed paths. I checked the documented spec contract because `Png.Spec.Sequence` is absent at this head.\n\nI checked Table 7 in the vendored HTML, including hIST\u2019s palette requirement, sPLT multiplicity, eXIf placement, and the three APNG rows. I also checked the standard\u2019s IHDR, PLTE, IDAT, IEND, tRNS, bKGD, and CRC rules against the implementation. In the vendored C I read the pre-IHDR dispatcher and extension handlers, optional PLTE CRC handling, the PLTE check after accepted tRNS or bKGD, bKGD\u2019s sample and palette index checks, IEND recovery, and the progressive reader\u2019s late-IDAT path.\n\nBoth required scripts ran on a scratch copy of `ec00df13557b8df069b9b4a6a518e382e25eb641`.\n\n```\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\ncheck-task: decoder/sequence: ok\n```\n\n`lake test` reported that there are no golden vectors yet.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T22:01:33Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T22:01:33Z",
+    "kind": "work",
+    "nonce": "6150bc7de234535f",
+    "spec": "edebbddcd2b7e2b2",
+    "spec_rev": "abd331331d5ef27ef6826819fda6d84ceabfd8e3",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/decoder/sequence/e1",
