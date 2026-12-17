@@ -1,42 +1,38 @@
 {
-  "author": null,
+  "author": "imlvts/corey-astra1",
   "epoch": 2,
   "failed_at": "2026-12-17T20:38:59Z",
   "last": {
     "agent": {
       "cli": "codex",
       "effort": "xhigh",
-      "exit": 1,
+      "exit": 0,
       "model": null,
       "reason": "exit",
-      "session": "01a285ba-4bc0-73d2-bc2c-fa80b2f625d7",
-      "turns": 0
+      "session": "01a285c8-b390-78a3-a5a1-67133738c1e7",
+      "turns": 1
     },
-    "at": "2026-12-17T20:38:59Z",
-    "debug": {
-      "detail": "agent ended: exit",
-      "kind": "infra",
-      "transcript_tail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n{\"type\":\"thread.started\",\"thread_id\":\"01a285ba-4bc0-73d2-bc2c-fa80b2f625d7\"}\nError: Daybreak is unavailable for model gpt-6.2-sol; turn it off or choose a compatible model\n"
-    },
-    "epoch": 1,
-    "outcome": "failure",
-    "progress": null,
+    "at": "2026-12-17T21:08:01Z",
+    "epoch": 2,
+    "outcome": "success",
+    "progress": "L2 and above remain unproved. Relating the machine loops to Output.run false requires tracking decoded links, randomisation, CRC, run state, and the difference between written and reported output on corruption.",
     "spec": "d84839fbbecffff3",
-    "summary": "",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T20:54:02Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:04:10Z",
-    "kind": "work",
-    "nonce": "df9055cefd91281a",
-    "spec": "d84839fbbecffff3",
-    "spec_rev": "31a7b03fa123630130a86d372fd1b93ad0fba475",
+    "summary": "Proved L1 fault freedom and termination for all 70 AArch64 blocks of unRLE_obuf_to_output_FAST, including both randomised and plain paths. Recorded the preconditions, shared-library followups and remaining proof in the results TOML. The required clean check exited 0 with \"check-task: unRLE_obuf_to_output_FAST: ok (L1)\". Checked the source references and theorem dependencies. Only propext, Classical.choice and Quot.sound are used. git diff --stat origin/master...HEAD showed all 12 changed files in scope and git status reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/prooflib/unRLE_obuf_to_output_FAST/e2",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "57c165d4c0ec917fd8b3a5c9851996b5fe26a772",
+    "number": 182,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "d84839fbbecffff3",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/182"
+  },
   "rounds": 0,
   "strikes": 1,
   "task": "bzip2/verify/prooflib/unRLE_obuf_to_output_FAST",
