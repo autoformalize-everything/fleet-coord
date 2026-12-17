@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "failed_at": "2026-12-17T20:39:06Z",
   "last": {
     "agent": {
@@ -26,7 +26,16 @@
     "summary": "Retained L0, proved table-walk and run-counter bounds and a wrapping UInt32 addition typing rule, and documented the L1 blocker. Commits 5f4b0da and be17007. The requested clean check exited 0 and printed 'check-task: unRLE_obuf_to_output_FAST: ok at L0'. Rocq printed 'Closed under the global context' for all four support lemmas. The working tree is clean and the diff against origin/master contains only the three permitted files.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:10:53Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:10:53Z",
+    "kind": "work",
+    "nonce": "8f4cc294965423b8",
+    "spec": "f0b1714b4e25f118",
+    "spec_rev": "b2a531a7aa84144cb9f86548a8afa40ff0d9d059",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/unRLE_obuf_to_output_FAST/e2",
