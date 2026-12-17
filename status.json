@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 4,
+  "epoch": 5,
   "failed_at": "2026-12-17T20:39:06Z",
   "last": {
     "agent": {
@@ -26,7 +26,16 @@
     "summary": "Committed c47c081 with a reproducible diagnosis of RefinedC's proof initialization timeout. The required clean task check exited 0 and printed 'check-task: unRLE_obuf_to_output_FAST: ok at L0'. Rocq Print Assumptions reported 'Closed under the global context' for all four supporting lemmas. Git status printed 'nothing to commit, working tree clean', and the diff against origin/master contains only the two permitted function-local proof files and the permitted results record.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:26:05Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:26:05Z",
+    "kind": "work",
+    "nonce": "eed0491e1030fb33",
+    "spec": "f0b1714b4e25f118",
+    "spec_rev": "b767505e834c7129d92402acd1aa2570658033b4",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/unRLE_obuf_to_output_FAST/e2",
