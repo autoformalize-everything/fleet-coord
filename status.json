@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "cli": "codex",
@@ -26,7 +26,16 @@
     "summary": "The required checker passed at L3. The refinement theorem applies `Output.run false` to the generated lift, proves a successful return with sufficient fuel, and accounts for the bytes written before plain corruption. The function has no callees, and the recorded L4 blocker matches the available proofs. Two output-memory assumptions still exclude calls that reach the fast loop in the vendored C.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:35:24Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:35:24Z",
+    "kind": "work",
+    "nonce": "6fccff6df28c3a22",
+    "spec": "5ae7d28dfbf29570",
+    "spec_rev": "b767505e834c7129d92402acd1aa2570658033b4",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/unRLE_obuf_to_output_FAST/e1",
