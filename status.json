@@ -3,32 +3,66 @@
   "epoch": 4,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "0ea94f80-254c-4cfe-85b6-37667b6df09d",
-      "turns": 1
+      "cli": "codex",
+      "effort": "xhigh",
+      "model": null
     },
-    "at": "2026-12-17T22:09:15Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": "Nothing left in this task: all 14 files are committed (3 commits this round on top of the earlier attempt's), verify.sh, build.sh and build/ffi_smoke pass, and the branch changes only the task's paths.",
-    "spec": "948c58632435f4e4",
-    "summary": "OUTCOME: success. All 14 deliverables of libpng/fuzz/ffi are on the branch, committed, and `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/fuzz/build.sh && projects/libpng/fuzz/build/ffi_smoke'` exits 0.\n\nSTATE. The branch carried the earlier attempt's work (PR #99: c30fbc2 .. 25c790f; it ended spec_broken only because tools/verify.sh failed on master, a name clash between two test modules, fixed on master by afe-oss#191) with origin/master merged (42ab180). I re-read and re-ran all of it and added three commits: 334d3ad, fe139a1, be9caef. git status is clean and nothing is untracked; `git diff --stat origin/master...HEAD`: 14 files changed, 3108 insertions(+), exactly the 14 files of the task's paths (compared by script: none outside, none missing).\n\nRESULTS (final tree, the task's own verify command, exit 0)\n  verify: packages: ok / verify: sources: ok / verify: build: ok / verify: style: ok / verify: axioms: ok / verify: lint: ok / verify: test: ok / (libpng_tests: no golden vectors yet) / verify: ok\n  fuzz/build.sh: exit 0, about 23 s, no compiler warning (-Wall -Wextra) in its log. build/ffi_smoke prints:\n    ffi_smoke: libpng 1.6.59, zlib 1.2.13\n    ffi_smoke: libpng_app_decode: the 2x2 grey image, the 21 quirk witnesses and unusedInFinalIdat, and 120 built images: all give the expected outcome\n    ffi_smoke: zlib 1.2.13: 9 streams, 7 schedules, 319 logs of the Lean interfaces compared with zlib's own: all equal\n    ffi_smoke: zlib: 300 random streams (254 damaged, 83 also against the stored references), fixed seed: all equal\n    ffi_smoke: ok\n  python3 tools/check_fuzz.py: `check_fuzz: ok (1 programs: ffi_smoke)`; with --build: the same line, exit 0. tools/check_citations.py: `citations: ok (6303 checked, 2584 against the name they cite)`. tools/check_deviations.py: `check_deviations: ok (21 quirks, 21 ledger entries)`. `lake build PngFfi:static` is not in verify's build stage (defaultTargets unchanged; `verify: build: ok` in under a minute for the whole of verify.sh).\n  Done-when item 3 (the 21 quirk witnesses): libpng_app_decode gives, on each of the 21 witnesses of checks/spec/quirks.lean, the `.libpng` outcome that checks/spec/decode.lean states (and the 25 bytes of checks/spec/outcome.lean on the 2x2 grey image): the line \"ffi_smoke: libpng_app_decode: the 2x2 grey image, the 21 quirk witnesses and unusedInFinalIdat, and 120 built images: all give the expected outcome\" above.\n\nWHAT I CHECKED, AND WHAT CAME OUT\n1. The smoke test's tables against the check files, with a parser written for this (not the generator the earlier attempt used): the 21 witnesses of quirks.lean equal those of decode.lean, and the C tables hold the same datastream bytes and the same `.libpng` outcome for all 21, for unusedInFinalIdat and for `minimal` (23 pairs, all equal; the 22 rows of `witnesses[]` are in quirks.lean's order).\n2. Citations, each re-read at its lines in upstream/ and standard/png-3.md: pngpriv.h:118-209 and 211-227 (the PNG_*_OPT blocks: the task text's 118-146 and 211-226 do not span them), pngpriv.h:754-757 (PNG_ROWBYTES) and 1729 (PNG_INFLATE), pngread.c:61-62 (BENIGN_ERRORS_WARN; only PNG_FLAG_APP_WARNINGS_WARN is added in release builds, so png_app_error stays an error: pngread.c:209-215, pngset.c:1936-1938, pngerror.c:350-361), pngpread.c:37-44, 49-62, 249-256, 269-278, 510, 515-598, 608-836, 838-881, pngrutil.c:462-501, 1507-1534 (iCCP), 2559 (zTXt), 2675 (iTXt), 4423-4442, 4684-4685, pngget.c:1211-1254, pngrutil.c:1760-1762 (tRNS dropped with an alpha channel), png-3.md \u00a75.3, \u00a77.2 (unused bits of a scanline's last byte are not specified), \u00a78.1 (the 8x8 pattern equals PASS_OF). Corrections found and made (334d3ad): `2559` and `2675` were bare line numbers in Zlib.lean and zlib_shim.c (now pngrutil.c:2559 and pngrutil.c:2675, as STYLE.md wants); Zlib.lean said the shim cuts the input window and the room \"as libpng cuts\" them, but libpng casts to uInt (pngpread.c:510, pngpread.c:528-529), which wraps where the shim clips; the two differ only above 2^32 - 1 bytes, which libpng never passes (a call gets at most what is left of the chunk, a png_uint_32, pngpread.c:460-478, and a chunk holds at most 2^31 - 1 bytes, png-3.md \u00a75.3); the comment on codeOfInt about which values give Code.streamError matched neither the table nor Z_STREAM_ERROR.\n3. -no-pie, measured again on this machine (clang 14.0.6, kernel 7.0.0-31-generic): ffi_smoke linked as a PIE crashed in 8 of 40 starts (exit 139, no output), linked -no-pie in 0 of 40; a program whose first statement writes a line to stderr, built with -fsanitize=address,undefined -pie, crashed in 10 of 60 starts and none of them printed it (so the crash is before main). The README now says these numbers (it had the earlier machine's 16 of 40).\n4. What the harness tasks rely on, with a throwaway harness (unit/scratch_diff.c and Png/Ffi/Unit/Scratch.lean, both deleted before the commit, git status empty): build.sh built build/scratch_diff by the glob loop with no shared file edited; unit_init on its module worked; run.sh scratch 8 loaded \"191 files found in .../corpus/seed\" and \"342 files found in .../seeds/png\", grew corpus/scratch, printed the final stat:: lines, exit 0; with a deliberate failure it printed `AFE-FUZZ: scratch: deliberate failure`, wrote build/artifacts/scratch/crash-e3d367d..., and run.sh exited 77; AFE_FUZZ_DUMP wrote libpng's 145 bytes for seeds/png/apng-2frames.png (4x4 RGBA: 17 + 128); after `touch ffi/libpng_app.c`, run.sh rebuilt before running; `check_fuzz.py --build` gave `check_fuzz: ok (2 programs: ffi_smoke, scratch_diff)`.\n5. The smoke test is not vacuous: three deliberate bugs, each restored afterwards (git diff empty), each made it fail with exit 1: a wrong expected outcome byte (`libpng_app_decode (25 bytes) ... 10 ... expected ... 11`), Z_FINISH instead of Z_SYNC_FLUSH in the shim (the Lean log has return code -5 where zlib's has 0), and a shim that never copies a shared stream (the persistent `init` object is then changed in place: \"lean log 9 bytes, C log 609 bytes\").\n6. The application's \"a row out of order is an error\" rule never fires on libpng's real behaviour: an instrumented copy of libpng_app.c over the 533 seed files (191 + 342) and structure-level mutations with CRCs recomputed (IHDR fields, IDAT re-split/duplicated/truncated/moved/extended, extra and dropped chunks): 77,938 runs and, with another seed, 311,627 runs: 0 out-of-order rows, 0 application failures, no ASan/UBSan/LSan report (114,721 + 28,912 images, the rest errors, 10,185 skipped by libpng_app_skip).\n7. fe139a1 moves the application's state from the stack to the heap (the callbacks change it between setjmp and longjmp, which C11 7.13.2.1 leaves indeterminate for an automatic object, though it held in practice). Checked: the new and the committed libpng_app_decode give the same status and the same bytes on the same 77,938 inputs (0 mismatches), and the full verify command passes after it.\n8. zlib: dpkg says 1:1.2.13.dfsg-1+deb12u1 (as the README says); `ffi_smoke` pins that zlib's return codes and messages for its 7 rejected streams.\n\nNOT DONE / LIMITS. I did not run a fuzzing campaign (no harness exists yet: that is the later tasks). The comparison of Png.Ffi.Zlib.real/inflate with zlib is over the smoke test's streams and 300 fixed-seed random ones (the earlier attempt ran 100,000 in a scratch run; I did not repeat that).\n\nFOLLOWUPS (outside this task's paths; not done)\n1. The task text cites pngpriv.h:118-146 and 211-226 for the PNG_*_OPT blocks; they are 118-209 and 211-227 (build.sh and the README cite those). plan/tasks/fuzz/ffi/TASK.md is not this task's file.\n2. The task text's `unit_dump(const char *env, bytes)` is implemented as `unit_dump(env, bytes, size)` (pointer and size, README says so); the read-diff, push-vm and tests/golden tasks call it that way (none of their texts gives a signature).\n3. tools/check_fuzz.py's README check rejects any .c/.h/.py/.sh name that is not under fuzz/ (so the README cannot name pnglibconf.h or zlib.h) and any `run.sh <lowercase name> <n>` for a harness that does not exist yet: harmless, the README uses NAME placeholders and wording that avoids it.\n4. ffi_smoke pins zlib 1.2.13's return codes and messages for its 7 rejected streams: another system zlib fails it on purpose (the README says the oracle and the stored references would need a second look).\n5. libpng_app_decode folds \"a row out of order\" into the error outcome `00`, like every other error (PLAN section 3: the cause is never compared); libpng never produced one in about 390,000 runs, and if it did, read-diff would show it as \"libpng rejects, the oracle accepts\".\n",
-    "worker": "imlvts/corey-sonnet1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T22:10:31Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T22:15:39Z",
-    "kind": "review",
-    "nonce": "b3128db1338017d3",
-    "spec": "948c58632435f4e4",
-    "spec_rev": "9ef9480b16ea456948270632f996ef9565c028f8",
+    "at": "2026-12-17T22:17:19Z",
+    "comments": [
+      {
+        "body": "The build fails in a checkout whose path contains a space. I reproduced this with `sh fuzz/build.sh` from a directory named `project name`. The shell splits each object path in `$libpng_objects` before `ar` sees it. `$includes` at line 55 has the same problem. Pass the object paths as individually quoted arguments, for example with POSIX `set --` and `\"$@\"`, and use a compile function with individually quoted `-I` paths.",
+        "line": 41,
+        "path": "projects/libpng/fuzz/build.sh"
+      },
+      {
+        "body": "Every image built by `make_image` ends with an invalid IEND CRC. `empty.p` is NULL, so zlib\u2019s `crc32(crc, NULL, 0)` resets the checksum. I confirmed the emitted value is `00000000` instead of `ae426082`. `png-3.md \u00a75.3` includes the type in the CRC even for an empty chunk. The tests pass because `pngrutil.c:1098-1103` and `pngrutil.c:342-353` treat this as a warning. Skip the second `crc32` call when `data->n == 0` so these images exercise normal decoding. The separate bad-CRC witness already covers the quirk.",
+        "line": 551,
+        "path": "projects/libpng/fuzz/ffi_smoke.c"
+      },
+      {
+        "body": "The skip helper and its public contract disagree for truncated IHDR chunks. With a large grayscale IHDR, I got 1 for input lengths 29 through 32, where the payload is present but the CRC is incomplete. `libpng_app.h:65-68` says a cut-short chunk claims nothing. The progressive reader waits for all four CRC bytes (`pngpread.c:27-29`, `pngpread.c:240-246`). Require 17 remaining bytes for the documented whole-chunk rule, or explicitly document that this guard uses the complete payload even before the reader can process the chunk. Cover the chosen boundary in `check_skips`.",
+        "line": 405,
+        "path": "projects/libpng/fuzz/ffi/libpng_app.c"
+      },
+      {
+        "body": "`docs/PLAN.md` section 3, step 1 requires the application to record warnings and ignore them when deciding the outcome. `app_warning` discards both arguments and records nothing. Keep a per-decode warning count in `app_state` and leave warnings out of the canonical bytes. Update the callback description to match.",
+        "line": 121,
+        "path": "projects/libpng/fuzz/ffi/libpng_app.c"
+      },
+      {
+        "body": "The smoke module uses `Png.Oracle.Zlib.Step`, `Png.Decoder.Zlib.Inflated`, both interface types and both `stored` implementations directly. It gets them transitively through `Png.Ffi.Zlib`. Add explicit imports of `Png.Oracle.Zlib` and `Png.Decoder.Zlib` as required by STYLE.md and the task\u2019s direct-import rule.",
+        "line": 1,
+        "path": "projects/libpng/fuzz/ffi/Png/Ffi/Smoke.lean"
+      },
+      {
+        "body": "`pngpread.c:541-598` contains no read of `avail_in`. Cite `pngpread.c:515-516` and `pngpread.c:604-605` for that test. The reader checks `next_out` and `avail_out` at `pngpread.c:569-592`. The shim derives the consumed and written counts by subtraction. Please distinguish those operations. Also scope the call description at lines 18\u201323 to the default progressive reader and cite `pngrutil.c:530-545` where `PNG_INFLATE` actually reaches `inflate`. Its first-byte check can return before calling zlib. Keep the shim\u2019s direct zlib call as specified.",
+        "line": 34,
+        "path": "projects/libpng/fuzz/ffi/Png/Ffi/Zlib.lean"
+      },
+      {
+        "body": "`pngget.c:1211-1254` explains retrieval only. Cite `pngrutil.c:1758-1763` for the claim that `png_handle_tRNS` drops tRNS with an alpha channel. Two other claims here also need the lines that perform the action per STYLE.md. `png_set_interlace_handling` sets the flag mentioned at line 16 in `pngtrans.c:127-134`, and `png_check_IHDR` rejects the invalid color types mentioned at line 144 in `png.c:2051-2056` and `png.c:2120-2121`.",
+        "line": 212,
+        "path": "projects/libpng/fuzz/ffi/libpng_app.c"
+      },
+      {
+        "body": "The cited header does not enable all six non-Intel optimizations from the compiler target. `pngpriv.h:146-158` defaults `PNG_RISCV_RVV_OPT` to zero unconditionally, and `pngpriv.h:182-193` also requires `PNG_MIPS_MMI` for MMI. Correct the comment to describe the switches and their differing defaults. The explicit zero flags are correct.",
+        "line": 24,
+        "path": "projects/libpng/fuzz/build.sh"
+      },
+      {
+        "body": "The spec has its own `Png.Spec.Zlib.Inflate` structure. I confirmed that Lean rejects `(Png.Ffi.Zlib.inflate : Png.Spec.Zlib.Inflate)` while the decoder annotation succeeds. Describe `inflate` as implementing the decoder\u2019s interface with the same call semantics as the spec\u2019s separate interface. Correct the same type claim in `Zlib.lean` line 7 and `Smoke.lean` line 28. The task\u2019s requested decoder type is already correct.",
+        "line": 174,
+        "path": "projects/libpng/fuzz/README.md"
+      }
+    ],
+    "epoch": 4,
+    "outcome": "changes",
+    "reviewed_sha": "be9caefb5bb5b7208f950d8feebce8201a436475",
+    "summary": "The reference application reproduced all 21 required outcomes. I matched the input and expected byte arrays against the Lean checks independently. The smoke test reported \u201cffi_smoke: libpng_app_decode: the 2x2 grey image, the 21 quirk witnesses and unusedInFinalIdat, and 120 built images: all give the expected outcome\u201d. All 319 zlib logs and 300 fixed-seed cases agreed. The additional generated images pass despite an incorrect IEND CRC.\n\nAll 14 changed files are in scope. The default build excludes PngFfi. The separate build, ffi_smoke and check_fuzz.py passed. A temporary unit harness also confirmed glob discovery, both seed paths and dump output. No check-task.sh check is specified for fuzz/ffi.\n\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/libpng/fuzz/ffi/e1",
     "draft": false,
@@ -40,7 +74,7 @@
     "spec": "948c58632435f4e4",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/99"
   },
-  "rounds": 0,
+  "rounds": 1,
   "strikes": 0,
   "task": "libpng/fuzz/ffi",
   "v": 1
