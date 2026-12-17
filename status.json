@@ -5,32 +5,19 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a285e6-0a69-7ae0-9cc7-3cc09cad8b27",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-17T21:32:08Z",
-    "epoch": 5,
-    "outcome": "success",
-    "progress": "Whole-function safety and Oracle refinement remain unproved. L1 needs a block invariant for the plain branch's reachable goto cycle and output-buffer ownership invariants for both branches. Termination is unproved.",
-    "spec": "f0b1714b4e25f118",
-    "summary": "Committed 8e89f7f with the verified RefinedC blockers and retained L0, an accepted result under TASK.md. The required clean task check exited 0 and printed 'check-task: unRLE_obuf_to_output_FAST: ok at L0'. Rocq Print Assumptions printed 'Closed under the global context' for all four supporting lemmas. The coverage probe printed 'BZ_STREAM_END, output ABC, avail_out 0' and counted three executions of the backward goto at bzlib.c:643 in one visit to the while body's first test at bzlib.c:611. Git status printed 'nothing to commit, working tree clean', git diff --check passed, and git diff --stat origin/master...HEAD listed only the two permitted function-local proof files and the results record.",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T21:33:09Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:33:09Z",
-    "kind": "review",
-    "nonce": "3029b217c4e5f37d",
-    "spec": "f0b1714b4e25f118",
-    "spec_rev": "b767505e834c7129d92402acd1aa2570658033b4",
+    "at": "2026-12-17T21:35:12Z",
+    "comments": [],
+    "epoch": 6,
+    "outcome": "approve",
+    "reviewed_sha": "8e89f7fd95f6f5adb871057f08c52626bc7bd603",
+    "summary": "The required clean check passed at L0 on the PR head. The record accurately claims ingestion of the upstream C, and Rocq reports all four supporting lemmas closed under the global context.\n\nI reproduced both blockers in the pinned toolchain. RefinedC emits a block precondition for a while loop but ignores the same annotations at the label on bzlib.c:621 and on its compound statement. A three-byte decompression exercised the backward jump at bzlib.c:643 three times in one visit to the outer while body. Rocq also reproduced the 12-second timeout during substitution through the generated block map. L0 is justified under the task's rules.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/unRLE_obuf_to_output_FAST/e2",
     "draft": false,
