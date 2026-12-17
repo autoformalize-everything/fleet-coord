@@ -3,32 +3,36 @@
   "epoch": 7,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "31250d19-5051-44c5-8762-e7f4147a7270",
-      "turns": 1
+      "cli": "codex",
+      "effort": "xhigh",
+      "model": null
     },
-    "at": "2026-12-17T22:20:50Z",
-    "epoch": 6,
-    "outcome": "success",
-    "progress": "Nothing left in the task. The branch history was rewritten (two commits on origin/master 13ca96a), so pushing it to the PR branch needs a force: 0508cf1, the old PR head, is not an ancestor.",
-    "spec": "46cc21fd8c458b41",
-    "summary": "Addressed both review comments on PR #100 and brought the branch up to date with origin/master.\n\n1. History (review comment on tests/Png/Test/SpecZlib.lean). The branch is now two commits on top of the current origin/master (13ca96a): 48ff460, the earlier attempts' proof work squashed, and df40317, this round's edits. The commits 5d91e7e (namespace in SpecZlib.lean) and 77049b0 (its revert) are gone from the history. `git log --name-only origin/master..HEAD` lists, for both commits, only projects/libpng/proofs/Png/Proofs/Zlib.lean, Zlib/Adler.lean and Zlib/Fields.lean; `git diff origin/master HEAD -- tests tools checks upstream standard spec decoder oracle` is empty, so the test file is master's. NOTE: the new tip is not a descendant of the old PR head 0508cf1, so updating the PR branch (task/libpng/proofs/zlib/e2) needs a force push (lease on 0508cf1).\n\n2. Module doc (review comment on Zlib.lean line 25). It now identifies the reader behind readImage as libpng's progressive reader, entered through `png_process_data` (pngpread.c:49-62) with the whole datastream in one call (docs/PLAN.md section 3), in the default pnglibconf.h build: the reader is compiled only when PNG_PROGRESSIVE_READ_SUPPORTED is defined (pngpread.c:15), and scripts/pnglibconf.h.prebuilt (the default configuration, as pnglibconf.h) defines it at line 53. Its IDAT part is png_process_IDAT_data (pngpread.c:496-606). The sequential reader and the simplified API are said not to be modelled (docs/PLAN.md section 5). The doc says this qualifies the C reference only; the three theorem statements are unchanged and still hold for every Quirks and every Inflate. The docstring of readImage_eq says which reader too.\n\n3. Accuracy fixes found while re-reading my own claims: Fields.lean attributed the header's check bits to png-3.md section 10.1, which only requires method 8, a window of at most 32768 bytes and no preset dictionary; the multiple-of-31 rule and the header layout are RFC 1950 section 2.2, now stated so. Zlib.lean's list of what the Fields.lean lemmas cover, and the docstrings of hold_lt and not_isEmpty_eq_true_iff, said more or less than their statements. Adler.lean and Fields.lean now say they follow no C source (STYLE.md: module docs).\n\nWhat I checked, by reading: pngpread.c:15 (its #ifdef is closed by the #endif at line 945, so the whole file is inside), 49-62 and 496-606; scripts/pnglibconf.h.prebuilt:53; INSTALL:69 (cp scripts/pnglibconf.h.prebuilt pnglibconf.h); png-3.md sections 10.1 and 10.2; RFC 1950 section 2.2 (CMF/FLG layout, FCHECK, ADLER32 definition) and section 9 (sample code); RFC 1951 sections 3.1, 3.1.1, 3.2.3 and 3.2.4 (all fetched and read); termination_by of Decoder.Zlib.readLoop and Spec.Zlib.readFrom (no fuel) and the eleven cases of readLoop.induct (3 payload-used-up, 2 failed, 3 no-rows-left, 3 rows-left). The three theorems have the types of checks/proofs/zlib.lean.\n\nResults on the final tree (origin/master 13ca96a plus the two commits), from `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/zlib'`:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\ncheck-task: proofs/zlib: ok\n`git status --short --untracked-files=all` is empty. `git diff --stat origin/master...HEAD` and the two-dot form `git diff --stat origin/master HEAD` both give: Zlib.lean 846 +, Zlib/Adler.lean 95 +, Zlib/Fields.lean 262 +, 3 files changed, 1203 insertions(+). The test executable still reports \"libpng_tests: no golden vectors yet\".",
-    "worker": "imlvts/corey-sonnet3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T22:21:52Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T22:21:52Z",
-    "kind": "review",
-    "nonce": "6330c0fd14e8c061",
-    "spec": "46cc21fd8c458b41",
-    "spec_rev": "9a05b23033a586267c5033d77217363c5dbc99f4",
+    "at": "2026-12-17T22:24:58Z",
+    "comments": [
+      {
+        "body": "The task\u2019s Ground rules require the proofs to import all three layers. This module and its two helpers import the spec and decoder layers. Add a direct `import Png.Oracle.Zlib` to the main module to meet the import requirement while keeping the three checked theorem statements as written.",
+        "line": 2,
+        "path": "projects/libpng/proofs/Png/Proofs/Zlib.lean"
+      },
+      {
+        "body": "Please qualify the claim that the full concatenation is the zlib datastream. `png-3.md \u00a711.2.3` says a decoder should ignore unused bytes at the end of the final IDAT. Cite that section here and say the concatenated IDAT payloads carry one zlib stream and may include those trailing bytes. Both `decompress` definitions already account for this.",
+        "line": 9,
+        "path": "projects/libpng/proofs/Png/Proofs/Zlib.lean"
+      },
+      {
+        "body": "The line-53 reference points into `scripts/`, while `STYLE.md` requires C-source citations in `file.c:LINE` format to top-level `.c` or `.h` files. Name the prebuilt `pnglibconf.h` configuration in prose, cite `png.h:325-328` for the documented use of the prebuilt header, and retain `pngpread.c:15` for the progressive feature guard.",
+        "line": 28,
+        "path": "projects/libpng/proofs/Png/Proofs/Zlib.lean"
+      }
+    ],
+    "epoch": 7,
+    "outcome": "changes",
+    "reviewed_sha": "df40317e7810216e6fe36ca97cb2e48545ad2e22",
+    "summary": "The three public theorems match `checks/proofs/zlib.lean`, and the PR diff and commits touch only files allowed by the task. `readLoop_eq` uses the decoder\u2019s induction principle and establishes the input-length invariant for each recursive call. Both loops use well-founded recursion.\n\nPlease address the import and citation findings below. Also merge the current `origin/master` (`762a655`) as required by the Changes section of `STYLE.md`. The branch is one commit behind. The merge preview was conflict-free and passed both required checks.\n\nI checked IDAT boundary placement and final-chunk padding in `png-3.md \u00a710.2` and `png-3.md \u00a711.2.3`, and method 8, the window limit, and the dictionary prohibition in `png-3.md \u00a710.1`. I checked progressive row output room and `Z_SYNC_FLUSH` at `pngpread.c:525-541`, failure handling before row delivery at `pngpread.c:543-592`, the two extra-data warnings at `pngpread.c:576-605`, and the fatal transition out of IDAT before stream end at `pngpread.c:420-425`. The Adler-32 and stored-block field descriptions agree with [RFC 1950 \u00a72.2 and \u00a79](https://www.rfc-editor.org/rfc/rfc1950.html#section-2.2) and [RFC 1951 \u00a73.1\u2013\u00a73.2.4](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.1).\n\nThe submitted head and the merge preview both reported:\n\n```text\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\ncheck-task: proofs/zlib: ok\n```\n\nThe test executable reported `libpng_tests: no golden vectors yet`.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/libpng/proofs/zlib/e2",
     "draft": false,
@@ -40,7 +44,7 @@
     "spec": "46cc21fd8c458b41",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/100"
   },
-  "rounds": 1,
+  "rounds": 2,
   "strikes": 0,
   "task": "libpng/proofs/zlib",
   "v": 1
