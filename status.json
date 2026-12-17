@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "BZ2_bz__AssertH__fail (bzlib.c:41-85) stays at level \"none\" on the refinedc track, as setup recorded it. Its results record (projects/bzip2/refinedc/results/BZ2_bz__AssertH__fail.toml, the only changed file; 2 commits) now gives the exact L0 blockers, what L1 would need, and follow-ups. Two toolchain limits stop L0, and the C may not change. (1) String literals: refinedc check stops at the second fprintf's format string (skeleton 63:7-85:11 = bzlib.c:58-80) with 'Not implemented: expr str' (RefinedC frontend/ail_to_coq.ml:642). (2) Variadic arguments: the first call fprintf(stderr, fmt, errcode, BZ2_bzlibVersion()) (bzlib.c:43-54) passes 4 arguments to a 2-parameter variadic prototype (Cerberus libc stdio.h:67). The frontend types arguments by the declared parameters (ail_to_coq.ml:755) and ignores is_variadic (:254). This was found with scratch diagnostics outside the repo, not committed. D1 (literals replaced by NULL): an uncaught Failure(\"nth\") at ail_to_coq.ml:755, exit 125. D2 (variadic arguments also removed): 'successfully checked'. D4 (the nested BZ2_bzlibVersion() call kept as a non-variadic argument): 'successfully checked'. D3 (D2 plus a spec): the generated proof fails with 'The reference type_of_exit was not found'. So L1 would also need specs for exit, fprintf and __stderr, which only annotated libc prototypes or an annotated header can give. No annotation line gets past these limits: the frontend translates every defined body whatever its annotations (ail_to_coq.ml:1538, 1571), and rc::skip and rc::trust_me only affect generation (rc_annot.ml:504-505, 555-563). Checked: sh -c 'projects/bzip2/refinedc/check-task.sh BZ2_bz__AssertH__fail' exits 0, printing 'check-task: BZ2_bz__AssertH__fail is not ingested, as recorded: Not implemented: expr str' and 'check-task: BZ2_bz__AssertH__fail: ok at none'. git status is clean apart from the ignored _build_check/. git diff --stat origin/master...HEAD shows only results/BZ2_bz__AssertH__fail.toml (29 insertions, 2 deletions). Every file:line citation in the record was re-read at its source; two off-by-one citations were found that way and fixed.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T05:12:14Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T05:12:14Z",
+    "kind": "review",
+    "nonce": "1b71b7e5dab56765",
+    "spec": "a190d0064b9ca51d",
+    "spec_rev": "43306a8c075b4bb328bba20172ce37c044fe97e0",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/BZ2_bz__AssertH__fail/e1",
