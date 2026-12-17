@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "The earlier attempt reported spec_broken because Mathlib's dupNamespace linter rejected Png.Spec.Header.Header. STYLE.md:10-12 now covers this: the structure is declared in `namespace Png.Spec` and its functions (channels, bitsPerPixel, rowBytes, parse, plus helpers validDepth and uint32) are in `namespace Png.Spec.Header`. I made that change in spec/Png/Spec/Header.lean, removed a stray `example`, and made tests/Png/Test/SpecHeader.lean `open Png.Spec Png.Spec.Header` as checks/spec/header.lean does. I re-read the cited libpng lines (png.c:1969-1973, 2011-2019, 2021-2025, 2044-2077, 2093-2121, pngrutil.c:41-47 and 922-926, pngpriv.h:754-757) and they match the doc comment. Result of `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/header'`: verify: packages: ok, sources: ok, build: ok, style: ok, axioms: ok, lint: ok, test: ok, verify: ok, then check-task: spec/header: ok. `git diff --stat origin/master...HEAD` shows only Header.lean and SpecHeader.lean, and the tree is clean.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:47:46Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:47:46Z",
+    "kind": "review",
+    "nonce": "fe459531ae79f5ce",
+    "spec": "d7fd53b32039eb43",
+    "spec_rev": "5ba1aacff70ddaf7505fe460405d67024f1a2325",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/spec/header/e1",
