@@ -1,19 +1,47 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T21:01:18Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T22:21:33Z",
-    "kind": "work",
-    "nonce": "cfd984e123ce5587",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "6df87bb7-e945-4edb-ae84-9914be78d423",
+      "turns": 1
+    },
+    "at": "2026-12-17T22:24:06Z",
+    "debug": {
+      "detail": "The task has two independent faults.\n\n(a) The conclusion. VST's triple semax_ (VST/veric/semax.v:515) quantifies over the running function (ALL f:function, line 523). The only constraint on f is guard_environ (line 196), which looks at f's variables and return type. step_goto (VST/veric/Clight_core.v:272-273) looks for the label in the running function's body, so in a function without the label a goto is stuck. Hence semax_body (VST/veric/semax_prog.v:209), believe_internal (semax.v:532), semax_func (semax_prog.v:228) and semax_prog (semax_prog.v:303), all defined through the triple for fn_body, are false for any function and spec under which a goto is reached. Floyd's semax_goto, with precondition FF (VST/floyd/SeparationLogicAsLogic.v:264), is the only sound rule for goto.\n\nFloyd's semax and semax_body also belong to the sealed Module MainTheorem: MAIN_THEOREM_STATEMENT (VST/floyd/SeparationLogicAsLogicSoundness.v:249, exported by VST/floyd/base.v:16). So no library outside VST can produce Floyd's semax_body from a veric triple, or lift a Floyd triple for a goto-free statement to veric, as requirement 3 asks.\n\nThe partial fallback (forward gotos to a label at the end) is exactly the case refuted here.\n\n(b) Requirement 1 (soundness against veric and Clight_core's step) conflicts with requirements 2 and 5 (only ALLOWED axioms). I checked with coqc in the image. Print Assumptions of VST.veric.Clight_core.step, and of VST.veric.semax_prog.semax_body, lists Events.inline_assembly_sem and Events.external_functions_sem. tools/check_task.py's ALLOWED (lines 69-76) has neither, and the check fails on any name outside it (lines 310-313). Floyd's semax_body, by contrast, rests only on sig_not_dec, sig_forall_dec, prop_ext, functional_extensionality_dep and classic.",
+      "kind": "spec_broken",
+      "spec_issue": {
+        "evidence": "TASK.md:18-20 asks for `semax_body Vprog Gprog f spec` 'with that same conclusion' for functions whose gotos are reachable. The review prompt requires 'the conclusion is VST's own `semax_body` (or `semax_func`), unchanged, not a new predicate'.\n\nprojects/bzip2/vst/goto/refutation/Final.v proves `~ semax_body Vprog Gprog f_forward_exit forward_exit_spec` for the simplest such function, with a spec the function meets. It uses only what VST's own semax_prog_sound rests on. refute.sh prints 'refute: ok, forward_exit_not_semax_body rests only on what semax_prog_sound rests on'.\n\nThe cause: VST/veric/semax.v:523 (`ALL k: cont, ALL F: assert, ALL f:function` in semax_) together with VST/veric/Clight_core.v:273 (`find_label lbl f.(fn_body) (call_cont k) = Some (s', k')` in step_goto).\n\nSeparately, requirement 1 (TASK.md:25-28, soundness against veric and Clight_core's step) contradicts requirements 2 and 5 (only ALLOWED). `Print Assumptions VST.veric.Clight_core.step` lists Events.inline_assembly_sem and Events.external_functions_sem, which are not in projects/bzip2/vst/tools/check_task.py:69-76.",
+        "kind": "spec_mismatch",
+        "suggested_fix": "Replace the goal with verified goto elimination.\n\n(1) TASK.md: the library defines a Clight function transformer Bzip2VST.Goto.elim (labelled regions become the cases of a dispatch loop on a fresh temporary; label assertions become the loop invariant). It proves, against Clight_core's step, that a program is safe when the same program with `elim f` in place of `f` is safe. The tests prove `semax_body Vprog Gprog (elim f_<f>) spec` with ordinary Floyd. Drop the 'rule that lifts a VST semax of a goto-free statement': a library outside VST cannot state it, because MainTheorem is sealed. Drop the partial fallback: it is the case refuted here.\n\n(2) projects/bzip2/vst/tools/check_task.py: L1 and L3 accept `semax_body Vprog Gprog (Bzip2VST.Goto.elim f_<f>) spec` for the six functions. goto/check.sh's assumption check for the transfer theorem allows Events.external_functions_sem and Events.inline_assembly_sem besides ALLOWED, since any statement about Clight_core.step rests on them. Requirement 2 says so.\n\n(3) Review prompt: replace 'the conclusion is VST's own semax_body (or semax_func), unchanged, not a new predicate' with 'the conclusion is VST's semax_body for elim f_<f>, together with the safety-transfer theorem for elim'.\n\nAlternative: add images/bzip2-vst/* to meta.paths and allow a VST patch. The patch makes semax_ (VST/veric/semax.v:515-523) fix the running function to the one being proved, reproves the soundness files that use semax_, and makes MainTheorem's ascription transparent. The same Events allowance is then needed for the library's soundness theorem."
+      },
+      "verify_log": "sh: 1: projects/bzip2/vst/goto/check.sh: not found\n",
+      "verify_ok": false
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "The task's definition has to change (see spec_issue.suggested_fix). Under the current definition there is nothing more to do: no library, no goto/test/, no goto/check.sh. goto/refutation/ and goto/README.md can stay as the record of why. Once the definition changes, the new library can go in goto/.",
     "spec": "23b1a61cf1349d44",
-    "spec_rev": "983c34e63025ddd8dcae860122862ac0cf2540ce",
+    "summary": "There is no goto library, because the conclusion the task asks for is false, and I proved that in Rocq. projects/bzip2/vst/goto/refutation/Final.v proves `Theorem forward_exit_not_semax_body : ~ semax_body Vprog Gprog f_forward_exit forward_exit_spec` about Floyd's own semax_body, the one check_task.py's L1 looks for. forward_exit.c is the task's fallback case: one forward goto to a label at the end. Its Clight comes from the pinned clightgen with tools/clightgen.sh's flags. The spec is functional (result -1 if x < 0, else x), and the function meets it.\n\nThe proof chain:\n- Floyd's semax_body gives semax_prog (Spec.v, Floyd's own tactics).\n- semax_prog gives veric's semax_prog (VST's exported MainTheorem.CSHL_Sound.semax_prog_sound).\n- veric's semax_prog gives False (Refute.v). With the world from semax_prog_rule and believe's triple for the body, the body runs inside a function f0 with body Sskip that guard_environ accepts. From x = -1 it reaches `goto out` in five steps and is stuck there (Run.v, Triple.v).\n\nDocs updated:\n- goto/README.md: why, the proof, what could work instead.\n- The goto blocker in vst/AGENTS.md.\n- In trial/toolchains.md, the vst cell of the goto row and the vst scorecard row. The state-machine row is unchanged and still true.\n- An entry in trial/interventions.toml (track vst, by fleet).\nCommits: b4f63fd, bde054a, 3851343.\n\nChecks run, with results:\n(1) goto/refutation/refute.sh, run from projects/bzip2/vst. It regenerates forward_exit.v and compares it with cmp, rejects Admitted/admit/give_up/Axiom/Parameter, builds the files and compares the assumptions. It exited 0 in 34.8 s. Last line: 'refute: ok, forward_exit_not_semax_body rests only on what semax_prog_sound rests on'. Both Print Assumptions lists are the same nine names: ClassicalDedekindReals.sig_not_dec, ClassicalDedekindReals.sig_forall_dec, prop_ext, Events.inline_assembly_sem, functional_extensionality_dep, Events.external_functions_sem, Eqdep.Eq_rect_eq.eq_rect_eq, Classical_Prop.classic, Ensembles.Extensionality_Ensembles.\n(2) projects/bzip2/vst/verify.sh: 'verify: 64 passed, 0 failed', exit 0.\n(3) The decisive check sh -c 'projects/bzip2/vst/goto/check.sh && projects/bzip2/vst/verify.sh' fails: 'sh: 1: projects/bzip2/vst/goto/check.sh: not found', exit 127. There is deliberately no check.sh: there is no library for it to check, and a passing stub would be a workaround.\n(4) git status is clean, with nothing untracked. git diff --stat origin/master...HEAD shows 13 files, all under projects/bzip2/vst/goto/, vst/AGENTS.md, trial/toolchains.md and trial/interventions.toml.\n(5) Every VST file:line cited was re-read at that line: veric/semax.v:196,515,523,532; veric/Clight_core.v:272-273; veric/semax_prog.v:209,228,303; floyd/SeparationLogicAsLogic.v:264,851; floyd/SeparationLogicAsLogicSoundness.v:249; floyd/base.v:16.",
     "worker": "imlvts/corey-opus"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/toolchain/vst-goto/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "385134334c25a67d5f1196204186929207cf48d1",
+    "number": 194,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "23b1a61cf1349d44",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/194"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/toolchain/vst-goto",
