@@ -2,21 +2,14 @@
   "author": "imlvts/corey-trial1",
   "epoch": 7,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-17T20:45:28Z",
-    "comments": [],
+    "at": "2026-12-17T20:45:49Z",
+    "by": "admin",
     "epoch": 7,
-    "outcome": "approve",
-    "reviewed_sha": "1caaf6c1ca2475f062561033e75da4885b8162c3",
-    "summary": "The top theorem proves partial correctness for the regenerated Clight body of `BZ2_hbMakeCodeLengths`. The postcondition applies `Bzip2Spec.MakeCodeLengths.make_code_lengths` directly, preserves `freq`, and stores the Oracle lengths with the byte conversion at `huffman.c:119`. The proved output bound makes that conversion exact at the sole caller's `maxLen = 17` (`compress.c:449-451`). The record covers the full precondition, and `sendMTFValues` can supply the separate arrays and bounded frequencies it requires.\n\nThe proof rules out both assertion failures (`huffman.c:98` and `huffman.c:112`), which justifies L3 with `uses = []`. The record correctly reports partial correctness and leaves termination unclaimed.\n\nI ran `check-task.sh` in a clean scratch copy. The cold invocation reached the time cap during compilation, so I used the project's builder for smaller stages and completed the checker validations on those outputs. All checks passed at L3.",
-    "worker": "imlvts/corey-sol3"
+    "merged_sha": "1caaf6c1ca2475f062561033e75da4885b8162c3",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/vst/BZ2_hbMakeCodeLengths/e1",
     "draft": false,
