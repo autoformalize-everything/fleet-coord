@@ -4,32 +4,30 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a285df-f025-7681-8620-1c900518706d",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-17T21:29:51Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": "Complete at L3. The results record documents the L4 blocker. No existing theorem connects Output.run to Bzip2.Spec.",
-    "spec": "5ae7d28dfbf29570",
-    "summary": "Committed 20300cd, 66383ba and 9fe2cdb. Proved L3 refinement of Output.run false with termination for disjoint byte ranges, including DState, bz_stream, output and tt in one allocation. The exported postcondition preserves all updates and bounds physical writes, including unreported writes on plain corruption. Updated the caller justification and removed trailing whitespace. The required clean check reported \"check-task: unRLE_obuf_to_output_FAST: ok (L3)\". A separate Lean example with all four ranges in one allocation passed. git diff --check was clean, git diff --stat origin/master...HEAD showed only the 11 allowed files, and git status reported \"nothing to commit, working tree clean\".",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T21:32:11Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:32:11Z",
-    "kind": "review",
-    "nonce": "afd36eba0bda5a44",
-    "spec": "5ae7d28dfbf29570",
-    "spec_rev": "b767505e834c7129d92402acd1aa2570658033b4",
+    "at": "2026-12-17T21:35:20Z",
+    "comments": [
+      {
+        "body": "`Hyps.next` and `LayOk.b_wr` require `next_out` to name a writable object even when `A = 0`. `BZ2_bzBuffToBuffDecompress` passes zero capacity through to the fast loop (`bzlib.c:1313-1330`) and returns `BZ_OUTBUFF_FULL` for a nonempty block (`bzlib.c:1339-1345`). I verified this with a string literal as the non-null destination. The output stores are guarded by room checks (`bzlib.c:545-547`, `bzlib.c:613-615`, `bzlib.c:623-626`). Allow the input pointer value to be preserved at zero capacity and require a writable output range only when `A > 0`. Update the exported spec and recorded preconditions to match.",
+        "line": 97,
+        "path": "projects/bzip2/bridge/fn/unRLE_obuf_to_output_FAST/Proof.lean"
+      },
+      {
+        "body": "`z_b` excludes output anywhere in the 44-byte stream prefix, including the padding before `next_out`. On the target layout, I verified that a fast `BZ2_bzDecompress` call with one byte of output room at stream offset 20 writes the expected byte there and returns `BZ_OK`. The fast loop accesses the stream's output pointer, room and totals at offsets 24 through 43 (`bzlib.c:545-553`, `bzlib.c:599-600`, `bzlib.c:664-678`). Restrict the output separation hypothesis to the stream bytes the function accesses, and update the memory overlay and recorded preconditions so the padding slice is covered.",
+        "line": 187,
+        "path": "projects/bzip2/bridge/fn/unRLE_obuf_to_output_FAST/Layout.lean"
+      }
+    ],
+    "epoch": 4,
+    "outcome": "changes",
+    "reviewed_sha": "9fe2cdbb94cd151acce7c05827d15c6dac3d0423",
+    "summary": "The required checker passed at L3. The refinement theorem applies `Output.run false` to the generated lift, proves a successful return with sufficient fuel, and accounts for the bytes written before plain corruption. The function has no callees, and the recorded L4 blocker matches the available proofs. Two output-memory assumptions still exclude calls that reach the fast loop in the vendored C.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/unRLE_obuf_to_output_FAST/e1",
     "draft": false,
@@ -41,7 +39,7 @@
     "spec": "5ae7d28dfbf29570",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/186"
   },
-  "rounds": 1,
+  "rounds": 2,
   "strikes": 0,
   "task": "bzip2/verify/bridge/unRLE_obuf_to_output_FAST",
   "v": 1
