@@ -4,32 +4,19 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a285c9-eb8c-7470-91d1-53460b2a2431",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-17T21:07:17Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": "The L3 task is complete. L4 is blocked by the missing allocator specification and Oracle-to-Spec theorem for Compress.close.",
-    "spec": "69fbbdb2f3ed2a33",
-    "summary": "Committed the revised L3 proof in 628bcd4 and merged the updated origin/master in 35ecf90. Each callback may update allocator-owned bits, including bytes in the stream's block, while retiring its supplied allocation and preserving the remaining allocations and close fields. The stream VM model verifies the signed allocs decrement and final counter after the null store. The imported function terminates, returns BZ_OK, clears strm->state and refines Compress.close. After the merge the required check reported 'check-task: OK BZ2_bzCompressEnd (L3)'. Lean reported only [propext, Classical.choice, Quot.sound] for the generic refinement and both VM theorems. git status reported 'nothing to commit, working tree clean' and the diff against origin/master lists seven allowed paths.",
-    "worker": "imlvts/corey-sol2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T21:08:05Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:08:05Z",
-    "kind": "review",
-    "nonce": "1c34066eb2ae2be5",
-    "spec": "69fbbdb2f3ed2a33",
-    "spec_rev": "7a898f97b3bfc513e1c31b9f9542ca2ac68a8520",
+    "at": "2026-12-17T21:09:36Z",
+    "comments": [],
+    "epoch": 4,
+    "outcome": "approve",
+    "reviewed_sha": "35ecf90785f47a50c99075ce3902066806708ebd",
+    "summary": "The required check passed at L3. The proof follows the regenerated CFG for BZ2_bzCompressEnd (bzlib.c:468-484), establishes termination and BZ_OK, and proves that the four frees and final null store leave the decoded allocator equal to Bzip2.Oracle.Stream.Compress.close. It separately covers the parameter errors and null-array guards. The recorded assumptions match the theorem and accommodate both library callers and the stream VM\u2019s counter updates. All four calls are indirect and use FreeSpec, so uses = [] is correct. The L4 blocker is accurate. The existing stream proofs cover status and compressed output, with no Oracle-to-Spec theorem for the allocator effect of close.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/BZ2_bzCompressEnd/e1",
     "draft": false,
