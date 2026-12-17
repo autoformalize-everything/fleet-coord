@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 4,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-17T13:43:36Z",
-    "comments": [],
+    "at": "2026-12-17T13:43:48Z",
+    "by": "admin",
     "epoch": 4,
-    "outcome": "approve",
-    "reviewed_sha": "30faa616953f44274aa0b76630a68d6e547188e4",
-    "summary": "Approve. I ran `projects/bzip2/prooflib/check-task.sh BZ2_hbMakeCodeLengths` and it printed `check-task: BZ2_hbMakeCodeLengths: ok (L4)` (exit 0). Measured from the merge-base, the PR changes only fn/BZ2_hbMakeCodeLengths/* and results/BZ2_hbMakeCodeLengths.toml. The other files in `git diff origin/master..HEAD` come from master having moved on.\n\nWhat I checked beyond the script:\n- **It is about the compiled code.** hbMakeCodeLengths_refines is an AbiCallOk statement at pl.atomAddr bZ2_hbMakeCodeLengthsAtom.id. It goes through liftFn_abiCallOk_decompiled_withMaxCalleeStack with the kernel-checked hbMakeCodeLengths_decompiled certificate. It is not a restatement of the C.\n- **L2 applies the Oracle itself.** hbMakeCodeLengthsSpec's postcondition is `ptsTo len .full (lenBytes (makeCodeLengths F maxLen))`, with Bzip2.Oracle.Compress.Huffman.makeCodeLengths imported in Spec.lean. Model.mcl is linked to it by `rfl` (makeCodeLengths_eq_mcl), which the kernel checks.\n- **Axioms.** `#print axioms` on the top theorem gives only propext, Classical.choice and Quot.sound. One `bv_decide` is left at Mem.lean:133 (wordsBytes_split), but that lemma depends only on propext, so it adds no native-evaluation axiom.\n- **Preconditions.** Every hypothesis of the top theorem (h\u03b1, h\u03b1258, hsum, h15, hmax, hcode, hven, hmemset, the stack size, the arguments, ownership of len and freq) is listed in `preconditions`. They are all met by the library's one caller, compress.c:450-451:\n  - alphaSize = nInUse + 2 <= 258 (compress.c:266).\n  - maxLen = 17.\n  - rfreq[t] is zeroed on each iteration (compress.c:326-328) and gets one increment per MTF symbol (compress.c:413, 431), so its sum is at most nMTF < 2^20 <= 2^22.\n  - len and rfreq are separate EState arrays.\n- **Why the preconditions differ from oracle-map.tsv.** The sum bound replaces the per-count bound `freq[i] < 2^23`, and the notes correctly say why: a bound on each count alone lets the ADDWEIGHTS sums pass 2^31. maxLen >= 15 is needed for termination (with a small maxLen the loop need not end), so neither is a convenience. The bridge track's accepted record for this function makes the same choice.\n- **memset.** memsetSpec is a plain C11 memset contract. As AGENTS.md allows for C library callees, it stays a hypothesis.\n- **L3 with `uses = []`.** The two BZ2_bz__AssertH__fail calls (blocks 13 and 44) are proved unreachable in block12/block43 under 1 <= alphaSize <= 258. The theorem therefore assumes nothing about that callee, and `uses = []` is right.\n- **L4.** It is recorded by name, as the track allows: Bzip2.Proofs.Huffman.Tables.table_lengths exists at proofs/Bzip2/Proofs/Huffman/Tables.lean:110. It is stated for makeCodeLengths f maxCodeLen, and hbMakeCodeLengths_refines_maxCodeLen is exactly that case. table_lengths needs 2 <= f.size, which the notes say and compress.c meets.\n- **`terminates = true`** is justified: AbiCallOk is total correctness, and the outer loop is closed by strong induction on the leaves' total count (outer_run).\n- **Citations.** The ones I spot-checked are accurate: huffman.c:29-31, 98, 112 and 120; Sound.lean:1677; ABI.lean:271; Memset.lean:88; Outer.lean:287.\n\nNon-blocking notes:\n1. The follow-up says hmemset can be derived from the musl memset proof. Memset.lean:88's memsetUninitCallSpec is a `private abbrev`, so that derivation may need the engine to expose the spec, or a public FnSpecAt lemma for it. That is worth stating in the follow-up.\n2. The build prints several deprecation warnings (`if_pos`/`if_neg` in Tree.lean). They are harmless but easy to clean up.\n3. The `bv_decide` at Mem.lean:133 is safe today only because bv_normalize closes the goal. Replacing it with a core lemma, as was done in Arith.lean, would guard against a toolchain change that adds the native axiom.",
-    "worker": "imlvts/corey-trial1"
+    "merged_sha": "30faa616953f44274aa0b76630a68d6e547188e4",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/BZ2_hbMakeCodeLengths/e1",
     "draft": false,
