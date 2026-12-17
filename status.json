@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Proved L3 VST partial correctness for BZ2_bzCompressEnd using the Rocq Compress.close function and a caller-supplied bzfree contract. The proof covers the three parameter errors, conditional buffer releases, the final state release, and clearing strm->state. Committed the proof in 57e1e0f after the specification and field-ownership commits. The required check exited 0 and printed 'check-task: BZ2_bzCompressEnd: ok (L3)'. git status reported 'nothing to commit, working tree clean'. git diff --stat origin/master...HEAD listed four files, all within the task's allowed paths. Re-checked the vendored C references and found no whitespace errors in the branch diff.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:59:24Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:59:24Z",
+    "kind": "review",
+    "nonce": "1835840b05065baa",
+    "spec": "7b7e75be693af2a5",
+    "spec_rev": "d4449e7a56503f1a66f36c8210a57f4ff42b8ff4",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/vst/BZ2_bzCompressEnd/e1",
