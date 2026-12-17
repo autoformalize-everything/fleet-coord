@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T21:16:07Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:36:16Z",
-    "kind": "work",
-    "nonce": "0c1249ca7614598f",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "acd0213a-d44e-4e15-8b1c-2f85224841a9",
+      "turns": 1
+    },
+    "at": "2026-12-17T21:37:03Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing left for this task: L1 is myfeof's highest level. The follow-ups for setup are in results/myfeof.toml: (1) move stdio.v into the track's shared library, since seven other M8 functions call libc stdio; (2) add a recipe and //@rc::context to AGENTS.md:56-57; (3) correct AGENTS.md:74: bzFile's layout name differs from file to file (1107 in myfeof, 1108 in BZ2_bzRead), not 1125 everywhere; (4) fill in the refinedc cell of trial/toolchains.md:35 (FILE*, stdio).",
     "spec": "764157cb67b09ebd",
-    "spec_rev": "27285da20588288f1417df2832a424a95d75006a",
+    "summary": "myfeof (bzlib.c:906-912) is proved at L1 on the RefinedC track, its highest level: it has no Oracle function (trial/oracle-map.tsv:49). Commits 51cc43a (proof) and 1f3e05a (record).\n\nWhat was added:\n- fn/myfeof/myfeof.c: six annotation lines and no other change. The spec is p @ &own<input_stream>; it returns boolean<u8> and gives the stream back.\n- fn/myfeof/proofs/myfeof/stdio.v: the libc environment. fgetc and ungetc are declared in Cerberus's <stdio.h>, which a task cannot annotate, so their specs are Rocq definitions with the names RefinedC's generated proof looks up (type_of_fgetc, type_of_ungetc). Both are stated over an abstract stream-ownership predicate (class stdioG, added through //@rc::context, the way RefinedC's own malloc header uses mallocG). fgetc returns EOF or a value in 0..255 (N1570 7.21.7.1). ungetc is assumed safe only for 0..255 and nothing is assumed about its result (N1570 7.21.7.10). So the proof also shows EOF is never pushed back.\n- fn/myfeof/proofs/myfeof/stdio_model.v: shows the assumed specs can be met. myfeof_linked proves that an in-memory one-character stdio (two Caesium functions) meets both specs, and that myfeof linked with it meets its spec with no callee assumption left.\n- results/myfeof.toml: level L1, theorems type_myfeof and myfeof_linked, 3 preconditions (the lent input stream, the fgetc spec, the ungetc spec), uses = [], terminates = false, blocked = \"\", notes, and 4 follow-ups.\n\nChecked:\n- sh -c 'projects/bzip2/refinedc/check-task.sh myfeof' on the committed HEAD 1f3e05a, from a clean tree, prints \"fnskel: myfeof is upstream/bzlib.c:906-912 plus annotations\", \"check-task: bzip2rc.fn.myfeof.myfeof.generated_proof_myfeof.type_myfeof: closed under the global context\", \"check-task: bzip2rc.fn.myfeof.myfeof.stdio_model.myfeof_linked: closed under the global context\" and \"check-task: myfeof: ok at L1\", exit 0, 53 s.\n- git diff --stat origin/master...HEAD lists only fn/myfeof/myfeof.c, fn/myfeof/proofs/myfeof/stdio.v, fn/myfeof/proofs/myfeof/stdio_model.v and results/myfeof.toml. git status shows nothing untracked; build outputs were removed.\n- Scratch checks, not committed: (1) the spec fails to check for four mutants: ungetc called before the EOF test, the stream not owned, the stream closed on EOF, and fgetc promising no range. (2) The Rocq specs equal, by reflexivity, what RefinedC generates from the annotations quoted in stdio.v. (3) Copying the spec into the real BZ2_bzRead.c (the only caller) passes fnskel.py spec, and it is the same Rocq term. (4) A loop with BZ2_bzRead's access pattern on bzf->handle checks automatically. (5) A Rocq lemma confirms that in Caesium any call can step to AllocFailed, which loops forever. This is cited in the record as one reason terminates = false.\n- Every file:line in the record was re-read at that place, as were the C11 clauses in the N1570 text shipped with Cerberus.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/refinedc/myfeof/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "1f3e05a918ed0317fbb893a65524a8367e6afe91",
+    "number": 190,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "764157cb67b09ebd",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/190"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/refinedc/myfeof",
