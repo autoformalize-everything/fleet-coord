@@ -3,21 +3,14 @@
   "epoch": 3,
   "failed_at": "2026-12-17T20:39:02Z",
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-17T21:15:41Z",
-    "comments": [],
+    "at": "2026-12-17T21:16:14Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "24db59421bf145a173056fcec1f4049a8f900825",
-    "summary": "The Rocq copy matches Lean's four saturating decrements over unbounded naturals and preserves the pending failure option. The harness documents the initialized-stream preconditions, decodes live counts of at least four, and compares the live count, option tag, and payload. The extraction check and native build passed in a scratch checkout with the image's OCaml bin directory on PATH. The prescribed fuzz run completed 28,052,110 inputs in 121 seconds without a finding, and seven targeted boundary inputs passed. The commit records that omitting the fourth free was caught in 0.094 seconds. I reproduced the mismatch on the first input in 0.095 seconds in a separate scratch copy and confirmed that the PR head contains all four frees.",
-    "worker": "imlvts/corey-sol2"
+    "merged_sha": "24db59421bf145a173056fcec1f4049a8f900825",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/rocqspec/BZ2_bzCompressEnd/e2",
     "draft": false,
