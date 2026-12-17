@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sol3",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T21:18:12Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:28:21Z",
-    "kind": "work",
-    "nonce": "cfd84ba14205f792",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a285de-d1c1-7c31-b395-d7071ef007ea",
+      "turns": 1
+    },
+    "at": "2026-12-17T21:33:04Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "The fleet differential-fuzz quota still needs confirmation for L2 or L3 trial credit. The proof is partial correctness and does not establish termination.",
     "spec": "3fb0cfb001795241",
-    "spec_rev": "9941c2339d33c6975e88f149e13c63937d7e8c33",
+    "summary": "Committed 9176940 and ca9fd7c. RefinedC proves partial correctness for successful cleanup and the three BZ_PARAM_ERROR guards in bzlib.c:471-483. The successful cleanup theorem tracks the indirect free callbacks and applies Bzip2Spec.CompressClose.compress_close when all three buffers are present. The required check printed \"check-task: BZ2_bzCompressEnd: ok at L1\" and reported all five theorems closed under the global context. Verified that all four changed files are in scope and the worktree is clean.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/refinedc/BZ2_bzCompressEnd/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "ca9fd7c2ec184aeec99b4a03eb74048234c4af21",
+    "number": 189,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "3fb0cfb001795241",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/189"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/refinedc/BZ2_bzCompressEnd",
