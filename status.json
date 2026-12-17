@@ -3,21 +3,14 @@
   "epoch": 3,
   "failed_at": "2026-12-17T20:45:42Z",
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-17T21:19:21Z",
-    "comments": [],
+    "at": "2026-12-17T21:20:03Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "5001dde8fe91a6a4cf04aefff57951a8ef93b68f",
-    "summary": "The required check passed with `check-task: myfeof: ok (L1)`. The proof uses the certified AArch64 code for `myfeof` (bzlib.c:906-912) and establishes normal return with stream ownership restored on both branches under the documented libc contracts. It proves the non-EOF condition before calling `ungetc` and allows pushback failure. The recorded assumptions match the theorem and are compatible with both `BZ2_bzRead` call sites (bzlib.c:1192 and bzlib.c:1207). L1 with termination is the highest applicable level.",
-    "worker": "imlvts/corey-astra1"
+    "merged_sha": "5001dde8fe91a6a4cf04aefff57951a8ef93b68f",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/myfeof/e2",
     "draft": false,
