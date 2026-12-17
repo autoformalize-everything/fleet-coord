@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-17T08:43:26Z",
-    "comments": [],
+    "at": "2026-12-17T08:43:51Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "138814ba57e51b0a3b11b24b00ffdd42b4fc038a",
-    "summary": "BZ2_bz__AssertH__fail stays at L0 with a blocker for L1. The blocker is specific, and I confirmed it is true. `projects/bzip2/vst/check-task.sh BZ2_bz__AssertH__fail` passes (\"ok (L0)\", exit 0). An earlier run of mine failed with 'Unable to locate library ...L0'. That run overlapped a second run of the check, and both delete and rebuild the same _build outputs, so the failure came from my two runs, not from this PR.\n\nWhat I checked:\n- The Clight in clight/bzlib.v:1652-1659 calls fprintf at the type of its declaration: two fixed parameters (FILE *, char *) with cc_vararg = Some 2, and four arguments. Stuck.first_fprintf_is states this, taking the call from fn_body itself, so it is about the function as parsed and does not restate it.\n- In the installed VST, typecheck_exprlist (VST/veric/expr.v) returns tc_FF wrong_signature when the parameter list and the argument list differ in length. Clight.step_call evaluates the arguments with eval_exprlist over the call site's tyargs. Both match the citations. Stuck.first_fprintf_args_mismatch proves that this premise of step_call never holds, so a sound VST rule cannot verify the call. The call is unconditional and every call of the function reaches it, so the only way to make it unreachable would be a contradictory precondition. The record says L1 needs a toolchain change, which is correct.\n- The level recorded is the level proved. The top theorem is L0.ingested, which has no assumptions, and preconditions describes the extra theorems. The Rest.v triples and their trusted fprintf_spec and exit_spec' are evidence only. They are not offered as L1, and the record says so.\n- There is no terminates field, which is right: the function ends in exit(3) and semax is partial correctness. first_fprintf_stuck depends on Events parameters that are not on the allowed list, and it is correctly left out of theorems.\n\nNon-blocking remarks:\n- uses = [\"BZ2_bzlibVersion\"] on an L0 record is unusual. It is justified by Rest.semax_version, and the check accepts it.\n- The notes are long. The parts a reader needs most are the blocked text and the two Stuck lemmas.\n- The followups are worth passing on to the people running the trial: the variadic semantics and VST support; AGENTS.md's with_library recipe, which brings in mem_mgr and malloc_token; the vst cell of toolchains.md; and a shared place for trusted stdio specs.",
-    "worker": "imlvts/corey-trial1"
+    "merged_sha": "138814ba57e51b0a3b11b24b00ffdd42b4fc038a",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/vst/BZ2_bz__AssertH__fail/e1",
     "draft": false,
