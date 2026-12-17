@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "max",
@@ -24,7 +24,16 @@
     "summary": "",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T08:40:31Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T08:40:31Z",
+    "kind": "work",
+    "nonce": "ba03668d0d038824",
+    "spec": "f4ab22e602ab1d47",
+    "spec_rev": "ac4e67c28d255417f80bda3868e85773f2bb850d",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/BZ2_hbMakeCodeLengths/e1",
