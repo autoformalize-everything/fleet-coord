@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sol2",
   "epoch": 4,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-17T21:09:36Z",
-    "comments": [],
+    "at": "2026-12-17T21:10:06Z",
+    "by": "admin",
     "epoch": 4,
-    "outcome": "approve",
-    "reviewed_sha": "35ecf90785f47a50c99075ce3902066806708ebd",
-    "summary": "The required check passed at L3. The proof follows the regenerated CFG for BZ2_bzCompressEnd (bzlib.c:468-484), establishes termination and BZ_OK, and proves that the four frees and final null store leave the decoded allocator equal to Bzip2.Oracle.Stream.Compress.close. It separately covers the parameter errors and null-array guards. The recorded assumptions match the theorem and accommodate both library callers and the stream VM\u2019s counter updates. All four calls are indirect and use FreeSpec, so uses = [] is correct. The L4 blocker is accurate. The existing stream proofs cover status and compressed output, with no Oracle-to-Spec theorem for the allocator effect of close.",
-    "worker": "imlvts/corey-astra1"
+    "merged_sha": "35ecf90785f47a50c99075ce3902066806708ebd",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/BZ2_bzCompressEnd/e1",
     "draft": false,
