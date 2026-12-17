@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "BZ2_bz__AssertH__fail (bzlib.c:41-85) is proved at L1 on the bridge track, its highest level (no Oracle function: trial/oracle-map.tsv:37). New files: bridge/fn/BZ2_bz__AssertH__fail/{Proof,Spec,Example}.lean; bridge/results/BZ2_bz__AssertH__fail.toml updated from L0. assertHFail_exits proves (lifted E (fuel + 3) errcode).run m = .error (.exit 3) for every errcode and fuel, and assertHFail_safe is the same in the L1 form bridge/AGENTS.md:123-124 prescribes for this function (exists k, forall fuel, ... = .error (.exit 3)). The hypotheses are: stderr holds a pointer (StderrHolds, the exact condition for the code's load of stderr, proved both ways: run_loadPtr_stderr and stderr_of_run_loadPtr); BZ2_bzlibVersion meets its own proved Spec; the two fprintf calls, with their exact argument lists, return an int from any memory satisfying an arbitrary invariant Io in which stderr holds the stream (the first also keeps Io and stderr; the second is assumed only when errcode = 1007); and exit(3) stops with Stop.exit 3, which the track's Libc.ext does (exit_libc). Spec.lean gives callers Spec glob Io call, and entry_spec proves the lifted entry meets it with fuel >= 3. assertHFail_stderr_null shows the run is UB when stderr is null, as in the differential test's layout (test_layout_ub). Example.lean gives an Env and memory meeting every hypothesis, so the theorems are not vacuous; its #guards run both paths to exit 3. The record lists every hypothesis in words, uses = [BZ2_bzlibVersion], terminates = false (the function never returns; every run ends in exit(3)), and blocked = \"\". Checked: `sh -c 'projects/bzip2/bridge/check-task.sh BZ2_bz__AssertH__fail'` prints `check-task: BZ2_bz__AssertH__fail: ok (L1)`. Its theorems.log shows all four listed theorems rest on [propext, Classical.choice, Quot.sound], and the clean build of the directory has no warning from these files. `git status` is clean, and `git diff --stat origin/master...HEAD` shows only the four allowed files (4 files changed, 422 insertions, 5 deletions). Every file:line cited in the record and the module docs was re-read at that place.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T05:49:36Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T05:49:36Z",
+    "kind": "review",
+    "nonce": "ab1bd5f2f3d07211",
+    "spec": "2190c3c649609536",
+    "spec_rev": "05f62d2ea61c7e126ccd70953f9ae561c27c9006",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bz__AssertH__fail/e1",
