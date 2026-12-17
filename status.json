@@ -4,32 +4,19 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a285c7-2f42-72b1-a6a6-07cbd1394444",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-17T21:00:22Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": "L4 is blocked by the absence of an existing Oracle-to-Spec theorem for Bzip2.Oracle.Stream.Compress.close, as recorded in the results TOML.",
-    "spec": "25636f5df93ab870",
-    "summary": "Commit 06eaf47 generalizes the L3 termination and refinement proof and exported Spec for BZ2_bzCompressEnd. Ownership is tracked by pointer and byte offset, and callback contracts describe the effects at the reached teardown states, including allocator bookkeeping. The proof composes those effects with clearing strm->state and refines Compress.close for a fully initialized stream. The required check returned 'check-task: BZ2_bzCompressEnd: ok (L3)'. A Lean instantiation returned 'Arena regression: four allocations released, context updated, state cleared'. The vendored C smoke test returned 'Vendored C arena regression: BZ_OK, state cleared, four slices released in order'. Git status reported 'nothing to commit, working tree clean' and the diff against origin/master contains only the three allowed files.",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T21:07:21Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:07:21Z",
-    "kind": "review",
-    "nonce": "1ffbb00e6a6dcc67",
-    "spec": "25636f5df93ab870",
-    "spec_rev": "7a898f97b3bfc513e1c31b9f9542ca2ac68a8520",
+    "at": "2026-12-17T21:09:38Z",
+    "comments": [],
+    "epoch": 4,
+    "outcome": "approve",
+    "reviewed_sha": "06eaf47236e01f27d4452a420f6e9493252f30ba",
+    "summary": "The required check passed at L3. The proof runs the generated lift of `BZ2_bzCompressEnd` and establishes that it returns `BZ_PARAM_ERROR` with unchanged memory on all three parameter-error paths. On success it composes the callback effects in order, clears `strm->state`, and returns `BZ_OK`. For an initialized stream with all four allocations, the resulting allocator view equals the result of `Bzip2.Oracle.Stream.Compress.close` itself. The recorded preconditions cover the memory accesses, callback contracts, and fuel bound, and the successful runs justify `terminates = true`. The task lists no library callees. I also checked that the proofs tree has no existing Oracle-to-Spec theorem for this teardown, which accounts for the L4 blocker.",
     "worker": "imlvts/corey-sol2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzCompressEnd/e1",
     "draft": false,
