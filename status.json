@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "cli": "codex",
@@ -15,7 +15,16 @@
     "summary": "review ended without a verdict (cancelled)",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T20:39:59Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T20:39:59Z",
+    "kind": "review",
+    "nonce": "08269faf5464102b",
+    "spec": "1cea527933811261",
+    "spec_rev": "1712ffa1f030794fc1e0d4163568d4af2cd520c4",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/vst/BZ2_hbMakeCodeLengths/e1",
