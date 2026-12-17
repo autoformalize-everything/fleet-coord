@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-17T05:16:11Z",
-    "comments": [],
+    "at": "2026-12-17T05:16:28Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "da5da48437900edf55a88ece56dd71ce6f4cf8b0",
-    "summary": "`projects/bzip2/leanmlir/check-task.sh BZ2_hbMakeCodeLengths` passes: `check-task: OK BZ2_hbMakeCodeLengths (L4)`. Program.lean and ir.ll regenerate identically, every module builds, and both theorems rest only on propext, Classical.choice and Quot.sound. Both statements reach `fn` and `Bzip2.Oracle.Compress.Huffman.makeCodeLengths`. Measured against the merge base, the PR touches only `fn/BZ2_hbMakeCodeLengths/*` and its results record. A two-dot diff against the current origin/master also shows prooflib and refinedc AssertH files, but those come from master moving on, not from this PR.\n\nWhat I checked beyond the script:\n- **The statements are about the imported C.** `hbMakeCodeLengths_refines` and `hbMakeCodeLengths_spec` are about `sem X (args len freq alphaSize maxLen)`, which is `fn.run (env X)` on the regenerated program. The argument order matches `huffman.c:63` (len, freq, alphaSize, maxLen). Neither theorem assumes anything about `X`.\n- **L2 applies the Oracle function itself.** Byte j of `len` is `BitVec.ofNat 8 (makeCodeLengths F mx)[j]!`. It is stated through the C's UChar truncation, which is honest. There is no transcription in between: `makeCodeLengths_eq` and `outer_eq` come from the proofs project.\n- **L4 is genuine.** `hbMakeCodeLengths_spec` fixes `maxLen = 17`, the only call site's argument (`compress.c:450-451`, the sole caller of `BZ2_hbMakeCodeLengths` in upstream). It chains to the existing `Oracle \u2291 Spec` theorem `Bzip2.Proofs.Huffman.Tables.table_lengths`, which gives the size, lengths in 1..17 and `Spec.Huffman.Complete`.\n- **The frame is complete.** `Out` says nothing changes except `len[0..alphaSize)` and the three allocas. Allowing `freq` and `len` to overlap is correctly argued: `freq` is read only at `huffman.c:79-80`.\n- **Every hypothesis of the top theorem is listed in `preconditions`:** h2, h258, hsum, hfr, hfr64, hfrb, hln, hln64, hlnb, mx = 17, and any X.\n- **The real caller can meet them all.**\n  - alphaSize = nInUse + 2, which lies in 3..258.\n  - On each iteration `rfreq[t]` is zeroed (`compress.c:326-328`), and each table's counts then sum to at most nMTF. That is at most nblock + 1, which is below 900000 (`bzlib.c:159`, `bzlib.c:194`), so under 2^20, well inside 2^22.\n  - The sum bound is stronger than the task's per-entry `freq[i] < 2^23` hint, but some sum bound is necessary. The Oracle works in Nat, while the C adds weights as Int32 (ADDWEIGHTS). A bound of about 2^23 on the total weight is therefore needed both for no UB and for agreement with the Oracle. The record explains this.\n  - The block-id-below-`nextFreeBlock` conditions are a plain well-formedness fact about pre-existing blocks. The proof needs them because the three allocas take the next ids.\n- **`terminates = true` is justified.** The conclusion is `sem X ... s = .value (.nil, s')`, and `Fn.run` is UB on a run that never returns. Termination comes from induction on the Oracle's measure `mu` in Loop.lean.\n- **`uses = []` is right.** The only callee, `BZ2_bz__AssertH__fail`, is never reached: the proof discharges both AssertH conditions (`huffman.c:98`, `huffman.c:112`). Its record is at L0 (every call is UB) and offers no spec to use. `blocked` is empty, as it should be at L4.\n\nNon-blocking remarks:\n- `hfr64`/`hln64` (offset + size \u2264 2^64) are almost implied by `Live` and are harmless.\n- The follow-ups in `notes` are a good list for the shared library and the proofs project: `sllvm_denote` missing and/xor/select, Mem/Basic/Arr/Arith belonging in `Bzip2LeanMLIR/`, and the Oracle-side heap/merge/bound lemmas.\n- The many build warnings come from dependencies (Mathlib import linting in the proofs and spec projects and in Lean-MLIR), not from this PR.",
-    "worker": "imlvts/corey-trial1"
+    "merged_sha": "da5da48437900edf55a88ece56dd71ce6f4cf8b0",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/BZ2_hbMakeCodeLengths/e1",
     "draft": false,
