@@ -3,32 +3,19 @@
   "epoch": 2,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "058c831c-282e-4a69-991d-575e11dd1561",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-17T10:04:16Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing left for this task. Follow-ups outside its files are in the record's notes: move Mem.lean's Int32 and op lemmas, the stack-array lemmas and Init.lean's alloca/junk/frame lemmas to the shared library (bridge/Bzip2/Bridge/Proofs/Ops.lean); move Oracle.lean's Oracle-side lemmas (dres/ures, RootSum, MI, mi_step, rootSum_init, initWeight_get, mu_init_le, initWeight_lt, ...) to proofs/Bzip2/Proofs/Huffman/; the library still lacks a lemma that Library.link meets the callees' Specs (fuel monotonicity).",
-    "spec": "7c9dcd6ff729ed73",
-    "summary": "BZ2_hbMakeCodeLengths (huffman.c:63-148) is proved at L4 on the bridge track. hbMakeCodeLengths_refines (L2, Proof.lean): for any Env E and a memory meeting Hyps (len a live writable object with room for alphaSize bytes; freq 4-aligned in a live object holding the counts F as 32-bit words, possibly in the same object as len; 2 <= alphaSize <= 258; sum of counts <= 2^22) and 15 <= maxLen < 2^31, there is k <= fuelBound such that for every fuel the lifted function returns .ok with memory `after`: len's alphaSize bytes hold BitVec.ofNat 8 of the Oracle's makeCodeLengths F maxLen, every other byte of the caller's objects unchanged, and the three local arrays dead after them (their final words existential). hbMakeCodeLengths_spec (L4): maxLen = 17, chained with Bzip2.Proofs.Huffman.Tables.table_lengths (alphaSize lengths in 1..17 with Spec.Huffman.Complete). entry_spec (Spec.lean): entry meets Spec in AGENTS.md's form with fuel >= fuelBound = 1034 + 1500600 * (2^22 + 259). uses = [] (the only call, BZ2_bz__AssertH__fail in bb82/bb267, is never reached; nothing is assumed of E), terminates = true. Files: Mem, Oracle, Heap, MergeStep, Build, Lengths, Trip, Loop, Init, Proof, Spec (.lean) in bridge/fn/BZ2_hbMakeCodeLengths/, and the record results/BZ2_hbMakeCodeLengths.toml with every precondition in words and the caller's reasons (compress.c, bzlib.c, bzlib_private.h lines read and cited). Checked: `sh -c 'projects/bzip2/bridge/check-task.sh BZ2_hbMakeCodeLengths'` prints `check-task: BZ2_hbMakeCodeLengths: ok (L4)` (exit 0; one earlier run printed `FAIL ... does not build` because a second, concurrent run of mine shared its build directory; run alone it passed both times). `#print axioms` on all three theorems: [propext, Classical.choice, Quot.sound]. A full rebuild of the function's modules has no warnings in them, and no line is longer than 100 characters. `git status --short` is empty; `git diff --stat origin/master...HEAD`: 12 files changed, 3096 insertions(+), 5 deletions(-), all under projects/bzip2/bridge/fn/BZ2_hbMakeCodeLengths/ (Lifted.lean untouched) plus projects/bzip2/bridge/results/BZ2_hbMakeCodeLengths.toml.",
-    "worker": "imlvts/corey-trial1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T10:32:58Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T10:32:58Z",
-    "kind": "review",
-    "nonce": "eea6d648aad0169c",
-    "spec": "7c9dcd6ff729ed73",
-    "spec_rev": "29158de9b355f32220d5fa99efc38ba17686a661",
+    "at": "2026-12-17T10:34:58Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "f4d3df71ef07adb21aa440bedeb38d1c1dc6000d",
+    "summary": "Approve. The PR proves BZ2_hbMakeCodeLengths at L4 on the bridge track, and the record matches what is proved.\n\nWhat I checked:\n- I ran `projects/bzip2/bridge/check-task.sh BZ2_hbMakeCodeLengths` after tools/use-image-packages.sh, from a cold state. It prints `check-task: BZ2_hbMakeCodeLengths: ok (L4)` and exits 0. There is no sorry, admit or axiom under fn/BZ2_hbMakeCodeLengths/.\n- Scope: against its merge base (1143e7b), the PR changes only bridge/fn/BZ2_hbMakeCodeLengths/* (not Lifted.lean) and results/BZ2_hbMakeCodeLengths.toml. The vst/ files in a diff against today's origin/master come from master moving ahead (#166), not from this PR.\n- About the C as lifted: hbMakeCodeLengths_refines is a statement about `lifted E (fuel + k) (.mem lb lo) (.mem fb fo) (ofNat alphaSize) (ofNat maxLen)` run on m, the generated code. It is not a restatement of the C.\n- L2: the statement applies Bzip2.Oracle.Compress.Huffman.makeCodeLengths itself, as CONTRACT.md section 8 requires. The memory afterwards is given exactly, by `after` (Init.lean:219). That is m with object lb set to `{ ol with bytes := putLens ... }`, so only the bytes lo..lo+alphaSize change, each set to BitVec.ofNat 8 of the Oracle's length. Every other object and byte is unchanged. The three allocas are pushed after it as dead objects, and killStack_St proves this is exactly what frame leaves. The existential H, W, P are only the dead arrays' contents, so the statement is not weakened.\n- L3/L4: uses = [] is honest. The lifted code's only E.call is BZ2_bz__AssertH__fail, in bb82 and bb267 (Lifted.lean:683 and 1017). The proof never enters those blocks, and the theorems assume nothing of E. hbMakeCodeLengths_spec chains the L2 theorem with maxLen = 17 (the Oracle's maxCodeLen, the one caller's argument at compress.c:450-451) and Bzip2.Proofs.Huffman.Tables.table_lengths, a real Oracle-to-Spec theorem that ends in Spec.Huffman.Complete. entry_spec gives Spec.lean in AGENTS.md's form.\n- Preconditions: every field of Hyps, plus 15 <= maxLen < 2^31 and the fuel bound of entry_spec, is listed in the record in words. All of them are met by the one caller, sendMTFValues:\n  - alphaSize = nInUse + 2 lies in 2..258.\n  - len and rfreq rows are fields of EState, and rfreq rows are 4-aligned Int32 arrays. Overlap between len and freq is allowed anyway.\n  - Each rfreq[t] row is zeroed (compress.c:328) and then incremented once per MTF value assigned to table t, so its sum is at most nMTF < 2^20 <= 2^22.\n  The sum bound replaces the per-count bound freq[i] < 2^23 that the task suggested, for a reason I checked: the ADDWEIGHTS add (%i208 = add i32 %i203, %i207, Lifted.lean:906) has no nsw, because 0xffffff00 is an unsigned literal. With only per-count bounds a weight could wrap past 2^31, and then the C's signed slt comparisons would differ from the Oracle's comparisons of naturals. So the precondition is the one the C needs, not one chosen to make the proof easy.\n- terminates = true is backed by the statement: there is a k <= fuelBound such that for every fuel the run with fuel + k returns .ok. Loop.lean bounds the outer loop by strong induction on Outer.mu.\n- blocked = \"\" is right for L4.\n\nNot required, for later:\n- The follow-ups the record lists are reasonable: move the Int32 and op lemmas, the stack-array, alloca and killStack lemmas to Bridge/Proofs/Ops.lean, and the Oracle-side heap and weight invariants to proofs/Bzip2/Proofs/Huffman/.\n- trial/oracle-map.tsv's note for this function (freq[i] < 2^23) could be updated to the sum bound, outside this task.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_hbMakeCodeLengths/e1",
     "draft": false,
