@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T19:15:43Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:10:58Z",
-    "kind": "work",
-    "nonce": "ff95d819c0af9974",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "9c301272-73a0-43fa-ada4-43dcf0509854",
+      "turns": 1
+    },
+    "at": "2026-12-17T21:13:59Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "L4 is not reached. proofs/ has no Oracle \u2291 Spec theorem for Output.run. run_spec (proofs/Bzip2/Proofs/StreamInvariance/Output.lean:456) relates a call to the Oracle-level Output.rem, and output_pass (Single.lean:175) relates a finishing call to the Oracle's Block.output; neither mentions a Bzip2.Spec constant, so by bridge/AGENTS.md:153-156 the function stops at L3. This is recorded in 'blocked'. Follow-ups outside this task's files are listed in the record. (1) Move the generic Mem/Layout lemmas and the copied CRC lemmas into the shared library. (2) Prove for the linked library's globals that BZ2_crc32Table and BZ2_rNums hold the Oracle's tables. (3) Prove in proofs/ that Oracle output states meet Hyps' bounds: tt links below nblock, tPos < nblock, used <= nblock + 2, and the others. (4) Write an Oracle \u2291 Spec theorem for Output.run, which is what L4 needs. (5) Decide the Spec form for functions that read globals; this Spec takes glob. (6) Prove fuel monotonicity for Library.link. (7) Output.Result has no field for the unreported bytes of a corrupt plain block.",
     "spec": "5ae7d28dfbf29570",
-    "spec_rev": "1712ffa1f030794fc1e0d4163568d4af2cd520c4",
+    "summary": "unRLE_obuf_to_output_FAST (bzlib.c:535-682) is proved at L3, which is as high as it can go: L4 is blocked, see progress. Both branches are proved against the Oracle Bzip2.Oracle.Stream.Decompress.Output.run with small = false. The plain branch follows fastLoop (Fast.lean). The randomised branch follows smallLoop with the mask (Rand.lean, RandBlocks.lean, RandWalk.lean, RandLoop.lean). The theorems are in Proof.lean and Spec.lean. unRLE_obuf_to_output_FAST_refines (L2): under Hyps, which says the DState, bz_stream, output buffer, tt and the two global tables hold the Oracle state o, the room A and total_out, there is a k <= fuelBound = 2^40 such that for every fuel, lifted returns 1 exactly when (run false o A).corrupt, and the memory is exactly 'after'. 'after' is the DState fields holding the Oracle's next state, next_out/avail_out/total_out advanced by the bytes reported, and the buffer holding the bytes written; nothing else changes. On a corrupt plain block (bzlib.c:633-634) the buffer holds fastLoop's bytes, which the Oracle does not report, and the DState and bz_stream are unchanged. unRLE_obuf_to_output_FAST_safe (L1) follows from it, and entry_spec proves that entry meets Spec E.glob with fuel >= 2^40. L3 holds without extra work: the function calls nothing (no E.call in Lifted.lean; trial/targets.tsv:33 lists no callee), so uses = []. The record projects/bzip2/bridge/results/unRLE_obuf_to_output_FAST.toml has level L3, the three theorems, 12 preconditions in words with how BZ2_bzDecompress and the library's own users meet each (C lines cited), terminates = true, the L4 blocker and 7 follow-ups. Checks run: (1) sh -c 'projects/bzip2/bridge/check-task.sh unRLE_obuf_to_output_FAST' from the repository root printed 'check-task: unRLE_obuf_to_output_FAST: ok (L3)' and exited 0. (2) git status --porcelain --untracked-files=all printed nothing (clean, nothing untracked). (3) git diff --stat origin/master...HEAD showed '11 files changed, 4580 insertions(+), 6 deletions(-)', all under projects/bzip2/bridge/fn/unRLE_obuf_to_output_FAST/ plus the results toml. Lifted.lean is untouched. (4) Every bzlib.c / bzlib_private.h / bzlib.h / decompress.c / randtable.c citation in the Lean docs and the record was re-read at its line. Wrong citations were fixed: bz_stream is bzlib.h:57-75, not 43-60; DState is bzlib_private.h:347-438, not 347-440; the byte after the count is read at bzlib.c:660, not 659; total_out is advanced at bzlib.c:664-667, not 674-677. Earlier, the line cites in the randomised-branch files (Rand, RandBlocks, RandWalk, RandLoop) and Proof's entry block were fixed too. A doc claim was also corrected: a corrupt plain block leaves every byte written in the call (bzlib.c:615, 626), not only the cut-off run's bytes. The proofs/ and oracle/ references in the record were re-read too: run_spec at proofs/Bzip2/Proofs/StreamInvariance/Output.lean:456, rem at line 124, output_pass at Single.lean:175, Output.run's corrupt case at oracle/.../Output.lean:231, and the caller's call at fn/BZ2_bzDecompress/Lifted.lean:295. check-task's clean build of the directory ran after the last Lean edit (commit 8e442e1). No line in the directory is over 100 characters.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/unRLE_obuf_to_output_FAST/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "8e442e14aebbf69f9d61887f92c5e071d2856f18",
+    "number": 186,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "5ae7d28dfbf29570",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/186"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/unRLE_obuf_to_output_FAST",
