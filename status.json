@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 2,
+  "epoch": 3,
   "failed_at": "2026-12-17T20:38:59Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Proved L1 fault freedom and termination for all 70 AArch64 blocks of unRLE_obuf_to_output_FAST, including both randomised and plain paths. Recorded the preconditions, shared-library followups and remaining proof in the results TOML. The required clean check exited 0 with \"check-task: unRLE_obuf_to_output_FAST: ok (L1)\". Checked the source references and theorem dependencies. Only propext, Classical.choice and Quot.sound are used. git diff --stat origin/master...HEAD showed all 12 changed files in scope and git status reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:09:42Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:09:42Z",
+    "kind": "review",
+    "nonce": "9b98d1f01d73e483",
+    "spec": "d84839fbbecffff3",
+    "spec_rev": "7a898f97b3bfc513e1c31b9f9542ca2ac68a8520",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/unRLE_obuf_to_output_FAST/e2",
