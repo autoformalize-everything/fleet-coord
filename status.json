@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-17T23:56:02Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T23:56:02Z",
+    "kind": "work",
+    "nonce": "20d673ca69a1a686",
+    "spec": "9c1e9cc30b422043",
+    "spec_rev": "d07356869f831abf6cf5d1a1508b2e3a56342307",
+    "worker": "imlvts/corey-sonnet2"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "libpng/fuzz/unit-ihdr",
+  "v": 1
+}
