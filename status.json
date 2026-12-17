@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:13:40Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:13:40Z",
+    "kind": "work",
+    "nonce": "6f1921f98ed2aeae",
+    "spec": "6b515186a875dc6b",
+    "spec_rev": "27285da20588288f1417df2832a424a95d75006a",
+    "worker": "imlvts/corey-astra1"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/verify/bridge/myfeof",
+  "v": 1
+}
