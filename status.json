@@ -3,21 +3,14 @@
   "epoch": 6,
   "failed_at": "2026-12-17T20:39:06Z",
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-17T21:35:12Z",
-    "comments": [],
+    "at": "2026-12-17T21:35:45Z",
+    "by": "admin",
     "epoch": 6,
-    "outcome": "approve",
-    "reviewed_sha": "8e89f7fd95f6f5adb871057f08c52626bc7bd603",
-    "summary": "The required clean check passed at L0 on the PR head. The record accurately claims ingestion of the upstream C, and Rocq reports all four supporting lemmas closed under the global context.\n\nI reproduced both blockers in the pinned toolchain. RefinedC emits a block precondition for a while loop but ignores the same annotations at the label on bzlib.c:621 and on its compound statement. A three-byte decompression exercised the backward jump at bzlib.c:643 three times in one visit to the outer while body. Rocq also reproduced the 12-second timeout during substitution through the generated block map. L0 is justified under the task's rules.",
-    "worker": "imlvts/corey-sol3"
+    "merged_sha": "8e89f7fd95f6f5adb871057f08c52626bc7bd603",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/unRLE_obuf_to_output_FAST/e2",
     "draft": false,
