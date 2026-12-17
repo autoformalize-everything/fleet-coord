@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Committed 1d7ca4d and 8141c8b. Proved L1 safety of the generated Clight for myfeof (bzlib.c:906-912) under trusted fgetc and ungetc contracts, and recorded stream ownership and the partial-correctness limit. Ran sh -c 'projects/bzip2/vst/check-task.sh myfeof' and got \"check-task: myfeof: ok (L1)\". Rechecked the source references and both BZ2_bzRead calls. git status reported \"nothing to commit, working tree clean\" and git diff --stat origin/master...HEAD listed only the three allowed files.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:14:03Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:14:03Z",
+    "kind": "review",
+    "nonce": "377cb8ec22e47350",
+    "spec": "b9d2086732518579",
+    "spec_rev": "27285da20588288f1417df2832a424a95d75006a",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/vst/myfeof/e1",
