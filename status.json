@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -21,7 +21,16 @@
     "summary": "The required check passed at L3 on the submitted head. The proof runs the imported BZ2_bzCompressEnd CFG, applies Compress.close directly, and proves termination. The function has no direct library callees, and the recorded L4 blocker is accurate. The callback contract needs to cover the project's stream VM, which updates allocator bookkeeping during close.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T20:55:22Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T20:55:22Z",
+    "kind": "work",
+    "nonce": "46653728ff8241b9",
+    "spec": "69fbbdb2f3ed2a33",
+    "spec_rev": "35b2f59abe71fd8e1a3bfb046539bf03e9e70d7c",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/BZ2_bzCompressEnd/e1",
