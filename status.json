@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-astra1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T20:40:01Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T20:50:12Z",
-    "kind": "work",
-    "nonce": "a06ddeedbcc1add5",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a285bb-e932-76a0-a53a-84ca8b8aa0c0",
+      "turns": 1
+    },
+    "at": "2026-12-17T20:52:58Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "L3 is complete. L4 lacks an existing Oracle-to-Spec theorem for the allocator returned by Compress.close. The results record documents this and shared-library follow-ups.",
     "spec": "69fbbdb2f3ed2a33",
-    "spec_rev": "1712ffa1f030794fc1e0d4163568d4af2cd520c4",
+    "summary": "Committed an L3 LeanMLIR proof for the imported BZ2_bzCompressEnd (bzlib.c:468-484). With the documented bzfree contract it terminates without UB, frees exactly four live allocations on an initialized stream, clears strm->state, returns BZ_OK and matches Bzip2.Oracle.Stream.Compress.close. Separate proofs cover null arrays and all three BZ_PARAM_ERROR paths with unchanged memory on rejection. Ran sh -c 'projects/bzip2/leanmlir/check-task.sh BZ2_bzCompressEnd' and got \"check-task: OK BZ2_bzCompressEnd (L3)\". Checked regeneration, allowed axioms, C and Oracle references, git diff --check and git diff --stat origin/master...HEAD. All six changed files are in scope. Git reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/leanmlir/BZ2_bzCompressEnd/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "270289bdc5baa0c90ad6e5863e876e7f91ae7f21",
+    "number": 180,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "69fbbdb2f3ed2a33",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/180"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/leanmlir/BZ2_bzCompressEnd",
