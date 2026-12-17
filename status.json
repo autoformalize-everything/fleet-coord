@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 3,
+  "epoch": 4,
   "failed_at": "2026-12-17T20:39:06Z",
   "last": {
     "agent": {
@@ -26,7 +26,16 @@
     "summary": "Retained L0 for unRLE_obuf_to_output_FAST and committed the reproduced proof-initialization blocker in 260523f. The required clean task check exited 0 and printed 'check-task: unRLE_obuf_to_output_FAST: ok at L0'. Rocq Print Assumptions printed 'Closed under the global context' for all four supporting lemmas. Git status reported 'nothing to commit, working tree clean', and the diff against origin/master contains only the two function-local proof files and the permitted results record.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:17:10Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:17:10Z",
+    "kind": "work",
+    "nonce": "92e56bb67c942dc4",
+    "spec": "f0b1714b4e25f118",
+    "spec_rev": "74e3056ec7018dbb4eda7a33dd92a8b905923423",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/unRLE_obuf_to_output_FAST/e2",
