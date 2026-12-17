@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "max",
@@ -24,7 +24,16 @@
     "summary": "BZ2_hbMakeCodeLengths proved at L3 on the VST track (Verif.body_BZ2_hbMakeCodeLengths, no admits; postcondition applies Bzip2Spec.MakeCodeLengths.make_code_lengths; AssertH calls proved unreachable, uses = []). Results record updated. check-task not yet run on the final state.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T18:40:31Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T18:40:31Z",
+    "kind": "work",
+    "nonce": "67dd9273e09cc4de",
+    "spec": "1cea527933811261",
+    "spec_rev": "38cda81567087cd008faa158a9a23497d27216ea",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/vst/BZ2_hbMakeCodeLengths/e1",
