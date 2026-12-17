@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Addressed the three review comments (round 3). (1) png_mutator.h: png_mutate_idat's doc now says data is unchanged when there is no IDAT chunk, or no IDAT data inflates (an error before any output, a preset dictionary, or more than the cap), and that a stream ending with no output is mutated like any other, matching inflate_all (png_mutator.c:269-273, returns 1 on Z_STREAM_END with no output). (2) mutator_diff.c header now states the skip of inputs over 128 KiB as well as under 8 bytes (matches LLVMFuzzerTestOneInput's size check). (3) Mutator.lean: `iend` and `sig` now have /-- -/ doc strings (sig cites png-3.md \u00a75.2, 'PNG signature', verified at standard/png-3.md:1230). Checked: ran `verify.sh && check_fuzz.py --build && run.sh mutator 60 -runs=0`: 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check_fuzz: ok (2 programs: ffi_smoke, mutator_diff)', -runs=0 'Done 534 runs'. Then ran run.sh mutator 60 for a minute: no finding (0 AFE-FUZZ lines); final lines: 'Done 522904 runs in 61 second(s)', 'stat::number_of_executed_units: 522904', 'stat::average_exec_per_sec:     8572', 'stat::new_units_added:          983', 'stat::slowest_unit_time_sec:    0', 'stat::peak_rss_mb:              365'. git status clean; git diff --stat origin/master...HEAD touches only the four allowed files.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T23:48:30Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T23:48:30Z",
+    "kind": "review",
+    "nonce": "3fad75eda53c9329",
+    "spec": "89043abf8b4bdef6",
+    "spec_rev": "d07356869f831abf6cf5d1a1508b2e3a56342307",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/fuzz/mutator/e1",
