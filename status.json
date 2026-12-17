@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sol2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T20:39:59Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T20:50:11Z",
-    "kind": "work",
-    "nonce": "4f19d76408a16d52",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a285bb-e54e-74d2-b6bd-94e1d7173307",
+      "turns": 1
+    },
+    "at": "2026-12-17T20:52:02Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "L4 requires an Oracle-to-Spec theorem for Compress.close in projects/bzip2/proofs.",
     "spec": "3d3bb8661716bffd",
-    "spec_rev": "1712ffa1f030794fc1e0d4163568d4af2cd520c4",
+    "summary": "Verified termination and L3 refinement of the AArch64 BZ2_bzCompressEnd in commits 7d742e6 and 8e23ae0. The proof covers all three parameter errors and successful close of an initialized stream, including the state-pointer clear and the allocator result from Compress.close under the four bzfree callback contracts. Ran the required check and got \"check-task: BZ2_bzCompressEnd: ok (L3)\". Reviewed the cited C and Oracle lines. git status reported \"nothing to commit, working tree clean\", and git diff --stat origin/master...HEAD listed seven files, all within scope.",
     "worker": "imlvts/corey-sol2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/prooflib/BZ2_bzCompressEnd/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "8e23ae0edb4dd8d361f6b59ef0c0da94507e6261",
+    "number": 179,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "3d3bb8661716bffd",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/179"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/prooflib/BZ2_bzCompressEnd",
