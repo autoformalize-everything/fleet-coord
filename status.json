@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added png_mutator.c/.h (png_mutate_fix_crcs, png_mutate_idat plus png_mutate_idat_report which hands the mutated filtered bytes out through a png_idat_report out-parameter, and the static inline png_custom_mutate: LLVMFuzzerMutate, then fix_crcs half the time, then png_mutate_idat one time in four), fuzz/unit/mutator_diff.c (also defines LLVMFuzzerCustomMutator over png_custom_mutate) and Png/Ffi/Unit/Mutator.lean (export png_mutator_lean_chunks: offset, length and Png.Oracle.Chunk.crc32 of every chunk that lies inside, with three #guards). The harness checks: fix_crcs keeps the size, changes only CRC fields and leaves the oracle's CRC in each; after png_mutate_idat the result fits max_size, or is the input unchanged, or has IDAT chunks with oracle-correct CRCs at the first IDAT's place, the other chunks and tail copied byte for byte, and IDAT data that zlib inflates to stream end, using all input, to exactly the reported filtered bytes. Checked: ran `sh -c 'projects/libpng/tools/verify.sh && python3 projects/libpng/tools/check_fuzz.py --build && projects/libpng/fuzz/run.sh mutator 60 -runs=0'`: exit 0; output 'verify: packages: ok ... verify: lint: ok, verify: test: ok, verify: ok' and 'check_fuzz: ok (2 programs: ffi_smoke, mutator_diff)'. On the 534 seed inputs (corpus/seed + seeds/png) png_mutate_idat rewrote the IDAT in 330 (the rest: no IDAT, or max_size == size and no fit). Real 60 s run (`run.sh mutator 60`): no finding, 0 AFE-FUZZ lines; 'Done 522921 runs in 61 second(s)', stat::number_of_executed_units: 522921, stat::average_exec_per_sec: 8572, stat::new_units_added: 1054, stat::slowest_unit_time_sec: 0, stat::peak_rss_mb: 381. git status clean after commit; git diff --stat origin/master...HEAD lists only the four allowed files (897 insertions). Citations read before use: pngrutil.c:311-357 and 62-72, png-3.md \u00a75.2, \u00a75.3, \u00a75.5, \u00a77.2, \u00a77.3, \u00a78.1 (Adam7 pass table checked against the 8x8 pattern), \u00a711.2.1.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T23:34:13Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T23:34:13Z",
+    "kind": "review",
+    "nonce": "7e65d9f0f77bce2a",
+    "spec": "89043abf8b4bdef6",
+    "spec_rev": "d07356869f831abf6cf5d1a1508b2e3a56342307",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/fuzz/mutator/e1",
