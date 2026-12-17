@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Completed the one-pass chunk sequence decoder on the merged branch. Commit ec00df1 enforces Table 7 multiplicity for tRNS and bKGD when duplicate recovery is disabled and adds regression guards for a malformed first occurrence of each type. PLTE recovery still depends on payload acceptance. Reviewed the placement rows, APNG dispatch, late IDAT handling, CRC policy and PLTE handling against the vendored standard and progressive reader. The required verification command reported 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok' and 'check-task: decoder/sequence: ok'. Lake reported 'libpng_tests: no golden vectors yet'. git status reported 'nothing to commit, working tree clean'. git diff --stat origin/master...HEAD reported '2 files changed, 560 insertions(+)', restricted to Sequence.lean and DecoderSequence.lean. git diff --check passed.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:49:39Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:49:39Z",
+    "kind": "review",
+    "nonce": "c978d7c5bed7818e",
+    "spec": "edebbddcd2b7e2b2",
+    "spec_rev": "d4449e7a56503f1a66f36c8210a57f4ff42b8ff4",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/decoder/sequence/e1",
