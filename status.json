@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T23:22:47Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T23:27:56Z",
-    "kind": "work",
-    "nonce": "fcb8acbee30c19de",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "58bffba1-6e56-41d0-82a8-d24ad21d1a62",
+      "turns": 1
+    },
+    "at": "2026-12-17T23:30:12Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "ee88d25b78d97cb8",
-    "spec_rev": "d07356869f831abf6cf5d1a1508b2e3a56342307",
+    "summary": "Added fuzz/unit/filter_diff.c and fuzz/ffi/Png/Ffi/Unit/Filter.lean (only those two files). The harness reads filter type (mod 8), pixel_depth (mod 9 -> 1,2,4,8,16,24,32,48,64), rowbytes (1..2048, raised to bpp), row and previous row (zero-padded), calls png_read_filter_row on a png_struct with read_filter[0] cleared and malloc'd exact-size buffers (ASan), and compares the row with Png.Oracle.Filter.readFilterRow via the exported png_filter_lean_row; it also checks libpng leaves the previous row alone. Stable words: 'filter: the oracle's row differs from libpng's'. pngpriv.h is included first (it refuses to follow png.h, pngpriv.h:33-35). Citations in both headers were re-read against pngrutil.c (3973-3977, 3989-3993, 4004, 4006-4020, 4024-4073, 4031-4033, 4091, 4097-4099, 4126-4147, 4170-4173). Checked: `sh -c 'verify.sh && check_fuzz.py --build && run.sh filter 60 -runs=0'` exit 0 with 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check_fuzz: ok (2 programs: ffi_smoke, filter_diff)'; 191 seed files run clean (-runs=0). 60 s fuzz run (run.sh filter 60): no finding, no AFE-FUZZ line; final stat lines: stat::number_of_executed_units: 1385114, stat::average_exec_per_sec: 22706, stat::new_units_added: 798, stat::slowest_unit_time_sec: 0, stat::peak_rss_mb: 427. git status clean; git diff --stat origin/master...HEAD lists only the two allowed files.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/fuzz/unit-filter/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "b85be64906ff65e3955c93df440bb9ef908de50e",
+    "number": 200,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "ee88d25b78d97cb8",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/200"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/fuzz/unit-filter",
