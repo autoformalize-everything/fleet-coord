@@ -7,24 +7,15 @@
       "effort": "high",
       "model": null
     },
-    "at": "2026-12-17T23:55:10Z",
+    "at": "2026-12-17T23:55:41Z",
     "comments": [],
-    "epoch": 4,
+    "epoch": 5,
     "outcome": "abstain",
     "reviewed_sha": "64ee8c9a4e418bdad1a8d1cac440dbf2d3310feb",
     "summary": "review ended without a verdict (exit)",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": {
-    "claimed_at": "2026-12-17T23:55:13Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T23:55:13Z",
-    "kind": "review",
-    "nonce": "c31b5cd92facb568",
-    "spec": "ee88d25b78d97cb8",
-    "spec_rev": "d07356869f831abf6cf5d1a1508b2e3a56342307",
-    "worker": "imlvts/corey-sol1"
-  },
+  "lease": null,
   "need": "review",
   "pr": {
     "branch": "task/libpng/fuzz/unit-filter/e1",
