@@ -1,46 +1,31 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial1",
   "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
-      "exit": 1,
+      "exit": 0,
       "model": "claude-opus-5-5",
       "reason": "exit",
-      "session": "6f32fab3-e35d-41ea-8468-f6101f44ec51",
+      "session": "abf2b8b8-79c1-43c4-aee8-3131044b822e",
       "turns": 1
     },
-    "at": "2026-12-17T10:59:21Z",
-    "debug": {
-      "detail": null,
-      "kind": "task",
-      "verify_log": "not run: the usage limit stopped the agent before it finished",
-      "verify_ok": false
-    },
-    "epoch": 1,
-    "outcome": "partial",
-    "progress": null,
+    "at": "2026-12-17T15:00:33Z",
+    "epoch": 2,
+    "outcome": "success",
+    "progress": "OutputRun.v builds without warnings on Rocq 9.1.1 + std++ 1.12.0 (this image, as extract.sh runs it). It has not been compiled on the RefinedC track's Rocq 9.3.0 + std++ dev: that image is not available here. The proofs are plain Ltac. From std++ they use only bool_decide (with its lemma bool_decide_eq_false), !! and replicate by their definitions; the other lemmas are the stdlib's and AddPairToBlock.v's, with lia. Step 7, the [[campaign]] in fuzz.toml, and the quota run (10M inputs or 24 h) are outside this task's paths. Mutation M3 shows that a mistake only large blocks reveal takes 7-69 s to find, against <1 s for the others: large blocks are one input in 4096, and about a third of them still cannot reveal it (walk at the block's end, a huge pending run, or a cycle starting below 2^16).",
     "spec": "052af73472231b0d",
-    "summary": "",
-    "worker": "imlvts/corey-trial2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T13:43:40Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T14:58:50Z",
-    "kind": "work",
-    "nonce": "cbd284652c136100",
-    "spec": "052af73472231b0d",
-    "spec_rev": "1718785d4c664b724b9177819a2e2e0127f5063f",
+    "summary": "Finished the Rocq copy of Bzip2.Oracle.Stream.Decompress.Output.run (rocqspec/theories/OutputRun.v: output_run, with small_loop, fast_loop, regs_write, out_save, walk_next, rand_next, reusing crc_update_byte/apb_crc_loop of AddPairToBlock.v), its extraction (extraction/OutputRun.v, ocaml/OutputRun.ml/.mli), the Lean FFI (ffi/Bzip2/DiffFuzz/unRLE_obuf_to_output_FAST.lean), the OCaml glue and the libFuzzer harness. This epoch made the copy runnable by the fuzzer without changing what it computes. out_to_nat (Pos.iter S, proved = Z.to_nat) replaces Z.to_nat, whose extracted Nat.add recursion is 2^20 deep for the fuel of a 900000-byte block. out_get is nth (Z.to_nat i) l 0. emit is the closed form (out ++ replicate n ch, apb_crc_loop ch n crc), with emit_0/emit_S as the Lean's two equations; the byte-at-a-time append was quadratic, 50 s for one input. Harness changes: the room is cut for the Rocq side's ~6 us/byte CRC (63 for nblock > 512, 255 for nblock > 64 or state_out_len > 259). Large blocks are 65536..262143 (up to 900000 took 8.7 s and 1.5 GB). A large block gets state_out_len (if <= 259) + 1 + avail % 63 bytes of room, and its walk never starts at entry 0, so it walks links past 2^16. The glue sets Gc.max_overhead = 1000000: heap shrink/regrow made libFuzzer's leak check rerun inputs, 98 instead of 340 inputs/s. Header fixes: k0 is at bzlib_private.h:374, nblock_used can be nblock+2, and the Nat.add depth is 2^20. Checks: the verify command on the final tree (HEAD 3054967) gave 'extract.sh: ok: ocaml/ matches the extraction', 'Done 31285 runs in 121 second(s)', 'unRLE_obuf_to_output_FAST: 64398 calls: 1753 returned True, 11281 finished their block, 51364 stopped for want of room; 25487 on randomised blocks; 14 inputs with a large block', exit=0, peak rss 793Mb, no slow-unit or crash files. git status is clean. git diff --stat origin/master...HEAD lists only the 7 allowed files. Step 6 is recorded in commit 3054967 (empty commit). Seeds 1-5, empty corpus, -max_total_time=120; every run aborted at check 1 'output_run and Output.run differ'. M1, swapped branch in fast_loop's new run (Output.lean:196-197): 0.11-0.55 s. M2, off-by-one k1+3 for k1+4 (Output.lean:213): 0.10-0.13 s. M3, links cut to 16 bits in walk_next (Block.lean:106), shown only by large blocks: 33.0, 6.6, 62.3, 68.8, 39.1 s (the harness before the large-block room change missed it in 121 s on seed 1 and took 81/69 s on seeds 2/3). M4, mask at rNToGo=2 (Rand.lean:97): 0.12-0.55 s. M5, the corrupt plain case returns the reached state (Output.lean:231): 0.11-0.48 s. All 25 aborting inputs pass the committed harness, so the C sided with the Oracle each time. Every file:line in the headers and the step 6 record was re-read against upstream/ and oracle/.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/rocqspec/unRLE_obuf_to_output_FAST/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "13370efd70721dcdc255c1a3c1a69b0262c18f0d",
+    "head_sha": "30549670f2920c627ae0165322374f3f04a29753",
     "number": 170,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "052af73472231b0d",
