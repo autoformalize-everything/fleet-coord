@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Addressed the epoch-2 review. In filter_diff.c's header comment, rp_end + (rowbytes - bpp) (pngrutil.c:4091) is now attributed only to png_read_filter_row_paeth_multibyte_pixel. Re-read at pngrutil.c:4074-4099: the 1-byte routine sets rp_end = row + rowbytes (pngrutil.c:4027) and never subtracts bpp. I also took up the optional note: the Avg #guard comment in Filter.lean now cites the remainder loop too (pngrutil.c:4014-4020). The guard's second byte is 1 + (4+3)/2 = 4. No code changed. Checks: `verify.sh && check_fuzz.py --build && run.sh filter 60 -runs=0` exited 0 and printed 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok' and 'check_fuzz: ok (2 programs: ffi_smoke, filter_diff)'. `run.sh filter 60` found nothing (no AFE-FUZZ line). It ended with 'Done 1324903 runs in 61 second(s)', stat::number_of_executed_units: 1324903, stat::average_exec_per_sec: 21719, stat::new_units_added: 812, stat::slowest_unit_time_sec: 0, stat::peak_rss_mb: 431. `git diff --stat origin/master...HEAD` lists only filter_diff.c and Png/Ffi/Unit/Filter.lean, and the working tree is clean.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T23:52:53Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T23:52:53Z",
+    "kind": "review",
+    "nonce": "4418b0a716433ad6",
+    "spec": "ee88d25b78d97cb8",
+    "spec_rev": "d07356869f831abf6cf5d1a1508b2e3a56342307",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/fuzz/unit-filter/e1",
