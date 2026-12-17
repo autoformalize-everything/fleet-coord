@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "BZ2_hbMakeCodeLengths (huffman.c:63-148) is proved at L4 on the bridge track. hbMakeCodeLengths_refines (L2, Proof.lean): for any Env E and a memory meeting Hyps (len a live writable object with room for alphaSize bytes; freq 4-aligned in a live object holding the counts F as 32-bit words, possibly in the same object as len; 2 <= alphaSize <= 258; sum of counts <= 2^22) and 15 <= maxLen < 2^31, there is k <= fuelBound such that for every fuel the lifted function returns .ok with memory `after`: len's alphaSize bytes hold BitVec.ofNat 8 of the Oracle's makeCodeLengths F maxLen, every other byte of the caller's objects unchanged, and the three local arrays dead after them (their final words existential). hbMakeCodeLengths_spec (L4): maxLen = 17, chained with Bzip2.Proofs.Huffman.Tables.table_lengths (alphaSize lengths in 1..17 with Spec.Huffman.Complete). entry_spec (Spec.lean): entry meets Spec in AGENTS.md's form with fuel >= fuelBound = 1034 + 1500600 * (2^22 + 259). uses = [] (the only call, BZ2_bz__AssertH__fail in bb82/bb267, is never reached; nothing is assumed of E), terminates = true. Files: Mem, Oracle, Heap, MergeStep, Build, Lengths, Trip, Loop, Init, Proof, Spec (.lean) in bridge/fn/BZ2_hbMakeCodeLengths/, and the record results/BZ2_hbMakeCodeLengths.toml with every precondition in words and the caller's reasons (compress.c, bzlib.c, bzlib_private.h lines read and cited). Checked: `sh -c 'projects/bzip2/bridge/check-task.sh BZ2_hbMakeCodeLengths'` prints `check-task: BZ2_hbMakeCodeLengths: ok (L4)` (exit 0; one earlier run printed `FAIL ... does not build` because a second, concurrent run of mine shared its build directory; run alone it passed both times). `#print axioms` on all three theorems: [propext, Classical.choice, Quot.sound]. A full rebuild of the function's modules has no warnings in them, and no line is longer than 100 characters. `git status --short` is empty; `git diff --stat origin/master...HEAD`: 12 files changed, 3096 insertions(+), 5 deletions(-), all under projects/bzip2/bridge/fn/BZ2_hbMakeCodeLengths/ (Lifted.lean untouched) plus projects/bzip2/bridge/results/BZ2_hbMakeCodeLengths.toml.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T10:32:58Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T10:32:58Z",
+    "kind": "review",
+    "nonce": "eea6d648aad0169c",
+    "spec": "7c9dcd6ff729ed73",
+    "spec_rev": "29158de9b355f32220d5fa99efc38ba17686a661",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_hbMakeCodeLengths/e1",
