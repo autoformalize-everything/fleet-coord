@@ -3,21 +3,14 @@
   "epoch": 3,
   "failed_at": "2026-12-17T20:38:59Z",
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-17T21:12:17Z",
-    "comments": [],
+    "at": "2026-12-17T21:12:28Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "57c165d4c0ec917fd8b3a5c9851996b5fe26a772",
-    "summary": "The required check passed at L1. The theorem uses the kernel-checked decompilation certificate for the compiled AArch64 FAST routine. It proves fault freedom and return for both the plain and randomised paths. The preconditions match the contract and are compatible with the library caller. The decoder allocates the full tt extent and establishes the random cursor bound on the path that uses it. ProofLib can expose arbitrary bytes from writable storage without requiring the caller to initialise it. The record identifies the missing simulation against Output.run false, including the difference between bytes written and bytes reported on plain-path corruption.",
-    "worker": "imlvts/corey-sol2"
+    "merged_sha": "57c165d4c0ec917fd8b3a5c9851996b5fe26a772",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/unRLE_obuf_to_output_FAST/e2",
     "draft": false,
