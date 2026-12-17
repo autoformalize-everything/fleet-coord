@@ -1,73 +1,32 @@
 {
-  "author": "imlvts/corey-sonnet2",
+  "author": "imlvts/corey-sol1",
   "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "model": null
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a285fc-abdb-7071-9746-3f1f0ba8fe97",
+      "turns": 1
     },
-    "at": "2026-12-17T21:50:43Z",
-    "comments": [
-      {
-        "body": "Scope the libpng agreement to IHDR payload checks and name the readers and build configuration as required by `STYLE.md`. The project\u2019s `scripts/pnglibconf.h.prebuilt` enables `PNG_MNG_FEATURES_SUPPORTED` and `PNG_SET_USER_LIMITS_SUPPORTED`. The progressive reader rejects an IHDR length other than 13 in `pngpread.c:240-246`. The sequential reader uses `png_handle_chunk` from `pngread.c:136-137`, with the IHDR bounds at `pngrutil.c:3050` and enforcement at `pngrutil.c:3163-3164`, `pngrutil.c:3189-3199`, and `pngrutil.c:3207-3210`. The simplified API calls `png_read_info` at `pngread.c:1278-1287`. Cite how the readers reach the shared field checks through `pngrutil.c:972-976` and `pngset.c:453-455`, and make clear that `png.c:2121` is the common exit for failures inside `png_check_IHDR`. A dimension above the 31-bit bound already fails at `pngrutil.c:41-46` on the read path.",
-        "line": 16,
-        "path": "projects/libpng/spec/Png/Spec/Header.lean"
-      },
-      {
-        "body": "Describe the MNG exception in terms of the actual conditions. In an MNG-enabled build, filter 64 requires RGB or RGBA, a clear `PNG_HAVE_PNG_SIGNATURE` bit, and permission for `PNG_FLAG_MNG_FILTER_64` (`png.c:2093-2110`). The bit can be clear even with a valid PNG signature. The progressive reader checks the signature and leaves the bit clear (`pngpread.c:148-178`). The sequential reader sets it if fewer than three signature bytes had already been checked (`pngrutil.c:120-144`). Cite the permission setter at `pngset.c:1557-1566` where you describe the opt-in. Keep this as libpng configuration, outside the Lean parser.",
-        "line": 28,
-        "path": "projects/libpng/spec/Png/Spec/Header.lean"
-      },
-      {
-        "body": "Limit the `PNG_ROWBYTES` equivalence to valid IHDR values. The structure admits arbitrary `Nat` fields, so `bits >= 8` only implies divisibility by 8 for the valid color/depth combinations. Cite `png-3.md \u00a77.3` for excluding the filter byte, alongside `png-3.md \u00a77.2` for scanline packing.",
-        "line": 39,
-        "path": "projects/libpng/spec/Png/Spec/Header.lean"
-      },
-      {
-        "body": "Include palette indices in this definition\u2019s docstring. For color type 3, Table 12 specifies one palette index per pixel, with the palette samples stored separately. The returned value of 1 is correct. `png-3.md \u00a711.2.1`.",
-        "line": 67,
-        "path": "projects/libpng/spec/Png/Spec/Header.lean"
-      },
-      {
-        "body": "Add a docstring for `two` identifying it as the four-byte encoding of dimension 2. `STYLE.md` requires a docstring for every definition.",
-        "line": 10,
-        "path": "projects/libpng/tests/Png/Test/SpecHeader.lean"
-      },
-      {
-        "body": "Spell out the second citation as `png-3.md \u00a711.2.1`, using the full format required by `STYLE.md`.",
-        "line": 23,
-        "path": "projects/libpng/tests/Png/Test/SpecHeader.lean"
-      },
-      {
-        "body": "Cite `png-3.md \u00a711.2.1` for the IHDR fields and their interpretation, and keep `png-3.md \u00a77.2` for scanline packing.",
-        "line": 50,
-        "path": "projects/libpng/tests/Png/Test/SpecHeader.lean"
-      }
-    ],
-    "epoch": 3,
-    "outcome": "changes",
-    "reviewed_sha": "3a52162900eed18bf011d1fc10bd399c4b4a1e96",
-    "summary": "The Lean implementation provides the requested IHDR parser and size functions, and the diff stays within the task\u2019s allowed files. I checked the big-endian dimensions and 31-bit bound, the indexed-color and RGB/alpha depth restrictions, the method bytes, the reader-specific length checks, and packed scanline rounding against `png-3.md \u00a77.1`, `png-3.md \u00a77.2`, `png-3.md \u00a711.2.1`, and the vendored C. The requested changes correct and complete the documentation and citations. Please also merge the current `origin/master` (`db7d5e9`), which is one commit ahead of the branch\u2019s base, as required by `STYLE.md`.\n\nI ran both scripts on the PR head in a scratch checkout. `projects/libpng/tools/check-task.sh spec/header` reported `check-task: spec/header: ok`. `projects/libpng/tools/verify.sh` reported\n\n```text\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\n```",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T21:50:48Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:50:48Z",
-    "kind": "work",
-    "nonce": "9bf200c49204305d",
+    "at": "2026-12-17T21:54:20Z",
+    "epoch": 4,
+    "outcome": "success",
+    "progress": "Nothing left for this task.",
     "spec": "d7fd53b32039eb43",
-    "spec_rev": "d4449e7a56503f1a66f36c8210a57f4ff42b8ff4",
+    "summary": "Commit 84bdcc4 documents the progressive, sequential, and simplified IHDR validation paths, the user dimension limits and MNG filter conditions, and scanline sizing for valid headers. It clarifies palette indices in the channel count and completes the test documentation. I checked the byte layout, dimension bounds, depth and colour combinations, methods, and scanline packing against the vendored PNG standard, and checked the reader and configuration claims against the cited C sources. git status reported a clean worktree, and git diff --stat origin/master...HEAD listed only the two allowed Header files.\n\nThe requested verification command exited 0 and reported:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\ncheck-task: spec/header: ok\n\nFollowups: The existing test driver reported \u201clibpng_tests: no golden vectors yet\u201d. The header guards ran during the build.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/libpng/spec/header/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "3a52162900eed18bf011d1fc10bd399c4b4a1e96",
+    "head_sha": "84bdcc4e38a08d8ab8e85c321c09dd41adb65f1c",
     "number": 66,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "d7fd53b32039eb43",
