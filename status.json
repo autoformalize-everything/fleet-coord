@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -20,7 +20,16 @@
     "summary": "The harness does what the task asks, and one sentence in its header comment needs fixing. filter_diff reads the layout as specified: filter type mod 8, pixel_depth from the mod-9 table, rowbytes = 1 + u16 % 2048 raised to bpp, then the row and the previous row, zero-padded. It clears read_filter[0] and sets pp->pixel_depth before every call, gives each row a malloc'd buffer of exactly rowbytes bytes so ASan can catch overruns, and compares against Png.Oracle.Filter.readFilterRow with the stable words 'filter: the oracle's row differs from libpng's'. It also checks that libpng leaves the previous row unchanged, a useful extra. Only the two allowed files are changed.\n\nWhat I ran:\n- `tools/verify.sh`: 'verify: packages/sources/build/style/axioms/lint/test: ok', then 'verify: ok'.\n- `check_fuzz.py --build`: 'check_fuzz: ok (2 programs: ffi_smoke, filter_diff)'.\n- `fuzz/run.sh filter 60`: no finding and no AFE-FUZZ line; stat::number_of_executed_units 1346964, stat::average_exec_per_sec 22081, stat::new_units_added 704, stat::peak_rss_mb 443.\n- 72 hand-made inputs covering every filter type (0-7) and every pixel_depth, at rowbytes 1, 2, 6, 101 and 2048 (each raised to bpp where smaller), with random rows: all agree.\n\nCitations I checked against upstream/pngrutil.c: 3973-3977 (Sub loop), 3989-3993 (Up loop), 4004 (the unsigned istop = rowbytes - bpp in Avg), 4006-4012 and 4006-4020 (Avg loops), 4031-4033 (the 1-byte Paeth routine reads the first byte before testing the end), 4091 and 4097-4099 (multibyte Paeth), 4125-4147 and 4137 (png_init_filter_functions picks the routine from pp->pixel_depth), 4170 and 4172-4173 (filter range test, lazy init). Also pngpriv.h:33-35 (it refuses to follow png.h) and its own includes of png.h and pngstruct.h (pngpriv.h:427, 1020). All match, with one exception, the only change requested: the header says 'the Paeth routines' compute rp_end + (rowbytes - bpp) at pngrutil.c:4091, but only png_read_filter_row_paeth_multibyte_pixel does that.\n\nNot required: the Avg #guard's comment cites only the first-pixel loop (4006-4012), but the guard's second byte also goes through 4014-4020. A wider citation would describe the guard more fully.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T23:43:55Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T23:43:55Z",
+    "kind": "work",
+    "nonce": "bcae995afdfa6f62",
+    "spec": "ee88d25b78d97cb8",
+    "spec_rev": "d07356869f831abf6cf5d1a1508b2e3a56342307",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/fuzz/unit-filter/e1",
