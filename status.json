@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Committed 20300cd, 66383ba and 9fe2cdb. Proved L3 refinement of Output.run false with termination for disjoint byte ranges, including DState, bz_stream, output and tt in one allocation. The exported postcondition preserves all updates and bounds physical writes, including unreported writes on plain corruption. Updated the caller justification and removed trailing whitespace. The required clean check reported \"check-task: unRLE_obuf_to_output_FAST: ok (L3)\". A separate Lean example with all four ranges in one allocation passed. git diff --check was clean, git diff --stat origin/master...HEAD showed only the 11 allowed files, and git status reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:32:11Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:32:11Z",
+    "kind": "review",
+    "nonce": "afd36eba0bda5a44",
+    "spec": "5ae7d28dfbf29570",
+    "spec_rev": "b767505e834c7129d92402acd1aa2570658033b4",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/unRLE_obuf_to_output_FAST/e1",
