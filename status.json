@@ -3,32 +3,19 @@
   "epoch": 2,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "5b5f098f-7ece-423d-a9d2-6820f09062f5",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-16T23:42:27Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing is left within this task's files. L1 needs a toolchain change, which is setup work: a call outcome that ends the program (e.g. a halt result of Fn.run or of Env calls, with the importer marking calls of noreturn functions). assertH_fail_reaches_exit would then be the L1 proof. L1 is also this function's ceiling, because it has no Oracle function (trial/oracle-map.tsv:37). Follow-ups recorded in notes, outside this task's paths: the leanmlir cell of the trial/toolchains.md:26 C-feature matrix row; the noreturn change and what it would mean for callers' L1; the generic Fn lemmas and the memory run lemmas (now a fourth copy) to move into Bzip2LeanMLIR/.",
-    "spec": "79e769c93384b222",
-    "summary": "BZ2_bz__AssertH__fail (bzlib.c:41-85) is recorded at L0 on the leanmlir track. L1 is blocked by a missing toolchain feature, and the record proves this rather than just claiming it. In C, exit(3) (bzlib.c:84) never returns: C11 7.22.4.4, glibc's stdlib.h:756 declares it noreturn, and clang marks the call #9 = { noreturn nounwind }. On this track an Env call is an EffectM computation (Bzip2LeanMLIR/CFG.lean:82-83, StateT GlobalState PoisonOr), so it either returns or is UB. Neither tools/import_c.py nor CFG.lean handles noreturn. So the imported exit returns, and the function then reaches unreachable, i.e. node -1 (import_c.py:1011-1012), where Fn.step is throwUB (CFG.lean:144). Proved about the imported fn (four new modules under fn/BZ2_bz__AssertH__fail/): (1) UB.lean assertH_fail_ub: (sem X args) s = .poison for every X, args and s, with no hypotheses. (2) assertH_fail_not_safe: AGENTS.md's L1 statement (exists r s', sem X args s = .value (r, s')) is false for every X, args and s. (3) Exit.lean assertH_fail_reaches_exit: if errcode is not poison, stderr's 8 bytes are readable, and fprintf returns without UB and keeps them readable, then the run reaches the call exit(3) (node 9, slot 8 = 3) after 6 steps (9 when errcode = 1007) with no UB before it. It steps over BZ2_bzlibVersion with that function's proved callee_eq, so uses = [BZ2_bzlibVersion]. An Example in Exit.lean shows its hypotheses can all hold. (4) Spec.lean callee_ub: a call through Fn.callee (env X), which is how the 8 imported callers bind this function, is UB at any types. Steps.lean has one step lemma per node. terminates is not set because the function never returns. The record lists each theorem's preconditions, the blocker with evidence and the toolchain change L1 would need, plus follow-ups. Checks run: `sh -c 'projects/bzip2/leanmlir/check-task.sh BZ2_bz__AssertH__fail'` printed `check-task: OK BZ2_bz__AssertH__fail (L0)`. Its logs show 'import_c: BZ2_bz__AssertH__fail: Program.lean and ir.ll regenerate identically', all five modules built from clean, and `AFE-AXIOMS ... [propext, Classical.choice, Quot.sound]` for each of the three listed theorems. The check's own reach snippet, run against fn (it skips that test at L0), gives `AFE-REACH ... Bzip2LeanMLIR.Fn.BZ2_bz__AssertH__fail.fn true` for all three. `git status` is clean. `git diff --stat origin/master...HEAD` lists only fn/BZ2_bz__AssertH__fail/{Steps,UB,Exit,Spec}.lean and results/BZ2_bz__AssertH__fail.toml.",
-    "worker": "imlvts/corey-trial1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T03:40:31Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T03:40:31Z",
-    "kind": "review",
-    "nonce": "2c1fb0fda4041fed",
-    "spec": "79e769c93384b222",
-    "spec_rev": "6e07e1b3b9d4102642dddae4d1f896d74f23616b",
+    "at": "2026-12-17T03:42:02Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "bf42d5f1ed196ba5aac19c8c764762b5e48672a2",
+    "summary": "I approve this. The record is at L0, which is honest, and its `blocked` is specific and true.\n\nCheck: `projects/bzip2/leanmlir/check-task.sh BZ2_bz__AssertH__fail` printed `check-task: OK BZ2_bz__AssertH__fail (L0)`. Program.lean and ir.ll regenerate identically. The three listed theorems depend only on [propext, Classical.choice, Quot.sound]. There is no sorry, admit or axiom under fn/BZ2_bz__AssertH__fail/. The diff touches only the task's paths: four new modules and the results record.\n\nWhat the check cannot judge:\n- **The theorems are about the imported program.** Every theorem is about `fn` from Program.lean, through `sem X` / `fn.runFuel (env X)`, so none restates the C. `assertH_fail_ub` has no hypotheses. It goes backwards from node 10, one step lemma per node, and shows that 12 steps from the entry are UB on every path and for every result of each call or load. `Fn.run_eq` then turns this into the result of `run`. `assertH_fail_not_safe` follows from it: AGENTS.md's own L1 statement is false for every X, args and s.\n- **The `blocked` claim holds.** I checked each piece of evidence:\n  - `Env.call` returns an `EffectM` (CFG.lean:82-83), so a call either returns or is UB.\n  - `Fn.step` on a missing node is `throwUB` (CFG.lean:143-144).\n  - The importer sends `unreachable` to node 2^32-1 (import_c.py:30, 1011-1012).\n  - glibc declares `exit` `__noreturn__` (/usr/include/stdlib.h:756 in the image).\n  - Neither tools/ nor Bzip2LeanMLIR/ mentions noreturn.\n  - AGENTS.md:99-101 itself says every call of this function is UB on this track.\n  - trial/oracle-map.tsv:37 gives this function no Oracle function, so L1 is its ceiling.\n  So no precondition short of a contradictory one could reach L1, and recording L0 is the right call. Patching the semantics is setup work, which the record correctly puts under follow-ups.\n- **`terminates` is correctly left unset.** The function never returns: on this track every run is UB.\n- **Preconditions.** `assertH_fail_ub` and `assertH_fail_not_safe` have none. All five assumptions of `assertH_fail_reaches_exit` are listed in words: errcode is not poison; stderr is a pointer with 8 readable bytes; and the behaviour of fprintf at each of the two call-site types. The Example in Exit.lean shows that they can all hold together. The library's callers can meet them, since every AssertH passes an integer literal and stderr is libc's. These are not a level's preconditions anyway.\n- **`uses`.** `uses = [\"BZ2_bzlibVersion\"]` is accurate: node 1 is stepped over with `BZ2_bzlibVersion.callee_eq`, not its code. That record is at L1 with `oracle = \"\"`.\n\nNot required, just notes: the follow-ups are reasonable. They cover the toolchains.md matrix cell, the noreturn halt outcome and what it would mean for callers' L1, and moving the generic Fn and memory run lemmas into the shared library. The memory lemmas are now duplicated a fourth time, so that move is worth prioritising in setup.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/BZ2_bz__AssertH__fail/e1",
     "draft": false,
