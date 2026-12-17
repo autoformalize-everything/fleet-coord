@@ -3,32 +3,31 @@
   "epoch": 5,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "b8878b7a-1bd9-4503-aae5-26ded3b64926",
-      "turns": 1
+      "cli": "codex",
+      "effort": "xhigh",
+      "model": null
     },
-    "at": "2026-12-17T21:56:11Z",
-    "epoch": 4,
-    "outcome": "success",
-    "progress": "Nothing is left in the task's files.",
-    "spec": "46cc21fd8c458b41",
-    "summary": "State: the three proof files of the earlier attempt (PR #100, e8cc753: projects/libpng/proofs/Png/Proofs/Zlib.lean, Zlib/Adler.lean, Zlib/Fields.lean) were already on this branch. origin/master, merged here (38c34ea), now carries afe-oss#191, which put tests/Png/Test/SpecZlib.lean and DecoderZlib.lean in their own namespaces, so the base passes verify and the blocker of e2/e3 is gone. The files needed no change to statements or proofs. My one commit, 0508cf1, changes docs only:\n- RFC citations: the container has network access, so I read RFC 1950 and RFC 1951 (fetched to /tmp/scratch, outside the repository). Adler.lean cited RFC 1950 section 8.2 for the Adler-32 update rule, but 8.2 is the rationale; the definition is section 2.2 (the ADLER32 field) and the sample code section 9. Fields.lean put BFINAL/BTYPE under RFC 1951 section 3.2.4; they are in section 3.2.3 (bits packed from the least-significant bit: 3.1.1), LEN/NLEN in 3.2.4 (byte order: 3.1). Both fixed.\n- Zlib.lean module doc: it now says which C function both sides follow (png_process_IDAT_data, pngpread.c:496-606, read) and that nothing about libpng is proved; it names the lemma of each case of the stored proof instead of 'one case for each mode'; it mentions Related.idle; it lists all five arguments of decoder_decompress_eq_spec; one garbled sentence fixed.\n\nWhat Png.Proofs.Zlib proves, statements exactly as in checks/proofs/zlib.lean (no hypotheses beyond the variables): toSpec (reducible, with statusToSpec, inflatedToSpec, afterToSpec); decoder_adler32_eq_spec (Zlib/Adler.lean: the decoder's a/b loop is the fold of the spec's adlerStep over the packed sum; the sums stay below 65521, so packing loses nothing); decoder_stored_eq_spec (simulation relation Stored.Related, preserved by go by induction on the input, then by feedFrom by induction on the calls; field tests in Zlib/Fields.lean); decoder_decompress_eq_spec for every Quirks, Inflate, rows, full and idat (Read.readLoop_eq by Decoder.Zlib.readLoop.induct in eleven cases, then readImage_eq, then decompress). Neither readLoop (decoder/Png/Decoder/Zlib.lean:354) nor readFrom (spec/Png/Spec/Zlib.lean:446) runs on fuel: both are well-founded on (later.length, len or input.length, rows.sum - done), so no fuel lemma is needed. No statement was false or awkward and none was weakened; decoder/zlib does not need reopening.\n\nChecked, at HEAD 0508cf1:\n1. `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/zlib'` printed, exit 0:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\ntoSpec : Png.Decoder.Zlib.Inflate \u2192 Png.Spec.Zlib.Inflate\ncheck-task: proofs/zlib: ok\n2. `#print axioms` in a scratch file outside the repository: decoder_adler32_eq_spec, decoder_stored_eq_spec and decoder_decompress_eq_spec depend on [propext, Classical.choice, Quot.sound]; toSpec on none. `#check` shows the three statements as in checks/proofs/zlib.lean. grep finds no sorry, admit, native_decide, axiom, set_option, maxHeartbeats or import Mathlib in the three files; a character count (not bytes) finds no line over 100, no tab, no trailing whitespace; the rebuild of the three modules printed no warning.\n3. `git status --short` is empty and nothing is untracked; `git diff --stat origin/master...HEAD` lists exactly Zlib.lean (838 lines), Zlib/Adler.lean (94), Zlib/Fields.lean (257), 3 files, 1189 insertions.\n4. Citations re-read at the place: png-3.md section 10.1 (png-3.md:1827-1873: zlib format, method 8, window of at most 32768 bytes, no preset dictionary) and section 10.2 (png-3.md:1875-1893: IDAT contents concatenated, boundaries arbitrary) say what the docs cite them for; docs/PLAN.md:149 is '## 4. zlib' with '(b) abstract inflate (chosen)'; pngpread.c:496-606 is png_process_IDAT_data (496 'void /* PRIVATE */', 497 the name, 606 the closing brace); RFC 1950 sections 2.2, 8.2, 9 and RFC 1951 sections 3.1, 3.1.1, 3.2.3, 3.2.4 read in the RFC texts.\n5. Claims about existing code re-read against it: the decoder imports only Png.Spec.Quirks (decoder/Png/Decoder/Zlib.lean:1); both loops' termination_by as above; the eleven cases are case1..case11 of readLoop.induct as the proof uses them (payload used up: 3; failed call: 2; no rows left: 3; rows left: 3); readLoop carries len, which equals input.length at the start (0, the empty input), at each next payload (p.length) and after each call (len - used); the spec's Inflate.call and the decoder's inline cut (min used len, take room) are the same; Stored.Related has the ten fields the doc lists; toSpec is @[reducible] so (toSpec i).State is i.State.\n\nNotes: the branch history still has e2's 5d91e7e and 77049b0 (they touch tests/Png/Test/SpecZlib.lean and undo it; net effect on tests/ is nil, and master's #191 now makes that file's change itself). uv is not installed in the container, so my scratch scripts used the system python3 with -I, standard library only; nothing was installed.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T21:56:19Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:56:19Z",
-    "kind": "review",
-    "nonce": "6b916f99abf8a5b6",
-    "spec": "46cc21fd8c458b41",
-    "spec_rev": "d4449e7a56503f1a66f36c8210a57f4ff42b8ff4",
+    "at": "2026-12-17T21:58:46Z",
+    "comments": [
+      {
+        "body": "Commit `5d91e7e` added a namespace here and `77049b0` reverted it. The final file matches `origin/master`, but both commits are still in the PR. The task allows only `Zlib.lean` and its proof submodules, and `STYLE.md` lines 90\u201392 explicitly cover temporary commits. Please drop the two commits or squash the proof changes onto `origin/master`, keeping the test exactly as provided by master.",
+        "line": 9,
+        "path": "projects/libpng/tests/Png/Test/SpecZlib.lean"
+      },
+      {
+        "body": "The doc identifies the progressive reader behind `readImage` but omits the build configuration required by `STYLE.md` lines 43\u201346. Please identify the modeled reader as the default `pnglibconf.h` build with `PNG_PROGRESSIVE_READ_SUPPORTED` enabled (`pngpread.c:15`). This qualification applies to the C reference only. Keep the theorem universal over `Quirks` and `Inflate`.",
+        "line": 25,
+        "path": "projects/libpng/proofs/Png/Proofs/Zlib.lean"
+      }
+    ],
+    "epoch": 5,
+    "outcome": "changes",
+    "reviewed_sha": "0508cf163163b2a5008da1f31bac636df52dbc40",
+    "summary": "The three theorems match `checks/proofs/zlib.lean` exactly and use only `propext`, `Classical.choice` and `Quot.sound`. `toSpec` preserves the state, initial value and each step. The stored-block proof relates successive states across calls, and the image-reading proof covers all eleven branches for arbitrary inputs. Both loops use well-founded recursion, so no fuel lemma is needed. The remaining issues concern the PR history and the build configuration in the module doc.\n\nI checked the method, window limit, dictionary restriction and check value in `png-3.md \u00a710.1`, arbitrary IDAT splits in `png-3.md \u00a710.2`, and final-chunk padding in `png-3.md \u00a711.2.3`. In the progressive reader I checked when output room is renewed, that errors are tested before rows are delivered, and the separate handling of extra output and unconsumed input (`pngpread.c:496-606`). The Adler-32 and stored-block citations also match [RFC 1950](https://www.rfc-editor.org/rfc/rfc1950#section-2.2) and [RFC 1951](https://www.rfc-editor.org/rfc/rfc1951#section-3.2.3).\n\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\ncheck-task: proofs/zlib: ok\n\nThe test executable reported no golden vectors yet.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/libpng/proofs/zlib/e2",
     "draft": false,
@@ -40,7 +39,7 @@
     "spec": "46cc21fd8c458b41",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/100"
   },
-  "rounds": 0,
+  "rounds": 1,
   "strikes": 0,
   "task": "libpng/proofs/zlib",
   "v": 1
