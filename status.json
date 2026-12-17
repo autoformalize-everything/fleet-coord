@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-17T08:41:27Z",
-    "comments": [],
+    "at": "2026-12-17T08:41:56Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "8010522bef75af55cdd4f4a3908a7b4cc67fce24",
-    "summary": "The PR changes only projects/bzip2/refinedc/results/BZ2_hbMakeCodeLengths.toml, which the task allows. It keeps level \"none\", with no theorems, preconditions or `terminates`, and fills in `oracle` and a detailed `blocked`. `./check-task.sh BZ2_hbMakeCodeLengths` exits 0: \"is not ingested, as recorded: Not implemented: Variable name collision with [zz].\" and \"ok at none\".\n\nI checked what `blocked` claims against the image and the source:\n- RefinedC's frontend hoists every local to one table per function. It names each local with Pp_symbol.to_string_pretty (/opt/refinedc/frontend/ail_to_coq.ml:46-47), which adds Cerberus's unique number only at debug level > 4 (cerberus-lib pp_symbol.ml:12-19). insert_bindings (ail_to_coq.ml:899-906) calls not_impl on a name it has already seen, and it is also used for nested blocks (:1071-1072). UPHEAP and DOWNHEAP declare `Int32 zz, tmp;` and `Int32 zz, yy, tmp;` (huffman.c:35, 46) and are expanded at huffman.c:95, 101, 102 and 109. So the collision is real, and AGENTS.md forbids any change to the C except annotation lines, so it cannot be avoided.\n- The second blocker is also real. `AilEassign` inside an expression is `forbidden loc \"nested assignment\"` (ail_to_coq.ml:533), and huffman.c:104 is `parent[n1] = parent[n2] = nNodes;`.\n- AGENTS.md's 'Known limits' section says to stop and record such a limit, not to work around it. A \"none\" record with the exact error and file:line citations is the honest result. The scratch diagnostics (D1/D2) are described as outside the repository and not counted toward a level, which is correct.\n- `oracle` = Bzip2Spec.MakeCodeLengths.make_code_lengths exists at rocqspec/theories/MakeCodeLengths.v:283, and that file's header names it as the Oracle function for huffman.c:63-148. Recording it now matches TASK.md and does not claim a theorem about it.\n- With no theorem, empty `preconditions` and no `terminates` are correct.\n\nThe followups are accurate and useful:\n- There is a real mismatch between tools/check_task.py:269-270 (every callee in `uses` must be at L2 or above) and trial/CONTRACT.md section 8, which also allows L1 when the callee's `oracle` is empty, as it is for BZ2_bz__AssertH__fail. Setup should fix check_task.py.\n- The note on Caesium's unsigned conversions at huffman.c:119 is a good warning for a future L1 attempt.\n\nNothing is wrong or missing by the task's own terms.",
-    "worker": "imlvts/corey-trial1"
+    "merged_sha": "8010522bef75af55cdd4f4a3908a7b4cc67fce24",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/BZ2_hbMakeCodeLengths/e1",
     "draft": false,
