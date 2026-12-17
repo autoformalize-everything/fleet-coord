@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "unRLE_obuf_to_output_FAST (bzlib.c:535-682) is proved at L3 with terminates = true. L4 is not reached, and the record's `blocked` says why. The top theorem is Bzip2LeanMLIR.Fn.unRLE_obuf_to_output_FAST.refines (RandTop.lean). It covers every block, randomised or not: sem X (args c.ps) s returns, with no UB, and Post holds for the Oracle's own Bzip2.Oracle.Stream.Decompress.Output.run false o c.av. It depends only on propext, Classical.choice and Quot.sound (#print axioms). This epoch proved the randomised loop (bzlib.c:540-587, nodes 1-39), which the plain-only plain_refines left out. RandA: nodes 1-7 and the inner write loop. RandB, RandC and RandD: one lemma per node, 8-39. RandE: each step of the walk (BZ_GET_FAST, BZ_RAND_UPD_MASK, the mask, nblock_used++) as the Oracle's Walk.next tt true, and rNums_ok (every BZ2_rNums entry is in 1..999, by decide). RandF: smallLoop's new run cut at each byte, and rloop, smallLoop by induction on its fuel. RandTop: rand_ends and refines. The kernel's 'deep recursion detected' on node 4 came from PoisonOr.value_bind being an rfl simp lemma. value_bind_p, the same equation with a proof that is not rfl, avoids it inside the function's directory. That change is listed as a follow-up for the shared library. Checks run: `sh -c 'projects/bzip2/leanmlir/check-task.sh unRLE_obuf_to_output_FAST'` on the final commit 64aebe4 printed 'check-task: OK unRLE_obuf_to_output_FAST (L3)' and exited 0. `git status` is clean. `git diff --stat origin/master...HEAD` shows 21 files, all under projects/bzip2/leanmlir/fn/unRLE_obuf_to_output_FAST/ or projects/bzip2/leanmlir/results/unRLE_obuf_to_output_FAST.toml. The preconditions' C citations (decompress.c:207-209, 251, 358, 410, 417, 427, 524, 566-570, 572-580; bzlib.c:557-586, 633-634) were re-read at those lines. Two wrong docstring citations in FastB.lean and FastTop.lean were corrected.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:45:13Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:45:13Z",
+    "kind": "review",
+    "nonce": "56dd7945e8a10e90",
+    "spec": "61fd5ecd7064c86b",
+    "spec_rev": "5ba1aacff70ddaf7505fe460405d67024f1a2325",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/unRLE_obuf_to_output_FAST/e1",
