@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -26,7 +26,16 @@
     "summary": "The task check passed at L3. The proof runs the generated LLVM translation, applies the named Oracle to both branches, and proves return within finite fuel under Hyps. The recorded L4 blocker is accurate. The layout assumptions still exclude valid streaming callers. A test against the vendored library returned BZ_STREAM_END and produced all 10 expected bytes with the stream, output buffer, DState and tt in disjoint regions of a single allocation.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:19:24Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:19:24Z",
+    "kind": "work",
+    "nonce": "73475ba4bc22775e",
+    "spec": "5ae7d28dfbf29570",
+    "spec_rev": "9941c2339d33c6975e88f149e13c63937d7e8c33",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/unRLE_obuf_to_output_FAST/e1",
