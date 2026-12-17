@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 2,
+  "epoch": 3,
   "failed_at": "2026-12-17T20:38:41Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Committed 9d1e32d documenting the L0 result and the reachable goto blocker. I checked Floyd's rule and inversion lemma in Rocq, matched the two jumps to generated Clight, and ran a one-byte fast decompression coverage probe. It returned BZ_STREAM_END and executed the jumps at bzlib.c:646 and bzlib.c:638 once each. The required task check reported 'check-task: unRLE_obuf_to_output_FAST: ok (L0)'. Git status was clean and the diff against origin/master contained only the allowed results TOML.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T20:52:11Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T20:52:11Z",
+    "kind": "review",
+    "nonce": "c5c12997a5c9d031",
+    "spec": "f203917ad4bb60cc",
+    "spec_rev": "31a7b03fa123630130a86d372fd1b93ad0fba475",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/vst/unRLE_obuf_to_output_FAST/e2",
