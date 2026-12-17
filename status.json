@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 5,
+  "epoch": 6,
   "failed_at": "2026-12-17T20:39:06Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Committed 8e89f7f with the verified RefinedC blockers and retained L0, an accepted result under TASK.md. The required clean task check exited 0 and printed 'check-task: unRLE_obuf_to_output_FAST: ok at L0'. Rocq Print Assumptions printed 'Closed under the global context' for all four supporting lemmas. The coverage probe printed 'BZ_STREAM_END, output ABC, avail_out 0' and counted three executions of the backward goto at bzlib.c:643 in one visit to the while body's first test at bzlib.c:611. Git status printed 'nothing to commit, working tree clean', git diff --check passed, and git diff --stat origin/master...HEAD listed only the two permitted function-local proof files and the results record.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:33:09Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:33:09Z",
+    "kind": "review",
+    "nonce": "3029b217c4e5f37d",
+    "spec": "f0b1714b4e25f118",
+    "spec_rev": "b767505e834c7129d92402acd1aa2570658033b4",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/unRLE_obuf_to_output_FAST/e2",
