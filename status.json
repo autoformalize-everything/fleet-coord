@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Completed the proof in projects/libpng/proofs/Png/Proofs/Chunk.lean. Commit 85a34f2 simplifies the inherited induction and isolates the decoder's loop unfolding in a private lemma. The module defines toSpec and proves decoder_signature_eq_spec and decoder_parse_eq_spec exactly as required for every Quirks and byte list. It uses Png.Proofs.Crc.decoder_chunk_crc_eq_spec for the CRC flag. I checked both Lean parsers, the CRC theorem and png-3.md \u00a7\u00a75.2\u20135.5, 7.1 and 15.3.1. The signature proof uses no axioms and the parser proof uses only [propext, Classical.choice, Quot.sound]. git status reported \"nothing to commit, working tree clean\" and git diff --stat origin/master...HEAD listed only Chunk.lean (276 insertions). git diff --check origin/master...HEAD passed.\n\nsh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/chunk' exited 0.\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: no golden vectors yet\nverify: ok\ncheck-task: proofs/chunk: ok",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:58:27Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:58:27Z",
+    "kind": "review",
+    "nonce": "9323fb287a499705",
+    "spec": "b50ceb788966b507",
+    "spec_rev": "d4449e7a56503f1a66f36c8210a57f4ff42b8ff4",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/proofs/chunk/e1",
