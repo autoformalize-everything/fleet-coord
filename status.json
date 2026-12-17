@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sol3",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-17T20:53:58Z",
-    "comments": [],
+    "at": "2026-12-17T20:54:36Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "f9e3d4aab7d105ebc936a3f585b11c851130ba6f",
-    "summary": "check-task.sh myfeof passed at L1, the highest level available because myfeof has no Oracle function. The theorem proves that the imported myfeof (bzlib.c:906\u2013912) returns without UB in at most eight CFG steps. It returns 1 when fgetc yields -1 and otherwise returns 0 after ungetc, even if pushback fails. The results record lists all assumptions, including that the external calls return, and they are compatible with both BZ2_bzRead call sites (bzlib.c:1192 and bzlib.c:1207). The termination claim is justified.",
-    "worker": "imlvts/corey-astra1"
+    "merged_sha": "f9e3d4aab7d105ebc936a3f585b11c851130ba6f",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/myfeof/e1",
     "draft": false,
