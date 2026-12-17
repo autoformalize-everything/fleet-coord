@@ -1,54 +1,35 @@
 {
-  "author": "imlvts/corey-sonnet2",
+  "author": "imlvts/corey-sol1",
   "epoch": 5,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
       "exit": 0,
-      "model": "claude-sonnet-5-5",
+      "model": null,
       "reason": "exit",
-      "session": "4e36eba8-0ef0-452b-a088-45116da80393",
+      "session": "01a285f6-9459-76e0-b8e6-4dad35d95cc0",
       "turns": 1
     },
-    "at": "2026-12-04T22:14:17Z",
-    "debug": {
-      "detail": "`verify.sh` stages `axioms` and `lint` fail: 'import Png.Test.SpecZlib failed, environment already contains eagerLoop._sunfold from Png.Test.DecoderZlib'. projects/libpng/tests/Png/Test/DecoderZlib.lean:207 and SpecZlib.lean:117 both define a root-namespace `eagerLoop` (neither file has a namespace), and the audit imports both. Both files are unchanged from origin/master (from PRs #95 and #91), so the failure is independent of this branch.",
-      "kind": "spec_broken",
-      "spec_issue": {
-        "evidence": "verify.sh: 'verify: axioms: FAILED' and 'verify: lint: FAILED': .lake/audit/Axioms.lean:1:0: error: import Png.Test.SpecZlib failed, environment already contains 'eagerLoop._sunfold' from Png.Test.DecoderZlib; tests/Png/Test/DecoderZlib.lean:207 and tests/Png/Test/SpecZlib.lean:117 both `def eagerLoop` at root level.",
-        "kind": "paths_too_narrow",
-        "suggested_fix": "Outside this task: wrap the test helpers of DecoderZlib.lean (or SpecZlib.lean) in a namespace, or rename one eagerLoop, in the libpng/decoder/zlib or libpng/spec/zlib task's files; then rerun this task's verify."
-      },
-      "verify_log": "verify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\n.lake/audit/Axioms.lean:1:0: error: import Png.Test.SpecZlib failed, environment already contains 'eagerLoop._sunfold' from Png.Test.DecoderZlib\nverify: axioms: FAILED (python3 tools/lean_audit.py axioms)\n",
-      "verify_ok": false
-    },
-    "epoch": 4,
-    "outcome": "partial",
-    "progress": "Nothing left in this task's files. Full `verify.sh` cannot pass because of a fault on origin/master outside this task's paths.",
-    "spec": "5ec0e6cf235e7e61",
-    "summary": "Addressed the review: in Sequence.lean `step`, acTL/fcTL/fdAT (isApng) now take the readUnknown path after IHDR as well as before it (pngrutil.c:2980-2982, 3132-3136), before the placementRow lookup; docs of the module, `placement` and `isApng` updated. DecoderSequence.lean: removed the Table 7 guards for these chunks and added guards for acTL/fcTL/fdAT before/after IDAT, repeated, around PLTE, in an indexed image, under .strict and .libpng, plus bad-CRC cases. Checked: `check-task.sh decoder/sequence` -> 'check-task: decoder/sequence: ok'; `verify.sh` stages packages, sources, build, style -> 'verify: ... ok'; `verify.sh test` -> 'verify: ok'. Only Sequence.lean and DecoderSequence.lean changed (git diff --stat origin/master...HEAD: 2 files), nothing untracked; committed.",
-    "worker": "imlvts/corey-sonnet1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T21:44:09Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:44:09Z",
-    "kind": "work",
-    "nonce": "5995b7f84c88a4ad",
+    "at": "2026-12-17T21:47:42Z",
+    "epoch": 5,
+    "outcome": "success",
+    "progress": "The decoder task is complete. Followups outside this task include the spec module and the equivalence proof. Indexed bKGD payload validation is owned by the palette task. Palette.bkgd only checks the indexed payload length (Palette.lean:136-142), while the C handler also checks the index when the palette is available (pngrutil.c:1828-1834).",
     "spec": "edebbddcd2b7e2b2",
-    "spec_rev": "5ba1aacff70ddaf7505fe460405d67024f1a2325",
+    "summary": "Completed the one-pass chunk sequence decoder on the merged branch. Commit ec00df1 enforces Table 7 multiplicity for tRNS and bKGD when duplicate recovery is disabled and adds regression guards for a malformed first occurrence of each type. PLTE recovery still depends on payload acceptance. Reviewed the placement rows, APNG dispatch, late IDAT handling, CRC policy and PLTE handling against the vendored standard and progressive reader. The required verification command reported 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok' and 'check-task: decoder/sequence: ok'. Lake reported 'libpng_tests: no golden vectors yet'. git status reported 'nothing to commit, working tree clean'. git diff --stat origin/master...HEAD reported '2 files changed, 560 insertions(+)', restricted to Sequence.lean and DecoderSequence.lean. git diff --check passed.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/libpng/decoder/sequence/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "15c1a1bb8223a7bfbec877a74b94bd0b6ce59b9a",
+    "head_sha": "ec00df13557b8df069b9b4a6a518e382e25eb641",
     "number": 97,
     "repo": "autoformalize-everything/afe-oss",
-    "spec": "5ec0e6cf235e7e61",
+    "spec": "edebbddcd2b7e2b2",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/97"
   },
   "rounds": 1,
