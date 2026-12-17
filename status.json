@@ -7,24 +7,15 @@
       "effort": "high",
       "model": null
     },
-    "at": "2026-12-17T20:38:43Z",
+    "at": "2026-12-17T20:38:56Z",
     "comments": [],
-    "epoch": 5,
+    "epoch": 6,
     "outcome": "abstain",
     "reviewed_sha": "1caaf6c1ca2475f062561033e75da4885b8162c3",
-    "summary": "review ended without a verdict (exit)",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T20:38:45Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T20:38:45Z",
-    "kind": "review",
-    "nonce": "dda405c8930bd46a",
-    "spec": "1cea527933811261",
-    "spec_rev": "1712ffa1f030794fc1e0d4163568d4af2cd520c4",
+    "summary": "review ended without a verdict (cancelled)",
     "worker": "imlvts/corey-sol2"
   },
+  "lease": null,
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/vst/BZ2_hbMakeCodeLengths/e1",
