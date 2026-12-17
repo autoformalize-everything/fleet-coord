@@ -1,42 +1,38 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sol1",
   "epoch": 2,
   "failed_at": "2026-12-17T20:38:41Z",
   "last": {
     "agent": {
       "cli": "codex",
       "effort": "xhigh",
-      "exit": 1,
+      "exit": 0,
       "model": null,
       "reason": "exit",
-      "session": "01a285ba-5557-75c2-aea0-c1eea91c36ee",
-      "turns": 0
+      "session": "01a285c4-4042-7e91-92f0-223b2e3c7415",
+      "turns": 1
     },
-    "at": "2026-12-17T20:38:41Z",
-    "debug": {
-      "detail": "agent ended: exit",
-      "kind": "infra",
-      "transcript_tail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n{\"type\":\"thread.started\",\"thread_id\":\"01a285ba-5557-75c2-aea0-c1eea91c36ee\"}\nError: Daybreak is unavailable for model gpt-6.2-sol; turn it off or choose a compatible model\n"
-    },
-    "epoch": 1,
-    "outcome": "failure",
-    "progress": null,
+    "at": "2026-12-17T20:52:02Z",
+    "epoch": 2,
+    "outcome": "success",
+    "progress": "L1 and higher remain blocked until the VST toolchain supports verifying reachable Clight goto statements.",
     "spec": "f203917ad4bb60cc",
-    "summary": "",
-    "worker": "imlvts/corey-sol2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T20:49:11Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T20:49:11Z",
-    "kind": "work",
-    "nonce": "97f93fb658537656",
-    "spec": "f203917ad4bb60cc",
-    "spec_rev": "31a7b03fa123630130a86d372fd1b93ad0fba475",
+    "summary": "Committed 9d1e32d documenting the L0 result and the reachable goto blocker. I checked Floyd's rule and inversion lemma in Rocq, matched the two jumps to generated Clight, and ran a one-byte fast decompression coverage probe. It returned BZ_STREAM_END and executed the jumps at bzlib.c:646 and bzlib.c:638 once each. The required task check reported 'check-task: unRLE_obuf_to_output_FAST: ok (L0)'. Git status was clean and the diff against origin/master contained only the allowed results TOML.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/vst/unRLE_obuf_to_output_FAST/e2",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "9d1e32d7b8633aeba5fb5e467e9725723c3bd551",
+    "number": 178,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "f203917ad4bb60cc",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/178"
+  },
   "rounds": 0,
   "strikes": 1,
   "task": "bzip2/verify/vst/unRLE_obuf_to_output_FAST",
