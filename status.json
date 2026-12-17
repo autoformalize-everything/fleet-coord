@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Committed 9176940 and ca9fd7c. RefinedC proves partial correctness for successful cleanup and the three BZ_PARAM_ERROR guards in bzlib.c:471-483. The successful cleanup theorem tracks the indirect free callbacks and applies Bzip2Spec.CompressClose.compress_close when all three buffers are present. The required check printed \"check-task: BZ2_bzCompressEnd: ok at L1\" and reported all five theorems closed under the global context. Verified that all four changed files are in scope and the worktree is clean.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:33:39Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:33:39Z",
+    "kind": "review",
+    "nonce": "19609195961f7191",
+    "spec": "3fb0cfb001795241",
+    "spec_rev": "b767505e834c7129d92402acd1aa2570658033b4",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/BZ2_bzCompressEnd/e1",
