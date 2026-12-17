@@ -1,21 +1,35 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T20:38:16Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T20:38:16Z",
-    "kind": "work",
-    "nonce": "a0082a3a867a1820",
+  "failed_at": "2026-12-17T20:39:06Z",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "xhigh",
+      "exit": 1,
+      "model": null,
+      "reason": "exit",
+      "session": "01a285ba-4f61-7af1-af1a-7265d39e3ffc",
+      "turns": 0
+    },
+    "at": "2026-12-17T20:39:06Z",
+    "debug": {
+      "detail": "agent ended: exit",
+      "kind": "infra",
+      "transcript_tail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n{\"type\":\"thread.started\",\"thread_id\":\"01a285ba-4f61-7af1-af1a-7265d39e3ffc\"}\nError: Daybreak is unavailable for model gpt-6.2-sol; turn it off or choose a compatible model\n"
+    },
+    "epoch": 1,
+    "outcome": "failure",
+    "progress": null,
     "spec": "f0b1714b4e25f118",
-    "spec_rev": "1712ffa1f030794fc1e0d4163568d4af2cd520c4",
+    "summary": "",
     "worker": "imlvts/corey-sol3"
   },
+  "lease": null,
   "need": "work",
   "pr": null,
   "rounds": 0,
-  "strikes": 0,
+  "strikes": 1,
   "task": "bzip2/verify/refinedc/unRLE_obuf_to_output_FAST",
   "v": 1
 }
