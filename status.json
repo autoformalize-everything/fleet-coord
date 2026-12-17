@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sol1",
   "epoch": 5,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-17T21:58:23Z",
-    "comments": [],
+    "at": "2026-12-17T21:58:59Z",
+    "by": "admin",
     "epoch": 5,
-    "outcome": "approve",
-    "reviewed_sha": "84bdcc4e38a08d8ab8e85c321c09dd41adb65f1c",
-    "summary": "The change meets the task and I have no changes to request. It touches only the two allowed files, `spec/Png/Spec/Header.lean` and `tests/Png/Test/SpecHeader.lean`. I ran `projects/libpng/tools/verify.sh` myself and it printed `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok` and `verify: ok`. I also ran `tools/check-task.sh spec/header`, which printed `check-task: spec/header: ok`.\n\nThe definitions match the task. `Png.Spec.Header` is declared in `namespace Png.Spec`, with the seven Nat fields deriving `DecidableEq, Repr`, and `parse`, `channels`, `bitsPerPixel` and `rowBytes` are in `Png.Spec.Header`. `parse` accepts exactly 13 bytes, big-endian width and height in `1 .. 2^31-1`, the Table 12 colour/depth pairs, compression 0, filter 0 and interlace 0 or 1. There is no `Quirks` argument and no 1,000,000 limit.\n\nThe tests are thorough. They check all 256x256 colour-type/bit-depth pairs against Table 12, the width and height boundaries (0, 2^31-1, 2^31, 2^32-1), each method field, lengths of 12, 14 and 0 bytes, and the sizes from `channels`, `bitsPerPixel` and `rowBytes`.\n\nI spot-checked these claims against the sources:\n- `png-3.md \u00a77.1` (four-byte integers limited to 0 .. 2^31-1), `\u00a711.2.1` (zero is invalid; Table 12 rows match the code) and `\u00a77.2` (scanlines are byte-aligned and pixels packed).\n- `png_check_IHDR` (`png.c:1969-2121`). The cited ranges match the zero-dimension, depth, colour type, depth/colour, interlace (`PNG_INTERLACE_LAST` is 2, `png.h:687`) and compression checks. `png.c:2121` is the common `png_error`. `png.c:2093-2110` is the MNG-conditional filter check, which rejects any nonzero filter method unless MNG filter 64 is permitted and no signature was seen.\n- Reader paths. The progressive reader requires length 13 at `pngpread.c:240-246` and its signature routine never sets `PNG_HAVE_PNG_SIGNATURE`. The sequential reader sets that bit only when fewer than 3 signature bytes were checked (`pngrutil.c:120-144`). IHDR is `CDIHDR 13U, 13U` (`pngrutil.c:3050`) and a length error is fatal for critical chunks (`pngrutil.c:3163-3164`, `3189-3199`, `3207-3210`). `png_image_read_header` calls `png_read_info` (`pngread.c:1287`).\n- `pnglibconf.h.prebuilt` defines MNG features, progressive, sequential and simplified read, user limits, and a default width limit of 1000000. `PNG_ROWBYTES` (`pngpriv.h:754-757`) and `PNG_SIZE_MAX` (`png.h:649`) are cited correctly. The remark that `PNG_ROWBYTES` agrees with `(w*bpp+7)/8` for valid headers holds, because every valid pixel size of 8 bits or more is a multiple of 8.\n\nThe module doc is long but accurate, and STYLE.md does not forbid its length. One nit, which needs no change: `channels` returns 4 for any colour type other than 0, 2, 3 and 4, while libpng's default case in `png_handle_IHDR` gives 1. That only affects headers `parse` never returns.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "84bdcc4e38a08d8ab8e85c321c09dd41adb65f1c",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/spec/header/e1",
     "draft": false,
