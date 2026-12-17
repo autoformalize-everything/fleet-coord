@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "cli": "codex",
@@ -61,7 +61,16 @@
     "summary": "The reference application reproduced all 21 required outcomes. I matched the input and expected byte arrays against the Lean checks independently. The smoke test reported \u201cffi_smoke: libpng_app_decode: the 2x2 grey image, the 21 quirk witnesses and unusedInFinalIdat, and 120 built images: all give the expected outcome\u201d. All 319 zlib logs and 300 fixed-seed cases agreed. The additional generated images pass despite an incorrect IEND CRC.\n\nAll 14 changed files are in scope. The default build excludes PngFfi. The separate build, ffi_smoke and check_fuzz.py passed. A temporary unit harness also confirmed glob discovery, both seed paths and dump output. No check-task.sh check is specified for fuzz/ffi.\n\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T22:17:23Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T22:17:23Z",
+    "kind": "work",
+    "nonce": "6e5801504f5727ff",
+    "spec": "948c58632435f4e4",
+    "spec_rev": "6efc19cdb8d4df3d94458da93f9d7088da1688cf",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/fuzz/ffi/e1",
