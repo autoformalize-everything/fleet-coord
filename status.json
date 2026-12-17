@@ -1,5 +1,5 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sol1",
   "epoch": 5,
   "failed_at": "2026-12-17T20:39:06Z",
   "last": {
@@ -9,40 +9,25 @@
       "exit": 0,
       "model": null,
       "reason": "exit",
-      "session": "01a285dd-e0a6-7f42-8bfa-3025a3b1bb42",
+      "session": "01a285e6-0a69-7ae0-9cc7-3cc09cad8b27",
       "turns": 1
     },
-    "at": "2026-12-17T21:26:02Z",
-    "debug": {
-      "detail": "A scratch build on Rocq 9.3.0 reported 'Error: Timeout!' at the generated split_blocks call with a 55-second tactic cap. A smaller scratch goal reproduced the timeout in the repeated fmap_insert rewrite across all 146 blocks before any C statement was executed symbolically. Individually, the two named C blocks resolved through lookup_fmap in under a second each. The results record documents both probes.",
-      "kind": "task",
-      "verify_log": "fnskel: unRLE_obuf_to_output_FAST is upstream/bzlib.c:535-682 plus annotations\nfnskel: include/*.h are upstream's plus annotations\ncheck-task: refinedc check fn/unRLE_obuf_to_output_FAST/unRLE_obuf_to_output_FAST.c: ingested and built (log: _build_check/unRLE_obuf_to_output_FAST.log)\ncheck-task: unRLE_obuf_to_output_FAST: ok at L0\n",
-      "verify_ok": true
-    },
-    "epoch": 4,
-    "outcome": "partial",
-    "progress": "The function is ingested at L0. Whole-function safety and Oracle refinement remain unproved. The L1 proof still needs loop invariants for both branches and ownership of the output buffer through the plain branch's write and save paths. Termination is unproved.",
+    "at": "2026-12-17T21:32:08Z",
+    "epoch": 5,
+    "outcome": "success",
+    "progress": "Whole-function safety and Oracle refinement remain unproved. L1 needs a block invariant for the plain branch's reachable goto cycle and output-buffer ownership invariants for both branches. Termination is unproved.",
     "spec": "f0b1714b4e25f118",
-    "summary": "Committed c47c081 with a reproducible diagnosis of RefinedC's proof initialization timeout. The required clean task check exited 0 and printed 'check-task: unRLE_obuf_to_output_FAST: ok at L0'. Rocq Print Assumptions reported 'Closed under the global context' for all four supporting lemmas. Git status printed 'nothing to commit, working tree clean', and the diff against origin/master contains only the two permitted function-local proof files and the permitted results record.",
+    "summary": "Committed 8e89f7f with the verified RefinedC blockers and retained L0, an accepted result under TASK.md. The required clean task check exited 0 and printed 'check-task: unRLE_obuf_to_output_FAST: ok at L0'. Rocq Print Assumptions printed 'Closed under the global context' for all four supporting lemmas. The coverage probe printed 'BZ_STREAM_END, output ABC, avail_out 0' and counted three executions of the backward goto at bzlib.c:643 in one visit to the while body's first test at bzlib.c:611. Git status printed 'nothing to commit, working tree clean', git diff --check passed, and git diff --stat origin/master...HEAD listed only the two permitted function-local proof files and the results record.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": {
-    "claimed_at": "2026-12-17T21:26:05Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:31:12Z",
-    "kind": "work",
-    "nonce": "eed0491e1030fb33",
-    "spec": "f0b1714b4e25f118",
-    "spec_rev": "b767505e834c7129d92402acd1aa2570658033b4",
-    "worker": "imlvts/corey-sol1"
-  },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/unRLE_obuf_to_output_FAST/e2",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "c47c08192f9e2ea21eb9aa6883763a62b4f62a4f",
+    "head_sha": "8e89f7fd95f6f5adb871057f08c52626bc7bd603",
     "number": 183,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "f0b1714b4e25f118",
