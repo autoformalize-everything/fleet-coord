@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "mainGtU stays at L3 on the refinedc track (type_mainGtU against Bzip2Spec.Gt.main_gt, uses = [], terminates = false), and its check now fits the fleet's limits. Attempt 2's L3 proof took 1:22:44 and 14.5 GiB in a cold check, over the 1 h verify timeout and the 12 GB cap of check-task.sh outside the image; attempt 3's hook changes had never been checked. Timing the proof block by block in a scratch copy showed that RefinedC's frontend checks the do-while's body twice: it puts the loop invariant on the condition block and enters at the body (ail_to_coq.ml:1268-1293), so the body is also checked at the end of the twelve-comparison path, where the context is largest. No C annotation can place a block invariant, so mainGtU.c now names a manual proof with rc::manual_proof. refinedc check still generates type_mainGtU with its own statement from the spec and proves it by `refine mgt_type_mainGtU`. mgt_proof.v is RefinedC's generated script, with the loop invariant moved unchanged from the C and a second invariant on the body's first block (#14), so each part is checked once. Attempt 3's hooks were kept after measuring them (side conditions of block #0: 55 s -> 4 s; Lithium on block #0: 124 s -> 84-100 s). The preconditions are unchanged; results/mainGtU.toml's notes now describe the proof as it is, and two follow-ups were added. Checked: `sh -c 'projects/bzip2/refinedc/check-task.sh mainGtU'` on the final commit printed \"check-task: bzip2rc.fn.mainGtU.mainGtU.generated_proof_mainGtU.type_mainGtU: closed under the global context\" and \"check-task: mainGtU: ok at L3\", in 6:20 wall time, 375 s user CPU, peak RSS 7,273,512 kB by /usr/bin/time -v (earlier runs of the same proof: 6:09 and 6:23). fnskel: \"mainGtU is upstream/blocksort.c:345-469 plus annotations\". git status is clean, with nothing untracked, and `git diff --stat origin/master...HEAD` lists only fn/mainGtU/{mainGtU.c, proofs/mainGtU/mgt_facts.v, mgt_proof.v, mgt_rc.v, mgt_tac.v} and results/mainGtU.toml (against the local origin/master ref: the container has no network for a fetch). Every file:line reference in the record and in the new comments was re-read at its place (upstream blocksort.c, bzlib.c, bzlib_private.h, RefinedC's frontend and Lithium sources in /opt/refinedc, trial files).",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T05:13:20Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T05:13:20Z",
+    "kind": "review",
+    "nonce": "94c6ef3d8b79e935",
+    "spec": "ae0888f0ca0fe412",
+    "spec_rev": "43306a8c075b4bb328bba20172ce37c044fe97e0",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/mainGtU/e1",
