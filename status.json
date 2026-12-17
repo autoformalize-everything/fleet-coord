@@ -3,32 +3,19 @@
   "epoch": 5,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "fa02f20c-7527-498a-8a5c-667b5acd27f9",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-17T22:09:22Z",
-    "epoch": 4,
-    "outcome": "success",
-    "progress": "L4 remains: there is no theorem for one Output.run call that leads to Bzip2.Spec (see `blocked`). That is proof work that was not done; the toolchain can express it.",
-    "spec": "61fd5ecd7064c86b",
-    "summary": "Addressed the epoch-3 review (unused output buffer could change on a successful call). W (Basic.lean) now takes the number of output bytes written, n, and covers the DState and bz_stream fields and only the first n bytes of the output buffer; M's frame is W c f.out.size, and M.wr_out grows it by one byte per store (W_mono). This matches the C, which stores each byte at next_out (cs_next_out in the plain loop, bzlib.c:599) and then moves that pointer on by one (bzlib.c:547-550, 615-618, 626-628). No other proof needed changing. New lemmas: Frame.rd and M.tail (Fields.lean: bytes at f.out.size <= i < avail_out read as in the entry memory) and Post.tail (FastTop.lean: from refines' Post, when (res.corrupt && !rnd) = false, i.e. the Fl.res branch, bytes at res.bytes.size <= i < c.av equal their entry values). The plain-corrupt path (bzlib.c:633-634) also gets the bound: past its unreported bytes the buffer is unchanged. Record updated (notes on the frame, Post.tail and M.tail; the M precondition notes its frame is trivial, comparing s with itself; Frame.rd added to the follow-ups). Level stays L3, terminates = true, uses = []. The L4 blocked text was re-checked after the master merge: proofs/, oracle/ and spec/ are unchanged since the last PR head (git diff 64aebe4 HEAD is empty for them), and run_spec, unRLE_of_rem_of_one_le and output_spec say what blocked says. Checked: `sh -c 'projects/bzip2/leanmlir/check-task.sh unRLE_obuf_to_output_FAST'` on HEAD 6ace7ac printed `check-task: OK unRLE_obuf_to_output_FAST (L3)` (cold, 2m49s). Its logs show: AFE-AXIOMS ...refines [propext, Classical.choice, Quot.sound]; AFE-REACH ...fn true; AFE-REACH Bzip2.Oracle.Stream.Decompress.Output.run true; `Program.lean and ir.ll regenerate identically`. `git diff --name-only origin/master...HEAD` lists only files under projects/bzip2/leanmlir/fn/unRLE_obuf_to_output_FAST/ and results/unRLE_obuf_to_output_FAST.toml; `git status` is clean. Re-checked the references in the record (trial/oracle-map.tsv:33, trial/targets.tsv:33, decompress.c:207-209, 251, 358, 410, 417, 427, 524, 566-580, bzlib.c lines) against the sources.",
-    "worker": "imlvts/corey-trial1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T22:10:35Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T22:10:35Z",
-    "kind": "review",
-    "nonce": "5bf01bf24076efff",
-    "spec": "61fd5ecd7064c86b",
-    "spec_rev": "9ef9480b16ea456948270632f996ef9565c028f8",
+    "at": "2026-12-17T22:14:01Z",
+    "comments": [],
+    "epoch": 5,
+    "outcome": "approve",
+    "reviewed_sha": "6ace7acf7fd695d190c61b75371eb91ba4fc661b",
+    "summary": "I ran `projects/bzip2/leanmlir/check-task.sh unRLE_obuf_to_output_FAST` on 6ace7ac and it passed: `check-task: OK unRLE_obuf_to_output_FAST (L3)`, exit 0. The logs show `refines` resting only on [propext, Classical.choice, Quot.sound], and its statement reaches both `Fn.unRLE_obuf_to_output_FAST.fn` and `Bzip2.Oracle.Stream.Decompress.Output.run`. The diff touches only `fn/unRLE_obuf_to_output_FAST/*` and the results record. Program.lean and ir.ll are unchanged.\n\nWhat the theorem is about: `refines` (RandTop.lean) is stated over `sem X (args c.ps)`, which is the imported CFG. It covers both kinds of block: it splits on `o.randomised`, and the randomised case runs the C's loop at bzlib.c:540-587 through rloop. It applies the Oracle's own `Output.run false o c.av`, with no transcription in between. It concludes `.value`, and Fn.run is UB on a run that does not return, so `terminates = true` is earned.\n\n`Post` matches what the C does:\n- The return value is 1 or 0 for `corrupt`.\n- When a plain block is found corrupt (bzlib.c:633-634), the fields keep their entry values and the buffer holds some unreported bytes (`out.size <= avail`). This matches the C returning before it writes its local copies back, and the Oracle returning `state := o` with no bytes.\n- In every other case the fields are `Fl.res` of the result, and next_out is advanced by `bytes.size`.\n- total_out_lo32/hi32 are left existential. The task's own oracle-map note says total_out is not modelled, so that is allowed.\n- The frame `W c n` covers only the fields the C writes and the first n bytes of the output buffer. Allocator and liveness are kept. `Post.tail` and `M.tail` show that the rest of the buffer is unchanged.\n\nPreconditions: I checked each against the C and its callers, and all of them are listed in the record. None is chosen to make the proof easy at the callers' expense:\n- Pointer encoding (id < 2^24, offset + avail_out < 2^40): this is patch 0004's model of storing a pointer.\n- Disjointness: the user's output buffer is separate from the DState, the bz_stream, tt and the tables.\n- Table contents as a hypothesis on memory: confirmed necessary. `Env.global` gives only an address, and GlobalState is just alloc + mem, with no initializers.\n- `Holds` follows oracle-map.tsv:33. Its bounds are met by decompress.c:572-580 and by the function's own exits:\n  - tPos is a link, so it is < tt.size;\n  - used <= nblock+2 holds, since the last two BZ_GET_FAST_C steps can bring used to nblock+2 just before the corrupt check;\n  - rNToGo < 2^31 and rTPos < 512 hold.\n- `Ctx.Good`: bs <= 9 (decompress.c:207-209), and links < tt.size with tt.size <= 100000*bs when tt is the first nblock words. This also makes the BZ_GET_FAST range check unreachable, which is right.\n- `M c rb s s f0` with `f0.out` empty is trivially consistent: the frame compares s with itself.\n\nLevel: L3 with `uses = []` is correct. Program.lean has no `.call` node; the only environment entries are the two global tables.\n\n`blocked` for L4 is specific and true. Proofs.StreamInvariance.Output.run_spec (about `rem`, which is defined in Bzip2.Proofs), unRLE_of_rem_of_one_le, and Proofs.Decompress.Output.output_spec all exist as described. No per-call Output.run-to-Spec theorem exists. The record correctly calls this missing proof work, not a missing toolchain feature.\n\nNon-blocking suggestions:\n- The follow-ups listed in notes (un_den, the memory view lemmas, value_bind_p, modelling constant globals, rNums_ok next to the Oracle) are good candidates for the shared library.\n- The toml's `Holds` precondition is long. It could be split into one entry per field group to make it easier to read, but nothing requires that.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/unRLE_obuf_to_output_FAST/e1",
     "draft": false,
