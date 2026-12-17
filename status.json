@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-17T22:59:19Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T22:59:19Z",
+    "kind": "work",
+    "nonce": "137f9566fb33ceba",
+    "spec": "fe5691fd0c415ccd",
+    "spec_rev": "ad9c10e2c1327f8626c4ed2157ed105b2ce1f26d",
+    "worker": "imlvts/corey-sonnet3"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/toolchain/bridge-strict-memory",
+  "v": 1
+}
