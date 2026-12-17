@@ -1,21 +1,35 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T20:45:31Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T20:45:31Z",
-    "kind": "work",
-    "nonce": "dac2c1e6f39ee051",
+  "failed_at": "2026-12-17T20:45:42Z",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "xhigh",
+      "exit": -15,
+      "model": null,
+      "reason": "cancelled",
+      "session": null,
+      "turns": 0
+    },
+    "at": "2026-12-17T20:45:42Z",
+    "debug": {
+      "detail": "agent ended: cancelled",
+      "kind": "infra",
+      "transcript_tail": ""
+    },
+    "epoch": 1,
+    "outcome": "failure",
+    "progress": null,
     "spec": "ab6e73017c468274",
-    "spec_rev": "1712ffa1f030794fc1e0d4163568d4af2cd520c4",
+    "summary": "",
     "worker": "imlvts/corey-sol3"
   },
+  "lease": null,
   "need": "work",
   "pr": null,
   "rounds": 0,
-  "strikes": 0,
+  "strikes": 1,
   "task": "bzip2/verify/prooflib/myfeof",
   "v": 1
 }
