@@ -4,31 +4,39 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "b3979bb7-b759-4822-beaf-5b03f4af6e8e",
-      "turns": 1
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-17T22:48:51Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "197e8b6708ef076e",
-    "summary": "Added projects/libpng/spec/Png/Spec/Sequence.lean (Png.Spec.Sequence.effective : Quirks -> List Chunk -> Option (List Chunk), a single pass over the list with a State; placement table `placements` as data, one Row per Table 7 chunk type with its png-3.md section) and tests/Png/Test/SpecSequence.lean (about 110 #guards, each rule in both directions: late IDAT, duplicate gAMA, gAMA after IDAT, bad CRCs by chunk kind, unknown chunks before IHDR, IEND with data, tRNS before PLTE, PLTE after accepted/rejected tRNS and bKGD, duplicates after an invalid first copy, eXIf and hIST). Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/sequence'` printed verify: packages/sources/build/style/axioms/lint/test: ok, `verify: ok`, `check-task: spec/sequence: ok`. git status clean, `git diff --stat origin/master...HEAD` shows only the two files above. Citations re-read against pngrutil.c/pngpread.c (3116-3228 handle_chunk, 3022-3101 table, 988-1082 PLTE, 1736-1743/1789-1796 tRNS/bKGD out of place, pngpread.c:205-238 IDAT/AFTER_IDAT flags) and png-3.md sections 5.4, 5.6, 11.2.x, 11.3.4.2, 13.1, 13.5. Choices (in the module doc): positions judged by name (State.seen) in strict, by libpng's accepted set (State.accepted) under allowMisplacedAncillary/allowDuplicateAncillary; a chunk dropped for CRC still ends the IDAT run (pngpread.c:232-238); a PLTE of an indexed image that Palette.plte rejects rejects here; a bad-CRC PLTE in a grey image is treated as ancillary; a PLTE needing a prior tRNS/bKGD check applies to colour types 2 and 6 only.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T22:53:01Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T22:53:01Z",
-    "kind": "review",
-    "nonce": "fb2cbe1935875cdf",
-    "spec": "197e8b6708ef076e",
-    "spec_rev": "a39cafeb63169f1da029a31f7b4d0b1543e39e31",
+    "at": "2026-12-17T22:55:57Z",
+    "comments": [
+      {
+        "body": "Besides ancillary chunks, this branch also catches unknown *critical* chunks (any type not in the table with an upper-case first letter). So `effective .libpng [ihdr, mk \"ZzZz\" [] false, idat, iend]` is `some [ihdr, idat, iend]`. The task says a critical unknown chunk rejects the datastream, and libpng checks its CRC as critical (`png_crc_finish`, `pngrutil.c:2959`) and then raises \"unhandled critical chunk\" (`pngrutil.c:2964-2965`). Use `else if isAncillary c.type && q.ignoreAncillaryCrc then some false else none`, and add a `#guard` for it.",
+        "line": 218,
+        "path": "projects/libpng/spec/Png/Spec/Sequence.lean"
+      },
+      {
+        "body": "This keeps a non-indexed PLTE that `Palette.plte` does not keep. Because such a PLTE doesn't count for libpng's duplicate rule, a second (or third) PLTE is kept too: `effective .libpng [ihdr0, plte, plte, idat, iend]` and `[ihdr2, mk \"PLTE\" [1, 2], plte, idat, iend]` both return two PLTEs. That breaks the task's \"at most one PLTE before the first IDAT\" (`png-3.md \u00a711.2.2`) and the doc of `effective`. Drop the chunk when the disposition is `.drop` (that is what libpng does) and reject on `.reject`, so at most one PLTE is ever kept.",
+        "line": 248,
+        "path": "projects/libpng/spec/Png/Spec/Sequence.lean"
+      },
+      {
+        "body": "This claim (\"a PLTE comes at most once before them\") does not hold for the current `plteStep`; see the comment at line 248.",
+        "line": 347,
+        "path": "projects/libpng/spec/Png/Spec/Sequence.lean"
+      },
+      {
+        "body": "Lines 157-164 lock in results with two PLTE chunks, which the task rules out. Update these once `plteStep` drops or rejects a PLTE that `Palette.plte` does not keep.",
+        "line": 157,
+        "path": "projects/libpng/tests/Png/Test/SpecSequence.lean"
+      }
+    ],
+    "epoch": 2,
+    "outcome": "changes",
+    "reviewed_sha": "38d3618659b025c623eb3687a49972da1ef69012",
+    "summary": "Most of this is solid. I ran `projects/libpng/tools/verify.sh` and every stage passed (packages, sources, build, style, axioms, lint, test; `verify: ok`). `tools/check-task.sh spec/sequence` also passed. Only the two allowed files are changed.\n\nWhat I checked:\n- The `placements` table matches Table 7 row for row, taken from `standard/png-3.html` `id=\"table53\"`.\n- Every `ref` names an existing `png-3.md` section.\n- I read these citations and they say what the module says they do: `pngrutil.c:3066` (eXIf has no pos_before), `:3083-3086`, `:2964-2965`, `:2980-2982`, `:999-1003`, `:1005-1006`, `:1022-1024`, `:1048-1051`, `:1061`, `:1068-1077`, `:1101`, `:3147-3161`, `:3207-3216`, `:3219-3222`, `pngpriv.h:1788-1791`, and `pngpread.c:205-238`.\n- These parts follow the C code: the IDAT run (the flag is set before the handler, `pngpread.c:232-238`), duplicate checks keyed on accepted chunks (`png_file_has_chunk`), and hIST needing a PLTE in every colour type (`CDhIST` pos_after hPLTE).\n\nTwo things are wrong by the task's own terms. I confirmed both by running `effective` in a scratch file:\n\n1. **A critical unknown chunk with a bad CRC is dropped, not rejected.** In `crcRule`, the last branch (`else if q.ignoreAncillaryCrc then some false`) also catches unknown *critical* chunks. So `effective .libpng [ihdr, mk \"ZzZz\" [] false, idat, iend]` is `some [ihdr, idat, iend]`, and so is the same list under `strict` with only `ignoreAncillaryCrc` set. The task says an unknown critical chunk rejects the datastream, and only an *ancillary* chunk is dropped under `ignoreAncillaryCrc`. libpng agrees: `png_handle_unknown` checks the CRC as a critical chunk through `png_crc_finish` (`pngrutil.c:2959`), and an unhandled critical chunk is fatal anyway (`pngrutil.c:2964-2965`). Fix: in `crcRule`, return `some false` only when `isAncillary c.type`, and `none` otherwise. Add a `#guard` for `[ihdr0, mk \"ZzZz\" [] false, idat, iend]` under `.libpng` giving `none`.\n\n2. **The result can hold more than one PLTE.** The task requires the result to have \"at most one PLTE before the first IDAT\", and the doc of `effective` (lines 347-348) claims the same. `png-3.md \u00a711.2.2` says \"There shall not be more than one PLTE chunk\". Yet `plteStep` keeps every non-indexed PLTE that `Palette.plte` does not keep, and such a PLTE blocks no later one under `allowDuplicateAncillary`. Your own tests show it:\n   - line 162 `effective .libpng [ihdr0, plte, plte, idat, iend]` gives two PLTEs (three PLTEs give three);\n   - line 157 `[ihdr2, mk \"PLTE\" [1, 2], plte, idat, iend]` gives two;\n   - `[ihdr2, mk \"PLTE\" [], plte, idat, iend]` under `.libpng` also gives two.\n\n   Fix: in `plteStep`'s non-indexed branch, don't keep a PLTE whose `Palette.plte` disposition is not `keep`. Drop it on `.drop`, which is what libpng does: the grey case under `ignorePlteInGrey`, and an invalid length under `ignoreInvalidPlteInRgb`. Reject on `.reject`; libpng fails there too (an empty PLTE reaches `png_set_PLTE`'s \"Invalid palette\" error, `pngset.c:777-785`). That gives at most one kept PLTE in every mode. Then update the module doc (\"Every other chunk stays, even one the decoder will later drop or reject for its content (an invalid PLTE ...)\" and the \"What 'accepted' is\" choice) and the `#guard`s at lines 157-164. Also add a guard that two invalid-then-valid PLTEs in a truecolour image leave one PLTE under `.libpng`.\n\nNot required, but worth fixing while you're in there:\n- The doc of `crcRule` mentions `plteKind`, but the parameter is named `colorType`.\n- The doc of `State.seen` says it holds \"the chunks that were not dropped\". A bKGD that does not count is dropped but still added to `seen`, which is deliberate (positions are judged by name), so the doc should say that.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/libpng/spec/sequence/e1",
     "draft": false,
@@ -40,7 +48,7 @@
     "spec": "197e8b6708ef076e",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/196"
   },
-  "rounds": 0,
+  "rounds": 1,
   "strikes": 0,
   "task": "libpng/spec/sequence",
   "v": 1
