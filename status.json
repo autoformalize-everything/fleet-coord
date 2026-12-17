@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "cli": "codex",
@@ -26,7 +26,16 @@
     "summary": "The three theorems match `checks/proofs/zlib.lean` exactly and use only `propext`, `Classical.choice` and `Quot.sound`. `toSpec` preserves the state, initial value and each step. The stored-block proof relates successive states across calls, and the image-reading proof covers all eleven branches for arbitrary inputs. Both loops use well-founded recursion, so no fuel lemma is needed. The remaining issues concern the PR history and the build configuration in the module doc.\n\nI checked the method, window limit, dictionary restriction and check value in `png-3.md \u00a710.1`, arbitrary IDAT splits in `png-3.md \u00a710.2`, and final-chunk padding in `png-3.md \u00a711.2.3`. In the progressive reader I checked when output room is renewed, that errors are tested before rows are delivered, and the separate handling of extra output and unconsumed input (`pngpread.c:496-606`). The Adler-32 and stored-block citations also match [RFC 1950](https://www.rfc-editor.org/rfc/rfc1950#section-2.2) and [RFC 1951](https://www.rfc-editor.org/rfc/rfc1951#section-3.2.3).\n\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\ncheck-task: proofs/zlib: ok\n\nThe test executable reported no golden vectors yet.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T22:05:34Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T22:05:34Z",
+    "kind": "work",
+    "nonce": "dd2b6ddbdc611a9a",
+    "spec": "46cc21fd8c458b41",
+    "spec_rev": "edbcbe151bc408cc3754e021ef96f29d77137471",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/proofs/zlib/e2",
