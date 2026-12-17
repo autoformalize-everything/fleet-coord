@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 4,
+  "epoch": 5,
   "failed_at": "2026-12-04T16:46:45Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Commit 870a853 publishes Png.Proofs.OracleFilter.read_filter_row_eq_spec with the exact statement in the updated task check, including positive pixel depth. The proof covers filter types 0 through 4 and both Paeth routines. Updated the module documentation and retained the kernel-checked zero-depth counterexamples. Re-read the PNG standard sections and vendored C lines cited by the module.\n\nRan `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/oracle-filter'` (exit 0). Output:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: no golden vectors yet\nverify: ok\ncheck-task: proofs/oracle-filter: ok\n\n`#print axioms` reported [propext, Classical.choice, Quot.sound] for the equivalence and [propext] for the zero-depth refutation. `git status` reported \"nothing to commit, working tree clean\". `git diff --stat origin/master...HEAD` listed only projects/libpng/proofs/Png/Proofs/OracleFilter.lean (\"1 file changed, 948 insertions(+)\"). `git diff --check origin/master...HEAD` passed.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T22:15:50Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T22:15:50Z",
+    "kind": "review",
+    "nonce": "1690067d5a568e18",
+    "spec": "fe79e0db30854f40",
+    "spec_rev": "6efc19cdb8d4df3d94458da93f9d7088da1688cf",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/proofs/oracle-filter/e3",
