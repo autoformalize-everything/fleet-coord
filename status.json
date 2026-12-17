@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "BZ2_bz__AssertH__fail (bzlib.c:41-85) is proved at L1, the highest level for it (it has no Oracle function). The theorem Bzip2ProofLib.Fn.BZ2_bz__AssertH__fail.bz__AssertH__fail_safe (fn/BZ2_bz__AssertH__fail/Proof.lean) is an AbiCallOk contract at pl.atomAddr bZ2_bz_AssertH_failAtom.id, which is the 92 bytes / 23 instructions of .text.unlikely.BZ2_bz__AssertH__fail in objects/build/bzlib.o. It holds for every placement, with or without veneers. Its spec is Spec.assertHFailSpec (fn/BZ2_bz__AssertH__fail/Spec.lean), a CallSpec.fn1_void with stackNeed 32 + sN. The precondition is read access, under any fraction, to stderr's 8 bytes, plus an abstract stdio resource IO. The postcondition is False. So every call runs without a fault and every run ends, after finitely many steps, with the process exiting in an outcome onExit accepts (through exit(3)); no run returns. fprintf, fwrite and exit are hypotheses (FnSpecAt at their symbols) with contracts in Spec.lean. fprintf is CallSpec.fn8 because it is variadic. In the machine code clang folded the BZ2_bzlibVersion() call into the address of the version string and turned the second fprintf into fwrite(note, 1056, 1, stderr), so uses = []. The proof does not go through Decomp.lean: arm64-decompile lifts the fwrite and exit blocks as empty unreachable blocks whatever decompile.toml says (mach_cfg.rs:274, 313-318, 404, 1450-1458; I checked this by regenerating outside the repo without noreturn_syms). So the proof uses the engine's relocation-native sym_* symbolic execution over the atom's bytes, the way musl's exit is proved in VerifiedLibraries/Musl/Proofs/Exit.lean and the method the engine's guides give for code the decompiler does not lift (COOKBOOK.md:319-321). No file outside the task's paths was changed, and the statement has the AGENTS.md L1 form. The record (results/BZ2_bz__AssertH__fail.toml) has level = \"L1\", the theorem, 9 preconditions in words (including what CodeAtomLoaded asks of the placement, e.g. stderr 8-byte aligned for the ldst64Lo12 loads, Object/Types.lean:719-720), uses = [], terminates = false, blocked = \"\", and notes with follow-ups. Checks run: `sh -c 'projects/bzip2/prooflib/check-task.sh BZ2_bz__AssertH__fail'` -> exit 0, \"check-task: BZ2_bz__AssertH__fail: ok (L1)\" (about 6 s, no warnings or errors in the log). #print axioms on the theorem -> \"depends on axioms: [propext, Classical.choice, Quot.sound]\". `git status --short` -> empty, with 0 untracked files. `git diff --stat origin/master...HEAD` -> only fn/BZ2_bz__AssertH__fail/Proof.lean (+183), fn/BZ2_bz__AssertH__fail/Spec.lean (+171) and results/BZ2_bz__AssertH__fail.toml (38 lines changed). Every file:line in the record was re-read at its place (C lines bzlib.c:41-85 and bzlib_private.h:59-60/73-84; engine refs ABI.lean:271, Core.lean:2241-2243, Model.lean:508, WP.lean:547-548, Sound.lean:1610, FnSpecAt.lean:147/418, FnCert.lean:1937-1942, Tactics.lean:2614, Object/Types.lean:719-720/766-779/832-840; decompiler mod.rs:309, mach_cfg.rs, infer.rs:3808-3810; Decomp.lean:64-79; Atoms/Bzlib.lean:1484-1485). Commits: 7d8474f, 2d5a7b9, c182c55.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T03:42:05Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T03:42:05Z",
+    "kind": "review",
+    "nonce": "9a1ea3fdde2fcb8d",
+    "spec": "1a4292f4dd245aa5",
+    "spec_rev": "6e07e1b3b9d4102642dddae4d1f896d74f23616b",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/BZ2_bz__AssertH__fail/e1",
