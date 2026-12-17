@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 3,
+  "epoch": 4,
   "failed_at": "2026-12-04T16:46:45Z",
   "last": {
     "agent": {
@@ -30,7 +30,16 @@
     "summary": "spec_broken: the statement in projects/libpng/checks/proofs/oracle-filter.lean is false at pixel_depth = 0 (bpp = 0), which its hypotheses allow, so `read_filter_row_eq_spec` cannot be proved as written. I deliberately did not define that name: a theorem under it would be the false statement or a weakening the reviewer has not agreed to.\n\nOn the branch: commit 9480a2e on afe/afe/libpng_proofs_oracle-filter/e3 (not pushed), one file, projects/libpng/proofs/Png/Proofs/OracleFilter.lean (964 lines). It proves `Png.Proofs.OracleFilter.read_filter_row_eq_spec_of_pixel_depth_pos`, the check's statement plus `(hpix : 0 < ri.pixelDepth.toNat)`, for filter type 0, Sub, Up, Avg and both Paeth routines (the one-byte routine is reduced to the multi-byte one with bpp = 1, and both sides are shown to solve one recursion `Recon` that has a unique solution). It also has `Png.Proofs.OracleFilter.not_read_filter_row_eq_spec`, a kernel-checked refutation of the statement without `hpix` (`decide +kernel`, no native_decide).\n\nWhat I checked, with the results:\n- `sh projects/libpng/tools/verify.sh` on the final file: 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok'; no warning in its log.\n- `sh projects/libpng/tools/check-task.sh proofs/oracle-filter` FAILS, as expected: 'checks/proofs/oracle-filter.lean:12:2: error(lean.unknownIdentifier): Unknown identifier `read_filter_row_eq_spec`' then 'check-task: proofs/oracle-filter: FAILED (see checks/proofs/oracle-filter.lean for what the task must provide)'.\n- `#print axioms`: read_filter_row_eq_spec_of_pixel_depth_pos depends on [propext, Classical.choice, Quot.sound]; not_read_filter_row_eq_spec depends on [propext]. The file has no sorry, native_decide, axiom or set_option (grep).\n- `#eval` of the counterexample: `Png.Spec.Filter.unfilterRow 0 1 [0] [1]` = `some [1]`, and `(Png.Oracle.Filter.readFilterRow zeroDepth \u27e8#[1]\u27e9 \u27e8#[0]\u27e9 1).toList` = `[2]`.\n- The suggested fix compiles: in a scratch file outside the repo, `read_filter_row_eq_spec` with the extra `hpix`, defined as `read_filter_row_eq_spec_of_pixel_depth_pos ...` in namespace Png.Proofs.OracleFilter, and the check's example with `hpix` added type-check against the committed module (lean exit 0, no output).\n- `git status --short` is empty (nothing untracked). `git diff --stat origin/master...HEAD`: 'projects/libpng/proofs/Png/Proofs/OracleFilter.lean | 964 +++' and '1 file changed, 964 insertions(+)'.\n- I re-read every C line range and standard section the module cites against upstream/ and standard/, and they match: pngrutil.c 3973-3977 and 3975 (Sub), 3980-3994 and 3991 (Up), 3996-4021, 4004, 4008-4009 and 4016-4017 (Avg), 4023-4072, 4031-4033, 4036-4071, 4040 and 4068-4070 (one-byte Paeth), 4074-4123, 4086, 4091, 4097-4118 and 4114-4118 (multi-byte Paeth), 4125-4160 and 4139-4147 (init), 4162-4177 and 4170 (dispatcher), 943-963, 966 and 972-976 (IHDR), png.c 2044-2049, pngpread.c 621-627, png-3.md \u00a79.2-\u00a79.4 and \u00a713.1.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T22:10:55Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T22:10:55Z",
+    "kind": "work",
+    "nonce": "55bcd21b02452c21",
+    "spec": "fe79e0db30854f40",
+    "spec_rev": "9ef9480b16ea456948270632f996ef9565c028f8",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/proofs/oracle-filter/e3",
