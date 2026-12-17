@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-astra1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T21:09:40Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:09:40Z",
-    "kind": "work",
-    "nonce": "907cecd6a267c3d8",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a285d6-ffde-75e0-ab91-da9e99074e06",
+      "turns": 1
+    },
+    "at": "2026-12-17T21:13:36Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "All requested work is complete. L1 is the maximum for myfeof. Termination is unproved. The results record notes sharing the stdio model across M8 as a follow-up.",
     "spec": "b9d2086732518579",
-    "spec_rev": "7a898f97b3bfc513e1c31b9f9542ca2ac68a8520",
+    "summary": "Committed 1d7ca4d and 8141c8b. Proved L1 safety of the generated Clight for myfeof (bzlib.c:906-912) under trusted fgetc and ungetc contracts, and recorded stream ownership and the partial-correctness limit. Ran sh -c 'projects/bzip2/vst/check-task.sh myfeof' and got \"check-task: myfeof: ok (L1)\". Rechecked the source references and both BZ2_bzRead calls. git status reported \"nothing to commit, working tree clean\" and git diff --stat origin/master...HEAD listed only the three allowed files.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/vst/myfeof/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "8141c8b4b64afc96b9bccfd18d98758fbd465db4",
+    "number": 185,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "b9d2086732518579",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/185"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/vst/myfeof",
