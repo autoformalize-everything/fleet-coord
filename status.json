@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Commit ad7a753 specializes the recorded L3 refinement to require normal returns from BZ2_bzCompressEnd and its four bzfree calls. Rechecked the C behavior and citations, the Lean theorem signature, and its allowed axioms. The required check printed \"check-task: BZ2_bzCompressEnd: ok (L3)\". Git status reported a clean worktree, and all seven files in the diff from origin/master are within the task's allowed paths.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:00:26Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:00:26Z",
+    "kind": "review",
+    "nonce": "5e8d1840850b356a",
+    "spec": "3d3bb8661716bffd",
+    "spec_rev": "35b2f59abe71fd8e1a3bfb046539bf03e9e70d7c",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/BZ2_bzCompressEnd/e1",
