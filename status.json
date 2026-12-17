@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "max",
@@ -29,7 +29,16 @@
     "summary": "The proofs are complete, but the task's verify command cannot pass from its allowed files: origin/master's own test modules break verify's axioms and lint stages. What the branch holds: projects/libpng/proofs/Png/Proofs/Chunk.lean (namespace Png.Proofs.Chunk), the only file in `git diff --stat origin/master...HEAD` (399 insertions). It defines `toSpec` and proves `decoder_signature_eq_spec` and `decoder_parse_eq_spec (q : Quirks) (b : List UInt8) : (Png.Decoder.Chunk.parse q b).map (List.map toSpec) = Png.Spec.Chunk.parse q b`, exactly as checks/proofs/chunk.lean states them, for every Quirks. Epoch 1 wrote the proof (ec0fe60). This epoch (5cbfbdf) rewrote the module doc's account of why the decoder's loop is unfolded by hand, now that bounded scratch runs have tested it (see debug), and cited png-3.md \u00a75.3 for the CRC covering the type and the data. Checks, on 5cbfbdf from the repo root: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/chunk'` exits 1 with `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, then `.lake/audit/Axioms.lean:1:0: error: import Png.Test.SpecZlib failed, environment already contains 'eagerLoop._sunfold' from Png.Test.DecoderZlib` and `verify: axioms: FAILED (python3 tools/lean_audit.py axioms)`. Stages run on their own: `verify: lint: FAILED` (same import error), `verify: test: ok`, `check-task: proofs/chunk: ok`. To audit the change despite the clash, I ran lean_audit.py's own axioms and lint code on scratch files outside the repo. Each imports 68 of the 69 library modules, Png.Proofs.Chunk included, leaving out one of the two clashing test modules: `axioms: ok (2537 declarations use only [propext, Classical.choice, Quot.sound])` without Png.Test.DecoderZlib, `axioms: ok (2553 declarations ...)` without Png.Test.SpecZlib, and `-- All linting checks passed!` both ways. `#print axioms Png.Proofs.Chunk.decoder_parse_eq_spec` gives [propext, Classical.choice, Quot.sound]. Chunk.lean has no sorry, native_decide or set_option. I also checked the fix proposed in spec_issue. On a copy of this commit's projects/libpng exported to /tmp, with tests/Png/Test/DecoderZlib.lean wrapped in `namespace Png.Test.DecoderZlib` (epoch 1's 4cb74fc), `verify.sh packages build style axioms lint test` reported ok for every stage and `verify: ok`, and check-task reported `check-task: proofs/chunk: ok`. Citations re-read against png-3.md: \u00a75.2, \u00a75.3, \u00a75.4, \u00a75.5, \u00a77.1. There are no C citations. git status is clean.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:45:14Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:45:14Z",
+    "kind": "work",
+    "nonce": "0ffb69a013d5763b",
+    "spec": "b50ceb788966b507",
+    "spec_rev": "5ba1aacff70ddaf7505fe460405d67024f1a2325",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/proofs/chunk/e1",
