@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "Proved `check_ihdr_ok_iff_spec` in `Png.Proofs.OracleIhdr` and defined `ihdrBytes` (the 13 IHDR data bytes in the datastream's order: width and height as four big-endian bytes each, then bit depth, colour type, compression, filter, interlace). The statement is exactly the one in checks/proofs/oracle-ihdr.lean. Four files, all under the allowed paths. (1) projects/libpng/proofs/Png/Proofs/OracleIhdr.lean: `ihdrBytes`, `parse_ihdrBytes_isSome` (Header.parse of the bytes is `some` iff 1 <= w < 2^31, 1 <= h < 2^31, validDepth, cm = 0, fm = 0, il <= 1; uses `Numbers.uint32_bytes`) and `check_ihdr_ok_iff_spec`. (2) OracleIhdr/Run.lean: a small toolbox for the oracle monad (`run_get_bind`, `run_warning_bind`, `run_ite`, `Reads`, `Cont`, `Cont.base`, `Cont.stage`, `Cont.stage_width`, `Cont.stage_height`). (3) OracleIhdr/Check.lean: `TestsPass` (the 13 negated tests of png_check_IHDR, png.c:1960-2122, as the oracle has them) and `checkIHDR_ok_iff`: for every zlib Impl and every state with the user limits W, H and no PNG_HAVE_PNG_SIGNATURE in `mode`, `checkIHDR` ends without an error iff TestsPass. The `do` block's join points are lifted into the context with `extract_lets` and followed one test at a time with `Cont.stage`, which avoids the 2^13 blow-up of unfolding every join point. (4) OracleIhdr/Numbers.lean: `uint32_bytes`, `size_test` (the row-size test, png.c:1989-2009, never fires in the 64-bit mirror), `valid_depth_iff`, `testsPass_iff` (with the limits 1,000,000, TestsPass is the Header.parse conditions plus w <= 1000000 and h <= 1000000). Facts about the new read struct that the proof uses, each cited in the docs: user limits 1,000,000 (png.c:273-277; scripts/pnglibconf.h.prebuilt lines 223-224), mng_features_permitted = 0 (png.c:273; pngset.c:1557-1567) so every filter method other than 0 sets `error` (png.c:2095-2102), and the progressive reader never sets PNG_HAVE_PNG_SIGNATURE (pngpread.c:147-178). WHAT I CHECKED: (a) `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/oracle-ihdr'` on the final tree, after merging origin/master (352d43b, `libpng/fuzz/ffi (#99)`, no conflicts), exits 0 with: `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok` (`libpng_tests: no golden vectors yet`), `verify: ok`, `ihdrBytes : UInt32 \u2192 UInt32 \u2192 UInt8 \u2192 UInt8 \u2192 UInt8 \u2192 UInt8 \u2192 UInt8 \u2192 List UInt8`, `check-task: proofs/oracle-ihdr: ok`, `exit 0`. (b) `git status`: clean, no untracked files; `git diff --stat origin/master...HEAD` lists exactly OracleIhdr.lean (126), OracleIhdr/Check.lean (148), OracleIhdr/Numbers.lean (122), OracleIhdr/Run.lean (116): `4 files changed, 512 insertions(+)`; the branch is ahead 4, behind 0. (c) grep for sorry, native_decide, axiom, admit, unsafe, implemented_by, extern in the four files: no match. `#print axioms` of check_ihdr_ok_iff_spec, Check.checkIHDR_ok_iff, Numbers.testsPass_iff and parse_ihdrBytes_isSome: only propext, Classical.choice, Quot.sound. (d) Every reference was re-read at its place: png.c 1960-2122 with each of the 13 tests at the lines the docs give (1969-1973, 1975-1979, 1989-2009, 2012-2019, 2021-2025, 2027-2031, 2034-2041, 2044-2049, 2051-2056, 2058-2065, 2067-2071, 2073-2077, 2093-2110) and 2079-2091, 2095-2102, 2105-2109, 2120-2121; png.c:273-277; pngset.c:1557-1567; pngread.c:50-52; pngpread.c:147-178; scripts/pnglibconf.h.prebuilt (PNG_MNG_FEATURES_SUPPORTED line 49, PNG_USER_HEIGHT_MAX and PNG_USER_WIDTH_MAX 1000000 at 223-224); png-3.md \u00a77.1, \u00a711.2.1 and Table 12. (e) Outside the repository, as a sanity check only, I compared the interpreted oracle `checkIHDR` with the spec formula on 600 random and 3000 valid-biased inputs: 0 mismatches.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T23:02:36Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T23:02:36Z",
+    "kind": "review",
+    "nonce": "006ef288d46abaff",
+    "spec": "7275942fe2b8f665",
+    "spec_rev": "ad9c10e2c1327f8626c4ed2157ed105b2ce1f26d",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/proofs/oracle-ihdr/e1",
