@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Committed 779c7fc. The L3 bridge proof and caller spec preserve next_out at zero capacity and allow output in bz_stream padding. The output range spans exactly avail_out bytes. The required checker returned \"check-task: unRLE_obuf_to_output_FAST: ok (L3)\". The vendored C regression cases returned \"zero-capacity read-only destination: BZ_OUTBUFF_FULL\" and \"stream padding at offset 20: BZ_OK, wrote 'a'\". Separate Lean checks verified zero-capacity pointer preservation and the padding byte overlay. git status reported \"nothing to commit, working tree clean\" and the diff from origin/master touched only the 11 allowed files.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:42:59Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:42:59Z",
+    "kind": "review",
+    "nonce": "255b594a865883b1",
+    "spec": "5ae7d28dfbf29570",
+    "spec_rev": "3b0365fba5b656b557dc0078bede71c08feba7ac",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/unRLE_obuf_to_output_FAST/e1",
