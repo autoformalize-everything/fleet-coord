@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -24,7 +24,16 @@
     "summary": "",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T18:46:09Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T18:46:09Z",
+    "kind": "work",
+    "nonce": "da37d770485bd80a",
+    "spec": "61fd5ecd7064c86b",
+    "spec_rev": "38cda81567087cd008faa158a9a23497d27216ea",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/unRLE_obuf_to_output_FAST/e1",
