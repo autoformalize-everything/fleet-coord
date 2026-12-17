@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -29,7 +29,16 @@
     "summary": "Wrote spec/Png/Spec/Header.lean (Header, parse, Header.channels/bitsPerPixel/rowBytes, validDepth, uint32; module doc cites png-3.md \u00a77.1, \u00a77.2, \u00a711.2.1 and png.c/pngrutil.c lines, each re-read) and tests/Png/Test/SpecHeader.lean (#guards: all 256x256 colour type/bit depth pairs, widths 0, 2^31-1, 2^31, 2^32-1, methods, 12/14/0-byte chunks, rowBytes). Committed. Results: `verify: build: ok`, `verify: sources: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `check-task: spec/header: ok`. But `verify: style: FAILED (12 linter warning(s) in the build; fix them, do not silence them)`: Mathlib's dupNamespace linter warns on every declaration of `Png.Spec.Header.Header` (e.g. `The namespace `Header` is duplicated in the declaration `Png.Spec.Header.Header.channels``). git diff --stat origin/master...HEAD: only the two allowed files, nothing untracked.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:43:57Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:43:57Z",
+    "kind": "work",
+    "nonce": "2b3fe18c10119868",
+    "spec": "d7fd53b32039eb43",
+    "spec_rev": "5ba1aacff70ddaf7505fe460405d67024f1a2325",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/spec/header/e1",
