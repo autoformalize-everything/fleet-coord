@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "BZ2_bz__AssertH__fail stays at L0 on the VST track (L1 is not reachable with the current toolchain). This is recorded honestly, as the task's 'Done when' allows, with a blocked that names exactly what stops L1. I attempted L1 for real (scratch, not committed). With a real L1 funspec (PRE: stderr holding a pointer, readable format/note literals; POST False) and a trusted fprintf funspec of the program's type and calling convention, the proof goes start_function; forward_call (BZ2_bzlibVersion, its proved spec); forward (t'3 = stderr). Then forward_call at the variadic fprintf(stderr, fmt, errcode, BZ2_bzlibVersion()) (bzlib.c:43-54) leaves `typecheck_error wrong_signature`, which is False (VST/veric/SeparationLogic.v:443). Everything after it (the 1007 branch with the non-variadic fprintf, and exit(3)) went through. The cause is deeper than VST's typechecker (typecheck_exprlist, VST/veric/expr.v:814-820). CompCert 3.18's Clight semantics has no step for this call: step_call (Clight.v:574-581) evaluates the arguments with eval_exprlist against the call site's two parameter types (Clight.v:443-450), and the Clight passes four arguments. VST's Clight_core has the same rule. Committed in fn/BZ2_bz__AssertH__fail/: Stuck.v (first_fprintf_is; first_fprintf_args_mismatch; and the unlisted corollary first_fprintf_stuck, no Clight.step, whose assumptions add CompCert's Events.external_functions_sem/inline_assembly_sem). Rest.v holds non-vacuous VST triples for every other statement of the actual body (body_is, semax_version via BZ2_bzlibVersion's proved spec, semax_stderr, semax_tail), plus note_has_no_percent. The results record keeps level L0, lists these theorems with their assumptions, uses = [BZ2_bzlibVersion], no terminates (the function never returns), a rewritten blocked with file:line citations, and four followups. Checks run: `sh -c 'projects/bzip2/vst/check-task.sh BZ2_bz__AssertH__fail'` -> exit 0, last line `check-task: BZ2_bz__AssertH__fail: ok (L0)` (rebuilt L0.v, Stuck.v, Rest.v from clean). Its Print Assumptions outputs show 'Closed under the global context' for L0.ingested, first_fprintf_is, body_is and note_has_no_percent, and only allowed axioms for the others. git status is clean. git diff --stat origin/master...HEAD shows only fn/BZ2_bz__AssertH__fail/Rest.v, fn/BZ2_bz__AssertH__fail/Stuck.v and results/BZ2_bz__AssertH__fail.toml.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T08:41:31Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T08:41:31Z",
+    "kind": "review",
+    "nonce": "b11643dd30b39602",
+    "spec": "6be1059d8985803e",
+    "spec_rev": "ac4e67c28d255417f80bda3868e85773f2bb850d",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/vst/BZ2_bz__AssertH__fail/e1",
