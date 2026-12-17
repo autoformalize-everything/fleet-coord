@@ -3,32 +3,26 @@
   "epoch": 3,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "847a3c5d-c2f6-4041-bea5-0ade37b99a82",
-      "turns": 1
+      "cli": "codex",
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-17T21:44:57Z",
-    "epoch": 2,
-    "outcome": "success",
-    "progress": "L4 is left. The project has no theorem that relates one call of Output.run to Bzip2.Spec. StreamInvariance.Output.run_spec relates a call to rem, which is defined in Bzip2.Proofs. unRLE_of_rem_of_one_le and Decompress.Output.output_spec relate a whole block from its start state to the Spec. An L4 statement would have to describe the state o from a Spec-level block and chain those three theorems. The record's `blocked` says this.",
-    "spec": "61fd5ecd7064c86b",
-    "summary": "unRLE_obuf_to_output_FAST (bzlib.c:535-682) is proved at L3 with terminates = true. L4 is not reached, and the record's `blocked` says why. The top theorem is Bzip2LeanMLIR.Fn.unRLE_obuf_to_output_FAST.refines (RandTop.lean). It covers every block, randomised or not: sem X (args c.ps) s returns, with no UB, and Post holds for the Oracle's own Bzip2.Oracle.Stream.Decompress.Output.run false o c.av. It depends only on propext, Classical.choice and Quot.sound (#print axioms). This epoch proved the randomised loop (bzlib.c:540-587, nodes 1-39), which the plain-only plain_refines left out. RandA: nodes 1-7 and the inner write loop. RandB, RandC and RandD: one lemma per node, 8-39. RandE: each step of the walk (BZ_GET_FAST, BZ_RAND_UPD_MASK, the mask, nblock_used++) as the Oracle's Walk.next tt true, and rNums_ok (every BZ2_rNums entry is in 1..999, by decide). RandF: smallLoop's new run cut at each byte, and rloop, smallLoop by induction on its fuel. RandTop: rand_ends and refines. The kernel's 'deep recursion detected' on node 4 came from PoisonOr.value_bind being an rfl simp lemma. value_bind_p, the same equation with a proof that is not rfl, avoids it inside the function's directory. That change is listed as a follow-up for the shared library. Checks run: `sh -c 'projects/bzip2/leanmlir/check-task.sh unRLE_obuf_to_output_FAST'` on the final commit 64aebe4 printed 'check-task: OK unRLE_obuf_to_output_FAST (L3)' and exited 0. `git status` is clean. `git diff --stat origin/master...HEAD` shows 21 files, all under projects/bzip2/leanmlir/fn/unRLE_obuf_to_output_FAST/ or projects/bzip2/leanmlir/results/unRLE_obuf_to_output_FAST.toml. The preconditions' C citations (decompress.c:207-209, 251, 358, 410, 417, 427, 524, 566-570, 572-580; bzlib.c:557-586, 633-634) were re-read at those lines. Two wrong docstring citations in FastB.lean and FastTop.lean were corrected.",
-    "worker": "imlvts/corey-trial2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T21:45:13Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:45:13Z",
-    "kind": "review",
-    "nonce": "56dd7945e8a10e90",
-    "spec": "61fd5ecd7064c86b",
-    "spec_rev": "5ba1aacff70ddaf7505fe460405d67024f1a2325",
+    "at": "2026-12-17T21:49:35Z",
+    "comments": [
+      {
+        "body": "`M.out` fixes only the prefix of length `res.bytes.size`, and `M.frame` permits changes throughout the original `avail_out` range (`Basic.lean:155-164,218-220`). So if a successful call reports one byte in a large buffer, the theorem also allows the rest of that buffer to change. The C stores advance `next_out` once per emitted byte (`bzlib.c:547-551,615-629`). For the branch using `Fl.res`, prove that bytes at offsets `res.bytes.size \u2264 i < c.av` still equal their entry values. A frame bounded by the emitted prefix, or a suffix-preservation invariant in `M`, would provide this guarantee. The plain-corruption path can keep its allowance for unreported writes.",
+        "line": 74,
+        "path": "projects/bzip2/leanmlir/fn/unRLE_obuf_to_output_FAST/FastTop.lean"
+      }
+    ],
+    "epoch": 3,
+    "outcome": "changes",
+    "reviewed_sha": "64aebe4421cf3e58a9ee19aadc57d3a65aa79340",
+    "summary": "The proof runs the imported CFG, applies `Output.run false` directly for both block modes, and proves a finite return. The CFG has no callees, so `uses = []` is correct. The L4 record identifies the missing link from a resumable call to `Spec`. Please strengthen the output-memory postcondition to preserve unused buffer space. The cold `check-task.sh` run reached the 115-second limit during the build. I completed the build in smaller batches, then the checker passed using those artifacts.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/unRLE_obuf_to_output_FAST/e1",
     "draft": false,
@@ -40,7 +34,7 @@
     "spec": "61fd5ecd7064c86b",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/172"
   },
-  "rounds": 0,
+  "rounds": 1,
   "strikes": 0,
   "task": "bzip2/verify/leanmlir/unRLE_obuf_to_output_FAST",
   "v": 1
