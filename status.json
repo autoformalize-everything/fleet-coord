@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "effort": "high",
@@ -29,7 +29,16 @@
     "summary": "Addressed the review: in Sequence.lean `step`, acTL/fcTL/fdAT (isApng) now take the readUnknown path after IHDR as well as before it (pngrutil.c:2980-2982, 3132-3136), before the placementRow lookup; docs of the module, `placement` and `isApng` updated. DecoderSequence.lean: removed the Table 7 guards for these chunks and added guards for acTL/fcTL/fdAT before/after IDAT, repeated, around PLTE, in an indexed image, under .strict and .libpng, plus bad-CRC cases. Checked: `check-task.sh decoder/sequence` -> 'check-task: decoder/sequence: ok'; `verify.sh` stages packages, sources, build, style -> 'verify: ... ok'; `verify.sh test` -> 'verify: ok'. Only Sequence.lean and DecoderSequence.lean changed (git diff --stat origin/master...HEAD: 2 files), nothing untracked; committed.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:44:09Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:44:09Z",
+    "kind": "work",
+    "nonce": "5995b7f84c88a4ad",
+    "spec": "edebbddcd2b7e2b2",
+    "spec_rev": "5ba1aacff70ddaf7505fe460405d67024f1a2325",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/decoder/sequence/e1",
