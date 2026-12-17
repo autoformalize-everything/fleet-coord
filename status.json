@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 2,
+  "epoch": 3,
   "failed_at": "2026-12-17T20:45:42Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Committed e94d2b8. Proved L1 safety and termination for the AArch64 myfeof under normal-return contracts for fgetc and ungetc. The proof returns abstract FILE ownership on either branch and permits pushback failure. Rechecked all C citations. The required checker exited 0 and printed 'check-task: myfeof: ok (L1)'. git status reported 'nothing to commit, working tree clean', and git diff --stat origin/master...HEAD listed only the two myfeof proof modules and results/myfeof.toml.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:18:24Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:18:24Z",
+    "kind": "review",
+    "nonce": "f0bb44dbac5edef0",
+    "spec": "ab6e73017c468274",
+    "spec_rev": "9941c2339d33c6975e88f149e13c63937d7e8c33",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/myfeof/e2",
