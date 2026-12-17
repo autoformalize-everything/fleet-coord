@@ -5,32 +5,19 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a285c8-b390-78a3-a5a1-67133738c1e7",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-17T21:08:01Z",
-    "epoch": 2,
-    "outcome": "success",
-    "progress": "L2 and above remain unproved. Relating the machine loops to Output.run false requires tracking decoded links, randomisation, CRC, run state, and the difference between written and reported output on corruption.",
-    "spec": "d84839fbbecffff3",
-    "summary": "Proved L1 fault freedom and termination for all 70 AArch64 blocks of unRLE_obuf_to_output_FAST, including both randomised and plain paths. Recorded the preconditions, shared-library followups and remaining proof in the results TOML. The required clean check exited 0 with \"check-task: unRLE_obuf_to_output_FAST: ok (L1)\". Checked the source references and theorem dependencies. Only propext, Classical.choice and Quot.sound are used. git diff --stat origin/master...HEAD showed all 12 changed files in scope and git status reported \"nothing to commit, working tree clean\".",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T21:09:42Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:09:42Z",
-    "kind": "review",
-    "nonce": "9b98d1f01d73e483",
-    "spec": "d84839fbbecffff3",
-    "spec_rev": "7a898f97b3bfc513e1c31b9f9542ca2ac68a8520",
+    "at": "2026-12-17T21:12:17Z",
+    "comments": [],
+    "epoch": 3,
+    "outcome": "approve",
+    "reviewed_sha": "57c165d4c0ec917fd8b3a5c9851996b5fe26a772",
+    "summary": "The required check passed at L1. The theorem uses the kernel-checked decompilation certificate for the compiled AArch64 FAST routine. It proves fault freedom and return for both the plain and randomised paths. The preconditions match the contract and are compatible with the library caller. The decoder allocates the full tt extent and establishes the random cursor bound on the path that uses it. ProofLib can expose arbitrary bytes from writable storage without requiring the caller to initialise it. The record identifies the missing simulation against Output.run false, including the difference between bytes written and bytes reported on plain-path corruption.",
     "worker": "imlvts/corey-sol2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/unRLE_obuf_to_output_FAST/e2",
     "draft": false,
