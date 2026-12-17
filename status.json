@@ -6,25 +6,16 @@
       "effort": "high",
       "model": "claude-opus-5-5"
     },
-    "at": "2026-12-17T21:14:14Z",
+    "at": "2026-12-17T21:16:03Z",
     "comments": [],
-    "epoch": 2,
-    "outcome": "abstain",
+    "epoch": 3,
+    "outcome": "approve",
     "reviewed_sha": "8141c8b4b64afc96b9bccfd18d98758fbd465db4",
-    "summary": "review ended without a verdict (cancelled)",
+    "summary": "Approve: this is an honest L1, the highest level for myfeof (oracle-map.tsv:49 gives it no Oracle function).\n\nWhat I checked:\n- `projects/bzip2/vst/check-task.sh myfeof` passes from clean: `myfeof: ok (L1)`, in about 20 s. Only the two allowed paths change.\n- The theorem is about the C function. `body_myfeof : semax_body Vprog Gprog f_myfeof myfeof_spec` uses the generated `f_myfeof` (clight/bzlib.v:11936-11963), which matches bzlib.c:906-912. `Print Assumptions` lists only the track's allowed axioms.\n- The precondition is not vacuous through the `FILE` type. AGENTS.md calls `FILE` incomplete to VST, which would have made `data_at_` false. In this Clight `__IO_FILE` is a complete composite of 216 bytes, and I proved `field_compatible` for it at offset 0 of a block.\n- The trusted contracts are reasonable. `fgetc` may return EOF, including on an error, or a byte. `ungetc` needs a byte, promises nothing about its result or about pushback succeeding, and is called only after the EOF test. Their types match the program's external declarations. Both are disclosed in `notes`, as AGENTS.md asks.\n- `preconditions` covers every PROP and SEP assumption: the writable share, `In f inputs`, the external state and the FILE storage.\n- From reading the C, the library's caller can meet them. BZ2_bzRead (bzlib.c:1192 and 1207) passes the handle stored at bzlib.c:1120, and its buffers are separate from the FILE object. BZ2_bzRead is still at L0, so no proof exercises this yet.\n- `terminates = false` is right: VST proves partial correctness and the external calls are only assumed. An empty `blocked` is right at the highest level.\n\nOptional, not required by the task:\n- `input_stream` fixes the external state to a `list val` of input handles and exposes the concrete FILE struct. The other M8 proofs, especially the writers and open/close, will need one shared external-state type. The follow-up in `notes` to consolidate the stdio specs already covers this and is worth doing before BZ2_bzRead is attempted.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": {
-    "claimed_at": "2026-12-17T21:14:25Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:14:25Z",
-    "kind": "review",
-    "nonce": "349c96ff98fb60eb",
-    "spec": "b9d2086732518579",
-    "spec_rev": "27285da20588288f1417df2832a424a95d75006a",
-    "worker": "imlvts/corey-trial1"
-  },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/vst/myfeof/e1",
     "draft": false,
