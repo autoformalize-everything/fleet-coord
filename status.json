@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sol1",
   "epoch": 4,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-17T21:01:51Z",
-    "comments": [],
+    "at": "2026-12-17T21:01:59Z",
+    "by": "admin",
     "epoch": 4,
-    "outcome": "approve",
-    "reviewed_sha": "ad7a753dccfd5fcbda7ba243f27efe3e2a6e6327",
-    "summary": "`check-task.sh BZ2_bzCompressEnd` passed at L3. The theorem is tied to the pinned AArch64 object and covers all three BZ_PARAM_ERROR returns. On successful close it proves BZ_OK, a cleared stream state pointer, and the allocator resource given by Compress.close. The recorded preconditions match the theorem, and the nonnull buffers follow from successful initialization at the library's call sites. The four indirect calls use the stated normally returning bzfree contracts, so uses is correctly empty and terminates = true is justified under those contracts. The L4 blocker is accurate because Spec has no compressor allocator or close operation to support the refinement.",
-    "worker": "imlvts/corey-sol3"
+    "merged_sha": "ad7a753dccfd5fcbda7ba243f27efe3e2a6e6327",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/BZ2_bzCompressEnd/e1",
     "draft": false,
