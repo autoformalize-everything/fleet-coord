@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "BZ2_hbMakeCodeLengths (huffman.c:63-148) is proved at L4 on the leanmlir track, terminates = true, uses = [].\n\nTheorems:\n- hbMakeCodeLengths_refines (L2, fn/BZ2_hbMakeCodeLengths/Refines.lean): sem X on (len, freq, alphaSize, maxLen) returns .value (.nil, s') with no UB, so the run terminates. It holds when 2 <= alphaSize <= 258, the counts F at freq add up to at most 2^22, 15 <= maxLen < 2^31, freq and len point into live blocks with ids below the allocator's next id, and the offsets are within 2^64. Nothing changes outside len[0..alphaSize) except the three local arrays the function allocates (Out). Byte j of len is BitVec.ofNat 8 of (Bzip2.Oracle.Compress.Huffman.makeCodeLengths F maxLen)[j].\n- hbMakeCodeLengths_spec (L4, EndToEnd.lean): with maxLen = 17, as sendMTFValues passes it (compress.c:450-451), the L2 theorem is chained with Bzip2.Proofs.Huffman.Tables.table_lengths. The result is alphaSize lengths, each in 1..17, satisfying the Spec's Huffman.Complete.\n\nThe proof runs through Steps1-3 (node-step lemmas), then the loops: Init, Build/Heaps, Merge/MergeLoop, Lengths, Trip (one trip plus flatten) and Loop (the outer loop, by induction on the Oracle's measure mu, which also gives termination). Bound.lean proves that every weight stays below 2^31; this is why the counts need a sum bound, which sendMTFValues meets. Each count sum is below 2^20 there.\n\nChecks:\n- `sh -c 'projects/bzip2/leanmlir/check-task.sh BZ2_hbMakeCodeLengths'` on the final commit da5da48 printed `check-task: OK BZ2_hbMakeCodeLengths (L4)` and exited 0.\n- Its theorems.log reports `AFE-AXIOMS ...hbMakeCodeLengths_spec [propext, Classical.choice, Quot.sound]` and the same for hbMakeCodeLengths_refines. Both statements reach ...BZ2_hbMakeCodeLengths.fn and Bzip2.Oracle.Compress.Huffman.makeCodeLengths.\n- `git status` is clean.\n- `git diff --stat origin/master...HEAD` lists 21 files: 20 under projects/bzip2/leanmlir/fn/BZ2_hbMakeCodeLengths/ plus results/BZ2_hbMakeCodeLengths.toml.\n- No line is over 100 characters, and none of this function's files gives a build warning.\n- Every C line cited in the record (huffman.c, compress.c, bzlib.c, ir.ll) was re-read at that line.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T05:13:39Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T05:13:39Z",
+    "kind": "review",
+    "nonce": "d073746c470f8b1c",
+    "spec": "291c6a444d0c2638",
+    "spec_rev": "43306a8c075b4bb328bba20172ce37c044fe97e0",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/BZ2_hbMakeCodeLengths/e1",
