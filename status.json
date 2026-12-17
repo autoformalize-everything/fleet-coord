@@ -3,31 +3,19 @@
   "epoch": 4,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "61c28fc6-994f-4f15-998b-f7e530e71b6e",
-      "turns": 1
+      "cli": "codex",
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-17T19:15:38Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": "Nothing left in this task's files. Outside them (for the people running the trial): L2/L3 counts only once the differential fuzzer has run its quota on Bzip2Spec.MakeCodeLengths. The follow-ups in the record's notes cover moving the generic lemmas and the load tactic to the shared library, and two AGENTS.md recipes for long functions: proving each loop as a semax lemma about the statement matched out of the Clight body, and weakening local arrays to data_at_ before the return.",
-    "spec": "1cea527933811261",
-    "summary": "BZ2_hbMakeCodeLengths (huffman.c:63-148) is proved at L3 on the VST track: Verif.body_BZ2_hbMakeCodeLengths is a semax_body for f_BZ2_hbMakeCodeLengths whose postcondition applies Bzip2Spec.MakeCodeLengths.make_code_lengths directly (len holds len_bytes of it, every length in 0..maxLen). Partial correctness, so no terminates field. Both AssertH (huffman.c:98, 112) are proved to hold, so BZ2_bz__AssertH__fail is never called and uses = []. The previous attempt's proof was complete but Verif.v took 10 minutes (by its report; I measured over 6), so check-task had never been run. This attempt: (1) found the cost was at the function's return. With the three local arrays still data_at of their contents, the final forward took 65 s and the cancel after it more than 4 minutes. Weakening them first with sep_apply data_at_data_at_ brings both to about 3 s. I checked that this alone is the fix: a variant that only named the copy's result was just as slow, and a variant without that naming was just as fast, so that naming was dropped. (2) Moved the first two loops out of Verif.v into their own semax lemmas, as the other loops already were: Weights.v (the last attempt's uncommitted Init.v, renamed) for huffman.c:79-80, and the new Build.v for huffman.c:91-96. Each is about the statement matched out of the Clight body. The rest of the round is unchanged (git diff -w shows only the lemma calls, bullets and the return). Verif.v now builds in about 30 s, its Qed in about 2 s, and no file takes more than about 70 s (Merge.v). (3) Updated the results record: Weights.init_shift_fits replaces Verif.init_shift_fits in theorems; the notes describe the new layout and the measured cause, the shift wording now names both DOWNHEAP expansions, and the follow-ups list Lens.v among the files that define load, plus two AGENTS.md recipe suggestions. What I checked: `sh -c 'projects/bzip2/vst/check-task.sh BZ2_hbMakeCodeLengths'` from clean on the committed state printed `check-task: BZ2_hbMakeCodeLengths: ok (L3)` and exited 0 in 259 s (an earlier run with the naming variant: same result, 268 s). Print Assumptions lists only the allowed axioms for the two semax theorems, and the other four are closed. `git diff --stat origin/master...HEAD` touches only projects/bzip2/vst/fn/BZ2_hbMakeCodeLengths/* and projects/bzip2/vst/results/BZ2_hbMakeCodeLengths.toml, and git status is clean. I re-read every huffman.c:LINE cited in the comments and notes against the source, and checked compress.c:450-451 (maxLen 17), the AssertH record (L0), the bridge record's sum precondition and trial/difffuzz/BZ2_hbMakeCodeLengths.c.",
-    "worker": "imlvts/corey-trial1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T20:38:13Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T20:38:13Z",
-    "kind": "review",
-    "nonce": "46f82f22b97cdce5",
-    "spec": "1cea527933811261",
-    "spec_rev": "1712ffa1f030794fc1e0d4163568d4af2cd520c4",
+    "at": "2026-12-17T20:38:26Z",
+    "comments": [],
+    "epoch": 4,
+    "outcome": "abstain",
+    "reviewed_sha": "1caaf6c1ca2475f062561033e75da4885b8162c3",
+    "summary": "review ended without a verdict (exit)",
     "worker": "imlvts/corey-astra1"
   },
+  "lease": null,
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/vst/BZ2_hbMakeCodeLengths/e1",
