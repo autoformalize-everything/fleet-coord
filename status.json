@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "Addressed the epoch-3 review (unused output buffer could change on a successful call). W (Basic.lean) now takes the number of output bytes written, n, and covers the DState and bz_stream fields and only the first n bytes of the output buffer; M's frame is W c f.out.size, and M.wr_out grows it by one byte per store (W_mono). This matches the C, which stores each byte at next_out (cs_next_out in the plain loop, bzlib.c:599) and then moves that pointer on by one (bzlib.c:547-550, 615-618, 626-628). No other proof needed changing. New lemmas: Frame.rd and M.tail (Fields.lean: bytes at f.out.size <= i < avail_out read as in the entry memory) and Post.tail (FastTop.lean: from refines' Post, when (res.corrupt && !rnd) = false, i.e. the Fl.res branch, bytes at res.bytes.size <= i < c.av equal their entry values). The plain-corrupt path (bzlib.c:633-634) also gets the bound: past its unreported bytes the buffer is unchanged. Record updated (notes on the frame, Post.tail and M.tail; the M precondition notes its frame is trivial, comparing s with itself; Frame.rd added to the follow-ups). Level stays L3, terminates = true, uses = []. The L4 blocked text was re-checked after the master merge: proofs/, oracle/ and spec/ are unchanged since the last PR head (git diff 64aebe4 HEAD is empty for them), and run_spec, unRLE_of_rem_of_one_le and output_spec say what blocked says. Checked: `sh -c 'projects/bzip2/leanmlir/check-task.sh unRLE_obuf_to_output_FAST'` on HEAD 6ace7ac printed `check-task: OK unRLE_obuf_to_output_FAST (L3)` (cold, 2m49s). Its logs show: AFE-AXIOMS ...refines [propext, Classical.choice, Quot.sound]; AFE-REACH ...fn true; AFE-REACH Bzip2.Oracle.Stream.Decompress.Output.run true; `Program.lean and ir.ll regenerate identically`. `git diff --name-only origin/master...HEAD` lists only files under projects/bzip2/leanmlir/fn/unRLE_obuf_to_output_FAST/ and results/unRLE_obuf_to_output_FAST.toml; `git status` is clean. Re-checked the references in the record (trial/oracle-map.tsv:33, trial/targets.tsv:33, decompress.c:207-209, 251, 358, 410, 417, 427, 524, 566-580, bzlib.c lines) against the sources.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T22:10:35Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T22:10:35Z",
+    "kind": "review",
+    "nonce": "5bf01bf24076efff",
+    "spec": "61fd5ecd7064c86b",
+    "spec_rev": "9ef9480b16ea456948270632f996ef9565c028f8",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/unRLE_obuf_to_output_FAST/e1",
