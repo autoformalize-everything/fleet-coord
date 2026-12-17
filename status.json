@@ -1,19 +1,42 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T05:36:33Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T06:21:42Z",
-    "kind": "work",
-    "nonce": "568777075e1bf672",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 1,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "bc16dd03-232d-48f8-8a62-06c585e1f51c",
+      "turns": 1
+    },
+    "at": "2026-12-17T06:26:22Z",
+    "debug": {
+      "detail": "Not blocked by the toolchain: every block tried went through with the V2 tactics. L1 is total correctness (AbiCallOk is a Reaches judgment), so even L1 requires the outer-loop termination proof; the work did not fit in this attempt.",
+      "kind": "task",
+      "verify_log": "not run: the usage limit stopped the agent before it finished",
+      "verify_ok": false
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "L1 needs: the remaining machine blocks (heap build 6-9/11/7, memset block 5, merge loop 14-42, lengths loop 45-48, scaling 49-52, entry/return, AbiCallOk wrapper) and the pure invariants: heap order/multiset for UPHEAP/DOWNHEAP, weights < 2^31 from a counts-sum bound, and termination of the outer loop (Huffman height argument, maxLen >= 15), which the proofs project has only in Lean 4.36 + Mathlib and must be ported to core Lean 4.35.",
     "spec": "f4ab22e602ab1d47",
-    "spec_rev": "05f62d2ea61c7e126ccd70953f9ae561c27c9006",
+    "summary": "BZ2_hbMakeCodeLengths stays at L0 on prooflib (results/BZ2_hbMakeCodeLengths.toml), with blocked and notes written. Proved toward L1/L2 (fn/BZ2_hbMakeCodeLengths/, all built, no sorry): Model.lean (the Oracle's makeCodeLengths copied as mcl, cut into parts, loop-unfolding and fold lemmas), Mem.lean (Int32 arrays as bytes), Arith.lean (BitVec facts), Init.lean init_loop (block 2, the weights loop huffman.c:79-80), Build.lean up1_loop (block 10, the UPHEAP loop of the heap build huffman.c:37-40). Checked: `sh -c 'projects/bzip2/prooflib/check-task.sh BZ2_hbMakeCodeLengths'` printed `check-task: BZ2_hbMakeCodeLengths: ok (L0)` (rc=0).",
     "worker": "imlvts/corey-trial1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/prooflib/BZ2_hbMakeCodeLengths/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "12b0f3e75deb9c69d5ed13ae7e74493b6c9806c4",
+    "number": 168,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "f4ab22e602ab1d47",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/168"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/prooflib/BZ2_hbMakeCodeLengths",
