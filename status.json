@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T22:19:57Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T22:19:57Z",
-    "kind": "work",
-    "nonce": "f59d2cfc7a41cd3f",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "ab32bc9e-c83a-4b6f-b638-b7ac3dcc5b82",
+      "turns": 1
+    },
+    "at": "2026-12-17T22:24:08Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "3899c7d538f299b5",
-    "spec_rev": "6efc19cdb8d4df3d94458da93f9d7088da1688cf",
+    "summary": "Added spec/Png/Spec/Palette.lean (Rgb, Disposition, plte, trns, bkgd, helpers entries/samples/maskSamples) and tests/Png/Test/SpecPalette.lean (about 100 #guards covering every quirk both ways: truncatePalette, ignorePlteInGrey, ignoreInvalidPlteInRgb, empty PLTE, ignoreInvalidTrns, keepUnmaskedTrns masked/unmasked, ignoreUnmaskedBkgd and bKGD wrong length). Read png-3.md 11.2.2, 11.3.1.1, 11.3.4.1 and pngrutil.c handlers (PLTE 988-1082, tRNS 1696-1774, bKGD 1781-1885) and pngset.c 777-785, 1240-1258 before citing; fixed several cited line ranges after re-reading. Ran `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/palette'`: 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check-task: spec/palette: ok'. git status clean; diff vs origin/master touches only the two allowed files.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/spec/palette/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "69806f54fc59e02e24c9889dbf6f77000a408807",
+    "number": 195,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "3899c7d538f299b5",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/195"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/spec/palette",
