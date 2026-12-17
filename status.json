@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-17T08:43:31Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T08:43:31Z",
+    "kind": "work",
+    "nonce": "c1f0f5c781ae5f9d",
+    "spec": "7c9dcd6ff729ed73",
+    "spec_rev": "c1ba016e16317a54ddaef06146eb058012c6fc60",
+    "worker": "imlvts/corey-trial1"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/verify/bridge/BZ2_hbMakeCodeLengths",
+  "v": 1
+}
