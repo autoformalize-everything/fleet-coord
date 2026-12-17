@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 8,
+  "epoch": 9,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "Reused the earlier attempt's finished proof (PR #100: projects/libpng/proofs/Png/Proofs/Zlib.lean, Zlib/Adler.lean, Zlib/Fields.lean; `toSpec`, `decoder_adler32_eq_spec`, `decoder_stored_eq_spec` and `decoder_decompress_eq_spec` have exactly the statements of checks/proofs/zlib.lean) and answered the three review findings in one commit (28d88f1) that changes only projects/libpng/proofs/Png/Proofs/Zlib.lean: (1) added `import Png.Oracle.Zlib`; the module doc says it is there because the proofs layer imports all three layers (docs/PLAN.md:33, STYLE.md) and that nothing in the module is stated about the oracle; (2) the module doc's first paragraph now says the IDAT payloads, concatenated, carry one zlib datastream (png-3.md \u00a710.1, \u00a710.2) and may hold the unused trailing bytes of the final IDAT chunk, which a decoder should ignore (png-3.md \u00a711.2.3), and that both `decompress` definitions accept them when they all lie in the last payload; (3) the `scripts/pnglibconf.h.prebuilt (line 53)` reference is replaced by prose naming the prebuilt pnglibconf.h plus `png.h:325-328` for its documented use, and `pngpread.c:15` is kept for the progressive feature guard; (4) the doc string of `related_field` now lists the dictionary identifier that its dictid case covers. origin/master (0c8edad) was already merged into the branch (git merge-base origin/master HEAD = 0c8edad); the checks pass on the merged tree.\n\nChecked, by reading before citing: projects/libpng/standard/png-3.md \u00a710.1, \u00a710.2 (lines 1827-1893) and \u00a711.2.3 (lines 2041-2062); upstream/pngpread.c:15 (`#ifdef PNG_PROGRESSIVE_READ_SUPPORTED`), :49-62 (png_process_data), :496-606 (png_process_IDAT_data); upstream/png.h:325-328 (`If pnglibconf.h is missing, you can copy scripts/pnglibconf.h.prebuilt to pnglibconf.h`, then the include); upstream/scripts/pnglibconf.h.prebuilt line 53 (`#define PNG_PROGRESSIVE_READ_SUPPORTED`); docs/PLAN.md sections 3, 4, 5 and the layer table at line 33; that png_read_info (pngread.c:93), png_read_row (pngread.c:288) and png_image_finish_read (pngread.c:4090) exist; RFC 1950 \u00a72.2, \u00a78.2, \u00a79 and RFC 1951 \u00a73.1, \u00a73.1.1, \u00a73.2.3, \u00a73.2.4 against what the helper modules' docs say. Every claim of the module doc was re-read against the decoder and spec definitions (the eleven cases of `readLoop.induct`, the ten fields of `Stored.Related`, the measures of both loops, `toSpec` being reducible). I also ran `decompress` on a concrete stored-block stream (a 13-byte zlib stream of one stored block holding 1, 2), decoder and spec (through `toSpec`) side by side: the stream alone, with 3 unused bytes in the last payload, cut in two with an unused byte in the last payload, and with the stream ending where the last payload begins all give `some [1, 2]` under Quirks.strict on both sides; unused bytes in a payload that another follows give `none` under strict and `some [1, 2]` under libpng, on both sides.\n\nResults: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/zlib'` on the committed tree printed: verify: packages: ok / verify: sources: ok / verify: build: ok / verify: style: ok / verify: axioms: ok / verify: lint: ok / verify: test: ok / libpng_tests: no golden vectors yet / verify: ok / toSpec : Png.Decoder.Zlib.Inflate \u2192 Png.Spec.Zlib.Inflate / check-task: proofs/zlib: ok (exit 0). `#print axioms` on decoder_adler32_eq_spec, decoder_stored_eq_spec and decoder_decompress_eq_spec: [propext, Classical.choice, Quot.sound] for each; no sorry, no native_decide. `git status`: working tree clean, nothing untracked. `git diff --stat origin/master...HEAD`: Zlib.lean (855 lines), Zlib/Adler.lean (95), Zlib/Fields.lean (262): 3 files changed, 1212 insertions(+), all within the task's Files.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T22:56:01Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T22:56:01Z",
+    "kind": "review",
+    "nonce": "8277c868df11b63d",
+    "spec": "46cc21fd8c458b41",
+    "spec_rev": "ad9c10e2c1327f8626c4ed2157ed105b2ce1f26d",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/proofs/zlib/e2",
