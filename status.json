@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "9b70977f-2a73-4557-9434-a371a415ea92",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-17T22:05:30Z",
-    "epoch": 7,
-    "outcome": "success",
-    "progress": "",
-    "spec": "edebbddcd2b7e2b2",
-    "summary": "Reused the earlier attempt's Png.Decoder.Sequence (effective, placement table as an Array from Table 7, one-pass State) and addressed the six review comments: documented that the pre-IHDR rule is the task's Table 7 model (oFFs/pCAL/sCAL are kept before IHDR under allowUnknownBeforeIhdr though libpng rejects them, pngrutil.c:2120-2123, 2146-2150, 2270-2274, 3082-3090, pngpriv.h:985-989); qualified the seen-set claim (only tRNS/bKGD are judged by payload; empty gAMA takes the slot, pngrutil.c:3060, 3163-3164; indexed bKGD checks only length vs pngrutil.c:1824-1834); cited late-IDAT payload skip (pngpread.c:508-516, CRC 486-493); justified APNG as unknown for a static-image decoder by png-3.md \u00a713.1, keeping C citations to quirks; cited \u00a713.1 and pngrutil.c:342-354 for the CRC policy; added import Png.Decoder.Chunk to the test. I read the cited C lines before writing. Ran `verify.sh && check-task.sh decoder/sequence`: 'verify: ok' (packages, sources, build, style, axioms, lint, test all ok) and 'check-task: decoder/sequence: ok'. Changed files: Sequence.lean and tests/Png/Test/DecoderSequence.lean only; tree clean.",
-    "worker": "imlvts/corey-sonnet3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T22:09:21Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T22:09:21Z",
-    "kind": "review",
-    "nonce": "8e74f5e9e85ba5f3",
-    "spec": "edebbddcd2b7e2b2",
-    "spec_rev": "9ef9480b16ea456948270632f996ef9565c028f8",
+    "at": "2026-12-17T22:11:29Z",
+    "comments": [],
+    "epoch": 8,
+    "outcome": "approve",
+    "reviewed_sha": "628f31d1bca4ffbcd5b0facfd9220c6fdcf28c28",
+    "summary": "Approve. Ran `projects/libpng/tools/verify.sh` (packages, sources, build, style, axioms, lint, test all `ok`, final `verify: ok`) and `tools/check-task.sh decoder/sequence` (`check-task: decoder/sequence: ok`). Only the two files in the task's \"Files\" list changed (`decoder/Png/Decoder/Sequence.lean`, `tests/Png/Test/DecoderSequence.lean`).\n\nSpot-checks against the standard and the C source:\n- Table 7 (`standard/png-3.html`, `id=\"table53\"`): the `placement` rows match the table for every ancillary type, including hIST needing a PLTE, tRNS/bKGD after PLTE, and fcTL/fdAT/acTL. They are written from the table, not copied.\n- libpng's `read_chunks` flags (`pngrutil.c:3055-3090`) match the model. tRNS has no pos_before PLTE, so tRNS and bKGD may precede or follow a PLTE in a truecolour image. eXIf has no pos_before (`pngrutil.c:3066`), which is why the eXIf-after-IDAT exception under `allowMisplacedAncillary` is right. The placement-before-duplicate-before-length order (`pngrutil.c:3147-3164`) matches the Choices text.\n- PLTE after tRNS/bKGD (`pngrutil.c:1022-1024`; seen set only for handled chunks, `pngrutil.c:3219-3222`): the model uses `acceptedTrnsBkgd` (from `Palette.trns` and `Palette.bkgd`) under `allowMisplacedAncillary` and chunk-type order otherwise. This is what the task asks for.\n- bKGD/tRNS before PLTE in an indexed image (`pngrutil.c:1738-1743`, `1791-1796`), the bKGD index check (`pngrutil.c:1824-1834`), IEND data/CRC (`pngrutil.c:1091-1105`), the CRC warning (`pngrutil.c:342-354`), the late-IDAT path (`pngpread.c:228-229`, `420-427`, `486-493`, `508-516`) and `pngread.c:61-62`: I read each cited range and each says what the doc claims. The C citations pass the `sources` stage.\n- I ran extra cases that are not in the committed tests. A bad-CRC gAMA is dropped under `.libpng` and a later good gAMA is kept. A bad-CRC chunk between IDATs still ends the run, so the late IDAT is dropped. Strict rejects eXIf, tIME and gAMA repeats and misplacements. The APNG chunks are kept as unknown, with fcTL repeated before IDAT. An unknown critical chunk, a repeated IHDR and a chunk after IEND are rejected. All behave as documented.\n\nNotes, none of them a request for changes:\n- The module doc says openly that oFFs, pCAL and sCAL are kept before IHDR under `allowUnknownBeforeIhdr`, whereas libpng rejects them. Likewise it says a one-entry-palette indexed bKGD is judged by length only. Both are consistent with the task's \"a type that is not a row of `placement` is unknown\" and with `Palette.bkgd`'s contract.\n- `Png.Spec.Sequence` is not on master yet, so I could not compare the two `effective` functions directly. The guards in `checks/decoder/sequence.lean` and the spec task's description are consistent with this implementation.\n",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/decoder/sequence/e1",
     "draft": false,
