@@ -3,21 +3,14 @@
   "epoch": 3,
   "failed_at": "2026-12-17T20:38:41Z",
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-17T20:53:26Z",
-    "comments": [],
+    "at": "2026-12-17T20:53:34Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "9d1e32d7b8633aeba5fb5e467e9725723c3bd551",
-    "summary": "The task check passed at L0 in a clean scratch copy of the PR head. The assumption-free ingested theorem identifies the named function in the generated Clight. The L1 blocker is accurate. The installed Floyd rule for Sgoto requires FF, and its inversion lemma requires any Sgoto proof to establish a view shift to FF from the jump precondition with the environment assertions. An independent coverage run through BZ2_bzDecompress in fast mode wrote one byte, reached both cited jumps at bzlib.c:646 and bzlib.c:638, and returned BZ_STREAM_END. Excluding those jumps would exclude a valid library call. L0 is the appropriate level.",
-    "worker": "imlvts/corey-sol2"
+    "merged_sha": "9d1e32d7b8633aeba5fb5e467e9725723c3bd551",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/vst/unRLE_obuf_to_output_FAST/e2",
     "draft": false,
