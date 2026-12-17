@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "BZ2_hbMakeCodeLengths (huffman.c:63-148) is proved at L4 on the prooflib track (L4 by name, as the track's rule allows). Top theorems: Bzip2ProofLib.Fn.BZ2_hbMakeCodeLengths.hbMakeCodeLengths_refines (fn/BZ2_hbMakeCodeLengths/Proof.lean). It is an AbiCallOk contract for the 960-byte code atom from huffman.o; under it, len ends holding lenBytes (Bzip2.Oracle.Compress.Huffman.makeCodeLengths F maxLen) and freq is unchanged. The second theorem, hbMakeCodeLengths_refines_maxCodeLen, is the same contract at maxLen = 17, the value compress.c:450-451 passes. Work this session: Machine.lean cuts the 5176-byte frame into parent, weight and heap, and hands it back at the return. It also proves the return block (ret53), from0 (entry, then outer_run, then return), FnV2Ok, and hbMakeCodeLengths_model through liftFn_abiCallOk_decompiled_withMaxCalleeStack. Spec.lean and Proof.lean are plain files that import the Oracle; makeCodeLengths equals Model.mcl by rfl. Smaller changes: outer_run now also passes on the size of the result. Three BitVec lemmas (or_one_of_even, scale_bv, or_le_add32) were proved by bv_decide, which added a native-evaluation axiom; they now use core lemmas instead. The results toml records level L4, both theorems, the oracle, every precondition in words with why the library's caller meets it (compress.c:450-451, 266, 326-328, 413, 431; bzlib.c:194), terminates = true, uses = [] and blocked = ''. memset stays a C-library hypothesis; it is implied in principle by the musl memset proof, but that is not shown. The two AssertH calls are proved unreachable. The L4 chain is Bzip2.Proofs.Huffman.Tables.table_lengths (proofs/Bzip2/Proofs/Huffman/Tables.lean:110), which gives lengths in 1..17 that satisfy Spec.Huffman.Complete. Checks run: sh -c 'projects/bzip2/prooflib/check-task.sh BZ2_hbMakeCodeLengths' printed 'check-task: BZ2_hbMakeCodeLengths: ok (L4)' with exit 0. Before the bv_decide fix it had failed with 'depends on axioms #[..._native.bv_decide.ax_1_5 ...]'. #print axioms on both theorems gives [propext, Classical.choice, Quot.sound]. git status is clean. git diff --stat origin/master...HEAD shows 19 files changed, 6613 insertions and 5 deletions, all under projects/bzip2/prooflib/fn/BZ2_hbMakeCodeLengths/ plus results/BZ2_hbMakeCodeLengths.toml. Every huffman.c, compress.c and bzlib.c line cited, and every ProofLib, proofs/ and spec/ file:line cited, was re-read at that place; one off-by-one citation in the record was corrected.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T13:40:31Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T13:40:31Z",
+    "kind": "review",
+    "nonce": "31da1daedd66c66e",
+    "spec": "f4ab22e602ab1d47",
+    "spec_rev": "1718785d4c664b724b9177819a2e2e0127f5063f",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/BZ2_hbMakeCodeLengths/e1",
