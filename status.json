@@ -1,43 +1,31 @@
 {
-  "author": "imlvts/corey-trial2",
+  "author": "imlvts/corey-trial1",
   "epoch": 4,
   "last": {
     "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "fa02f20c-7527-498a-8a5c-667b5acd27f9",
+      "turns": 1
     },
-    "at": "2026-12-17T21:49:35Z",
-    "comments": [
-      {
-        "body": "`M.out` fixes only the prefix of length `res.bytes.size`, and `M.frame` permits changes throughout the original `avail_out` range (`Basic.lean:155-164,218-220`). So if a successful call reports one byte in a large buffer, the theorem also allows the rest of that buffer to change. The C stores advance `next_out` once per emitted byte (`bzlib.c:547-551,615-629`). For the branch using `Fl.res`, prove that bytes at offsets `res.bytes.size \u2264 i < c.av` still equal their entry values. A frame bounded by the emitted prefix, or a suffix-preservation invariant in `M`, would provide this guarantee. The plain-corruption path can keep its allowance for unreported writes.",
-        "line": 74,
-        "path": "projects/bzip2/leanmlir/fn/unRLE_obuf_to_output_FAST/FastTop.lean"
-      }
-    ],
-    "epoch": 3,
-    "outcome": "changes",
-    "reviewed_sha": "64aebe4421cf3e58a9ee19aadc57d3a65aa79340",
-    "summary": "The proof runs the imported CFG, applies `Output.run false` directly for both block modes, and proves a finite return. The CFG has no callees, so `uses = []` is correct. The L4 record identifies the missing link from a resumable call to `Spec`. Please strengthen the output-memory postcondition to preserve unused buffer space. The cold `check-task.sh` run reached the 115-second limit during the build. I completed the build in smaller batches, then the checker passed using those artifacts.",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T21:50:25Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T22:05:32Z",
-    "kind": "work",
-    "nonce": "409708478e5d6ec7",
+    "at": "2026-12-17T22:09:22Z",
+    "epoch": 4,
+    "outcome": "success",
+    "progress": "L4 remains: there is no theorem for one Output.run call that leads to Bzip2.Spec (see `blocked`). That is proof work that was not done; the toolchain can express it.",
     "spec": "61fd5ecd7064c86b",
-    "spec_rev": "d4449e7a56503f1a66f36c8210a57f4ff42b8ff4",
+    "summary": "Addressed the epoch-3 review (unused output buffer could change on a successful call). W (Basic.lean) now takes the number of output bytes written, n, and covers the DState and bz_stream fields and only the first n bytes of the output buffer; M's frame is W c f.out.size, and M.wr_out grows it by one byte per store (W_mono). This matches the C, which stores each byte at next_out (cs_next_out in the plain loop, bzlib.c:599) and then moves that pointer on by one (bzlib.c:547-550, 615-618, 626-628). No other proof needed changing. New lemmas: Frame.rd and M.tail (Fields.lean: bytes at f.out.size <= i < avail_out read as in the entry memory) and Post.tail (FastTop.lean: from refines' Post, when (res.corrupt && !rnd) = false, i.e. the Fl.res branch, bytes at res.bytes.size <= i < c.av equal their entry values). The plain-corrupt path (bzlib.c:633-634) also gets the bound: past its unreported bytes the buffer is unchanged. Record updated (notes on the frame, Post.tail and M.tail; the M precondition notes its frame is trivial, comparing s with itself; Frame.rd added to the follow-ups). Level stays L3, terminates = true, uses = []. The L4 blocked text was re-checked after the master merge: proofs/, oracle/ and spec/ are unchanged since the last PR head (git diff 64aebe4 HEAD is empty for them), and run_spec, unRLE_of_rem_of_one_le and output_spec say what blocked says. Checked: `sh -c 'projects/bzip2/leanmlir/check-task.sh unRLE_obuf_to_output_FAST'` on HEAD 6ace7ac printed `check-task: OK unRLE_obuf_to_output_FAST (L3)` (cold, 2m49s). Its logs show: AFE-AXIOMS ...refines [propext, Classical.choice, Quot.sound]; AFE-REACH ...fn true; AFE-REACH Bzip2.Oracle.Stream.Decompress.Output.run true; `Program.lean and ir.ll regenerate identically`. `git diff --name-only origin/master...HEAD` lists only files under projects/bzip2/leanmlir/fn/unRLE_obuf_to_output_FAST/ and results/unRLE_obuf_to_output_FAST.toml; `git status` is clean. Re-checked the references in the record (trial/oracle-map.tsv:33, trial/targets.tsv:33, decompress.c:207-209, 251, 358, 410, 417, 427, 524, 566-580, bzlib.c lines) against the sources.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/unRLE_obuf_to_output_FAST/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "64aebe4421cf3e58a9ee19aadc57d3a65aa79340",
+    "head_sha": "6ace7acf7fd695d190c61b75371eb91ba4fc661b",
     "number": 172,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "61fd5ecd7064c86b",
