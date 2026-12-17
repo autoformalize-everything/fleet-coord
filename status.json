@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "BZ2_bz__AssertH__fail (bzlib.c:41-85) is recorded at L0 on the leanmlir track. L1 is blocked by a missing toolchain feature, and the record proves this rather than just claiming it. In C, exit(3) (bzlib.c:84) never returns: C11 7.22.4.4, glibc's stdlib.h:756 declares it noreturn, and clang marks the call #9 = { noreturn nounwind }. On this track an Env call is an EffectM computation (Bzip2LeanMLIR/CFG.lean:82-83, StateT GlobalState PoisonOr), so it either returns or is UB. Neither tools/import_c.py nor CFG.lean handles noreturn. So the imported exit returns, and the function then reaches unreachable, i.e. node -1 (import_c.py:1011-1012), where Fn.step is throwUB (CFG.lean:144). Proved about the imported fn (four new modules under fn/BZ2_bz__AssertH__fail/): (1) UB.lean assertH_fail_ub: (sem X args) s = .poison for every X, args and s, with no hypotheses. (2) assertH_fail_not_safe: AGENTS.md's L1 statement (exists r s', sem X args s = .value (r, s')) is false for every X, args and s. (3) Exit.lean assertH_fail_reaches_exit: if errcode is not poison, stderr's 8 bytes are readable, and fprintf returns without UB and keeps them readable, then the run reaches the call exit(3) (node 9, slot 8 = 3) after 6 steps (9 when errcode = 1007) with no UB before it. It steps over BZ2_bzlibVersion with that function's proved callee_eq, so uses = [BZ2_bzlibVersion]. An Example in Exit.lean shows its hypotheses can all hold. (4) Spec.lean callee_ub: a call through Fn.callee (env X), which is how the 8 imported callers bind this function, is UB at any types. Steps.lean has one step lemma per node. terminates is not set because the function never returns. The record lists each theorem's preconditions, the blocker with evidence and the toolchain change L1 would need, plus follow-ups. Checks run: `sh -c 'projects/bzip2/leanmlir/check-task.sh BZ2_bz__AssertH__fail'` printed `check-task: OK BZ2_bz__AssertH__fail (L0)`. Its logs show 'import_c: BZ2_bz__AssertH__fail: Program.lean and ir.ll regenerate identically', all five modules built from clean, and `AFE-AXIOMS ... [propext, Classical.choice, Quot.sound]` for each of the three listed theorems. The check's own reach snippet, run against fn (it skips that test at L0), gives `AFE-REACH ... Bzip2LeanMLIR.Fn.BZ2_bz__AssertH__fail.fn true` for all three. `git status` is clean. `git diff --stat origin/master...HEAD` lists only fn/BZ2_bz__AssertH__fail/{Steps,UB,Exit,Spec}.lean and results/BZ2_bz__AssertH__fail.toml.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T03:40:31Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T03:40:31Z",
+    "kind": "review",
+    "nonce": "2c1fb0fda4041fed",
+    "spec": "79e769c93384b222",
+    "spec_rev": "6e07e1b3b9d4102642dddae4d1f896d74f23616b",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/BZ2_bz__AssertH__fail/e1",
