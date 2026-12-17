@@ -3,32 +3,18 @@
   "epoch": 2,
   "last": {
     "agent": {
-      "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a285d6-ffde-75e0-ab91-da9e99074e06",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-17T21:13:36Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "All requested work is complete. L1 is the maximum for myfeof. Termination is unproved. The results record notes sharing the stdio model across M8 as a follow-up.",
-    "spec": "b9d2086732518579",
-    "summary": "Committed 1d7ca4d and 8141c8b. Proved L1 safety of the generated Clight for myfeof (bzlib.c:906-912) under trusted fgetc and ungetc contracts, and recorded stream ownership and the partial-correctness limit. Ran sh -c 'projects/bzip2/vst/check-task.sh myfeof' and got \"check-task: myfeof: ok (L1)\". Rechecked the source references and both BZ2_bzRead calls. git status reported \"nothing to commit, working tree clean\" and git diff --stat origin/master...HEAD listed only the three allowed files.",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T21:14:03Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:14:03Z",
-    "kind": "review",
-    "nonce": "377cb8ec22e47350",
-    "spec": "b9d2086732518579",
-    "spec_rev": "27285da20588288f1417df2832a424a95d75006a",
+    "at": "2026-12-17T21:14:14Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "abstain",
+    "reviewed_sha": "8141c8b4b64afc96b9bccfd18d98758fbd465db4",
+    "summary": "review ended without a verdict (cancelled)",
     "worker": "imlvts/corey-trial1"
   },
+  "lease": null,
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/vst/myfeof/e1",
