@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T03:43:54Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T05:09:08Z",
-    "kind": "work",
-    "nonce": "2d08c8d4d0022934",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "918ffb5c-9ce2-4544-93e6-493fd887a31f",
+      "turns": 1
+    },
+    "at": "2026-12-17T05:12:10Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing is left for this task. The record's notes list follow-ups outside its files:\n(1) The shared library's sllvm_denote does not unfold and/xor/select (Lean-MLIR Dialects/LLVM/Basic.lean:295, 298, 301). mcl_denote adds them.\n(2) Basic.lean and Mem.lean (copies of BZ2_hbCreateDecodeTables's), Arr.lean (allocas) and Arith.lean (Int32 facts) belong in Bzip2LeanMLIR/.\n(3) The Oracle-side lemmas belong in Bzip2.Proofs.Huffman: dres/ures, merge_roots, RootSum/MI/mi_step, mi_loop, rootSum_init, flatten_lt, reaches_le, initWeight_get, mu_init_le, initWeight_lt.",
     "spec": "291c6a444d0c2638",
-    "spec_rev": "bb355d48ba4ed5150f513a05460372293f1dd3eb",
+    "summary": "BZ2_hbMakeCodeLengths (huffman.c:63-148) is proved at L4 on the leanmlir track, terminates = true, uses = [].\n\nTheorems:\n- hbMakeCodeLengths_refines (L2, fn/BZ2_hbMakeCodeLengths/Refines.lean): sem X on (len, freq, alphaSize, maxLen) returns .value (.nil, s') with no UB, so the run terminates. It holds when 2 <= alphaSize <= 258, the counts F at freq add up to at most 2^22, 15 <= maxLen < 2^31, freq and len point into live blocks with ids below the allocator's next id, and the offsets are within 2^64. Nothing changes outside len[0..alphaSize) except the three local arrays the function allocates (Out). Byte j of len is BitVec.ofNat 8 of (Bzip2.Oracle.Compress.Huffman.makeCodeLengths F maxLen)[j].\n- hbMakeCodeLengths_spec (L4, EndToEnd.lean): with maxLen = 17, as sendMTFValues passes it (compress.c:450-451), the L2 theorem is chained with Bzip2.Proofs.Huffman.Tables.table_lengths. The result is alphaSize lengths, each in 1..17, satisfying the Spec's Huffman.Complete.\n\nThe proof runs through Steps1-3 (node-step lemmas), then the loops: Init, Build/Heaps, Merge/MergeLoop, Lengths, Trip (one trip plus flatten) and Loop (the outer loop, by induction on the Oracle's measure mu, which also gives termination). Bound.lean proves that every weight stays below 2^31; this is why the counts need a sum bound, which sendMTFValues meets. Each count sum is below 2^20 there.\n\nChecks:\n- `sh -c 'projects/bzip2/leanmlir/check-task.sh BZ2_hbMakeCodeLengths'` on the final commit da5da48 printed `check-task: OK BZ2_hbMakeCodeLengths (L4)` and exited 0.\n- Its theorems.log reports `AFE-AXIOMS ...hbMakeCodeLengths_spec [propext, Classical.choice, Quot.sound]` and the same for hbMakeCodeLengths_refines. Both statements reach ...BZ2_hbMakeCodeLengths.fn and Bzip2.Oracle.Compress.Huffman.makeCodeLengths.\n- `git status` is clean.\n- `git diff --stat origin/master...HEAD` lists 21 files: 20 under projects/bzip2/leanmlir/fn/BZ2_hbMakeCodeLengths/ plus results/BZ2_hbMakeCodeLengths.toml.\n- No line is over 100 characters, and none of this function's files gives a build warning.\n- Every C line cited in the record (huffman.c, compress.c, bzlib.c, ir.ll) was re-read at that line.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/leanmlir/BZ2_hbMakeCodeLengths/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "da5da48437900edf55a88ece56dd71ce6f4cf8b0",
+    "number": 164,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "291c6a444d0c2638",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/164"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/leanmlir/BZ2_hbMakeCodeLengths",
