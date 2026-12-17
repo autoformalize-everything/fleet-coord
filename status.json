@@ -5,32 +5,19 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a285d8-9f10-7f31-8f36-86b4aeb5bbbc",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-17T21:18:08Z",
-    "epoch": 2,
-    "outcome": "success",
-    "progress": "Complete at L1, the task's highest level.",
-    "spec": "ab6e73017c468274",
-    "summary": "Committed e94d2b8. Proved L1 safety and termination for the AArch64 myfeof under normal-return contracts for fgetc and ungetc. The proof returns abstract FILE ownership on either branch and permits pushback failure. Rechecked all C citations. The required checker exited 0 and printed 'check-task: myfeof: ok (L1)'. git status reported 'nothing to commit, working tree clean', and git diff --stat origin/master...HEAD listed only the two myfeof proof modules and results/myfeof.toml.",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T21:18:24Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:18:24Z",
-    "kind": "review",
-    "nonce": "f0bb44dbac5edef0",
-    "spec": "ab6e73017c468274",
-    "spec_rev": "9941c2339d33c6975e88f149e13c63937d7e8c33",
+    "at": "2026-12-17T21:19:21Z",
+    "comments": [],
+    "epoch": 3,
+    "outcome": "approve",
+    "reviewed_sha": "5001dde8fe91a6a4cf04aefff57951a8ef93b68f",
+    "summary": "The required check passed with `check-task: myfeof: ok (L1)`. The proof uses the certified AArch64 code for `myfeof` (bzlib.c:906-912) and establishes normal return with stream ownership restored on both branches under the documented libc contracts. It proves the non-EOF condition before calling `ungetc` and allows pushback failure. The recorded assumptions match the theorem and are compatible with both `BZ2_bzRead` call sites (bzlib.c:1192 and bzlib.c:1207). L1 with termination is the highest applicable level.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/myfeof/e2",
     "draft": false,
