@@ -5,31 +5,49 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a285f6-9459-76e0-b8e6-4dad35d95cc0",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-17T21:47:42Z",
-    "epoch": 5,
-    "outcome": "success",
-    "progress": "The decoder task is complete. Followups outside this task include the spec module and the equivalence proof. Indexed bKGD payload validation is owned by the palette task. Palette.bkgd only checks the indexed payload length (Palette.lean:136-142), while the C handler also checks the index when the palette is available (pngrutil.c:1828-1834).",
-    "spec": "edebbddcd2b7e2b2",
-    "summary": "Completed the one-pass chunk sequence decoder on the merged branch. Commit ec00df1 enforces Table 7 multiplicity for tRNS and bKGD when duplicate recovery is disabled and adds regression guards for a malformed first occurrence of each type. PLTE recovery still depends on payload acceptance. Reviewed the placement rows, APNG dispatch, late IDAT handling, CRC policy and PLTE handling against the vendored standard and progressive reader. The required verification command reported 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok' and 'check-task: decoder/sequence: ok'. Lake reported 'libpng_tests: no golden vectors yet'. git status reported 'nothing to commit, working tree clean'. git diff --stat origin/master...HEAD reported '2 files changed, 560 insertions(+)', restricted to Sequence.lean and DecoderSequence.lean. git diff --check passed.",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T21:49:39Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:49:39Z",
-    "kind": "review",
-    "nonce": "c978d7c5bed7818e",
-    "spec": "edebbddcd2b7e2b2",
-    "spec_rev": "d4449e7a56503f1a66f36c8210a57f4ff42b8ff4",
+    "at": "2026-12-17T21:53:07Z",
+    "comments": [
+      {
+        "body": "Qualify the pre-IHDR rule as the task\u2019s Table 7 model. I confirmed that `effective .libpng` keeps `oFFs` before IHDR, since the model treats names outside Table 7 as unknown. In the default C build, `oFFs`, `pCAL`, and `sCAL` have handlers (`pngrutil.c:2120-2123`, `pngrutil.c:2146-2150`, `pngrutil.c:2270-2274`) and dispatch rows (`pngrutil.c:3082-3090`, `pngpriv.h:985-989`), so the cited missing-IHDR check rejects them. Document the scope of the model here and at the dispatch comment on line 296. Preserve the referenced spec task\u2019s definition of unknown chunks.",
+        "line": 24,
+        "path": "projects/libpng/decoder/Png/Decoder/Sequence.lean"
+      },
+      {
+        "body": "Describe the scope of the seen set explicitly. For ancillary rows other than tRNS and bKGD the model uses placement and CRC, so the first empty gAMA in the acceptance guard occupies the slot. The C dispatcher checks its four-byte minimum first (`pngrutil.c:3060`, `pngrutil.c:3163-3164`) and only records handled chunks (`pngrutil.c:3204-3222`). For indexed bKGD, I confirmed that with a one-entry palette the model keeps index 1 and drops a later index 0 as a duplicate. `Palette.bkgd` only tests the length there, while the C handler rejects index 1 before recording it (`pngrutil.c:1824-1834`, `pngrutil.c:3219-3222`). Qualify the libpng seen-set claim to reflect these model boundaries while preserving the task guards and the required `Palette.bkgd` contract.",
+        "line": 74,
+        "path": "projects/libpng/decoder/Png/Decoder/Sequence.lean"
+      },
+      {
+        "body": "Cite where the late IDAT payload is discarded. `pngpread.c:228-229` issues the benign error and `pngpread.c:420-427` establishes that the zlib stream has ended. The actual skip follows from the loop condition in `png_process_IDAT_data` (`pngpread.c:508-516`), and `pngpread.c:486-493` still checks the chunk CRC. Add the payload citation to the explanation of `ignoreLateIdat`.",
+        "line": 40,
+        "path": "projects/libpng/decoder/Png/Decoder/Sequence.lean"
+      },
+      {
+        "body": "Justify unconditional APNG handling by the static-image scope and the unknown-chunk rule in `png-3.md \u00a713.1`. The decoder task reserves C citations for quirks. Attach the C handler and dispatch citations to the `allowUnknownBeforeIhdr` explanation and use the standard and scope to explain the bypass of these Table 7 rows, including the `isApng` and `step` comments.",
+        "line": 123,
+        "path": "projects/libpng/decoder/Png/Decoder/Sequence.lean"
+      },
+      {
+        "body": "Cite `png-3.md \u00a713.1` for rejecting the CRC mismatch with `ignoreAncillaryCrc` off. The current C range returns a mismatch and takes the warning path for an ancillary chunk with default flags (`pngrutil.c:342-354`). Use that range for the quirk\u2019s warning behavior, together with a caller such as `png_handle_bKGD` (`pngrutil.c:1816-1817`) for the drop.",
+        "line": 204,
+        "path": "projects/libpng/decoder/Png/Decoder/Sequence.lean"
+      },
+      {
+        "body": "Add `import Png.Decoder.Chunk`. This test opens that namespace and constructs its `Chunk` directly at lines 11\u201315, so the task and STYLE.md require a direct import.",
+        "line": 1,
+        "path": "projects/libpng/tests/Png/Test/DecoderSequence.lean"
+      }
+    ],
+    "epoch": 6,
+    "outcome": "changes",
+    "reviewed_sha": "ec00df13557b8df069b9b4a6a518e382e25eb641",
+    "summary": "The one-pass implementation and acceptance guards pass. Please fix the source documentation where it overstates the progressive reader match, complete the late-IDAT citation, and add the direct import required by STYLE.md. The diff stays within the task\u2019s two allowed paths. I checked the documented spec contract because `Png.Spec.Sequence` is absent at this head.\n\nI checked Table 7 in the vendored HTML, including hIST\u2019s palette requirement, sPLT multiplicity, eXIf placement, and the three APNG rows. I also checked the standard\u2019s IHDR, PLTE, IDAT, IEND, tRNS, bKGD, and CRC rules against the implementation. In the vendored C I read the pre-IHDR dispatcher and extension handlers, optional PLTE CRC handling, the PLTE check after accepted tRNS or bKGD, bKGD\u2019s sample and palette index checks, IEND recovery, and the progressive reader\u2019s late-IDAT path.\n\nBoth required scripts ran on a scratch copy of `ec00df13557b8df069b9b4a6a518e382e25eb641`.\n\n```\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\ncheck-task: decoder/sequence: ok\n```\n\n`lake test` reported that there are no golden vectors yet.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/libpng/decoder/sequence/e1",
     "draft": false,
@@ -41,7 +59,7 @@
     "spec": "edebbddcd2b7e2b2",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/97"
   },
-  "rounds": 1,
+  "rounds": 2,
   "strikes": 0,
   "task": "libpng/decoder/sequence",
   "v": 1
