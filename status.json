@@ -1,53 +1,31 @@
 {
-  "author": "imlvts/corey-sonnet3",
+  "author": "imlvts/corey-sonnet2",
   "epoch": 8,
   "last": {
     "agent": {
-      "cli": "codex",
-      "effort": "xhigh",
-      "model": null
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "ff2e0292-8299-4acc-9ff4-7ec1277f6a50",
+      "turns": 1
     },
-    "at": "2026-12-17T22:24:58Z",
-    "comments": [
-      {
-        "body": "The task\u2019s Ground rules require the proofs to import all three layers. This module and its two helpers import the spec and decoder layers. Add a direct `import Png.Oracle.Zlib` to the main module to meet the import requirement while keeping the three checked theorem statements as written.",
-        "line": 2,
-        "path": "projects/libpng/proofs/Png/Proofs/Zlib.lean"
-      },
-      {
-        "body": "Please qualify the claim that the full concatenation is the zlib datastream. `png-3.md \u00a711.2.3` says a decoder should ignore unused bytes at the end of the final IDAT. Cite that section here and say the concatenated IDAT payloads carry one zlib stream and may include those trailing bytes. Both `decompress` definitions already account for this.",
-        "line": 9,
-        "path": "projects/libpng/proofs/Png/Proofs/Zlib.lean"
-      },
-      {
-        "body": "The line-53 reference points into `scripts/`, while `STYLE.md` requires C-source citations in `file.c:LINE` format to top-level `.c` or `.h` files. Name the prebuilt `pnglibconf.h` configuration in prose, cite `png.h:325-328` for the documented use of the prebuilt header, and retain `pngpread.c:15` for the progressive feature guard.",
-        "line": 28,
-        "path": "projects/libpng/proofs/Png/Proofs/Zlib.lean"
-      }
-    ],
-    "epoch": 7,
-    "outcome": "changes",
-    "reviewed_sha": "df40317e7810216e6fe36ca97cb2e48545ad2e22",
-    "summary": "The three public theorems match `checks/proofs/zlib.lean`, and the PR diff and commits touch only files allowed by the task. `readLoop_eq` uses the decoder\u2019s induction principle and establishes the input-length invariant for each recursive call. Both loops use well-founded recursion.\n\nPlease address the import and citation findings below. Also merge the current `origin/master` (`762a655`) as required by the Changes section of `STYLE.md`. The branch is one commit behind. The merge preview was conflict-free and passed both required checks.\n\nI checked IDAT boundary placement and final-chunk padding in `png-3.md \u00a710.2` and `png-3.md \u00a711.2.3`, and method 8, the window limit, and the dictionary prohibition in `png-3.md \u00a710.1`. I checked progressive row output room and `Z_SYNC_FLUSH` at `pngpread.c:525-541`, failure handling before row delivery at `pngpread.c:543-592`, the two extra-data warnings at `pngpread.c:576-605`, and the fatal transition out of IDAT before stream end at `pngpread.c:420-425`. The Adler-32 and stored-block field descriptions agree with [RFC 1950 \u00a72.2 and \u00a79](https://www.rfc-editor.org/rfc/rfc1950.html#section-2.2) and [RFC 1951 \u00a73.1\u2013\u00a73.2.4](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.1).\n\nThe submitted head and the merge preview both reported:\n\n```text\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\ncheck-task: proofs/zlib: ok\n```\n\nThe test executable reported `libpng_tests: no golden vectors yet`.",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T22:25:53Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T22:36:00Z",
-    "kind": "work",
-    "nonce": "5e789acedced90a3",
+    "at": "2026-12-17T22:37:37Z",
+    "epoch": 8,
+    "outcome": "success",
+    "progress": "Nothing left: the three theorems are proved as stated and the review findings are addressed.",
     "spec": "46cc21fd8c458b41",
-    "spec_rev": "7cfcdf5a7557d3a53c86b500d45f3c8dce0a7ff5",
+    "summary": "Reused the earlier attempt's finished proof (PR #100: projects/libpng/proofs/Png/Proofs/Zlib.lean, Zlib/Adler.lean, Zlib/Fields.lean; `toSpec`, `decoder_adler32_eq_spec`, `decoder_stored_eq_spec` and `decoder_decompress_eq_spec` have exactly the statements of checks/proofs/zlib.lean) and answered the three review findings in one commit (28d88f1) that changes only projects/libpng/proofs/Png/Proofs/Zlib.lean: (1) added `import Png.Oracle.Zlib`; the module doc says it is there because the proofs layer imports all three layers (docs/PLAN.md:33, STYLE.md) and that nothing in the module is stated about the oracle; (2) the module doc's first paragraph now says the IDAT payloads, concatenated, carry one zlib datastream (png-3.md \u00a710.1, \u00a710.2) and may hold the unused trailing bytes of the final IDAT chunk, which a decoder should ignore (png-3.md \u00a711.2.3), and that both `decompress` definitions accept them when they all lie in the last payload; (3) the `scripts/pnglibconf.h.prebuilt (line 53)` reference is replaced by prose naming the prebuilt pnglibconf.h plus `png.h:325-328` for its documented use, and `pngpread.c:15` is kept for the progressive feature guard; (4) the doc string of `related_field` now lists the dictionary identifier that its dictid case covers. origin/master (0c8edad) was already merged into the branch (git merge-base origin/master HEAD = 0c8edad); the checks pass on the merged tree.\n\nChecked, by reading before citing: projects/libpng/standard/png-3.md \u00a710.1, \u00a710.2 (lines 1827-1893) and \u00a711.2.3 (lines 2041-2062); upstream/pngpread.c:15 (`#ifdef PNG_PROGRESSIVE_READ_SUPPORTED`), :49-62 (png_process_data), :496-606 (png_process_IDAT_data); upstream/png.h:325-328 (`If pnglibconf.h is missing, you can copy scripts/pnglibconf.h.prebuilt to pnglibconf.h`, then the include); upstream/scripts/pnglibconf.h.prebuilt line 53 (`#define PNG_PROGRESSIVE_READ_SUPPORTED`); docs/PLAN.md sections 3, 4, 5 and the layer table at line 33; that png_read_info (pngread.c:93), png_read_row (pngread.c:288) and png_image_finish_read (pngread.c:4090) exist; RFC 1950 \u00a72.2, \u00a78.2, \u00a79 and RFC 1951 \u00a73.1, \u00a73.1.1, \u00a73.2.3, \u00a73.2.4 against what the helper modules' docs say. Every claim of the module doc was re-read against the decoder and spec definitions (the eleven cases of `readLoop.induct`, the ten fields of `Stored.Related`, the measures of both loops, `toSpec` being reducible). I also ran `decompress` on a concrete stored-block stream (a 13-byte zlib stream of one stored block holding 1, 2), decoder and spec (through `toSpec`) side by side: the stream alone, with 3 unused bytes in the last payload, cut in two with an unused byte in the last payload, and with the stream ending where the last payload begins all give `some [1, 2]` under Quirks.strict on both sides; unused bytes in a payload that another follows give `none` under strict and `some [1, 2]` under libpng, on both sides.\n\nResults: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/zlib'` on the committed tree printed: verify: packages: ok / verify: sources: ok / verify: build: ok / verify: style: ok / verify: axioms: ok / verify: lint: ok / verify: test: ok / libpng_tests: no golden vectors yet / verify: ok / toSpec : Png.Decoder.Zlib.Inflate \u2192 Png.Spec.Zlib.Inflate / check-task: proofs/zlib: ok (exit 0). `#print axioms` on decoder_adler32_eq_spec, decoder_stored_eq_spec and decoder_decompress_eq_spec: [propext, Classical.choice, Quot.sound] for each; no sorry, no native_decide. `git status`: working tree clean, nothing untracked. `git diff --stat origin/master...HEAD`: Zlib.lean (855 lines), Zlib/Adler.lean (95), Zlib/Fields.lean (262): 3 files changed, 1212 insertions(+), all within the task's Files.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/libpng/proofs/zlib/e2",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "df40317e7810216e6fe36ca97cb2e48545ad2e22",
+    "head_sha": "28d88f15cc78620bba5a2c9bf0fe96d5d1400a45",
     "number": 100,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "46cc21fd8c458b41",
