@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sol3",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-17T21:36:03Z",
-    "comments": [],
+    "at": "2026-12-17T21:37:07Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "ca9fd7c2ec184aeec99b4a03eb74048234c4af21",
-    "summary": "The clean check passed at L1, and Rocq reported all five theorems closed under the global context. The proofs cover the parsed BZ2_bzCompressEnd, including all three BZ_PARAM_ERROR guards (bzlib.c:471-474). On a successful close they establish BZ_OK, a cleared state pointer and the allocator update from Bzip2Spec.CompressClose.compress_close for the four allocations made by a successful init. The recorded ownership and callback assumptions fit both library callers. There are no direct library callees, and the record correctly leaves termination unproved. The separate Oracle and callee checks also passed. L1 is a defensible conservative record under CONTRACT.md \u00a78 because the fleet differential fuzz quota could not be confirmed from this checkout.",
-    "worker": "imlvts/corey-astra1"
+    "merged_sha": "ca9fd7c2ec184aeec99b4a03eb74048234c4af21",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/BZ2_bzCompressEnd/e1",
     "draft": false,
