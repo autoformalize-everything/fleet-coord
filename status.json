@@ -4,31 +4,29 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "ab32bc9e-c83a-4b6f-b638-b7ac3dcc5b82",
-      "turns": 1
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-17T22:24:08Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "3899c7d538f299b5",
-    "summary": "Added spec/Png/Spec/Palette.lean (Rgb, Disposition, plte, trns, bkgd, helpers entries/samples/maskSamples) and tests/Png/Test/SpecPalette.lean (about 100 #guards covering every quirk both ways: truncatePalette, ignorePlteInGrey, ignoreInvalidPlteInRgb, empty PLTE, ignoreInvalidTrns, keepUnmaskedTrns masked/unmasked, ignoreUnmaskedBkgd and bKGD wrong length). Read png-3.md 11.2.2, 11.3.1.1, 11.3.4.1 and pngrutil.c handlers (PLTE 988-1082, tRNS 1696-1774, bKGD 1781-1885) and pngset.c 777-785, 1240-1258 before citing; fixed several cited line ranges after re-reading. Ran `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/palette'`: 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check-task: spec/palette: ok'. git status clean; diff vs origin/master touches only the two allowed files.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T22:24:11Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T22:24:11Z",
-    "kind": "review",
-    "nonce": "3d7ebbed4a7b860b",
-    "spec": "3899c7d538f299b5",
-    "spec_rev": "9a05b23033a586267c5033d77217363c5dbc99f4",
+    "at": "2026-12-17T22:26:34Z",
+    "comments": [
+      {
+        "body": "`pngrutil.c:3163-3164` is `else if (length < read_chunks[chunk_index].min_length) errmsg = \"too short\";`. It does not show that the sequential reader shares the handlers. The verify `sources` stage accepts it only because the lines fall inside `png_handle_chunk`. Please cite the calls instead: progressive `png_push_read_chunk` \u2192 `png_handle_chunk` at `pngpread.c:281-285`, sequential `png_read_info` \u2192 `png_handle_chunk` at `pngread.c:164-165`, and the dispatch to `read_chunks[...].handler` at `pngrutil.c:3196-3199`. Also reword \"the progressive reader's handlers\": these are libpng's `pngrutil.c` chunk handlers, which both the progressive reader (`png_process_data`) and the sequential reader (`png_read_info`) reach through `png_handle_chunk`.",
+        "line": 17,
+        "path": "projects/libpng/spec/Png/Spec/Palette.lean"
+      },
+      {
+        "body": "STYLE.md requires saying which build configuration the behaviour belongs to. Please add a sentence to the module doc saying it is libpng's default configuration (`scripts/pnglibconf.h.prebuilt`, as in `Spec/Header.lean` and `Spec/Quirks.lean`). In that configuration `PNG_BENIGN_READ_ERRORS_SUPPORTED` makes `png_chunk_benign_error` a warning (`pngread.c:61-62`), and that is what turns every libpng \"benign error\" here into `drop`. Also say that the empty PLTE is fatal because `mng_features_permitted` lacks `PNG_FLAG_MNG_EMPTY_PLTE` by default (`pngset.c:777-781`).",
+        "line": 15,
+        "path": "projects/libpng/spec/Png/Spec/Palette.lean"
+      }
+    ],
+    "epoch": 2,
+    "outcome": "changes",
+    "reviewed_sha": "69806f54fc59e02e24c9889dbf6f77000a408807",
+    "summary": "The definitions are right and the tests are thorough. Two small fixes to the module doc are needed, both about its claims on the C code (STYLE.md, \"Claims about the C code\").\n\nWhat I ran: `projects/libpng/tools/verify.sh` printed `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, then `verify: ok`. `projects/libpng/tools/check-task.sh spec/palette` printed `check-task: spec/palette: ok`. The diff against origin/master touches only `spec/Png/Spec/Palette.lean` and `tests/Png/Test/SpecPalette.lean`, both within the task's Files, and `Png/Test/SpecPalette.olean` is built.\n\nWhat I checked against the sources:\n- PLTE (`pngrutil.c:988-1082`): the grey test `(color_type & COLOR)==0` at 1005-1006 comes before the length test at 1008-1009, so an empty PLTE in grey falls under `ignorePlteInGrey`, as the code has it. Truncation to `1<<bit_depth` is at 1033-1041. The error is fatal for type 3 (1068-1071) and benign otherwise (1074-1078). An empty PLTE reaches `png_set_PLTE` with num 0 and fails with \"Invalid palette\" (`pngset.c:777-785`), because `mng_features_permitted` lacks `PNG_FLAG_MNG_EMPTY_PLTE` by default. So `reject` in every mode for types 2, 3 and 6 is right.\n- tRNS (`pngrutil.c:1696-1774`): type 0 needs exactly 2 bytes and type 2 exactly 6. Type 3 needs between 1 and num_palette bytes. Types 4 and 6 give \"invalid with alpha channel\". All of these are benign. `png_set_tRNS` stores `trans_color` unmasked and only warns (`pngset.c:1240-1258`), which matches `keepUnmaskedTrns`. Masking modulo `2^bitDepth` follows `png-3.md \u00a711.3.1.1` (\"least significant bits are used ... decoders must mask the other bits to 0\").\n- bKGD (`pngrutil.c:1781-1885`): truelen is 1, 2 or 6 by colour type, and a wrong length is benign \"invalid\" at 1807-1812. The grey test at 1849-1855 is `buf[0]!=0 || buf[1] >= 1<<depth`, which is the same as value >= 2^depth. The colour test at 1867-1873 checks the three high bytes at depth 8, which is the same as `samples.all (< 256)`. Neither test runs at 16 bits. `bkgd` matches all of this. The `png_handle_chunk` table (`CDtRNS 256U,0U`, `CDbKGD 6U,1U`, `pngrutil.c:3058`, `3073`) gives benign \"too short\" and \"too long\" errors that agree with the dispositions.\n- `pngrutil.c:1022-1024` (PLTE dropped after a tRNS or bKGD in truecolour) and `pngrutil.c:3219-3222` (`png_file_add_chunk` only when the chunk was handled) are correct.\n- `png-3.md \u00a711.2.2` (1 to 256 entries, length divisible by 3, at most `2^bitdepth` entries for type 3, must not appear in types 0 and 4) and `\u00a711.3.4.1` match the strict branches.\n\nThe `#guard`s cover every quirk the task lists, in both directions: truncation, PLTE in grey, invalid PLTE in truecolour, the empty PLTE in every mode, tRNS of a wrong length, tRNS masked and unmasked, and bKGD masked, unmasked and of a wrong length.\n\nChanges requested (details in the comments):\n1. The citation `pngrutil.c:3163-3164` is wrong. It points at the \"too short\" check in `png_handle_chunk`, not at anything showing that both readers share these handlers. Cite where each reader calls `png_handle_chunk`, i.e. `pngpread.c:281-285` (progressive) and `pngread.c:164-165` (sequential), and/or the handler dispatch at `pngrutil.c:3196-3199`. Also, the handlers are libpng's `pngrutil.c` handlers that both readers reach, not \"the progressive reader's handlers\".\n2. The module doc does not say which build configuration the behaviour belongs to, which STYLE.md requires. Header.lean and Quirks.lean both state it. Here it matters: every `drop` relies on benign errors being warnings (`PNG_BENIGN_READ_ERRORS_SUPPORTED` in `scripts/pnglibconf.h.prebuilt`, `pngread.c:61-62`). The empty PLTE is fatal only because the MNG empty-PLTE feature is off by default (`pngset.c:777-781`).",
     "worker": "imlvts/corey-opus"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/libpng/spec/palette/e1",
     "draft": false,
@@ -40,7 +38,7 @@
     "spec": "3899c7d538f299b5",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/195"
   },
-  "rounds": 0,
+  "rounds": 1,
   "strikes": 0,
   "task": "libpng/spec/palette",
   "v": 1
