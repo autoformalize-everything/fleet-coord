@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "effort": "high",
@@ -25,7 +25,16 @@
     "summary": "The mutator does what the task asks, and everything I ran passes. Only one thing is missing by the task's own terms: the harness header states png_mutate_idat's buffer precondition but cites no C line for it, and png_mutator.h does not state that precondition at all. Details are in the comments.\n\nWhat I ran on c0327ec:\n- `projects/libpng/tools/verify.sh`: 'verify: packages: ok', 'sources: ok', 'build: ok', 'style: ok', 'axioms: ok', 'lint: ok', 'test: ok', 'verify: ok'.\n- `check_fuzz.py --build`: 'check_fuzz: ok (2 programs: ffi_smoke, mutator_diff)'.\n- `run.sh mutator 30`: 'Done 225903 runs in 31 second(s)', 'stat::number_of_executed_units: 225903', 'stat::new_units_added: 734', 'stat::peak_rss_mb: 351'. No AFE-FUZZ line.\n- The diff touches only the four allowed files.\n\nSpot checks:\n1. pngrutil.c:311-357 is `png_crc_finish_critical`, with `png_chunk_error(png_ptr, \"CRC error\")` unless CRITICAL_USE or ancillary.\n2. pngrutil.c:62-72 is `png_get_uint_32`, the big-endian read the Lean `getUint32` cites.\n3. png-3.md \u00a75.3 (line 1261) says to treat the length as unsigned. That is the 'lies inside' rule both sides use.\n4. The Adam7 tables in rows_of match png-3.md \u00a78.1 and libpng's png_pass_start/inc/ystart/yinc (pngrutil.c:29-35). Empty passes have no rows.\n5. png-3.md \u00a711.2.1 'Table 12' is the colour type / bit depth table that `channels` follows. \u00a75.2 is the signature and \u00a75.5 the CRC (conditioning as in Oracle.Chunk.crc32).\n6. The Lean guard value 0xae426082 for IEND is right.\n\nI also ran a scratch ASan/UBSan program on the 191 seeds, 50 seeds each, max_size = size + 4096:\n- 8550 of 9550 calls mutated and 6461 grew.\n- png_mutate_fix_crcs changed only bad_iCCP.png and badcrc.png, the two seeds with bad CRCs.\n- No sanitizer report.\n\nThe code checks out:\n- The chunk walk is overflow-safe (`*length <= size - pos - 12`).\n- inflate_all keeps partial output and rejects Z_NEED_DICT.\n- Each deflate is seeded (level 0..9 with stored blocks, memLevel, 5 strategies). A retry at level 9 runs if the first try does not fit.\n- Non-IDAT chunks and the trailing bytes are copied.\n- The size limit is checked before the memcpy.\n- png_custom_mutate uses disjoint hash bits for the 1/2 and 1/4 choices.\n- The harness compares every chunk's CRC with the oracle's and checks that nothing but CRC bytes change. It checks the placement and order of chunks and the copied tail, and that the IDAT data inflates (Z_FINISH, all input consumed) to report.filtered.\n- The Lean module has a module doc, doc strings on every definition, `--` comments on the #guards, and one export named after the module.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T23:51:50Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T23:51:50Z",
+    "kind": "work",
+    "nonce": "97318b7a823683d6",
+    "spec": "89043abf8b4bdef6",
+    "spec_rev": "d07356869f831abf6cf5d1a1508b2e3a56342307",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/fuzz/mutator/e1",
