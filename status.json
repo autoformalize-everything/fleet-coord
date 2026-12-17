@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -26,7 +26,16 @@
     "summary": "The required check passed at L3. The proof targets the pinned AArch64 code, covers all three parameter-error paths, and composes the four indirect callback contracts to obtain the allocator result of Compress.close. The task lists no direct libbz2 callees, so an empty uses list is appropriate. Please record the theorem instance that requires the function to return and spell out the missing Spec model that blocks L4.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T20:54:25Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T20:54:25Z",
+    "kind": "work",
+    "nonce": "98dabfc96218109b",
+    "spec": "3d3bb8661716bffd",
+    "spec_rev": "db5d42800d978f3bb8baae4637bca73635a69cf3",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/BZ2_bzCompressEnd/e1",
