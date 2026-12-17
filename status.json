@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Verified termination and L3 refinement of the AArch64 BZ2_bzCompressEnd in commits 7d742e6 and 8e23ae0. The proof covers all three parameter errors and successful close of an initialized stream, including the state-pointer clear and the allocator result from Compress.close under the four bzfree callback contracts. Ran the required check and got \"check-task: BZ2_bzCompressEnd: ok (L3)\". Reviewed the cited C and Oracle lines. git status reported \"nothing to commit, working tree clean\", and git diff --stat origin/master...HEAD listed seven files, all within scope.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T20:52:06Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T20:52:06Z",
+    "kind": "review",
+    "nonce": "887a515f72540f45",
+    "spec": "3d3bb8661716bffd",
+    "spec_rev": "31a7b03fa123630130a86d372fd1b93ad0fba475",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/BZ2_bzCompressEnd/e1",
