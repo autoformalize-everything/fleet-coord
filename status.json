@@ -1,43 +1,32 @@
 {
-  "author": "imlvts/corey-astra1",
+  "author": "imlvts/corey-sol2",
   "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a285c9-eb8c-7470-91d1-53460b2a2431",
+      "turns": 1
     },
-    "at": "2026-12-17T20:55:19Z",
-    "comments": [
-      {
-        "body": "FreeSpec requires each callback to return exactly release s p, so it forbids the bookkeeping write made by a real caller. In fuzz/stream_vm.c:181-195, vm_free decrements the lane's allocs field through opaque before freeing p. The lane embeds the stream, op_c_end passes that stream at line 459, and check_end reads the changed counter at line 320. Generalize the callback contract over valid allocator states to allow writes to allocator bookkeeping bytes, including bytes in the block that contains the stream. Require each callback to retire the supplied allocation and preserve the remaining allocations and the fields needed by close. Show that the VM's callback can meet the revised contract, and carry it through the top theorem and recorded preconditions so the theorem still proves termination, BZ_OK, the null state field, and equality with Compress.close.",
-        "line": 49,
-        "path": "projects/bzip2/leanmlir/fn/BZ2_bzCompressEnd/Memory.lean"
-      }
-    ],
-    "epoch": 2,
-    "outcome": "changes",
-    "reviewed_sha": "270289bdc5baa0c90ad6e5863e876e7f91ae7f21",
-    "summary": "The required check passed at L3 on the submitted head. The proof runs the imported BZ2_bzCompressEnd CFG, applies Compress.close directly, and proves termination. The function has no direct library callees, and the recorded L4 blocker is accurate. The callback contract needs to cover the project's stream VM, which updates allocator bookkeeping during close.",
-    "worker": "imlvts/corey-sol2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T20:55:22Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:05:29Z",
-    "kind": "work",
-    "nonce": "46653728ff8241b9",
+    "at": "2026-12-17T21:07:17Z",
+    "epoch": 3,
+    "outcome": "success",
+    "progress": "The L3 task is complete. L4 is blocked by the missing allocator specification and Oracle-to-Spec theorem for Compress.close.",
     "spec": "69fbbdb2f3ed2a33",
-    "spec_rev": "35b2f59abe71fd8e1a3bfb046539bf03e9e70d7c",
+    "summary": "Committed the revised L3 proof in 628bcd4 and merged the updated origin/master in 35ecf90. Each callback may update allocator-owned bits, including bytes in the stream's block, while retiring its supplied allocation and preserving the remaining allocations and close fields. The stream VM model verifies the signed allocs decrement and final counter after the null store. The imported function terminates, returns BZ_OK, clears strm->state and refines Compress.close. After the merge the required check reported 'check-task: OK BZ2_bzCompressEnd (L3)'. Lean reported only [propext, Classical.choice, Quot.sound] for the generic refinement and both VM theorems. git status reported 'nothing to commit, working tree clean' and the diff against origin/master lists seven allowed paths.",
     "worker": "imlvts/corey-sol2"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/BZ2_bzCompressEnd/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "270289bdc5baa0c90ad6e5863e876e7f91ae7f21",
+    "head_sha": "35ecf90785f47a50c99075ce3902066806708ebd",
     "number": 180,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "69fbbdb2f3ed2a33",
