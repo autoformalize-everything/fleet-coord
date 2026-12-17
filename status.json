@@ -4,33 +4,19 @@
   "failed_at": "2026-12-04T16:46:45Z",
   "last": {
     "agent": {
-      "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2860f-152b-7561-ac23-9745b8b3f537",
-      "turns": 1
+      "effort": "max",
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-17T22:14:09Z",
-    "epoch": 4,
-    "outcome": "success",
-    "progress": "",
-    "spec": "fe79e0db30854f40",
-    "summary": "Commit 870a853 publishes Png.Proofs.OracleFilter.read_filter_row_eq_spec with the exact statement in the updated task check, including positive pixel depth. The proof covers filter types 0 through 4 and both Paeth routines. Updated the module documentation and retained the kernel-checked zero-depth counterexamples. Re-read the PNG standard sections and vendored C lines cited by the module.\n\nRan `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/oracle-filter'` (exit 0). Output:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: no golden vectors yet\nverify: ok\ncheck-task: proofs/oracle-filter: ok\n\n`#print axioms` reported [propext, Classical.choice, Quot.sound] for the equivalence and [propext] for the zero-depth refutation. `git status` reported \"nothing to commit, working tree clean\". `git diff --stat origin/master...HEAD` listed only projects/libpng/proofs/Png/Proofs/OracleFilter.lean (\"1 file changed, 948 insertions(+)\"). `git diff --check origin/master...HEAD` passed.",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T22:15:50Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T22:20:58Z",
-    "kind": "review",
-    "nonce": "1690067d5a568e18",
-    "spec": "fe79e0db30854f40",
-    "spec_rev": "6efc19cdb8d4df3d94458da93f9d7088da1688cf",
+    "at": "2026-12-17T22:23:08Z",
+    "comments": [],
+    "epoch": 5,
+    "outcome": "approve",
+    "reviewed_sha": "870a853e78ff734ba418babe99a9abfc0da332c3",
+    "summary": "Approve. `Png.Proofs.OracleFilter.read_filter_row_eq_spec` has exactly the statement of `checks/proofs/oracle-filter.lean`, is proved for filter types 0 to 4 and for both Paeth routines, and I found nothing wrong or missing by the task's or STYLE.md's terms.\n\n**What I ran** (on 870a853)\n- `projects/libpng/tools/verify.sh`, every stage: `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok` (`libpng_tests: no golden vectors yet`), `verify: ok`.\n- `projects/libpng/tools/check-task.sh proofs/oracle-filter`: `check-task: proofs/oracle-filter: ok`.\n- `#print axioms`: `read_filter_row_eq_spec` rests on `[propext, Classical.choice, Quot.sound]`; the zero-depth refutation on `[propext]` (it uses `decide +kernel`, not `native_decide`). `#check` shows the check's statement, hypothesis for hypothesis; the unused `prev.size = row.size` is named `_hprev`, so `unusedArguments` stays quiet, and the check passes it positionally.\n- The module alone elaborates in about 11 s with no warning. No `set_option`, `sorry`, `native_decide` or `axiom`; longest line 99 characters, no tabs, no trailing whitespace; no non-ASCII characters beyond ordinary Lean notation and `\u00a7`.\n- Scope: `git diff origin/master...HEAD` is one added file, `projects/libpng/proofs/Png/Proofs/OracleFilter.lean`; `git diff --check` is clean. `origin/master` has since added only `decoder/Png/Decoder/Sequence.lean` and its test under libpng, which this module does not import, so the branch merges cleanly.\n- A scratch differential test (interpreted, outside the repository): 2000 random cases (pixel depths 1, 2, 4, 8, 16, 24, 32, 48, 64 and 255; rows of `bpp` to `bpp + 9` bytes; filter types 0 to 4), `Png.Spec.Filter.unfilterRow` against `readFilterRow`: 0 mismatches, and a filter changed the row in 1520 of them, so the hypotheses are satisfiable and the equality is not trivial.\n\n**Claims I checked against the sources** (I read each cited range; none is wrong)\n1. Paeth ties. C picks with `if (pb < pa) { pa = pb; a = b; } if (pc < pa) a = c;` (`pngrutil.c:4059-4063`, `4114-4118`); `png-3.md \u00a79.4` says `pa <= pb and pa <= pc` gives `a`, else `pb <= pc` gives `b`, else `c`. By cases the winner is the same in every tie, which is what `paethPredictor_ofNat` proves for all bytes. The 1-byte routine's carried `a`/`c` (`a &= 0xff`, `pngrutil.c:4040`; first byte `4031-4033`) is the byte before and the one above it, as `paeth1byte_loop` states. A scratch row with wrap-around values gives the same result from both routines and the spec, and I recomputed it by hand.\n2. Avg. C forms `*pp++ + *(rp-bpp)` in `int` before halving (`pngrutil.c:4016-4017`) and halves the byte above in the first pixel (`4008-4009`); `png-3.md \u00a79.3` requires the sum \"without overflow (using at least nine-bit arithmetic)\" and `\u00a79.2` zero bytes left of the first pixel. `rowbytes - bpp` is a `size_t` subtraction at `pngrutil.c:4004` and `4091`, so the `bpp <= rowbytes` hypothesis guards a real wrap.\n3. `bpp = 0`. Sub reads `*(rp-0)`, the byte being rewritten (`pngrutil.c:3973-3977`), so it doubles it. I evaluated the three counterexamples quoted in the module: Sub `[2]` against the spec's `some [1]`, Avg `[3]` against `some [2]`, Paeth `[2]` against `some [1]`; all as stated.\n4. `0 < pixel_depth`. `png_ptr->pixel_depth` is assigned only at `pngrutil.c:966` (every other `pixel_depth =` in upstream is on `info_ptr` or on the post-filter local `row_info`), from channels 1 to 4 (`943-963`) times a bit depth that `png_check_IHDR` limits to 1, 2, 4, 8 or 16 (`png.c:2044-2049`) and makes fatal (`png.c:2120-2121`, reached from `pngrutil.c:975`). So the product is 1 to 64.\n5. Filter type above 4. `png_read_filter_row` does nothing for it (`pngrutil.c:4170`), the progressive reader raises \"bad adaptive filter value\" first (`pngpread.c:621-627`), and `png-3.md \u00a713.1` lists \"an invalid value for a row filter\" among syntax errors. The module's wording matches all three.\n6. Dispatch. `pngrutil.c:4139-4147` (Sub, Up, Avg, then Paeth by `bpp == 1`) against `readFilterRow_one` to `readFilterRow_four`; `pngpread.c:15` (`PNG_PROGRESSIVE_READ_SUPPORTED`) and `pngrutil.c:4149-4159` (`PNG_FILTER_OPTIMIZATIONS`) for the build the module doc names.\n7. Every `png-3.md` citation in the file (`\u00a79`, `\u00a79.2`, `\u00a79.3`, `\u00a79.4`, `\u00a713.1`) names the section that says what is attributed to it, and I compared the oracle's loops and `paethPredictor` with `pngrutil.c:3962-4123` line by line.\n\n**Not blocking** (taste, or beyond what the task and STYLE.md require)\n- The sequential reader calls the same routines (`pngread.c:453`) with the same error for a filter type above 4 (`pngread.c:456`). The module doc names only the progressive reader's `png_push_process_row`; that is accurate, and naming both would say more.\n- A few helper names (`sub_loop`, `up_loop`, `avg_first`, `avg_rest`, `paeth_first`, `paeth_rest`) state `loop = rewriteFrom ...` equalities; names such as `readFilterRowSub.loop_eq_rewriteFrom` would follow \"conclusion first\" more closely. STYLE.md does not settle this and nothing checks it.\n- The zero-depth refutation theorem and the two `example`s at the end go beyond the task, but they are inside the task's file, kernel-checked, and back up the module doc's reason for `0 < pixel_depth`; I would keep them.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/proofs/oracle-filter/e3",
     "draft": false,
