@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Addressed both review comments in the doc string of `crcRule` (projects/libpng/spec/Png/Spec/Sequence.lean). (1) The citation for an unknown critical chunk with a bad CRC now points to the default build. With PNG_READ_UNKNOWN_CHUNKS_SUPPORTED defined (`scripts/pnglibconf.h.prebuilt:86`), png_handle_unknown does not cache the chunk and calls `png_crc_finish` (`pngrutil.c:2886-2887`). That function uses critical handling (`pngrutil.c:359-362`), so the error is `png_chunk_error` (`pngrutil.c:345-351`; the call is on line 351). I read each of these lines before citing it. The old `pngrutil.c:2959`, which is in the #else branch, is gone. (2) The doc string now says `colorType` where it said `plteKind`. No code changed. Checks: `verify.sh && check-task.sh spec/sequence` printed `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `verify: ok` and `check-task: spec/sequence: ok`. `git status` is clean. `git diff --stat origin/master...HEAD` lists only spec/Png/Spec/Sequence.lean and tests/Png/Test/SpecSequence.lean.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T23:09:57Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T23:09:57Z",
+    "kind": "review",
+    "nonce": "46a1d951dbcdf653",
+    "spec": "197e8b6708ef076e",
+    "spec_rev": "918d280582190b2b762190178b2c89a0d066fa0d",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/spec/sequence/e1",
