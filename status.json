@@ -1,46 +1,31 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial2",
   "epoch": 3,
   "last": {
     "agent": {
       "effort": "max",
-      "exit": 1,
+      "exit": 0,
       "model": "claude-opus-5-5",
       "reason": "exit",
-      "session": "aac6e689-a681-45c2-932f-c75c711d3f75",
+      "session": "70a7819c-55e9-4770-bb8e-ba078fb86235",
       "turns": 1
     },
-    "at": "2026-12-17T06:26:42Z",
-    "debug": {
-      "detail": null,
-      "kind": "task",
-      "verify_log": "not run: the usage limit stopped the agent before it finished",
-      "verify_ok": false
-    },
-    "epoch": 2,
-    "outcome": "partial",
-    "progress": null,
+    "at": "2026-12-17T10:32:54Z",
+    "epoch": 3,
+    "outcome": "success",
+    "progress": "Nothing is left for the levels. Follow-ups (recorded in the toml, outside this task's files): (1) Derive FnSpecAt for memsetSpec from the musl memset proof (VerifiedLibraries/Musl/Proofs/Memset.lean, memsetUninitCallSpec), so that callers can discharge hmemset. (2) Move the generic lemmas to the shared library: wordsBytes and natBytes, forIn_loop_yield and forIn_loop_done, the BitVec facts of Arith.lean. (3) The core-Lean port of the Huffman termination and heap theory (Heap.lean, Tree.lean, Outer.lean) could be shared with other Lean 4.35 tracks.",
     "spec": "f4ab22e602ab1d47",
-    "summary": "",
+    "summary": "BZ2_hbMakeCodeLengths (huffman.c:63-148) is proved at L4 on the prooflib track (L4 by name, as the track's rule allows). Top theorems: Bzip2ProofLib.Fn.BZ2_hbMakeCodeLengths.hbMakeCodeLengths_refines (fn/BZ2_hbMakeCodeLengths/Proof.lean). It is an AbiCallOk contract for the 960-byte code atom from huffman.o; under it, len ends holding lenBytes (Bzip2.Oracle.Compress.Huffman.makeCodeLengths F maxLen) and freq is unchanged. The second theorem, hbMakeCodeLengths_refines_maxCodeLen, is the same contract at maxLen = 17, the value compress.c:450-451 passes. Work this session: Machine.lean cuts the 5176-byte frame into parent, weight and heap, and hands it back at the return. It also proves the return block (ret53), from0 (entry, then outer_run, then return), FnV2Ok, and hbMakeCodeLengths_model through liftFn_abiCallOk_decompiled_withMaxCalleeStack. Spec.lean and Proof.lean are plain files that import the Oracle; makeCodeLengths equals Model.mcl by rfl. Smaller changes: outer_run now also passes on the size of the result. Three BitVec lemmas (or_one_of_even, scale_bv, or_le_add32) were proved by bv_decide, which added a native-evaluation axiom; they now use core lemmas instead. The results toml records level L4, both theorems, the oracle, every precondition in words with why the library's caller meets it (compress.c:450-451, 266, 326-328, 413, 431; bzlib.c:194), terminates = true, uses = [] and blocked = ''. memset stays a C-library hypothesis; it is implied in principle by the musl memset proof, but that is not shown. The two AssertH calls are proved unreachable. The L4 chain is Bzip2.Proofs.Huffman.Tables.table_lengths (proofs/Bzip2/Proofs/Huffman/Tables.lean:110), which gives lengths in 1..17 that satisfy Spec.Huffman.Complete. Checks run: sh -c 'projects/bzip2/prooflib/check-task.sh BZ2_hbMakeCodeLengths' printed 'check-task: BZ2_hbMakeCodeLengths: ok (L4)' with exit 0. Before the bv_decide fix it had failed with 'depends on axioms #[..._native.bv_decide.ax_1_5 ...]'. #print axioms on both theorems gives [propext, Classical.choice, Quot.sound]. git status is clean. git diff --stat origin/master...HEAD shows 19 files changed, 6613 insertions and 5 deletions, all under projects/bzip2/prooflib/fn/BZ2_hbMakeCodeLengths/ plus results/BZ2_hbMakeCodeLengths.toml. Every huffman.c, compress.c and bzlib.c line cited, and every ProofLib, proofs/ and spec/ file:line cited, was re-read at that place; one off-by-one citation in the record was corrected.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": {
-    "claimed_at": "2026-12-17T08:40:31Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T10:30:44Z",
-    "kind": "work",
-    "nonce": "ba03668d0d038824",
-    "spec": "f4ab22e602ab1d47",
-    "spec_rev": "ac4e67c28d255417f80bda3868e85773f2bb850d",
-    "worker": "imlvts/corey-trial2"
-  },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/BZ2_hbMakeCodeLengths/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "dce8175914bc1c158b7b9a42c1235e0fd97badc6",
+    "head_sha": "30faa616953f44274aa0b76630a68d6e547188e4",
     "number": 168,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "f4ab22e602ab1d47",
