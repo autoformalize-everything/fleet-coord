@@ -1,19 +1,47 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T22:11:33Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T22:11:33Z",
-    "kind": "work",
-    "nonce": "363430f14bca60d6",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "55fe65c6-dc37-42ba-aa7f-f61ce2bbe52b",
+      "turns": 1
+    },
+    "at": "2026-12-17T22:15:46Z",
+    "debug": {
+      "detail": "checks/spec/scanline.lean:5 has `open Png.Spec.Header Png.Spec.Scanline` and then uses the type `Header` (lines 7-13), but the structure is `Png.Spec.Header` (declared in `namespace Png.Spec`, as STYLE.md requires to avoid linter.dupNamespace) and there is no `Png.Spec.Header.Header`. So `Header` cannot resolve: 'checks/spec/scanline.lean:7:20: error(lean.unknownIdentifier): Unknown identifier `Header`'. Other checks (header.lean:5, palette.lean:5) open `Png.Spec` as well. A workaround (an alias `Header` in Png.Spec.Scanline) would put a spurious declaration in the spec, so I did not add one.",
+      "kind": "spec_broken",
+      "spec_issue": {
+        "evidence": "checks/spec/scanline.lean:5 `open Png.Spec.Header Png.Spec.Scanline` then `#check (passSizes : Header \u2192 List (Nat \u00d7 Nat))` (line 7): check-task.sh prints 'checks/spec/scanline.lean:7:20: error(lean.unknownIdentifier): Unknown identifier `Header`'. STYLE.md and spec/Png/Spec/Header.lean declare the structure as Png.Spec.Header, with no Png.Spec.Header.Header. checks/spec/header.lean:5 and checks/spec/palette.lean:5 use `open Png.Spec Png.Spec.Header ...`.",
+        "kind": "contradictory_check",
+        "suggested_fix": "In checks/spec/scanline.lean line 5, change `open Png.Spec.Header Png.Spec.Scanline` to `open Png.Spec Png.Spec.Header Png.Spec.Scanline`. With that change the check passes against the committed Scanline.lean."
+      },
+      "verify_log": "verify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: no golden vectors yet\nverify: ok\nchecks/spec/scanline.lean:7:20: error(lean.unknownIdentifier): Unknown identifier `Header`\nchecks/spec/scanline.lean:8:19: error(lean.unknownIdentifier): Unknown identifier `Header`\nchecks/spec/scanline.lean:9:19: error(lean.unknownIdentifier): Unknown identifier `Header`\nunpackRow : \u2115 \u2192 \u2115 \u2192 List UInt8 \u2192 List \u2115\nchecks/spec/scanline.lean:13:2: error: invalid {...} notation, expected type is not of the form (C ...)\n  Header\nchecks/spec/scanline.lean:16:17: error: expected structure\nchecks/spec/scanline.lean:17:16: error: expected structure\nchecks/spec/scanline.lean:18:17: error: expected structure\nchecks/spec/scanline.lean:19:16: error: expected structure\nchecks/spec/scanline.lean:20:16: error: expected structure\nchecks/spec/scanline.lean:21:16: error: expected structure\nchecks/spec/scanline.lean:22:17: error: expected structure\nchecks/spec/scanline.lean:23:16: error: expected structure\nchecks/spec/scanline.lean:24:16: error: expected structure\ncheck-task: spec/scanline: FAILED (see checks/spec/scanline.lean for what the task must provide)\n",
+      "verify_ok": false
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "Nothing left on my side; once checks/spec/scanline.lean opens Png.Spec, check-task.sh should pass unchanged against the committed module.",
     "spec": "b936345a7bd142b3",
-    "spec_rev": "9ef9480b16ea456948270632f996ef9565c028f8",
+    "summary": "Wrote projects/libpng/spec/Png/Spec/Scanline.lean (passSizes, rowSizes, dataSize, unpackRow via a total `sample`, plus theorems length_unpackRow, sample_lt, dataSize_of_interlaceMethod_ne, length_rowSizes) and tests/Png/Test/SpecScanline.lean (#guards for non-interlaced and interlaced pass/row/data sizes, and unpackRow at depths 1, 2, 4, 8, 16, including padding bits). Committed. `verify.sh` passes: 'verify: packages: ok', 'sources: ok', 'build: ok', 'style: ok', 'axioms: ok', 'lint: ok', 'test: ok', 'verify: ok'. Changed files are only those two; git status is clean. `check-task.sh spec/scanline` fails only because of the check file itself (see spec_issue); with `open Png.Spec Png.Spec.Header Png.Spec.Scanline` in a scratch copy outside the repo, the check elaborates with no error and all its #guards hold.",
     "worker": "imlvts/corey-sonnet1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/libpng/spec/scanline/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "168a61aba056494b17d2b4b4e61cb6516d7624cf",
+    "number": 193,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "b936345a7bd142b3",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/193"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/spec/scanline",
