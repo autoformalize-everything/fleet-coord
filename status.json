@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "BZ2_hbMakeCodeLengths (huffman.c:63-148) stays at level \"none\" on the RefinedC track: RefinedC e52b77f's frontend cannot ingest it, and the C may only gain annotation lines. I re-checked the recorded blocker and looked behind it. (1) `refinedc check` still stops at fn/BZ2_hbMakeCodeLengths/BZ2_hbMakeCodeLengths.c:108:64-66 (huffman.c:102) with \"Not implemented: Variable name collision with [zz].\". UPHEAP and DOWNHEAP declare block-local zz/tmp/yy and are expanded four times (huffman.c:95, 101, 102, 109). The frontend hoists every local to function scope under its printed name, without Cerberus's unique number (ail_to_coq.ml:46-47, insert_bindings at 899-906), and panic exits. No annotation or option gets past it. (2) A scratch copy outside the repository with the macro locals hoisted (D1) stops at `parent[n1] = parent[n2] = nNodes;` (huffman.c:104) with \"Forbidden: nested assignment\" (ail_to_coq.ml:533). With that statement also split (D2), refinedc check passes (\"successfully checked\", 32 s), so these two constructs are all that stops L0. (3) A probe (D3) showed that RefinedC and Caesium require every integer cast to fit its target type (type_cast_int at int.v:240-242, CastOpII at lang.v:343-346, val_of_Z at val.v:165-170). So L1 on this track would already need the frequency-sum bound (the u32->Int32 cast at huffman.c:105) and code lengths <= 255 (the UChar store at huffman.c:119), which means a Huffman depth bound. The Oracle copy Bzip2Spec.MakeCodeLengths.make_code_lengths builds under Rocq 9.3.0 in the image. results/BZ2_hbMakeCodeLengths.toml now names that copy in `oracle`, gives both L0 blockers with exact errors and file:line citations, explains what L1/L2/L3 would need, and lists 6 followups: the two frontend limits, setup's notes, unsigned conversions in Caesium, check_task.py's L3 rule (callees at L2+) against CONTRACT.md section 8 (L1 allowed for oracle-less callees), and the copy's header. Checked: `sh -c 'projects/bzip2/refinedc/check-task.sh BZ2_hbMakeCodeLengths'` exits 0, printing \"check-task: BZ2_hbMakeCodeLengths is not ingested, as recorded: Not implemented: Variable name collision with [zz].\" and \"check-task: BZ2_hbMakeCodeLengths: ok at none\". `git status` is clean. `git diff --stat origin/master...HEAD` shows only projects/bzip2/refinedc/results/BZ2_hbMakeCodeLengths.toml (35 insertions, 3 deletions), in one commit (8010522).",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T08:40:31Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T08:40:31Z",
+    "kind": "review",
+    "nonce": "3cf3cb6b26e8abf3",
+    "spec": "ba428ebf065e1d4d",
+    "spec_rev": "ac4e67c28d255417f80bda3868e85773f2bb850d",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/BZ2_hbMakeCodeLengths/e1",
