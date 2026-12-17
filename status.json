@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added fuzz/unit/rows_diff.c and fuzz/ffi/Png/Ffi/Unit/Rows.lean (only these two files, committed). The harness reduces the input's first 4 bytes to width 1-70, height 1-70, one of the 15 colour type/depth pairs, interlaced, PNG_INTERLACE and (extra) PNG_PACKSWAP in transformations. It builds a png_struct with png_create_read_struct and the header fields png_handle_IHDR sets (pngrutil.c:933-967), calls png_read_start_row, then png_read_push_finish_row until pass is 7 (at most 70*70*7 calls), running png_do_read_interlace on the following input bytes for each row of an interlaced image with PNG_INTERLACE and pass < 6 (pngpread.c:656-661). It compares: the start record (pass, row_number, num_rows, iwidth, maximum_pixel_depth, transformed_pixel_depth, old_big_row_buf_size, zowner, ROW_INIT, PNG_INTERLACE bit), the (pass,row_number,num_rows,iwidth) tuple after each call, and each expanded row buffer (width, rowbytes, whole buffer incl. 16 slack bytes) with Png.Oracle.Rows.readStartRow/readPushFinishRow and Png.Oracle.Interlace.doReadInterlace. Stable words: 'rows: the start values differ', 'rows: the pass sequence differs', 'rows: an expanded row differs' (plus 'rows: libpng reports an error'). Deviation to note: a non-interlaced image's pass never leaves 0, so for it the harness stops after height+1 calls instead of 70*70*7 (documented in both headers). Checked: (1) verify.sh: 'verify: packages: ok', 'sources: ok', 'build: ok', 'style: ok', 'axioms: ok', 'lint: ok', 'test: ok', 'verify: ok'; check_fuzz.py --build: 'check_fuzz: ok (2 programs: ffi_smoke, rows_diff)'; run.sh rows 60 -runs=0 ran all 782 seed inputs ('Done 783 runs'). (2) Mutation test: corrupting the libpng side's start / steps / rows data (temporary, reverted) made the harness print exactly the three AFE-FUZZ lines, so each comparison is live on the seed corpus. (3) git status clean; git diff --stat origin/master...HEAD lists only the two allowed files (490 insertions). (4) The first sources run failed on a citation (a backticked `png_struct` before a pngrutil.c range); I reworded it. Citations re-read against upstream: pngrutil.c:933-967 (IHDR fields), 4423/4439-4443 (num_rows/iwidth), 3728 (final_width), 30-31 (png_pass_inc), pngpread.c:656-661, 841-842. 60 s fuzz run (run.sh rows 60), no finding, 0 AFE-FUZZ lines: 'stat::number_of_executed_units: 152764', 'stat::average_exec_per_sec: 2504', 'stat::new_units_added: 752', 'stat::slowest_unit_time_sec: 0', 'stat::peak_rss_mb: 440'.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T23:56:45Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T23:56:45Z",
+    "kind": "review",
+    "nonce": "6606c16d8b3a5aac",
+    "spec": "27e01fc5a7828513",
+    "spec_rev": "d07356869f831abf6cf5d1a1508b2e3a56342307",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/fuzz/unit-rows/e1",
