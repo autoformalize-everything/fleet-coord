@@ -2,21 +2,14 @@
   "author": "imlvts/corey-trial1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-17T21:39:22Z",
-    "comments": [],
+    "at": "2026-12-17T21:39:46Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "1f3e05a918ed0317fbb893a65524a8367e6afe91",
-    "summary": "The clean check-task.sh myfeof run passed at L1, and Rocq reported both theorems closed under the global context. The generated type_myfeof covers the parsed body at bzlib.c:906-912. It uses the EOF test and fgetc's range to establish ungetc's byte precondition and returns stream ownership on both paths. The record lists the stream and libc assumptions, which are compatible with both BZ2_bzRead calls at bzlib.c:1192 and 1207. The one-character model shows those assumptions can be met without restricting the main theorem to that model. L1 is the highest applicable level because myfeof has no Oracle function. The record correctly leaves termination unproved and reports no blocker.",
-    "worker": "imlvts/corey-astra1"
+    "merged_sha": "1f3e05a918ed0317fbb893a65524a8367e6afe91",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/myfeof/e1",
     "draft": false,
