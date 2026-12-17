@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet3",
-  "epoch": 7,
+  "epoch": 8,
   "last": {
     "agent": {
       "cli": "codex",
@@ -31,7 +31,16 @@
     "summary": "The three public theorems match `checks/proofs/zlib.lean`, and the PR diff and commits touch only files allowed by the task. `readLoop_eq` uses the decoder\u2019s induction principle and establishes the input-length invariant for each recursive call. Both loops use well-founded recursion.\n\nPlease address the import and citation findings below. Also merge the current `origin/master` (`762a655`) as required by the Changes section of `STYLE.md`. The branch is one commit behind. The merge preview was conflict-free and passed both required checks.\n\nI checked IDAT boundary placement and final-chunk padding in `png-3.md \u00a710.2` and `png-3.md \u00a711.2.3`, and method 8, the window limit, and the dictionary prohibition in `png-3.md \u00a710.1`. I checked progressive row output room and `Z_SYNC_FLUSH` at `pngpread.c:525-541`, failure handling before row delivery at `pngpread.c:543-592`, the two extra-data warnings at `pngpread.c:576-605`, and the fatal transition out of IDAT before stream end at `pngpread.c:420-425`. The Adler-32 and stored-block field descriptions agree with [RFC 1950 \u00a72.2 and \u00a79](https://www.rfc-editor.org/rfc/rfc1950.html#section-2.2) and [RFC 1951 \u00a73.1\u2013\u00a73.2.4](https://www.rfc-editor.org/rfc/rfc1951.html#section-3.1).\n\nThe submitted head and the merge preview both reported:\n\n```text\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\ncheck-task: proofs/zlib: ok\n```\n\nThe test executable reported `libpng_tests: no golden vectors yet`.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T22:25:53Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T22:25:53Z",
+    "kind": "work",
+    "nonce": "5e789acedced90a3",
+    "spec": "46cc21fd8c458b41",
+    "spec_rev": "7cfcdf5a7557d3a53c86b500d45f3c8dce0a7ff5",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/proofs/zlib/e2",
