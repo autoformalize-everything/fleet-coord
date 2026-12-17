@@ -1,46 +1,31 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial1",
   "epoch": 4,
   "last": {
     "agent": {
       "effort": "max",
-      "exit": 1,
+      "exit": 0,
       "model": "claude-opus-5-5",
       "reason": "exit",
-      "session": "7d5d2b38-42b4-44a3-8b1e-9aab8441c844",
+      "session": "8d0709eb-515b-4efc-8c27-ab4b3b8bc072",
       "turns": 1
     },
-    "at": "2026-12-17T00:33:44Z",
-    "debug": {
-      "detail": null,
-      "kind": "task",
-      "verify_log": "not run: the usage limit stopped the agent before it finished",
-      "verify_ok": false
-    },
-    "epoch": 3,
-    "outcome": "partial",
-    "progress": null,
+    "at": "2026-12-17T04:39:03Z",
+    "epoch": 4,
+    "outcome": "success",
+    "progress": "Nothing is left for this task. L2/L3 count in the trial only once trial/difffuzz/mainGtU.c has run its quota (trial/README.md:48); that was not checked here. The follow-ups are in the record (outside this task's paths): move mgt_facts.v's lemmas to rocqspec/theories/Gt.v; offer the array-insert normalisation and the can_solve/liTrace hooks as shared-library options; a trial/toolchains.md entry on do-while invariants (and a frontend annotation for block invariants, as setup work); the difffuzz harness header and Gt.v's header predate this record.",
     "spec": "ae0888f0ca0fe412",
-    "summary": "",
+    "summary": "mainGtU stays at L3 on the refinedc track (type_mainGtU against Bzip2Spec.Gt.main_gt, uses = [], terminates = false), and its check now fits the fleet's limits. Attempt 2's L3 proof took 1:22:44 and 14.5 GiB in a cold check, over the 1 h verify timeout and the 12 GB cap of check-task.sh outside the image; attempt 3's hook changes had never been checked. Timing the proof block by block in a scratch copy showed that RefinedC's frontend checks the do-while's body twice: it puts the loop invariant on the condition block and enters at the body (ail_to_coq.ml:1268-1293), so the body is also checked at the end of the twelve-comparison path, where the context is largest. No C annotation can place a block invariant, so mainGtU.c now names a manual proof with rc::manual_proof. refinedc check still generates type_mainGtU with its own statement from the spec and proves it by `refine mgt_type_mainGtU`. mgt_proof.v is RefinedC's generated script, with the loop invariant moved unchanged from the C and a second invariant on the body's first block (#14), so each part is checked once. Attempt 3's hooks were kept after measuring them (side conditions of block #0: 55 s -> 4 s; Lithium on block #0: 124 s -> 84-100 s). The preconditions are unchanged; results/mainGtU.toml's notes now describe the proof as it is, and two follow-ups were added. Checked: `sh -c 'projects/bzip2/refinedc/check-task.sh mainGtU'` on the final commit printed \"check-task: bzip2rc.fn.mainGtU.mainGtU.generated_proof_mainGtU.type_mainGtU: closed under the global context\" and \"check-task: mainGtU: ok at L3\", in 6:20 wall time, 375 s user CPU, peak RSS 7,273,512 kB by /usr/bin/time -v (earlier runs of the same proof: 6:09 and 6:23). fnskel: \"mainGtU is upstream/blocksort.c:345-469 plus annotations\". git status is clean, with nothing untracked, and `git diff --stat origin/master...HEAD` lists only fn/mainGtU/{mainGtU.c, proofs/mainGtU/mgt_facts.v, mgt_proof.v, mgt_rc.v, mgt_tac.v} and results/mainGtU.toml (against the local origin/master ref: the container has no network for a fetch). Every file:line reference in the record and in the new comments was re-read at its place (upstream blocksort.c, bzlib.c, bzlib_private.h, RefinedC's frontend and Lithium sources in /opt/refinedc, trial files).",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": {
-    "claimed_at": "2026-12-17T03:40:31Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T04:35:42Z",
-    "kind": "work",
-    "nonce": "a39cc9827ef4e8b8",
-    "spec": "ae0888f0ca0fe412",
-    "spec_rev": "6e07e1b3b9d4102642dddae4d1f896d74f23616b",
-    "worker": "imlvts/corey-trial1"
-  },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/mainGtU/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "a75b51289c9961c9acf665c594490ac219c3e036",
+    "head_sha": "5f1a0201ae86b84b2a398d1b6f1a3ad143b3d4fc",
     "number": 160,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "ae0888f0ca0fe412",
