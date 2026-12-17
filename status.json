@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "bdfce867-744b-425b-b0de-a6f52ed3de62",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-17T23:09:15Z",
-    "epoch": 5,
-    "outcome": "success",
-    "progress": "",
-    "spec": "197e8b6708ef076e",
-    "summary": "Addressed both review comments in the doc string of `crcRule` (projects/libpng/spec/Png/Spec/Sequence.lean). (1) The citation for an unknown critical chunk with a bad CRC now points to the default build. With PNG_READ_UNKNOWN_CHUNKS_SUPPORTED defined (`scripts/pnglibconf.h.prebuilt:86`), png_handle_unknown does not cache the chunk and calls `png_crc_finish` (`pngrutil.c:2886-2887`). That function uses critical handling (`pngrutil.c:359-362`), so the error is `png_chunk_error` (`pngrutil.c:345-351`; the call is on line 351). I read each of these lines before citing it. The old `pngrutil.c:2959`, which is in the #else branch, is gone. (2) The doc string now says `colorType` where it said `plteKind`. No code changed. Checks: `verify.sh && check-task.sh spec/sequence` printed `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `verify: ok` and `check-task: spec/sequence: ok`. `git status` is clean. `git diff --stat origin/master...HEAD` lists only spec/Png/Spec/Sequence.lean and tests/Png/Test/SpecSequence.lean.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T23:09:57Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T23:09:57Z",
-    "kind": "review",
-    "nonce": "46a1d951dbcdf653",
-    "spec": "197e8b6708ef076e",
-    "spec_rev": "918d280582190b2b762190178b2c89a0d066fa0d",
+    "at": "2026-12-17T23:11:40Z",
+    "comments": [],
+    "epoch": 6,
+    "outcome": "approve",
+    "reviewed_sha": "77099a2538e966ea56f9f8b7d196006a33039312",
+    "summary": "Approve. `verify.sh` printed `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok` and `verify: ok`. `check-task.sh spec/sequence` printed `check-task: spec/sequence: ok`. The diff touches only `spec/Png/Spec/Sequence.lean` and `tests/Png/Test/SpecSequence.lean`, both inside the task's Files.\n\nSpot checks against the sources:\n- **Table 7:** I compared every row of `placements` with `png-3.html` `id=\"table53\"`. IHDR, PLTE, IDAT and IEND match. The `beforePlte` group, the `afterPlte` group (bKGD, hIST, tRNS), pHYs, sPLT and eXIf (before IDAT), and tIME, iTXt, tEXt, zTXt (anywhere) all match. acTL, fcTL and fdAT are treated as unknown, as the task says.\n- **eXIf (`lateInLibpng`):** `CDeXIf` has `pos_before` 0 (`pngrutil.c:3066`), so libpng accepts it after IDAT. The quirk matches.\n- **PLTE in a non-indexed image (`plteStep`):** `png_handle_PLTE` (`pngrutil.c:999-1024`) checks in this order: duplicate, then IDAT (\"out of place\"), then grayscale (\"ignored\"), then length, then tRNS/bKGD via `png_has_chunk`. It then ends in `png_chunk_error` for an indexed image and a benign error otherwise (`pngrutil.c:1068-1077`). `plteStep` follows that. Its CRC handling matches `png_crc_finish_critical(..., color_type != PALETTE)` (`pngrutil.c:1048-1051`).\n- **IDAT run (`pngpread.c:205-238`):** the non-IDAT chunk after IDAT sets `PNG_AFTER_IDAT` before the chunk is handled. `stepWithHeader` does the same, so a chunk dropped for its CRC still ends the run. The \"Missing PLTE before IDAT\" and \"Missing IHDR before IDAT\" rejections match too.\n- **IEND:** `png_handle_IEND` (`pngrutil.c:1091-1105`) treats data as a benign error and the CRC as ancillary. `CDIEND` has `pos_after` `aIDAT`, so IEND with no IDAT before it is fatal, as in `effective`.\n- **Unknown critical chunk with a bad CRC:** the citation `pngrutil.c:2886-2887` reads `else png_crc_finish(...)`. `PNG_SAVE_UNKNOWN_CHUNKS_SUPPORTED` is defined at `scripts/pnglibconf.h.prebuilt:111`, so the chunk is not cached and the error is critical.\n- **Handlers that return `handled_error`:** the wrong-length tRNS (`pngrutil.c:1720-1726`) and tRNS in colour type 6 (`pngrutil.c:1759-1762`) match what `Palette.trns` and `Palette.bkgd` encode. The `accepted` and `seen` split in `State` implements `handled >= handled_saved` (`pngrutil.c:3219-3222`).\n\nThe `#guard`s in the test module and in the check cover each rule in both directions, including the PLTE-after-tRNS/bKGD cases that libpng accepted and ones it did not, with `strict`, `libpng` and single quirks.\n\nNot blocking:\n- A late IDAT with `ignoreLateIdat` is dropped, and a late IDAT with a bad CRC is rejected before that rule applies. This follows the task text (\"dropped (with the chunk's data)\") and the \"IDAT is always rejected\" CRC rule, and it is tested.\n- oFFs, pCAL and sCAL are treated as unknown ancillary chunks and kept anywhere. libpng gives them a position rule (`pngrutil.c:3083-3086`). The module doc states this choice, and the standard's Table 7 does not list them.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/spec/sequence/e1",
     "draft": false,
