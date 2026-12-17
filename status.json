@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Committed b77af34. Proved L3 with termination for BZ2_bzCompressEnd. The proofs cover all three parameter errors, the guarded frees and exact success memory under the default-style bzfree callback contract, and refinement of Compress.close with all three workspaces present. Ran the required checker, which printed 'check-task: BZ2_bzCompressEnd: ok (L3)'. Verified a clean git status with no untracked files and confirmed that git diff --stat origin/master...HEAD lists only the scoped proof, specification, and results record.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T20:50:12Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T20:50:12Z",
+    "kind": "review",
+    "nonce": "719532bb22a59a49",
+    "spec": "25636f5df93ab870",
+    "spec_rev": "31a7b03fa123630130a86d372fd1b93ad0fba475",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzCompressEnd/e1",
