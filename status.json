@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Commit 06eaf47 generalizes the L3 termination and refinement proof and exported Spec for BZ2_bzCompressEnd. Ownership is tracked by pointer and byte offset, and callback contracts describe the effects at the reached teardown states, including allocator bookkeeping. The proof composes those effects with clearing strm->state and refines Compress.close for a fully initialized stream. The required check returned 'check-task: BZ2_bzCompressEnd: ok (L3)'. A Lean instantiation returned 'Arena regression: four allocations released, context updated, state cleared'. The vendored C smoke test returned 'Vendored C arena regression: BZ_OK, state cleared, four slices released in order'. Git status reported 'nothing to commit, working tree clean' and the diff against origin/master contains only the three allowed files.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:07:21Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:07:21Z",
+    "kind": "review",
+    "nonce": "1ffbb00e6a6dcc67",
+    "spec": "25636f5df93ab870",
+    "spec_rev": "7a898f97b3bfc513e1c31b9f9542ca2ac68a8520",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzCompressEnd/e1",
