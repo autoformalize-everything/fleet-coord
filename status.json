@@ -1,48 +1,32 @@
 {
-  "author": "imlvts/corey-astra1",
+  "author": "imlvts/corey-sol1",
   "epoch": 5,
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a285ee-93d2-7d63-a247-844815922709",
+      "turns": 1
     },
-    "at": "2026-12-17T21:35:20Z",
-    "comments": [
-      {
-        "body": "`Hyps.next` and `LayOk.b_wr` require `next_out` to name a writable object even when `A = 0`. `BZ2_bzBuffToBuffDecompress` passes zero capacity through to the fast loop (`bzlib.c:1313-1330`) and returns `BZ_OUTBUFF_FULL` for a nonempty block (`bzlib.c:1339-1345`). I verified this with a string literal as the non-null destination. The output stores are guarded by room checks (`bzlib.c:545-547`, `bzlib.c:613-615`, `bzlib.c:623-626`). Allow the input pointer value to be preserved at zero capacity and require a writable output range only when `A > 0`. Update the exported spec and recorded preconditions to match.",
-        "line": 97,
-        "path": "projects/bzip2/bridge/fn/unRLE_obuf_to_output_FAST/Proof.lean"
-      },
-      {
-        "body": "`z_b` excludes output anywhere in the 44-byte stream prefix, including the padding before `next_out`. On the target layout, I verified that a fast `BZ2_bzDecompress` call with one byte of output room at stream offset 20 writes the expected byte there and returns `BZ_OK`. The fast loop accesses the stream's output pointer, room and totals at offsets 24 through 43 (`bzlib.c:545-553`, `bzlib.c:599-600`, `bzlib.c:664-678`). Restrict the output separation hypothesis to the stream bytes the function accesses, and update the memory overlay and recorded preconditions so the padding slice is covered.",
-        "line": 187,
-        "path": "projects/bzip2/bridge/fn/unRLE_obuf_to_output_FAST/Layout.lean"
-      }
-    ],
-    "epoch": 4,
-    "outcome": "changes",
-    "reviewed_sha": "9fe2cdbb94cd151acce7c05827d15c6dac3d0423",
-    "summary": "The required checker passed at L3. The refinement theorem applies `Output.run false` to the generated lift, proves a successful return with sufficient fuel, and accounts for the bytes written before plain corruption. The function has no callees, and the recorded L4 blocker matches the available proofs. Two output-memory assumptions still exclude calls that reach the fast loop in the vendored C.",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T21:35:24Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:40:31Z",
-    "kind": "work",
-    "nonce": "6fccff6df28c3a22",
+    "at": "2026-12-17T21:42:26Z",
+    "epoch": 5,
+    "outcome": "success",
+    "progress": "The accepted L3 result is complete. L4 requires an existing refinement theorem from Output.run to Bzip2.Spec, as recorded in blocked.",
     "spec": "5ae7d28dfbf29570",
-    "spec_rev": "b767505e834c7129d92402acd1aa2570658033b4",
+    "summary": "Committed 779c7fc. The L3 bridge proof and caller spec preserve next_out at zero capacity and allow output in bz_stream padding. The output range spans exactly avail_out bytes. The required checker returned \"check-task: unRLE_obuf_to_output_FAST: ok (L3)\". The vendored C regression cases returned \"zero-capacity read-only destination: BZ_OUTBUFF_FULL\" and \"stream padding at offset 20: BZ_OK, wrote 'a'\". Separate Lean checks verified zero-capacity pointer preservation and the padding byte overlay. git status reported \"nothing to commit, working tree clean\" and the diff from origin/master touched only the 11 allowed files.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/unRLE_obuf_to_output_FAST/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "9fe2cdbb94cd151acce7c05827d15c6dac3d0423",
+    "head_sha": "779c7fc278bdc2197b357ff7446f1fab0281540b",
     "number": 186,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "5ae7d28dfbf29570",
