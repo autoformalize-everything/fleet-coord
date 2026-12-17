@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sol1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T20:39:58Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T20:45:17Z",
-    "kind": "work",
-    "nonce": "4ae6e19365f7e6fa",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a285bb-fef5-7a70-9328-7c5fc9d0a4a1",
+      "turns": 1
+    },
+    "at": "2026-12-17T20:49:01Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "The task is complete at L3. L4 requires an existing Oracle-to-Spec theorem for Compress.close. The results record lists that blocker and the reusable pointer lemmas as a follow-up.",
     "spec": "25636f5df93ab870",
-    "spec_rev": "1712ffa1f030794fc1e0d4163568d4af2cd520c4",
+    "summary": "Committed b77af34. Proved L3 with termination for BZ2_bzCompressEnd. The proofs cover all three parameter errors, the guarded frees and exact success memory under the default-style bzfree callback contract, and refinement of Compress.close with all three workspaces present. Ran the required checker, which printed 'check-task: BZ2_bzCompressEnd: ok (L3)'. Verified a clean git status with no untracked files and confirmed that git diff --stat origin/master...HEAD lists only the scoped proof, specification, and results record.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/BZ2_bzCompressEnd/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "b77af344a4352a243b92ffe7bb353b4aa4be2c98",
+    "number": 176,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "25636f5df93ab870",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/176"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_bzCompressEnd",
