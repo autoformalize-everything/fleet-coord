@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -26,7 +26,16 @@
     "summary": "The required check passed at L3 from a scratch copy of the PR head. The proof runs the generated lift, proves return under its assumptions, and applies Compress.close directly. There are no library callees to list in uses. I also confirmed that the proofs tree has no Oracle-to-Spec theorem for Compress.close. The success preconditions exclude valid calls through the public custom allocator API. I confirmed both cases below against the vendored C. Please generalize the success theorem and exported Spec, and record the revised preconditions in the TOML.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T20:52:22Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T20:52:22Z",
+    "kind": "work",
+    "nonce": "4174c399552e850b",
+    "spec": "25636f5df93ab870",
+    "spec_rev": "31a7b03fa123630130a86d372fd1b93ad0fba475",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzCompressEnd/e1",
