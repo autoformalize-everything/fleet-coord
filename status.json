@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "effort": "high",
@@ -25,7 +25,16 @@
     "summary": "The change does what the task asks: `effective` matches `checks/spec/sequence.lean`, the placement table is data with one row per chunk type and a section for each, and the #guards cover every rule in the task's list in both directions. I ran both checks myself. `projects/libpng/tools/verify.sh` reports `verify: packages/sources/build/style/axioms/lint/test: ok` and `verify: ok`. `tools/check-task.sh spec/sequence` reports `check-task: spec/sequence: ok`. The diff touches only `spec/Png/Spec/Sequence.lean` and `tests/Png/Test/SpecSequence.lean`.\n\nWhat I checked against the sources:\n(1) The rows of Table 7 in `standard/png-3.html` (`table53`) match `placements` for multiplicity and place. acTL, fcTL and fdAT are left out, as the task says.\n(2) `png_handle_chunk` (`pngrutil.c:3132-3144`) sends an unknown or handler-less chunk to `png_handle_unknown` before it tests for IHDR. The APNG handlers are NULL (`pngrutil.c:2980-2982`), so `allowUnknownBeforeIhdr` and the treatment of APNG chunks as unknown are right.\n(3) PLTE: `CDPLTE` has pos_before 0 and multiple 1, so every PLTE check is in `png_handle_PLTE`. Its order (duplicate, after IDAT, grey, invalid, tRNS/bKGD; `pngrutil.c:999-1024`) and the fatal/benign split at `pngrutil.c:1068-1077` match `plteStep`. The CRC is handled as ancillary outside colour type 3 (`pngrutil.c:1048-1051`), and the return value is ignored, which is `useBadCrcPlteInRgb`.\n(4) `png_has_chunk` reads only chunks added when `handled >= handled_saved` (`pngrutil.c:3219-3222`, `pngpriv.h:1788-1791`). The tRNS handler returns handled_error for a wrong length and for colour type 6 (`pngrutil.c:1722-1726`, `1761-1762`), and the bKGD handler does the same for a wrong length (`1807-1812`). This is what `accepted` models.\n(5) `pngpread.c:205-238`: a non-IDAT chunk after IDAT sets AFTER_IDAT before it is handled, so a chunk dropped for its CRC still ends the run, and a late IDAT is the benign \"Too many IDATs found\".\n(6) eXIf has pos_before 0 (`pngrutil.c:3066`), and oFFs/pCAL/sCAL are at `pngrutil.c:3083-3086`.\n\nOne citation is wrong, and it is a reason for changes:\n- `crcRule` cites `png_crc_finish`, `pngrutil.c:2959` as the place where an unknown critical chunk with a wrong CRC is rejected. That line is in the `#else /* !PNG_READ_UNKNOWN_CHUNKS_SUPPORTED */` branch of `png_handle_unknown`, which the default build (`scripts/pnglibconf.h.prebuilt:86` defines PNG_READ_UNKNOWN_CHUNKS_SUPPORTED) does not compile. In that build the check is at `pngrutil.c:2886`: `keep` is AS_DEFAULT, so the chunk is not cached and `png_crc_finish(png_ptr, length)` runs. `png_crc_finish` treats the chunk as critical (`pngrutil.c:359-362`), so the CRC error is `png_chunk_error` (`pngrutil.c:345-350`). STYLE.md asks for a citation of the place the check is made, in the configuration you describe.\n- In the same doc string, `plteKind` names no parameter; the argument is `colorType`.\n\nNot required, for your information: with a single quirk, the order of PLTE checks can differ from libpng's. With only `allowMisplacedAncillary`, `[ihdr2, tRNS(6 bytes), PLTE [1,2], IDAT, IEND]` drops the invalid PLTE because it follows the tRNS. libpng tests 'invalid' (`pngrutil.c:1008-1009`) before the tRNS/bKGD test (`1022-1024`), so with `ignoreInvalidPlteInRgb` off it would reject. Under `strict` and `libpng` the two agree, and the task does not settle the mixed case.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T23:06:45Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T23:06:45Z",
+    "kind": "work",
+    "nonce": "81e04a76d60df7b7",
+    "spec": "197e8b6708ef076e",
+    "spec_rev": "918d280582190b2b762190178b2c89a0d066fa0d",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/spec/sequence/e1",
