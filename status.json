@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T08:43:31Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T10:03:42Z",
-    "kind": "work",
-    "nonce": "c1f0f5c781ae5f9d",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "058c831c-282e-4a69-991d-575e11dd1561",
+      "turns": 1
+    },
+    "at": "2026-12-17T10:04:16Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing left for this task. Follow-ups outside its files are in the record's notes: move Mem.lean's Int32 and op lemmas, the stack-array lemmas and Init.lean's alloca/junk/frame lemmas to the shared library (bridge/Bzip2/Bridge/Proofs/Ops.lean); move Oracle.lean's Oracle-side lemmas (dres/ures, RootSum, MI, mi_step, rootSum_init, initWeight_get, mu_init_le, initWeight_lt, ...) to proofs/Bzip2/Proofs/Huffman/; the library still lacks a lemma that Library.link meets the callees' Specs (fuel monotonicity).",
     "spec": "7c9dcd6ff729ed73",
-    "spec_rev": "c1ba016e16317a54ddaef06146eb058012c6fc60",
+    "summary": "BZ2_hbMakeCodeLengths (huffman.c:63-148) is proved at L4 on the bridge track. hbMakeCodeLengths_refines (L2, Proof.lean): for any Env E and a memory meeting Hyps (len a live writable object with room for alphaSize bytes; freq 4-aligned in a live object holding the counts F as 32-bit words, possibly in the same object as len; 2 <= alphaSize <= 258; sum of counts <= 2^22) and 15 <= maxLen < 2^31, there is k <= fuelBound such that for every fuel the lifted function returns .ok with memory `after`: len's alphaSize bytes hold BitVec.ofNat 8 of the Oracle's makeCodeLengths F maxLen, every other byte of the caller's objects unchanged, and the three local arrays dead after them (their final words existential). hbMakeCodeLengths_spec (L4): maxLen = 17, chained with Bzip2.Proofs.Huffman.Tables.table_lengths (alphaSize lengths in 1..17 with Spec.Huffman.Complete). entry_spec (Spec.lean): entry meets Spec in AGENTS.md's form with fuel >= fuelBound = 1034 + 1500600 * (2^22 + 259). uses = [] (the only call, BZ2_bz__AssertH__fail in bb82/bb267, is never reached; nothing is assumed of E), terminates = true. Files: Mem, Oracle, Heap, MergeStep, Build, Lengths, Trip, Loop, Init, Proof, Spec (.lean) in bridge/fn/BZ2_hbMakeCodeLengths/, and the record results/BZ2_hbMakeCodeLengths.toml with every precondition in words and the caller's reasons (compress.c, bzlib.c, bzlib_private.h lines read and cited). Checked: `sh -c 'projects/bzip2/bridge/check-task.sh BZ2_hbMakeCodeLengths'` prints `check-task: BZ2_hbMakeCodeLengths: ok (L4)` (exit 0; one earlier run printed `FAIL ... does not build` because a second, concurrent run of mine shared its build directory; run alone it passed both times). `#print axioms` on all three theorems: [propext, Classical.choice, Quot.sound]. A full rebuild of the function's modules has no warnings in them, and no line is longer than 100 characters. `git status --short` is empty; `git diff --stat origin/master...HEAD`: 12 files changed, 3096 insertions(+), 5 deletions(-), all under projects/bzip2/bridge/fn/BZ2_hbMakeCodeLengths/ (Lifted.lean untouched) plus projects/bzip2/bridge/results/BZ2_hbMakeCodeLengths.toml.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/BZ2_hbMakeCodeLengths/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "f4d3df71ef07adb21aa440bedeb38d1c1dc6000d",
+    "number": 169,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "7c9dcd6ff729ed73",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/169"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_hbMakeCodeLengths",
