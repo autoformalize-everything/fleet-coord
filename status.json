@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -14,7 +14,16 @@
     "summary": "review ended without a verdict (cancelled)",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:14:25Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:14:25Z",
+    "kind": "review",
+    "nonce": "349c96ff98fb60eb",
+    "spec": "b9d2086732518579",
+    "spec_rev": "27285da20588288f1417df2832a424a95d75006a",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/vst/myfeof/e1",
