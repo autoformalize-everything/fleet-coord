@@ -3,32 +3,56 @@
   "epoch": 3,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "9ae65642-bf00-45ac-825f-79a5537c751b",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-17T21:47:04Z",
-    "epoch": 2,
-    "outcome": "success",
-    "progress": "",
-    "spec": "d7fd53b32039eb43",
-    "summary": "The earlier attempt reported spec_broken because Mathlib's dupNamespace linter rejected Png.Spec.Header.Header. STYLE.md:10-12 now covers this: the structure is declared in `namespace Png.Spec` and its functions (channels, bitsPerPixel, rowBytes, parse, plus helpers validDepth and uint32) are in `namespace Png.Spec.Header`. I made that change in spec/Png/Spec/Header.lean, removed a stray `example`, and made tests/Png/Test/SpecHeader.lean `open Png.Spec Png.Spec.Header` as checks/spec/header.lean does. I re-read the cited libpng lines (png.c:1969-1973, 2011-2019, 2021-2025, 2044-2077, 2093-2121, pngrutil.c:41-47 and 922-926, pngpriv.h:754-757) and they match the doc comment. Result of `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/header'`: verify: packages: ok, sources: ok, build: ok, style: ok, axioms: ok, lint: ok, test: ok, verify: ok, then check-task: spec/header: ok. `git diff --stat origin/master...HEAD` shows only Header.lean and SpecHeader.lean, and the tree is clean.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T21:47:46Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:47:46Z",
-    "kind": "review",
-    "nonce": "fe459531ae79f5ce",
-    "spec": "d7fd53b32039eb43",
-    "spec_rev": "5ba1aacff70ddaf7505fe460405d67024f1a2325",
+    "at": "2026-12-17T21:50:43Z",
+    "comments": [
+      {
+        "body": "Scope the libpng agreement to IHDR payload checks and name the readers and build configuration as required by `STYLE.md`. The project\u2019s `scripts/pnglibconf.h.prebuilt` enables `PNG_MNG_FEATURES_SUPPORTED` and `PNG_SET_USER_LIMITS_SUPPORTED`. The progressive reader rejects an IHDR length other than 13 in `pngpread.c:240-246`. The sequential reader uses `png_handle_chunk` from `pngread.c:136-137`, with the IHDR bounds at `pngrutil.c:3050` and enforcement at `pngrutil.c:3163-3164`, `pngrutil.c:3189-3199`, and `pngrutil.c:3207-3210`. The simplified API calls `png_read_info` at `pngread.c:1278-1287`. Cite how the readers reach the shared field checks through `pngrutil.c:972-976` and `pngset.c:453-455`, and make clear that `png.c:2121` is the common exit for failures inside `png_check_IHDR`. A dimension above the 31-bit bound already fails at `pngrutil.c:41-46` on the read path.",
+        "line": 16,
+        "path": "projects/libpng/spec/Png/Spec/Header.lean"
+      },
+      {
+        "body": "Describe the MNG exception in terms of the actual conditions. In an MNG-enabled build, filter 64 requires RGB or RGBA, a clear `PNG_HAVE_PNG_SIGNATURE` bit, and permission for `PNG_FLAG_MNG_FILTER_64` (`png.c:2093-2110`). The bit can be clear even with a valid PNG signature. The progressive reader checks the signature and leaves the bit clear (`pngpread.c:148-178`). The sequential reader sets it if fewer than three signature bytes had already been checked (`pngrutil.c:120-144`). Cite the permission setter at `pngset.c:1557-1566` where you describe the opt-in. Keep this as libpng configuration, outside the Lean parser.",
+        "line": 28,
+        "path": "projects/libpng/spec/Png/Spec/Header.lean"
+      },
+      {
+        "body": "Limit the `PNG_ROWBYTES` equivalence to valid IHDR values. The structure admits arbitrary `Nat` fields, so `bits >= 8` only implies divisibility by 8 for the valid color/depth combinations. Cite `png-3.md \u00a77.3` for excluding the filter byte, alongside `png-3.md \u00a77.2` for scanline packing.",
+        "line": 39,
+        "path": "projects/libpng/spec/Png/Spec/Header.lean"
+      },
+      {
+        "body": "Include palette indices in this definition\u2019s docstring. For color type 3, Table 12 specifies one palette index per pixel, with the palette samples stored separately. The returned value of 1 is correct. `png-3.md \u00a711.2.1`.",
+        "line": 67,
+        "path": "projects/libpng/spec/Png/Spec/Header.lean"
+      },
+      {
+        "body": "Add a docstring for `two` identifying it as the four-byte encoding of dimension 2. `STYLE.md` requires a docstring for every definition.",
+        "line": 10,
+        "path": "projects/libpng/tests/Png/Test/SpecHeader.lean"
+      },
+      {
+        "body": "Spell out the second citation as `png-3.md \u00a711.2.1`, using the full format required by `STYLE.md`.",
+        "line": 23,
+        "path": "projects/libpng/tests/Png/Test/SpecHeader.lean"
+      },
+      {
+        "body": "Cite `png-3.md \u00a711.2.1` for the IHDR fields and their interpretation, and keep `png-3.md \u00a77.2` for scanline packing.",
+        "line": 50,
+        "path": "projects/libpng/tests/Png/Test/SpecHeader.lean"
+      }
+    ],
+    "epoch": 3,
+    "outcome": "changes",
+    "reviewed_sha": "3a52162900eed18bf011d1fc10bd399c4b4a1e96",
+    "summary": "The Lean implementation provides the requested IHDR parser and size functions, and the diff stays within the task\u2019s allowed files. I checked the big-endian dimensions and 31-bit bound, the indexed-color and RGB/alpha depth restrictions, the method bytes, the reader-specific length checks, and packed scanline rounding against `png-3.md \u00a77.1`, `png-3.md \u00a77.2`, `png-3.md \u00a711.2.1`, and the vendored C. The requested changes correct and complete the documentation and citations. Please also merge the current `origin/master` (`db7d5e9`), which is one commit ahead of the branch\u2019s base, as required by `STYLE.md`.\n\nI ran both scripts on the PR head in a scratch checkout. `projects/libpng/tools/check-task.sh spec/header` reported `check-task: spec/header: ok`. `projects/libpng/tools/verify.sh` reported\n\n```text\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\n```",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/libpng/spec/header/e1",
     "draft": false,
@@ -40,7 +64,7 @@
     "spec": "d7fd53b32039eb43",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/66"
   },
-  "rounds": 0,
+  "rounds": 1,
   "strikes": 0,
   "task": "libpng/spec/header",
   "v": 1
