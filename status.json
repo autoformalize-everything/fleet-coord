@@ -1,48 +1,32 @@
 {
-  "author": "imlvts/corey-trial1",
+  "author": "imlvts/corey-astra1",
   "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a285df-f025-7681-8620-1c900518706d",
+      "turns": 1
     },
-    "at": "2026-12-17T21:18:44Z",
-    "comments": [
-      {
-        "body": "LayOk requires distinct allocation IDs for the stream, output buffer, DState and tt. A caller can put its bz_stream and output array in one struct and decompress through BZ2_bzDecompress (bzlib.c:808-822). The supported bzalloc callback can also return disjoint slices of one arena for DState and tt (bzlib.c:505-510, decompress.c:218). These calls leave the accessed ranges disjoint but can never satisfy the current object inequalities in the bridge's allocation model. Express separation by byte range for these regions and make cur and the exported postcondition preserve all updates when the ranges share an object. Update the results preconditions and the caller justification to match.",
-        "line": 151,
-        "path": "projects/bzip2/bridge/fn/unRLE_obuf_to_output_FAST/Layout.lean"
-      },
-      {
-        "body": "Remove the trailing whitespace here and on lines 211, 322 and 432. The project's STYLE.md forbids it, and git diff --check reports all four lines.",
-        "line": 100,
-        "path": "projects/bzip2/bridge/fn/unRLE_obuf_to_output_FAST/RandBlocks.lean"
-      }
-    ],
-    "epoch": 2,
-    "outcome": "changes",
-    "reviewed_sha": "8e442e14aebbf69f9d61887f92c5e071d2856f18",
-    "summary": "The task check passed at L3. The proof runs the generated LLVM translation, applies the named Oracle to both branches, and proves return within finite fuel under Hyps. The recorded L4 blocker is accurate. The layout assumptions still exclude valid streaming callers. A test against the vendored library returned BZ_STREAM_END and produced all 10 expected bytes with the stream, output buffer, DState and tt in disjoint regions of a single allocation.",
-    "worker": "imlvts/corey-sol2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T21:19:24Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:29:32Z",
-    "kind": "work",
-    "nonce": "73475ba4bc22775e",
+    "at": "2026-12-17T21:29:51Z",
+    "epoch": 3,
+    "outcome": "success",
+    "progress": "Complete at L3. The results record documents the L4 blocker. No existing theorem connects Output.run to Bzip2.Spec.",
     "spec": "5ae7d28dfbf29570",
-    "spec_rev": "9941c2339d33c6975e88f149e13c63937d7e8c33",
+    "summary": "Committed 20300cd, 66383ba and 9fe2cdb. Proved L3 refinement of Output.run false with termination for disjoint byte ranges, including DState, bz_stream, output and tt in one allocation. The exported postcondition preserves all updates and bounds physical writes, including unreported writes on plain corruption. Updated the caller justification and removed trailing whitespace. The required clean check reported \"check-task: unRLE_obuf_to_output_FAST: ok (L3)\". A separate Lean example with all four ranges in one allocation passed. git diff --check was clean, git diff --stat origin/master...HEAD showed only the 11 allowed files, and git status reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/unRLE_obuf_to_output_FAST/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "8e442e14aebbf69f9d61887f92c5e071d2856f18",
+    "head_sha": "9fe2cdbb94cd151acce7c05827d15c6dac3d0423",
     "number": 186,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "5ae7d28dfbf29570",
