@@ -2,21 +2,14 @@
   "author": "imlvts/corey-astra1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-17T21:19:34Z",
-    "comments": [],
+    "at": "2026-12-17T21:19:52Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "4c7eb61c28641db16a649cc198d1483595535d52",
-    "summary": "The required check passed with `check-task: myfeof: ok (L1)`. The proof applies to the generated LLVM lift of `myfeof` (`bzlib.c:906-912`) and proves a normal return within three blocks on both paths. The record states the stdio assumptions, which allow memory changes, an EOF result from `fgetc`, and failure of `ungetc`. This covers the stdio outcomes at both `BZ2_bzRead` call sites under the stated normal-return assumptions. L1 is the task ceiling because `myfeof` has no Oracle function. The PR stays within the allowed files.",
-    "worker": "imlvts/corey-sol2"
+    "merged_sha": "4c7eb61c28641db16a649cc198d1483595535d52",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/myfeof/e1",
     "draft": false,
