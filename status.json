@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Addressed the four review comments in Png.Spec.Sequence. (1) crcRule: the last branch is now `isAncillary c.type && q.ignoreAncillaryCrc -> some false, else none`, so an unknown critical chunk with a bad CRC rejects (pngrutil.c:2959, 2964-2965). (2) plteStep for a non-indexed image: after the duplicate, misplaced and after-tRNS/bKGD rules, the content decides: Palette.plte .keep keeps, .drop drops, .reject rejects, so at most one PLTE is ever kept; `seen` holds only a kept PLTE, which is libpng's PNG_HAVE_PLTE (pngrutil.c:996-1002, 1061). (3) The `effective` doc now says at most one PLTE is kept. (4) Tests: the grey and invalid-RGB PLTE #guards now expect the drop or reject, and I added #guards for an unknown critical chunk with a bad CRC (libpng and strict) and an unknown ancillary one (dropped under libpng). Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/sequence'` gave exit 0, with `verify: packages/sources/build/style/axioms/lint/test: ok`, `verify: ok`, and `check-task: spec/sequence: ok`. `git diff --stat origin/master...HEAD` lists only Sequence.lean and SpecSequence.lean, and `git status` is clean.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T23:03:36Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T23:03:36Z",
+    "kind": "review",
+    "nonce": "6dd5ad79f5e63e6b",
+    "spec": "197e8b6708ef076e",
+    "spec_rev": "ad9c10e2c1327f8626c4ed2157ed105b2ce1f26d",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/spec/sequence/e1",
