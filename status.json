@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 2,
+  "epoch": 3,
   "failed_at": "2026-12-17T20:39:02Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Implemented the four allocator frees of Compress.close in Rocq, generated its OCaml extraction, and added a Lean\u2013Rocq fuzzer that checks both allocator fields under the documented success-path preconditions. Commits fbe8c0a and 24db594. The required command passed: 'extract.sh: ok: ocaml/ matches the extraction' and 'Done 28737360 runs in 121 second(s)' without a finding. The step 6 mutation omitted the fourth free and produced 'AFE-FUZZ: BZ2_bzCompressEnd: Rocq and Lean allocator results differ' in 0.094 seconds. Restored the fourth free and regenerated the extraction. Checked git status ('nothing to commit, working tree clean') and the diff against origin/master ('7 files changed, 349 insertions(+)'), with exactly the seven allowed paths.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:12:21Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:12:21Z",
+    "kind": "review",
+    "nonce": "30518e5e6e5b8c57",
+    "spec": "e3e0cb6b43a6b3bf",
+    "spec_rev": "b2a531a7aa84144cb9f86548a8afa40ff0d9d059",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/rocqspec/BZ2_bzCompressEnd/e2",
