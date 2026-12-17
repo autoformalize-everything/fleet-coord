@@ -2,20 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 4,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-17T22:39:11Z",
-    "comments": [],
+    "at": "2026-12-17T22:39:52Z",
+    "by": "admin",
     "epoch": 4,
-    "outcome": "approve",
-    "reviewed_sha": "67d0bc0b82965e031b6ff315328c713e3acf8cc9",
-    "summary": "Approved. The PR changes only the two listed files (Spec/Palette.lean, Tests/SpecPalette.lean). I ran verify.sh and check-task.sh spec/palette myself. Output: `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `verify: ok`, `check-task: spec/palette: ok`. The definitions have the signatures that checks/spec/palette.lean states.\n\nI checked these claims against the C source and png-3.md:\n1. PLTE in colour types 0 and 4 is 'ignored in grayscale PNG' (pngrutil.c:1005-1006), so `ignorePlteInGrey` gives drop and strict gives reject for any length, the empty one too.\n2. A bad length (not a multiple of 3, or above 768) is 'invalid' (pngrutil.c:1008-1009). It is fatal through png_chunk_error in type 3 and benign in types 2 and 6 (pngrutil.c:1068-1078), which matches the code's `reject` in type 3 and `ignoreInvalidPlteInRgb` in 2/6.\n3. An empty PLTE passes the length tests and then fails png_set_PLTE (pngset.c:777-785). The mng_features_permitted flag is absent in the default build, so it is `reject` in every mode.\n4. Truncation: in type 3 with more than 2^bitDepth entries (256 or fewer), num is clamped to 1<<bit_depth (pngrutil.c:1033-1041), which is `truncatePalette`.\n5. tRNS lengths per colour type and the alpha-channel case match pngrutil.c:1706-1762. For type 3, length must be 1 to num_palette. png_set_tRNS only warns for out-of-range samples (pngset.c:1240-1258) and stores them unmasked. png-3.md \u00a711.3.1.1 says decoders must mask, and `maskSamples` does that.\n6. bKGD: the length check (pngrutil.c:1807-1812) and the 'invalid gray level' and 'invalid color' tests (pngrutil.c:1849-1873) agree with `bkgd`, including the equivalence of the byte test and `v < 2^bitDepth` at depths 8 and below. A type 3 index is not judged, as the task says.\n7. Citations: I read every cited line, including the reader-dispatch citations (pngpread.c:281-285, pngread.c:164-165, pngrutil.c:3196-3199, pngread.c:61-62, pngerror.c:463-464, png.c:273, pngset.c:1564) and PNG_BENIGN_READ_ERRORS_SUPPORTED at line 23 of scripts/pnglibconf.h.prebuilt. All are accurate.\n\nThe #guards cover each quirk in both directions, and they also check that a quirk does not apply to another colour type. Nothing further is needed.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "67d0bc0b82965e031b6ff315328c713e3acf8cc9",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/spec/palette/e1",
     "draft": false,
