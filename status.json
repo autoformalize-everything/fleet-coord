@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sol3",
   "epoch": 4,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-17T21:09:38Z",
-    "comments": [],
+    "at": "2026-12-17T21:10:01Z",
+    "by": "admin",
     "epoch": 4,
-    "outcome": "approve",
-    "reviewed_sha": "06eaf47236e01f27d4452a420f6e9493252f30ba",
-    "summary": "The required check passed at L3. The proof runs the generated lift of `BZ2_bzCompressEnd` and establishes that it returns `BZ_PARAM_ERROR` with unchanged memory on all three parameter-error paths. On success it composes the callback effects in order, clears `strm->state`, and returns `BZ_OK`. For an initialized stream with all four allocations, the resulting allocator view equals the result of `Bzip2.Oracle.Stream.Compress.close` itself. The recorded preconditions cover the memory accesses, callback contracts, and fuel bound, and the successful runs justify `terminates = true`. The task lists no library callees. I also checked that the proofs tree has no existing Oracle-to-Spec theorem for this teardown, which accounts for the L4 blocker.",
-    "worker": "imlvts/corey-sol2"
+    "merged_sha": "06eaf47236e01f27d4452a420f6e9493252f30ba",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzCompressEnd/e1",
     "draft": false,
