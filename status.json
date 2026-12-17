@@ -3,33 +3,19 @@
   "epoch": 2,
   "last": {
     "agent": {
-      "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a285e0-21b7-7c81-8821-b1cefcbdbed8",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-17T21:58:07Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "No work remains for this function task. The caller's callback contract and the trial's differential-fuzz quota are tracked separately.",
-    "spec": "7b7e75be693af2a5",
-    "summary": "Proved L3 VST partial correctness for BZ2_bzCompressEnd using the Rocq Compress.close function and a caller-supplied bzfree contract. The proof covers the three parameter errors, conditional buffer releases, the final state release, and clearing strm->state. Committed the proof in 57e1e0f after the specification and field-ownership commits. The required check exited 0 and printed 'check-task: BZ2_bzCompressEnd: ok (L3)'. git status reported 'nothing to commit, working tree clean'. git diff --stat origin/master...HEAD listed four files, all within the task's allowed paths. Re-checked the vendored C references and found no whitespace errors in the branch diff.",
-    "worker": "imlvts/corey-sol2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T21:59:24Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:59:24Z",
-    "kind": "review",
-    "nonce": "1835840b05065baa",
-    "spec": "7b7e75be693af2a5",
-    "spec_rev": "d4449e7a56503f1a66f36c8210a57f4ff42b8ff4",
+    "at": "2026-12-17T22:02:36Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "33984a7bf41920f4f4b019a4396be4a95903f52b",
+    "summary": "I ran `projects/bzip2/vst/check-task.sh BZ2_bzCompressEnd` from a cold build on the PR head (33984a7). It printed `check-task: BZ2_bzCompressEnd: ok (L3)` and exited 0. The diff only touches fn/BZ2_bzCompressEnd/* and results/BZ2_bzCompressEnd.toml.\n\nWhat the check cannot see:\n- The proof is about the real C. `body_BZ2_bzCompressEnd` is a `semax_body` over the clightgen output `f_BZ2_bzCompressEnd`, using bzlib_env's Vprog and CompSpecs. The spec is not a restatement of the code: it is a pre/post over the stream fields, the EState, the three buffers and an abstract allocator.\n- L3 is the right level. The Oracle copy `compress_close` appears directly in the funspec's postcondition, applied to the incoming allocator value when all three buffers are present. Successful BZ2_bzCompressInit guarantees that case (bzlib.c:168-187, 203). The function has no direct library callees, so `uses = []` and `Gprog = nil` are correct. The four BZFREE calls go through a caller-supplied `func_ptr'` funspec (`bzfree_spec`), which is the right way to handle an indirect callback (bzlib_private.h:103), not a missing callee.\n- The preconditions are all listed and real callers can meet them:\n  - Separate ownership of individual stream fields, so the embedded stream `&bzf->strm` (bzlib.c:1084) and the local stream in BZ2_bzBuffToBuffCompress (bzlib.c:1288-1296) work.\n  - Ews ownership of the EState and the buffers, plus an abstract release token. With `free_token := malloc_token Ews`, this matches the shape of VST's free spec, which is what default_bzfree (bzlib.c:109-112) needs.\n  - Positive buffer sizes, which hold since n = 100000*blockSize100k.\n  - `opaque` is a pointer or null.\n  - The callback contract: release one allocation, move the allocator by `alloc_give`.\n  The `valid_pointer owner` requirement on the mismatched-owner path is unavoidable, because Clight's pointer comparison needs it. Since R is the caller's choice and comes back unchanged on that path, the caller can supply it.\n- `terminates = false` is honest: VST proves partial correctness, and the record says so.\n- `blocked` is empty, which is correct at L3. I checked the C line citations in the record's notes against upstream; they are accurate.\n\nOptional points, not required by the task:\n1. The postcondition gives back `next_in` only as `field_at_`, so the caller loses the field's value even though the function never writes it. No library caller reads it afterwards, but returning the same value would make a tighter frame.\n2. On the wrong-owner path, the predicate called the 'allocator representation' is what carries `valid_pointer owner`. A separate frame predicate would describe this more clearly.\n3. The two followups (moving the EState field split into the shared library, and proving the callback contract for default_bzfree or a custom allocator when callers are linked) are reasonable.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/vst/BZ2_bzCompressEnd/e1",
     "draft": false,
