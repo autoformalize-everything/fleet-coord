@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -51,7 +51,16 @@
     "summary": "The Lean implementation provides the requested IHDR parser and size functions, and the diff stays within the task\u2019s allowed files. I checked the big-endian dimensions and 31-bit bound, the indexed-color and RGB/alpha depth restrictions, the method bytes, the reader-specific length checks, and packed scanline rounding against `png-3.md \u00a77.1`, `png-3.md \u00a77.2`, `png-3.md \u00a711.2.1`, and the vendored C. The requested changes correct and complete the documentation and citations. Please also merge the current `origin/master` (`db7d5e9`), which is one commit ahead of the branch\u2019s base, as required by `STYLE.md`.\n\nI ran both scripts on the PR head in a scratch checkout. `projects/libpng/tools/check-task.sh spec/header` reported `check-task: spec/header: ok`. `projects/libpng/tools/verify.sh` reported\n\n```text\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\n```",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:50:48Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:50:48Z",
+    "kind": "work",
+    "nonce": "9bf200c49204305d",
+    "spec": "d7fd53b32039eb43",
+    "spec_rev": "d4449e7a56503f1a66f36c8210a57f4ff42b8ff4",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/spec/header/e1",
