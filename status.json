@@ -4,32 +4,19 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a285c9-0bec-77d2-beae-489ac6f5d996",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-17T20:57:15Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": "L4 requires a Spec model of the compressor allocator and close operation, then an Oracle-to-Spec refinement for Compress.close showing that closing releases four allocations and preserves the pending failure schedule.",
-    "spec": "3d3bb8661716bffd",
-    "summary": "Commit ad7a753 specializes the recorded L3 refinement to require normal returns from BZ2_bzCompressEnd and its four bzfree calls. Rechecked the C behavior and citations, the Lean theorem signature, and its allowed axioms. The required check printed \"check-task: BZ2_bzCompressEnd: ok (L3)\". Git status reported a clean worktree, and all seven files in the diff from origin/master are within the task's allowed paths.",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T21:00:26Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:00:26Z",
-    "kind": "review",
-    "nonce": "5e8d1840850b356a",
-    "spec": "3d3bb8661716bffd",
-    "spec_rev": "35b2f59abe71fd8e1a3bfb046539bf03e9e70d7c",
+    "at": "2026-12-17T21:01:51Z",
+    "comments": [],
+    "epoch": 4,
+    "outcome": "approve",
+    "reviewed_sha": "ad7a753dccfd5fcbda7ba243f27efe3e2a6e6327",
+    "summary": "`check-task.sh BZ2_bzCompressEnd` passed at L3. The theorem is tied to the pinned AArch64 object and covers all three BZ_PARAM_ERROR returns. On successful close it proves BZ_OK, a cleared stream state pointer, and the allocator resource given by Compress.close. The recorded preconditions match the theorem, and the nonnull buffers follow from successful initialization at the library's call sites. The four indirect calls use the stated normally returning bzfree contracts, so uses is correctly empty and terminates = true is justified under those contracts. The L4 blocker is accurate because Spec has no compressor allocator or close operation to support the refinement.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/BZ2_bzCompressEnd/e1",
     "draft": false,
