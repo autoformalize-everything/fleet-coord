@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Committed f9e3d4a. Proved L1 safety and termination of the imported myfeof (bzlib.c:906-912) under the external fgetc and conditional ungetc call contracts, allowing pushback failure. The reviewer command sh -c 'projects/bzip2/leanmlir/check-task.sh myfeof' reported 'check-task: OK myfeof (L1)'. Re-read the cited C lines and compared the theorem with the imported CFG. git status reported 'nothing to commit, working tree clean'; git diff --stat origin/master...HEAD showed only the two allowed files.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T20:53:07Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T20:53:07Z",
+    "kind": "review",
+    "nonce": "dc9d7507baf8411a",
+    "spec": "b84da14d2200088e",
+    "spec_rev": "31a7b03fa123630130a86d372fd1b93ad0fba475",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/leanmlir/myfeof/e1",
