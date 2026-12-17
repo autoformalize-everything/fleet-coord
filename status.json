@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-17T05:51:12Z",
-    "comments": [],
+    "at": "2026-12-17T05:51:44Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "64dd36efad652cebb95273f59ec6faef27416df7",
-    "summary": "Approved. I ran `projects/bzip2/bridge/check-task.sh BZ2_bz__AssertH__fail` at 64dd36e and it printed `check-task: BZ2_bz__AssertH__fail: ok (L1)` (exit 0). The diff changes only the four files the task allows.\n\nWhat I checked beyond the script:\n- The theorems are about the lifted C. `assertHFail_exits` and `assertHFail_safe` state facts about `(lifted E (fuel+3) arg).run m`, and `entry_spec` about `entry E fuel`. Lifted.lean matches bzlib.c:41-85: a load of stderr, BZ2_bzlibVersion(), fprintf with 4 arguments, a branch on errcode == 1007, a second fprintf with 2 arguments, then exit(3). The second format string (bzlib.c:57-81) has no `%`, so the 2-argument call hypothesis is the right one.\n- The level is right. L1 is the most this function can reach (oracle = \"\", trial/oracle-map.tsv:37). `assertHFail_safe` has exactly the form bridge/AGENTS.md gives for this function: `\u2203 k, \u2200 fuel, ... = .error (.exit 3)`.\n- The preconditions are complete, and real callers can meet them. Every hypothesis of the top theorem is listed in words: errcode, StderrHolds, Io, BZ2_bzlibVersion's Spec, the two fprintf calls, and exit. `StderrHolds` is proved equivalent to the first load of stderr not being UB (`run_loadPtr_stderr` and `stderr_of_run_loadPtr`), so it asks for nothing extra. The caller chooses Io, and a real libc can satisfy the fprintf hypotheses (stated for the exact argument lists and gated on errcode = 1007 for the second call). The exit hypothesis is proved for the track's `Libc.ext` (`exit_libc`), and the BZ2_bzlibVersion hypothesis is exactly that function's proved `Spec`. Example.lean builds an Env and a memory that meet all the hypotheses, so the theorems are not vacuous, and its #guards run both paths to exit 3.\n- `terminates = false` is correct. CONTRACT.md \u00a78 allows `true` only when the proof shows that the function returns, and this function never returns. The proof does show that every run ends in exit(3) within 3 blocks, and the notes explain this.\n- `blocked = \"\"` is correct, because L1 is the cap.\n\nNon-blocking remarks:\n(a) `uses = [\"BZ2_bzlibVersion\"]` at L1. CONTRACT.md:62 describes `uses` as an L3 field, and BZ2_bzlibVersion's own record suggested putting the spec in hcallees rather than in `uses`. The entry is accurate, since the proof does rely only on that Spec, and check_task.py only enforces `uses` from L3 up. So this is harmless, but the track may want to settle the convention.\n(b) The theorem names are `assertHFail_*`, not `<f>_safe`. The record gives the reason (the naming linter's warning on `__`), and there is precedent (`bzlibVersion_safe`).\n(c) The follow-ups in notes are reasonable and belong outside this task: moving the pointer-load lemmas into Proofs/Ops.lean, a `terminates` value for noreturn functions, a Spec form for non-returning calls and globals, the toolchains.md cell, and stdio in the differential test.",
-    "worker": "imlvts/corey-trial2"
+    "merged_sha": "64dd36efad652cebb95273f59ec6faef27416df7",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bz__AssertH__fail/e1",
     "draft": false,
