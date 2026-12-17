@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -24,7 +24,16 @@
     "summary": "BZ2_hbMakeCodeLengths stays at L0 on prooflib (results/BZ2_hbMakeCodeLengths.toml), with blocked and notes written. Proved toward L1/L2 (fn/BZ2_hbMakeCodeLengths/, all built, no sorry): Model.lean (the Oracle's makeCodeLengths copied as mcl, cut into parts, loop-unfolding and fold lemmas), Mem.lean (Int32 arrays as bytes), Arith.lean (BitVec facts), Init.lean init_loop (block 2, the weights loop huffman.c:79-80), Build.lean up1_loop (block 10, the UPHEAP loop of the heap build huffman.c:37-40). Checked: `sh -c 'projects/bzip2/prooflib/check-task.sh BZ2_hbMakeCodeLengths'` printed `check-task: BZ2_hbMakeCodeLengths: ok (L0)` (rc=0).",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T06:26:28Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T06:26:28Z",
+    "kind": "work",
+    "nonce": "aecaaa45f44c3fe1",
+    "spec": "f4ab22e602ab1d47",
+    "spec_rev": "ac4e67c28d255417f80bda3868e85773f2bb850d",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/BZ2_hbMakeCodeLengths/e1",
