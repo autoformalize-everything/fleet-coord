@@ -2,20 +2,14 @@
   "author": "imlvts/corey-trial1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-17T03:43:50Z",
-    "comments": [],
+    "at": "2026-12-17T03:44:14Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "c182c555094431f47ea619ceba14c01de2af4a50",
-    "summary": "BZ2_bz__AssertH__fail (bzlib.c:41-85) is proved at L1. L1 is its highest level because oracle = \"\". I ran `projects/bzip2/prooflib/check-task.sh BZ2_bz__AssertH__fail` and it passes: `ok (L1)`, with Proof.lean building and no sorry, admit or axiom.\n\nThe statement is about the function as compiled. bz__AssertH__fail_safe is `AbiCallOk onExit (pl.atomAddr bZ2_bz_AssertH_failAtom.id) ctx (assertHFailSpec ...).toAbiSpec` over the 23 instructions of .text.unlikely.BZ2_bz__AssertH__fail, for any placement. That is the L1 form in AGENTS.md. The proof steps through the atom's bytes with the engine's sym_* tactics, not through Decomp.lean. The reason given for this is true. In the committed Decomp.lean, blocks 1 (0x3c, the fwrite path) and 2 (0x54, exit(3)) are empty `isUnreachable := true` blocks (Decomp.lean:60-79). A V2 proof would therefore have to show that no run gets past fprintf, which is false. The hybrid route is the one the engine's own guides point to.\n\nThe postcondition is `False`. That is right for a function that never returns, and the engine uses the same form: VerifiedLibraries/Musl/Proofs/Exit.lean proves musl's exit with `post := fun _ _ => \u231cFalse\u231d`. Under Reaches (Core.lean:2241), a False postcondition means every run ends with a clean process exit that onExit accepts. So the exitSpec hypothesis is one a real exit meets, and the theorem is not vacuous. `terminates = false` is correct by CONTRACT.md section 8, because the function never returns. The notes say the proof does show that the process exits.\n\nThe top theorem's assumptions all appear in `preconditions`: ctx persistent and entailing assertHFailCtx (code, veneers, the three read-only string atoms), read access under any fraction to stderr, the abstract stdio resource IO, and the hypotheses for fprintf, fwrite and exit. None of these narrows the function's real callers. errcode can be any value, and the stack bound of 32 + sN is just the function's frame plus what the C library calls use. The AssertH callers in bzlib_private.h:60 can supply stderr read access and the stdio state. The C library contracts pin only what this function actually passes. For fprintf that is the format string, a %d int that can be anything, and the version string for %s.\n\n`uses = []` is right. clang folded the BZ2_bzlibVersion call into the address of str1_1_off607Atom, which matches bzlibVersion_returns_version, so the code calls no libbz2 function. Because this is the top level, `blocked` being empty is correct.\n\nSuggestions, not required: the follow-ups listed in the notes are worth filing. They are moving callTarget_fnSpecAt and pers_sepConj_intro into the shared library, having arm64-decompile lift blocks that end in a noreturn or final bl as callNoRet, and giving `terminates` a value for functions that never return.",
-    "worker": "imlvts/corey-trial2"
+    "merged_sha": "c182c555094431f47ea619ceba14c01de2af4a50",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/prooflib/BZ2_bz__AssertH__fail/e1",
     "draft": false,
