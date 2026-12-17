@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added spec/Png/Spec/Palette.lean (Rgb, Disposition, plte, trns, bkgd, helpers entries/samples/maskSamples) and tests/Png/Test/SpecPalette.lean (about 100 #guards covering every quirk both ways: truncatePalette, ignorePlteInGrey, ignoreInvalidPlteInRgb, empty PLTE, ignoreInvalidTrns, keepUnmaskedTrns masked/unmasked, ignoreUnmaskedBkgd and bKGD wrong length). Read png-3.md 11.2.2, 11.3.1.1, 11.3.4.1 and pngrutil.c handlers (PLTE 988-1082, tRNS 1696-1774, bKGD 1781-1885) and pngset.c 777-785, 1240-1258 before citing; fixed several cited line ranges after re-reading. Ran `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/palette'`: 'verify: packages/sources/build/style/axioms/lint/test: ok', 'verify: ok', 'check-task: spec/palette: ok'. git status clean; diff vs origin/master touches only the two allowed files.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T22:24:11Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T22:24:11Z",
+    "kind": "review",
+    "nonce": "3d7ebbed4a7b860b",
+    "spec": "3899c7d538f299b5",
+    "spec_rev": "9a05b23033a586267c5033d77217363c5dbc99f4",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/spec/palette/e1",
