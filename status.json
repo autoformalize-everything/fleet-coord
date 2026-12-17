@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T05:21:11Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T05:46:21Z",
-    "kind": "work",
-    "nonce": "6890713d9eb181f0",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "32295b04-26b6-4bdc-a4f8-48381867fdaf",
+      "turns": 1
+    },
+    "at": "2026-12-17T05:49:32Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing more can be done inside this task's files. L1 needs a toolchain change (setup work): a Clight semantics for the extra arguments of a variadic call (CompCert already compiles them, Cshmgen.transl_arglist, Cshmgen.v:581-598), then VST's typechecker, call rule and soundness over it. After that, the variadic triple plus Rest.v's triples give the body by semax_seq. Followups recorded in the record: (1) that toolchain change; (2) AGENTS.md's 'Calls' recipe is wrong. proofauto's with_library adds no library spec. VST.floyd.library's adds exit, malloc and free for bzlib.c, and the malloc and free specs bring mem_mgr/malloc_token, which are not allowed axioms. That will affect default_bzalloc/default_bzfree and the stdio layer. (3) Fill the vst cell of trial/toolchains.md:26. (4) Move the trusted fprintf/exit specs to a shared place.",
     "spec": "6be1059d8985803e",
-    "spec_rev": "5de5f1bbb5290fa2f76c264ad85b034c4864d908",
+    "summary": "BZ2_bz__AssertH__fail stays at L0 on the VST track (L1 is not reachable with the current toolchain). This is recorded honestly, as the task's 'Done when' allows, with a blocked that names exactly what stops L1. I attempted L1 for real (scratch, not committed). With a real L1 funspec (PRE: stderr holding a pointer, readable format/note literals; POST False) and a trusted fprintf funspec of the program's type and calling convention, the proof goes start_function; forward_call (BZ2_bzlibVersion, its proved spec); forward (t'3 = stderr). Then forward_call at the variadic fprintf(stderr, fmt, errcode, BZ2_bzlibVersion()) (bzlib.c:43-54) leaves `typecheck_error wrong_signature`, which is False (VST/veric/SeparationLogic.v:443). Everything after it (the 1007 branch with the non-variadic fprintf, and exit(3)) went through. The cause is deeper than VST's typechecker (typecheck_exprlist, VST/veric/expr.v:814-820). CompCert 3.18's Clight semantics has no step for this call: step_call (Clight.v:574-581) evaluates the arguments with eval_exprlist against the call site's two parameter types (Clight.v:443-450), and the Clight passes four arguments. VST's Clight_core has the same rule. Committed in fn/BZ2_bz__AssertH__fail/: Stuck.v (first_fprintf_is; first_fprintf_args_mismatch; and the unlisted corollary first_fprintf_stuck, no Clight.step, whose assumptions add CompCert's Events.external_functions_sem/inline_assembly_sem). Rest.v holds non-vacuous VST triples for every other statement of the actual body (body_is, semax_version via BZ2_bzlibVersion's proved spec, semax_stderr, semax_tail), plus note_has_no_percent. The results record keeps level L0, lists these theorems with their assumptions, uses = [BZ2_bzlibVersion], no terminates (the function never returns), a rewritten blocked with file:line citations, and four followups. Checks run: `sh -c 'projects/bzip2/vst/check-task.sh BZ2_bz__AssertH__fail'` -> exit 0, last line `check-task: BZ2_bz__AssertH__fail: ok (L0)` (rebuilt L0.v, Stuck.v, Rest.v from clean). Its Print Assumptions outputs show 'Closed under the global context' for L0.ingested, first_fprintf_is, body_is and note_has_no_percent, and only allowed axioms for the others. git status is clean. git diff --stat origin/master...HEAD shows only fn/BZ2_bz__AssertH__fail/Rest.v, fn/BZ2_bz__AssertH__fail/Stuck.v and results/BZ2_bz__AssertH__fail.toml.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/vst/BZ2_bz__AssertH__fail/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "138814ba57e51b0a3b11b24b00ffdd42b4fc038a",
+    "number": 166,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "6be1059d8985803e",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/166"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/vst/BZ2_bz__AssertH__fail",
