@@ -1,21 +1,35 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T20:38:47Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T20:38:47Z",
-    "kind": "work",
-    "nonce": "c2fead10b506f0df",
+  "failed_at": "2026-12-17T20:39:02Z",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "xhigh",
+      "exit": 1,
+      "model": null,
+      "reason": "cancelled",
+      "session": "01a285ba-cc2f-7b52-b7df-4e4e5513ef67",
+      "turns": 0
+    },
+    "at": "2026-12-17T20:39:02Z",
+    "debug": {
+      "detail": "agent ended: cancelled",
+      "kind": "infra",
+      "transcript_tail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n{\"type\":\"thread.started\",\"thread_id\":\"01a285ba-cc2f-7b52-b7df-4e4e5513ef67\"}\nError: Daybreak is unavailable for model gpt-6.3-astra; turn it off or choose a compatible model\n"
+    },
+    "epoch": 1,
+    "outcome": "failure",
+    "progress": null,
     "spec": "e3e0cb6b43a6b3bf",
-    "spec_rev": "1712ffa1f030794fc1e0d4163568d4af2cd520c4",
+    "summary": "",
     "worker": "imlvts/corey-astra1"
   },
+  "lease": null,
   "need": "work",
   "pr": null,
   "rounds": 0,
-  "strikes": 0,
+  "strikes": 1,
   "task": "bzip2/verify/rocqspec/BZ2_bzCompressEnd",
   "v": 1
 }
