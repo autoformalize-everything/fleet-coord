@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet3",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T22:20:56Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T22:56:07Z",
-    "kind": "work",
-    "nonce": "8e35c1030bc01fcb",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "04243faf-098d-452f-9d8f-d2a752aeb41f",
+      "turns": 1
+    },
+    "at": "2026-12-17T22:59:14Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing is left in this task. The first two commits (3c70445, 11ccb70) lack the Co-Authored-By trailer; the later four have it.",
     "spec": "10407753f7410760",
-    "spec_rev": "6efc19cdb8d4df3d94458da93f9d7088da1688cf",
+    "summary": "Wrote Png.Decoder.Outcome (Image, be32, be16, encodePalette, encodeTrns, encode: the decoder's own copy of Png.Spec.Outcome) and Png.Decoder.Decode (Limits, Limits.libpng = 1,000,000 x 1,000,000, rowSizes, readHeader = IHDR found by type in Sequence.effective's list, colours = PLTE/tRNS keep/drop/reject in order, payloads = the IDAT data fields one by one, passRows/readPasses/imageSamples = Filter.unfilter + Scanline.unpackRow + Adam7.deinterlace, decodeWith, decode = decodeWith Limits.libpng, Decodes), and the tests tests/Png/Test/DecoderOutcome.lean and DecoderDecode.lean (every colour type and bit depth, interlaced and not, every filter type, PLTE/tRNS, IDAT splits including empty chunks, rejections, Limits, 1,000,000 x 1,000,000 headers over five bytes of data). Nothing is proved; the decoder imports only Png.Spec.Quirks and other Png.Decoder modules. Memory: before Zlib.decompress runs, the only thing that depends on the header's size is the list of row sizes (one number per scanline).\n\nChecks, final state (HEAD 8f76937). (1) `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh decoder/decode'` printed: verify: packages: ok / verify: sources: ok / verify: build: ok / verify: style: ok / verify: axioms: ok / verify: lint: ok / verify: test: ok / verify: ok / check-task: decoder/decode: ok (exit 0; the 21 quirk witnesses, each with Quirks.libpng and with only its own field off, and the minimal stream hold). (2) git status is clean and nothing is untracked; `git diff --stat origin/master...HEAD`: 4 files changed, 763 insertions(+): decoder/Png/Decoder/Decode.lean (246), decoder/Png/Decoder/Outcome.lean (90), tests/Png/Test/DecoderDecode.lean (349), tests/Png/Test/DecoderOutcome.lean (78), all in the task's paths. (3) Outside the repo I cross-checked the decoder against an independent Python encoder on 660 random PNGs (all 15 colour type/bit depth pairs, interlaced or not, random filter types, PLTE/tRNS, the IDAT data cut into several chunks including empty ones), under Quirks.strict and Quirks.libpng: 0 mismatches. (4) Compiled, a 1,000,000 x 1,000,000 header over a few bytes of data gives [0] in about 55 ms; in the interpreter the same guard in the tests runs in about 2 s including the import; 500x500 and 1000x1000 RGBA8 images, plain and interlaced, decode to the expected bytes. (5) I re-read every claim of the two module docs and of the test comments against the code and sources they name: Sequence.effective (readPlte, readIdat, readAncillary), Palette.plte/trns (Palette.lean:80-121), Chunk.parse, Header.parse, Adam7.deinterlace, Scanline.passSizes, Zlib.decompress/readLoop, png-3.md section 5.3, 7.1, 7.2, 9.1, 9.2, 10.1, 10.2, 11.2.2, 11.2.3, 11.3.1.1, 13.1, 13.10, png.c:276-277, 2010-2040 and 2121, pngpread.c:240-247, pngrutil.c:975-976, pngset.c:453-455, oracle App.decodeAll and State.Config; that found and fixed three wrong or too strong statements (the tRNS of an indexed image is at most one byte per palette entry, an empty pass has no filter type bytes, the 65535 stored-block limit is RFC 1951's and not section 10.1's), each in its own commit.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/decoder/decode/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "8f769378414ee828ef4c4289ecec9efea7df4c37",
+    "number": 197,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "10407753f7410760",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/197"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/decoder/decode",
