@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -25,7 +25,16 @@
     "summary": "The definitions are right and the tests are thorough. Two small fixes to the module doc are needed, both about its claims on the C code (STYLE.md, \"Claims about the C code\").\n\nWhat I ran: `projects/libpng/tools/verify.sh` printed `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, then `verify: ok`. `projects/libpng/tools/check-task.sh spec/palette` printed `check-task: spec/palette: ok`. The diff against origin/master touches only `spec/Png/Spec/Palette.lean` and `tests/Png/Test/SpecPalette.lean`, both within the task's Files, and `Png/Test/SpecPalette.olean` is built.\n\nWhat I checked against the sources:\n- PLTE (`pngrutil.c:988-1082`): the grey test `(color_type & COLOR)==0` at 1005-1006 comes before the length test at 1008-1009, so an empty PLTE in grey falls under `ignorePlteInGrey`, as the code has it. Truncation to `1<<bit_depth` is at 1033-1041. The error is fatal for type 3 (1068-1071) and benign otherwise (1074-1078). An empty PLTE reaches `png_set_PLTE` with num 0 and fails with \"Invalid palette\" (`pngset.c:777-785`), because `mng_features_permitted` lacks `PNG_FLAG_MNG_EMPTY_PLTE` by default. So `reject` in every mode for types 2, 3 and 6 is right.\n- tRNS (`pngrutil.c:1696-1774`): type 0 needs exactly 2 bytes and type 2 exactly 6. Type 3 needs between 1 and num_palette bytes. Types 4 and 6 give \"invalid with alpha channel\". All of these are benign. `png_set_tRNS` stores `trans_color` unmasked and only warns (`pngset.c:1240-1258`), which matches `keepUnmaskedTrns`. Masking modulo `2^bitDepth` follows `png-3.md \u00a711.3.1.1` (\"least significant bits are used ... decoders must mask the other bits to 0\").\n- bKGD (`pngrutil.c:1781-1885`): truelen is 1, 2 or 6 by colour type, and a wrong length is benign \"invalid\" at 1807-1812. The grey test at 1849-1855 is `buf[0]!=0 || buf[1] >= 1<<depth`, which is the same as value >= 2^depth. The colour test at 1867-1873 checks the three high bytes at depth 8, which is the same as `samples.all (< 256)`. Neither test runs at 16 bits. `bkgd` matches all of this. The `png_handle_chunk` table (`CDtRNS 256U,0U`, `CDbKGD 6U,1U`, `pngrutil.c:3058`, `3073`) gives benign \"too short\" and \"too long\" errors that agree with the dispositions.\n- `pngrutil.c:1022-1024` (PLTE dropped after a tRNS or bKGD in truecolour) and `pngrutil.c:3219-3222` (`png_file_add_chunk` only when the chunk was handled) are correct.\n- `png-3.md \u00a711.2.2` (1 to 256 entries, length divisible by 3, at most `2^bitdepth` entries for type 3, must not appear in types 0 and 4) and `\u00a711.3.4.1` match the strict branches.\n\nThe `#guard`s cover every quirk the task lists, in both directions: truncation, PLTE in grey, invalid PLTE in truecolour, the empty PLTE in every mode, tRNS of a wrong length, tRNS masked and unmasked, and bKGD masked, unmasked and of a wrong length.\n\nChanges requested (details in the comments):\n1. The citation `pngrutil.c:3163-3164` is wrong. It points at the \"too short\" check in `png_handle_chunk`, not at anything showing that both readers share these handlers. Cite where each reader calls `png_handle_chunk`, i.e. `pngpread.c:281-285` (progressive) and `pngread.c:164-165` (sequential), and/or the handler dispatch at `pngrutil.c:3196-3199`. Also, the handlers are libpng's `pngrutil.c` handlers that both readers reach, not \"the progressive reader's handlers\".\n2. The module doc does not say which build configuration the behaviour belongs to, which STYLE.md requires. Header.lean and Quirks.lean both state it. Here it matters: every `drop` relies on benign errors being warnings (`PNG_BENIGN_READ_ERRORS_SUPPORTED` in `scripts/pnglibconf.h.prebuilt`, `pngread.c:61-62`). The empty PLTE is fatal only because the MNG empty-PLTE feature is off by default (`pngset.c:777-781`).",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T22:26:39Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T22:26:39Z",
+    "kind": "work",
+    "nonce": "98671978fdea09bb",
+    "spec": "3899c7d538f299b5",
+    "spec_rev": "7cfcdf5a7557d3a53c86b500d45f3c8dce0a7ff5",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/spec/palette/e1",
