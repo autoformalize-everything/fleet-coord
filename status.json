@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T22:40:54Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T22:46:03Z",
-    "kind": "work",
-    "nonce": "75eb4470782c4211",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "b3979bb7-b759-4822-beaf-5b03f4af6e8e",
+      "turns": 1
+    },
+    "at": "2026-12-17T22:48:51Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "197e8b6708ef076e",
-    "spec_rev": "552e80c54bfe3f8a459e8f02d028e18d21432417",
+    "summary": "Added projects/libpng/spec/Png/Spec/Sequence.lean (Png.Spec.Sequence.effective : Quirks -> List Chunk -> Option (List Chunk), a single pass over the list with a State; placement table `placements` as data, one Row per Table 7 chunk type with its png-3.md section) and tests/Png/Test/SpecSequence.lean (about 110 #guards, each rule in both directions: late IDAT, duplicate gAMA, gAMA after IDAT, bad CRCs by chunk kind, unknown chunks before IHDR, IEND with data, tRNS before PLTE, PLTE after accepted/rejected tRNS and bKGD, duplicates after an invalid first copy, eXIf and hIST). Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/sequence'` printed verify: packages/sources/build/style/axioms/lint/test: ok, `verify: ok`, `check-task: spec/sequence: ok`. git status clean, `git diff --stat origin/master...HEAD` shows only the two files above. Citations re-read against pngrutil.c/pngpread.c (3116-3228 handle_chunk, 3022-3101 table, 988-1082 PLTE, 1736-1743/1789-1796 tRNS/bKGD out of place, pngpread.c:205-238 IDAT/AFTER_IDAT flags) and png-3.md sections 5.4, 5.6, 11.2.x, 11.3.4.2, 13.1, 13.5. Choices (in the module doc): positions judged by name (State.seen) in strict, by libpng's accepted set (State.accepted) under allowMisplacedAncillary/allowDuplicateAncillary; a chunk dropped for CRC still ends the IDAT run (pngpread.c:232-238); a PLTE of an indexed image that Palette.plte rejects rejects here; a bad-CRC PLTE in a grey image is treated as ancillary; a PLTE needing a prior tRNS/bKGD check applies to colour types 2 and 6 only.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/spec/sequence/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "38d3618659b025c623eb3687a49972da1ef69012",
+    "number": 196,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "197e8b6708ef076e",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/196"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/spec/sequence",
