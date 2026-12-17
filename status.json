@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Completed the libpng, zlib and Lean FFI on the merged branch and addressed the nine review comments in c0efd58, b7b7c4f and a95c2a2. Quoted compiler and archive paths, corrected SIMD documentation, required the complete IHDR including its CRC bytes for the skip guard, counted warnings per decode, and fixed and tested empty-chunk CRCs. Added direct Lean imports and corrected the interface descriptions and reader citations.\n\nThe requested verify.sh, fuzz/build.sh and fuzz/build/ffi_smoke command exited 0. Its output included\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\nBuild completed successfully (18364 jobs).\nffi_smoke: libpng 1.6.59, zlib 1.2.13\nffi_smoke: libpng_app_decode: the 2x2 grey image, the 21 quirk witnesses and unusedInFinalIdat, and 120 built images: all give the expected outcome\nffi_smoke: zlib 1.2.13: 9 streams, 7 schedules, 319 logs of the Lean interfaces compared with zlib's own: all equal\nffi_smoke: zlib: 300 random streams (254 damaged, 83 also against the stored references), fixed seed: all equal\nffi_smoke: ok\n\ncheck_fuzz: ok (1 programs: ffi_smoke)\nThe C fixture inputs and expected bytes independently matched the Lean checks for all 21 witnesses, unusedInFinalIdat and the 2x2 grey image. A separate Lean check confirmed both FFI types and reported \u201cAll linting checks passed!\u201d The default build excluded PngFfi. An out-of-tree build under a path containing spaces passed the smoke test, discovered a temporary unit and shared C file, selected 533 fallback seeds or one target seed, and reproduced the requested dump. The warning counts were 0, 1, 0 on successive valid, bad-IEND-CRC and valid inputs. All 14 files in git diff --stat origin/master...HEAD are allowed. git status reported \u201cnothing to commit, working tree clean\u201d.\n\nFollowups\nThe existing lake test driver reports \u201clibpng_tests: no golden vectors yet\u201d. Golden vectors belong to libpng/tests/golden.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T22:29:56Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T22:29:56Z",
+    "kind": "review",
+    "nonce": "e22dc87f2c533515",
+    "spec": "948c58632435f4e4",
+    "spec_rev": "7cfcdf5a7557d3a53c86b500d45f3c8dce0a7ff5",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/fuzz/ffi/e1",
