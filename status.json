@@ -3,33 +3,19 @@
   "epoch": 6,
   "last": {
     "agent": {
-      "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a285ee-93d2-7d63-a247-844815922709",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-17T21:42:26Z",
-    "epoch": 5,
-    "outcome": "success",
-    "progress": "The accepted L3 result is complete. L4 requires an existing refinement theorem from Output.run to Bzip2.Spec, as recorded in blocked.",
-    "spec": "5ae7d28dfbf29570",
-    "summary": "Committed 779c7fc. The L3 bridge proof and caller spec preserve next_out at zero capacity and allow output in bz_stream padding. The output range spans exactly avail_out bytes. The required checker returned \"check-task: unRLE_obuf_to_output_FAST: ok (L3)\". The vendored C regression cases returned \"zero-capacity read-only destination: BZ_OUTBUFF_FULL\" and \"stream padding at offset 20: BZ_OK, wrote 'a'\". Separate Lean checks verified zero-capacity pointer preservation and the padding byte overlay. git status reported \"nothing to commit, working tree clean\" and the diff from origin/master touched only the 11 allowed files.",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T21:42:59Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T21:42:59Z",
-    "kind": "review",
-    "nonce": "255b594a865883b1",
-    "spec": "5ae7d28dfbf29570",
-    "spec_rev": "3b0365fba5b656b557dc0078bede71c08feba7ac",
+    "at": "2026-12-17T21:46:34Z",
+    "comments": [],
+    "epoch": 6,
+    "outcome": "approve",
+    "reviewed_sha": "779c7fc278bdc2197b357ff7446f1fab0281540b",
+    "summary": "`projects/bzip2/bridge/check-task.sh unRLE_obuf_to_output_FAST` passes on 779c7fc and prints `check-task: unRLE_obuf_to_output_FAST: ok (L3)`. The diff touches only the function's directory and its results record. There is no axiom, native_decide, implemented_by or sorry in the new files.\n\nThe statement is about the lifted function and states a refinement. `unRLE_obuf_to_output_FAST_refines` runs `lifted E (fuel + k) (.mem L.sb L.so)` on m. It shows the run returns `if (run false o A).corrupt then 1 else 0` and leaves exactly `after m L o A lo hi`, with k <= 2^40. So the theorem applies the Oracle function `Bzip2.Oracle.Stream.Decompress.Output.run` itself (CONTRACT section 8). `after` describes the whole post-memory byte by byte: the DState fields hold `dS (run ..).state`, the four bz_stream fields hold `zOut`, the output range holds `written`, and every other byte and all object metadata are unchanged. On a corrupt plain block, `written` is the bytes `fastLoop` wrote without reporting them. The state and stream fields are then rewritten with their original values, which matches bzlib.c:633-634 returning before the save at bzlib.c:664-679. total_out is modelled with the carry into hi, which is more than the Oracle map asks for.\n\nLevel: there are no library callees (no E.call in Lifted.lean), so `uses = []` is right. Spec.lean exports `Spec glob call` with Pre = Hyps and Post = the refinement result, and `entry_spec` proves it for `entry` given fuel >= 2^40. The glob-parameterised form follows add_pair_to_block and BZ2_bzlibVersion. L3 is therefore justified. `terminates = true` is justified because the refinement gives `\u2203 k, \u2200 fuel, ... = .ok`.\n\nPreconditions: I compared each field of `Hyps`, `LayOk`, `RandOk` and `TT` against the `preconditions` list, and every one appears there. I also checked each against the state that BZ2_bzDecompress hands this function at bzlib.c:820-823:\n- tPos < nblock: tPos is always a tt link, and the origPtr check gives nblock >= 1.\n- used <= nblock + 2: the five-read run structure keeps this, including after a corrupt return, where the state is not saved.\n- stateOutLen <= 259; rNToGo <= 998; rTPos < 512.\n- blockSize100k <= 9 and nblock <= 100000*bs: the decoder enforces both.\n- Disjoint state, stream, output and tt ranges, which may share allocations.\n- A < 2^32. With A = 0 any next_out is allowed.\n- The CRC and rNums globals hold the Oracle tables in separate objects.\nThe library's callers can meet all of these, and none of them looks chosen to make the proof easier. The A = 0 case and output landing in bz_stream padding are handled more generally than necessary.\n\nBlocked (L4): I checked the claim. No theorem in proofs/ refines `Output.run` to a `Bzip2.Spec` constant. `StreamInvariance/Output.lean:456` `run_spec` stays inside the Oracle (`rem`). `StreamInvariance/Small` and `StreamInvariance/Chunks` are Oracle-to-Oracle. The claim is true.\n\nSuggestion only, not required: `blocked` could also name `Bzip2.Proofs.Decompress.Output.output_spec` (proofs/Bzip2/Proofs/Decompress/Output.lean:180). It relates `Block.output` to `Spec.Rle1.decodeRle1`, so chaining it with `output_pass` reaches Spec, but only for a call that starts at `outInit`, finishes the block in one call, is not corrupt and passes the CRC. That is narrower than the function's real callers, which can give arbitrarily small room, so it would not be an honest L4. Saying this in `blocked` would anticipate the obvious question. The followups (moving lemmas into the shared library, documenting the glob parameter, fuel monotonicity) are correctly placed outside the task's files.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/unRLE_obuf_to_output_FAST/e1",
     "draft": false,
