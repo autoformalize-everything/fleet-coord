@@ -3,32 +3,19 @@
   "epoch": 5,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "8d0709eb-515b-4efc-8c27-ab4b3b8bc072",
-      "turns": 1
+      "effort": "high",
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-17T04:39:03Z",
-    "epoch": 4,
-    "outcome": "success",
-    "progress": "Nothing is left for this task. L2/L3 count in the trial only once trial/difffuzz/mainGtU.c has run its quota (trial/README.md:48); that was not checked here. The follow-ups are in the record (outside this task's paths): move mgt_facts.v's lemmas to rocqspec/theories/Gt.v; offer the array-insert normalisation and the can_solve/liTrace hooks as shared-library options; a trial/toolchains.md entry on do-while invariants (and a frontend annotation for block invariants, as setup work); the difffuzz harness header and Gt.v's header predate this record.",
-    "spec": "ae0888f0ca0fe412",
-    "summary": "mainGtU stays at L3 on the refinedc track (type_mainGtU against Bzip2Spec.Gt.main_gt, uses = [], terminates = false), and its check now fits the fleet's limits. Attempt 2's L3 proof took 1:22:44 and 14.5 GiB in a cold check, over the 1 h verify timeout and the 12 GB cap of check-task.sh outside the image; attempt 3's hook changes had never been checked. Timing the proof block by block in a scratch copy showed that RefinedC's frontend checks the do-while's body twice: it puts the loop invariant on the condition block and enters at the body (ail_to_coq.ml:1268-1293), so the body is also checked at the end of the twelve-comparison path, where the context is largest. No C annotation can place a block invariant, so mainGtU.c now names a manual proof with rc::manual_proof. refinedc check still generates type_mainGtU with its own statement from the spec and proves it by `refine mgt_type_mainGtU`. mgt_proof.v is RefinedC's generated script, with the loop invariant moved unchanged from the C and a second invariant on the body's first block (#14), so each part is checked once. Attempt 3's hooks were kept after measuring them (side conditions of block #0: 55 s -> 4 s; Lithium on block #0: 124 s -> 84-100 s). The preconditions are unchanged; results/mainGtU.toml's notes now describe the proof as it is, and two follow-ups were added. Checked: `sh -c 'projects/bzip2/refinedc/check-task.sh mainGtU'` on the final commit printed \"check-task: bzip2rc.fn.mainGtU.mainGtU.generated_proof_mainGtU.type_mainGtU: closed under the global context\" and \"check-task: mainGtU: ok at L3\", in 6:20 wall time, 375 s user CPU, peak RSS 7,273,512 kB by /usr/bin/time -v (earlier runs of the same proof: 6:09 and 6:23). fnskel: \"mainGtU is upstream/blocksort.c:345-469 plus annotations\". git status is clean, with nothing untracked, and `git diff --stat origin/master...HEAD` lists only fn/mainGtU/{mainGtU.c, proofs/mainGtU/mgt_facts.v, mgt_proof.v, mgt_rc.v, mgt_tac.v} and results/mainGtU.toml (against the local origin/master ref: the container has no network for a fetch). Every file:line reference in the record and in the new comments was re-read at its place (upstream blocksort.c, bzlib.c, bzlib_private.h, RefinedC's frontend and Lithium sources in /opt/refinedc, trial files).",
-    "worker": "imlvts/corey-trial1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T05:13:20Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T05:18:27Z",
-    "kind": "review",
-    "nonce": "94c6ef3d8b79e935",
-    "spec": "ae0888f0ca0fe412",
-    "spec_rev": "43306a8c075b4bb328bba20172ce37c044fe97e0",
+    "at": "2026-12-17T05:21:07Z",
+    "comments": [],
+    "epoch": 5,
+    "outcome": "approve",
+    "reviewed_sha": "5f1a0201ae86b84b2a398d1b6f1a3ad143b3d4fc",
+    "summary": "Approve. mainGtU at L3 is proved and recorded honestly.\n\nCheck: I ran `projects/bzip2/refinedc/check-task.sh mainGtU` on 5f1a020 from a clean state. It exited 0 and printed: fnskel says the file is upstream blocksort.c:345-469 plus annotations; the headers are upstream's plus annotations; refinedc check ingested and built it; type_mainGtU is \"closed under the global context\"; \"mainGtU: ok at L3\". mgt_proof.v took about 6 minutes, with a peak RSS of about 6.8 GB, which matches the record.\n\nWhat the check cannot see:\n- **The theorem is about the C.** type_mainGtU is the lemma that refinedc check generates (generated_proof_mainGtU.v) over the generated impl_mainGtU and type_of_mainGtU. With rc::manual_proof it is closed by `refine mgt_type_mainGtU`. mgt_type_mainGtU imports generated_code and generated_spec and states the same `\u22a2 typed_function impl_mainGtU type_of_mainGtU`, so nothing is restated. AGENTS.md forbids only rc::trust_me, not rc::manual_proof. The proof is RefinedC's own script (start_function, split_blocks, liRStep) with a second block invariant on #14, which is sound by split_blocks. The helper files declare no axioms, notations or definitions that could change what the spec means. mgt_facts.v adds only mgt_cond and re-exports Bzip2Spec.Gt.\n- **The level is right.** rc::returns and rc::ensures apply Bzip2Spec.Gt.main_gt itself. Gt.v's header names it as the Oracle function gt, and the record's `oracle` is that constant. mainGtU has no callees (targets.tsv:23, and AssertD is empty without BZ_DEBUG at bzlib_private.h:62-71), so `uses = []` and L3 = L2 here is correct.\n- **Preconditions.** All seven conjuncts of the spec, plus the three &own arguments (ownership and disjointness), are listed in the record's words. Each holds for the real caller:\n  - i1, i2 \u2264 nblock + 14: mainSimpleSort passes ptr[..] + d, with ptr[..] < nblock and d \u2264 15 (mainQSort3 pushes d + 1 only while d \u2264 14).\n  - 8 \u2264 nblock and nblock + 8 \u2264 INT32_MAX: mainSort runs only when nblock \u2265 10000 (blocksort.c:1044), and nblock \u2264 900000.\n  - Arrays of at least nblock + 34 initialised entries: mainSort fills them, and arr2's layout keeps quadrant 2-aligned and apart from block (blocksort.c:1052-1054, bzlib.c:177).\n  - The budget condition `min_int i32 \u2264 (main_gt ...).2` is exactly the C's own no-overflow condition for (*budget)--, so it is the weakest possible and not chosen for convenience. It is also weaker than the oracle-map's note: i1 = i2 and longer arrays are allowed too.\n- **terminates = false** is honest: RefinedC proves partial correctness only, and the notes say termination is not proved.\n- **blocked = \"\"** is right: L4 is not defined for this track.\n\nNot required, for the author's or setup's attention:\n- mgt_rc.v uses `Global Opaque main_gt mgt_loop mgt_cond` and redefines sidecond_hook, can_solve_hook and liTrace_hook with `::=`. These leak into any proof that imports mgt_rc. If mainSimpleSort's L3 proof requires this theory to copy the spec, it inherits them. Importing only mgt_facts for the spec, or making the hooks Local, would avoid that. The follow-ups already suggest moving the hooks into the shared library as opt-in options.\n- The follow-ups correctly report that the headers of Gt.v and trial/difffuzz/mainGtU.c are now out of date. They also note that L2/L3 count only after the difffuzz quota has run, which this record does not claim.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/refinedc/mainGtU/e1",
     "draft": false,
