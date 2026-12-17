@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet3",
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "Addressed both review comments on PR #100 and brought the branch up to date with origin/master.\n\n1. History (review comment on tests/Png/Test/SpecZlib.lean). The branch is now two commits on top of the current origin/master (13ca96a): 48ff460, the earlier attempts' proof work squashed, and df40317, this round's edits. The commits 5d91e7e (namespace in SpecZlib.lean) and 77049b0 (its revert) are gone from the history. `git log --name-only origin/master..HEAD` lists, for both commits, only projects/libpng/proofs/Png/Proofs/Zlib.lean, Zlib/Adler.lean and Zlib/Fields.lean; `git diff origin/master HEAD -- tests tools checks upstream standard spec decoder oracle` is empty, so the test file is master's. NOTE: the new tip is not a descendant of the old PR head 0508cf1, so updating the PR branch (task/libpng/proofs/zlib/e2) needs a force push (lease on 0508cf1).\n\n2. Module doc (review comment on Zlib.lean line 25). It now identifies the reader behind readImage as libpng's progressive reader, entered through `png_process_data` (pngpread.c:49-62) with the whole datastream in one call (docs/PLAN.md section 3), in the default pnglibconf.h build: the reader is compiled only when PNG_PROGRESSIVE_READ_SUPPORTED is defined (pngpread.c:15), and scripts/pnglibconf.h.prebuilt (the default configuration, as pnglibconf.h) defines it at line 53. Its IDAT part is png_process_IDAT_data (pngpread.c:496-606). The sequential reader and the simplified API are said not to be modelled (docs/PLAN.md section 5). The doc says this qualifies the C reference only; the three theorem statements are unchanged and still hold for every Quirks and every Inflate. The docstring of readImage_eq says which reader too.\n\n3. Accuracy fixes found while re-reading my own claims: Fields.lean attributed the header's check bits to png-3.md section 10.1, which only requires method 8, a window of at most 32768 bytes and no preset dictionary; the multiple-of-31 rule and the header layout are RFC 1950 section 2.2, now stated so. Zlib.lean's list of what the Fields.lean lemmas cover, and the docstrings of hold_lt and not_isEmpty_eq_true_iff, said more or less than their statements. Adler.lean and Fields.lean now say they follow no C source (STYLE.md: module docs).\n\nWhat I checked, by reading: pngpread.c:15 (its #ifdef is closed by the #endif at line 945, so the whole file is inside), 49-62 and 496-606; scripts/pnglibconf.h.prebuilt:53; INSTALL:69 (cp scripts/pnglibconf.h.prebuilt pnglibconf.h); png-3.md sections 10.1 and 10.2; RFC 1950 section 2.2 (CMF/FLG layout, FCHECK, ADLER32 definition) and section 9 (sample code); RFC 1951 sections 3.1, 3.1.1, 3.2.3 and 3.2.4 (all fetched and read); termination_by of Decoder.Zlib.readLoop and Spec.Zlib.readFrom (no fuel) and the eleven cases of readLoop.induct (3 payload-used-up, 2 failed, 3 no-rows-left, 3 rows-left). The three theorems have the types of checks/proofs/zlib.lean.\n\nResults on the final tree (origin/master 13ca96a plus the two commits), from `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/zlib'`:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\ncheck-task: proofs/zlib: ok\n`git status --short --untracked-files=all` is empty. `git diff --stat origin/master...HEAD` and the two-dot form `git diff --stat origin/master HEAD` both give: Zlib.lean 846 +, Zlib/Adler.lean 95 +, Zlib/Fields.lean 262 +, 3 files changed, 1203 insertions(+). The test executable still reports \"libpng_tests: no golden vectors yet\".",
     "worker": "imlvts/corey-sonnet3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T22:21:52Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T22:21:52Z",
+    "kind": "review",
+    "nonce": "6330c0fd14e8c061",
+    "spec": "46cc21fd8c458b41",
+    "spec_rev": "9a05b23033a586267c5033d77217363c5dbc99f4",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/proofs/zlib/e2",
