@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Commit 84bdcc4 documents the progressive, sequential, and simplified IHDR validation paths, the user dimension limits and MNG filter conditions, and scanline sizing for valid headers. It clarifies palette indices in the channel count and completes the test documentation. I checked the byte layout, dimension bounds, depth and colour combinations, methods, and scanline packing against the vendored PNG standard, and checked the reader and configuration claims against the cited C sources. git status reported a clean worktree, and git diff --stat origin/master...HEAD listed only the two allowed Header files.\n\nThe requested verification command exited 0 and reported:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\ncheck-task: spec/header: ok\n\nFollowups: The existing test driver reported \u201clibpng_tests: no golden vectors yet\u201d. The header guards ran during the build.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:56:15Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:56:15Z",
+    "kind": "review",
+    "nonce": "617a5226519acbc8",
+    "spec": "d7fd53b32039eb43",
+    "spec_rev": "d4449e7a56503f1a66f36c8210a57f4ff42b8ff4",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/spec/header/e1",
