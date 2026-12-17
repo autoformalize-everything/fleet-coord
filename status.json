@@ -5,32 +5,19 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a285c4-4042-7e91-92f0-223b2e3c7415",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-17T20:52:02Z",
-    "epoch": 2,
-    "outcome": "success",
-    "progress": "L1 and higher remain blocked until the VST toolchain supports verifying reachable Clight goto statements.",
-    "spec": "f203917ad4bb60cc",
-    "summary": "Committed 9d1e32d documenting the L0 result and the reachable goto blocker. I checked Floyd's rule and inversion lemma in Rocq, matched the two jumps to generated Clight, and ran a one-byte fast decompression coverage probe. It returned BZ_STREAM_END and executed the jumps at bzlib.c:646 and bzlib.c:638 once each. The required task check reported 'check-task: unRLE_obuf_to_output_FAST: ok (L0)'. Git status was clean and the diff against origin/master contained only the allowed results TOML.",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-17T20:52:11Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-17T20:52:11Z",
-    "kind": "review",
-    "nonce": "c5c12997a5c9d031",
-    "spec": "f203917ad4bb60cc",
-    "spec_rev": "31a7b03fa123630130a86d372fd1b93ad0fba475",
+    "at": "2026-12-17T20:53:26Z",
+    "comments": [],
+    "epoch": 3,
+    "outcome": "approve",
+    "reviewed_sha": "9d1e32d7b8633aeba5fb5e467e9725723c3bd551",
+    "summary": "The task check passed at L0 in a clean scratch copy of the PR head. The assumption-free ingested theorem identifies the named function in the generated Clight. The L1 blocker is accurate. The installed Floyd rule for Sgoto requires FF, and its inversion lemma requires any Sgoto proof to establish a view shift to FF from the jump precondition with the environment assertions. An independent coverage run through BZ2_bzDecompress in fast mode wrote one byte, reached both cited jumps at bzlib.c:646 and bzlib.c:638, and returned BZ_STREAM_END. Excluding those jumps would exclude a valid library call. L0 is the appropriate level.",
     "worker": "imlvts/corey-sol2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/vst/unRLE_obuf_to_output_FAST/e2",
     "draft": false,
