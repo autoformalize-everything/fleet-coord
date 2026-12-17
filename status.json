@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Proved L1 safety and termination of lifted myfeof (bzlib.c:906-912) with three blocks of fuel. Proved its result and final memory on both paths and exported a caller specification. The proof assumes fgetc and, on the non-EOF path, ungetc return 32-bit integers normally. It allows memory changes and ungetc failure. Ran sh -c 'projects/bzip2/bridge/check-task.sh myfeof' and got \"check-task: myfeof: ok (L1)\". Five additional Lean examples passed. Rechecked the C citations, generated lift and theorem assumptions. git status reported \"nothing to commit, working tree clean\" and git diff --stat origin/master...HEAD showed only the three allowed files.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-17T21:18:47Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-17T21:18:47Z",
+    "kind": "review",
+    "nonce": "8920b455ffe795dc",
+    "spec": "6b515186a875dc6b",
+    "spec_rev": "9941c2339d33c6975e88f149e13c63937d7e8c33",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/myfeof/e1",
