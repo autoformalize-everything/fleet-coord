@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Addressed the round-3 review of Png.Spec.Scanline. Added a 'What libpng does' section to the module doc, as STYLE.md asks. I read each cited line range before citing it. PNG_ROWBYTES (pngpriv.h:754-757) sizes a row the same way Header.rowBytes does. Both readers inflate rowbytes + 1 bytes per scanline, with rowbytes taken from the current pass width (iwidth): png_read_row at pngread.c:310 and pngread.c:448, and png_process_IDAT_data at pngpread.c:528-529. png_read_finish_row skips empty passes (pngrutil.c:4380-4401). png_do_unpack (pngrtran.c:2293-2381) runs only under png_set_packing (pngrtran.c:5110-5112); it reads depths 1, 2 and 4 most significant bit first and only `width` samples, so it never reads the padding bits. I also took the optional suggestion and reworded the note on invalid depths to say only that their samples are a value nothing reads. The definitions and tests are unchanged. Checks: `verify.sh && check-task.sh spec/scanline` exited 0. Its log showed verify: build: ok, verify: style: ok, verify: axioms: ok, verify: lint: ok, verify: test: ok, verify: ok and check-task: spec/scanline: ok. The packages and sources lines were lost from that log because an earlier failed run wrote to the same file, so I reran those two stages: verify: packages: ok, verify: sources: ok, verify: ok. `git diff --stat origin/master...HEAD` lists only projects/libpng/spec/Png/Spec/Scanline.lean and projects/libpng/tests/Png/Test/SpecScanline.lean, and git status is clean.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T00:44:25Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T00:44:25Z",
+    "kind": "review",
+    "nonce": "69e265c89c43d1ac",
+    "spec": "a5da1761863caf1b",
+    "spec_rev": "0bed7475b9295bc8524497d42514b2810c378080",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/spec/scanline/e1",
