@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 3,
+  "epoch": 4,
   "failed_at": "2026-12-18T01:38:44Z",
   "last": {
     "agent": {
@@ -37,7 +37,16 @@
     "summary": "The PR proves the exact acceptance-check theorem for every `Quirks` and chunk list. The proof compares the static placement tables and relates both loops by induction. The diff is confined to the five allowed proof files, and Lean reports only `propext`, `Classical.choice`, and `Quot.sound` for the theorem. Please correct the scope of the claim about libpng\u2019s seen set, add the missing source references, and make the proof modules\u2019 direct dependencies explicit.\n\nI checked Table 7\u2019s eXIf placement and text multiplicity, the hIST palette requirement in `png-3.md \u00a711.3.4.2`, the color-type restrictions on PLTE in `png-3.md \u00a711.2.2`, and the consecutive-IDAT rule in `png-3.md \u00a711.2.3`. In the vendored progressive reader I checked the dispatcher\u2019s placement and duplicate checks before the skipped chunk\u2019s CRC, the lack of a before-IDAT constraint on eXIf, the PLTE length and placement checks, and the IDAT-run boundary after an ignored chunk (`pngrutil.c:3147-3161`, `pngrutil.c:3212-3222`, `pngrutil.c:3066`, `pngrutil.c:1005-1024`, `pngpread.c:232-238`).\n\nI ran both required scripts on the checked-out PR revision in a scratch clone. All 271 golden vectors passed.\n\n```text\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\ncheck-task: proofs/sequence: ok\n```",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T06:52:30Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T06:52:30Z",
+    "kind": "work",
+    "nonce": "eccebc4822e78723",
+    "spec": "dd6f069a6ec80017",
+    "spec_rev": "7214847dd6880db007e431598d9393eb7bdb6d99",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/proofs/sequence/e2",
