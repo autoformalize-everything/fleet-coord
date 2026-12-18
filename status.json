@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 11,
+  "epoch": 12,
   "failed_at": "2026-12-18T14:13:54Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Completed the bzip2 ProofLib upgrade to code-verification d0650dd on Lean 4.36. Commit 564319b7 resolves the final review comment with a checked L3 recipe that derives StrictFnSpecAt from myfeof_safe and supplies FnSpecAt under strictMode. The example extracted from AGENTS.md passed lake lean. The required reviewer command exited 0 and printed 'verify: 64 records, 0 failing'. Standalone regen-check passed for all 61 functions with generated decompilations. All 64 record levels match origin/master, and SHA-256 verification reported 'OK' for all seven objects. The documented decompiler blockers reproduced. The scope check reported '70 allowed paths, Dockerfile comments only, clean worktree'.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T16:34:38Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T16:34:38Z",
+    "kind": "review",
+    "nonce": "b9edd6136f34084a",
+    "spec": "af6df77ba7017963",
+    "spec_rev": "2dbe205e9459bfb929fa532f028eb7d26b702041",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-upgrade/e3",
