@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 12,
+  "epoch": 13,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "Epoch-12 round after the epoch-11 review (outcome 'changes', one missing item: the real C UB the strict rules found was not in trial/bugs.toml). Added bugs.toml entry `bzip2-owner-check-dangling-pointer` (where=bzip2, severity=ub, track=bridge, found_by=proof, round=M1) for the owner check `if (s->strm != strm) return BZ_PARAM_ERROR;` at bzlib.c:414, 474, 815 and 868. It is UB in C11 as well (6.2.4p2, J.2), not only under the bridge's rules: it compares a pointer to a dead object when a copied bz_stream outlives the original. The entry gives the input (`bz_stream b = *a; free(a);` after Init, or a by-value return of an initialised local), the run (fn/BZ2_bzCompressEnd/Example.lean:61-62 and `dead_owner_not_bad`, lines 77-83, plus the three sibling Lifted `ptrNe` lines), what gcc 12.2 and clang 14 do at -O0/-O2 (after free(a) all four calls return -2 and CompressEnd leaks the state; by-value return gives -2 with gcc and 0 with clang), what the manual promises (it does not say a stream must stay put), the VST and RefinedC records that met it as a precondition, and that no other new stop comes from a rule stricter than C (the three strengthened preconditions are lifetime-ended pointers, C11 6.2.4p2 / 7.21.3p4). Rewrote the toolchains.md row 'What it found in bzip2 (M1)' to lead with it and point at the entry, added a clause to the interventions.toml bridge entry, added the README line that `null < null` is UB (C11 6.5.8p5 leaves it undefined too, so the README says that rather than 'stricter than C'), a README paragraph and an AGENTS.md row. New test bridge/tests/DeadOwner.lean (12 #guard: the four lifted functions that carry the check, each with the owner alive, null and dead) is run by tests/run-rules.sh and so by verify.sh. Checked on the committed tree: `sh -c 'sh projects/bzip2/bridge/verify.sh && sh projects/bzip2/bridge/tests/run-library.sh'` exit=0 ('bridge: check-task: 64 functions', 53 L0 / 3 L1 / 2 L3 / 6 L4, 'bridge: ok', 'run-rules: ok (317 cases, 12 on the owner check)', 'run-library: ok' with all five inputs 'same stream' and 'round trip'); git status clean and nothing untracked; `git diff --stat origin/master...HEAD`: 132 files changed, every one under projects/bzip2/bridge/ or one of the three allowed trial files; every file:line reference in the new text was re-read at its place in bzlib.c, bzlib_private.h, blocksort.c, manual.xml, Example.lean, the Lifted files and the VST files.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T08:20:00Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T08:20:00Z",
+    "kind": "review",
+    "nonce": "431140cd27c1934a",
+    "spec": "e3c8c9ec6aea4e60",
+    "spec_rev": "e73156c289e8776404758364528b39a7d9410574",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-strict-memory/e1",
