@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Completed all eight Adam7 and scanline agreement theorems on the merged branch. Commit 81ffa9a0 proves pass sizes and decompressed data size for every header through Png.Proofs.Header.toSpec, and row unpacking for every depth, sample count and row. Checked the cited PNG Third Edition sections and the Lean definitions, and ran small Lean examples covering a reserved interlace method, other bit depths, a short row, packed samples and an extra pass. The examples returned 'Adam7 review examples: ok'.\nRan sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/adam7' with exit code 0:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input\nverify: ok\ncheck-task: proofs/adam7: ok\ngit status reported 'nothing to commit, working tree clean'. git diff --stat origin/master...HEAD listed only the three permitted Adam7 proof files.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T06:30:39Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T06:30:39Z",
+    "kind": "review",
+    "nonce": "f2e5bc6c62f12d48",
+    "spec": "967cf52f13e27bf7",
+    "spec_rev": "ce47978e68edf8836b19d6e5de70d31fbd56c303",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/proofs/adam7/e1",
