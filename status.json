@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 8,
+  "epoch": 9,
   "failed_at": "2026-12-18T00:03:12Z",
   "last": {
     "agent": {
@@ -19,7 +19,16 @@
     "summary": "filter_diff (projects/libpng/fuzz/unit/filter_diff.c + fuzz/ffi/Png/Ffi/Unit/Filter.lean) calls png_read_filter_row on every filter type (byte mod 8) and all nine pixel_depths with rowbytes 1..2048 (raised to bpp), against Png.Oracle.Filter.readFilterRow, comparing the row bytes (and checking libpng leaves the previous row alone). This round: merged master (no conflicts), re-read every pngrutil.c citation in the header against the source (3973-3977 sub, 3989-3993 up, 4004-4020 avg, 4031-4033 paeth 1-byte first byte, 4084-4122 paeth multibyte, 4125-4147 init, 4162-4177 dispatcher: all match), and corrected one imprecise claim (the multibyte Paeth loop reads bpp bytes back from the current byte, inside the row once the first pixel is done, not 'before the row'); comment-only commit. Checks: verify.sh: 'verify: packages: ok / sources: ok / build: ok / style: ok / axioms: ok / lint: ok / test: ok / verify: ok'; check_fuzz.py --build: 'check_fuzz: ok (3 programs: ffi_smoke, filter_diff, rows_diff)'; run.sh filter 60 -runs=0 exit 0. Real 60s run (run.sh filter 60): 'Done 1362018 runs in 61 second(s)', 'stat::number_of_executed_units: 1362018', 'stat::average_exec_per_sec:     22328', 'stat::new_units_added:          840', 'stat::slowest_unit_time_sec:    0', 'stat::peak_rss_mb:              445'. No finding: no AFE-FUZZ: line printed. git diff --stat origin/master...HEAD lists only the two allowed files; git status is clean. Note verify.sh ran before the comment-only edit; the later check_fuzz --build rebuilt the C file with it.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T00:19:47Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T00:19:47Z",
+    "kind": "review",
+    "nonce": "00e7e21447815377",
+    "spec": "ee88d25b78d97cb8",
+    "spec_rev": "a9336c8fa46df7725f03a232a135b2689d5b0238",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/fuzz/unit-filter/e1",
