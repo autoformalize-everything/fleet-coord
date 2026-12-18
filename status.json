@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet3",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -30,7 +30,16 @@
     "summary": "I ran projects/bzip2/bridge/verify.sh (it runs tests/run-rules.sh and tests/run-library.sh): \"bridge: ok\", exit 0. All 64 check-task records pass, with the level counts unchanged (53 L0, 3 L1, 2 L3, 6 L4). The 237 #guard cases pass. The differential test gives the C library's bytes on all five inputs, with a decompress round trip and no UB. I found no sorry, axiom, native_decide or set_option in the diff.\n\nWhat is right:\n- Semantics.lean has every rule of TASK.md, and each doc string cites a C11 clause or says \"stricter than C\". That covers: per-byte masks (Byte.undef/part/val/frag), the MSan propagation for and/or/xor/not/trunc/zext/sext/shifts, UB at branch, switch, select, gep index, divisor, shift amount, called pointer, callExt/callInd arguments and handBack, the Ptr cases (null/fn/mem/noprov/invalid), gep bounds with or without inbounds (on null only + 0), same-object relational comparison, ptrtoint tags, inttoptr giving noprov, fragment loads, and the lifetime end for free and frame. E.junk is gone, and E.arb gives a mask of 0.\n- tests/Rules.lean has a firing case and the nearest non-firing case for each rule. It includes the three tests TASK.md names (one byte overwritten, stored back, then dereferenced; byte-by-byte copy of all 8; inttoptr of a ptrtoint, dereferenced). It also covers the sentinel-loop pattern of fallbackSort, including the bit that must stay undefined and so fires, and the rules the old semantics had.\n- Nothing from the old UB list is dropped. The only old UBs that no longer fire are the load of undef bytes and the pointer load of non-pointer bytes, and the task requires both to change. The first now gives a mask. The second now gives an invalid pointer, whose every use but copying is UB.\n- The lifter now emits ptrEq/ptrNe/ptrLt/ptrLe and loadByte, and copy_only_loads limits loadByte to i8 loads whose only use is as a stored value. So any other use of a pointer's byte in lifted code goes through `load` and is UB. --check passes.\n- README \"The semantics\" and \"Where it is stricter\" are rewritten and match the code. The toolchains.md memory-model row and the interventions entry are present. Finding no C UB in bzip2, and so no bugs.toml entry, is consistent with the differential test passing with fully defined output. The toolchains.md \"Known gaps\" claim that bzip2 has no inttoptr, relational pointer comparison or memcpy matches the lifted code (0 uses each).\n\nOne change is needed. Three results records keep their level but their statement is now narrower, and none cites the run that shows the UB:\n- BZ2_bzCompressEnd: BadParameter gained `Usable m owner`.\n- BZ2_bz__AssertH__fail: `Io` went from `fun _ => True` to \"the stream stderr holds is Usable\".\n- myfeof: Callees/Post now go through callExt, so f must be Usable and c a defined int.\n\nEach record explains the reason (C11 6.2.4p2 / 6.5.9p6) in prose, but the task asks for the reason together with the run that shows the UB. Rules.lean already has the generic cases (`afterFree (ptrEq ...)`, `afterFree (callExt E \"f\" [.ptr ...])`, and the `callExt` checks at the \"an argument of an external function\" guards). Please cite those cases in the three records. Better still, add one #guard in each function's Example/test that runs the lifted function with a dead pointer and shows the UB message. A record whose hypothesis was added should be able to point at the failing run.\n\nNot blocking, for the author:\n- Select and phi: the semantics is more lenient than a literal reading of \"any input bit undefined\". `select` taints the result only from the arm it picks, and a test pins that (`select true 9 hi8 = 9`). The README table says \"the value a select or a phi picks\", so it is consistent. If you intended the literal rule, the test and Semantics.lean need to change.\n- Fragments: and/or/xor/not/zext/trunc of a frag-tagged i8 are not UB at the Bits level. I confirmed `frag &&& 0` stores a defined 0 and `zext frag` stores undefined bytes. Only the lifter's loadByte restriction keeps this out of lifted code. A sentence in Semantics.lean's `loadByte` doc would say so.\n- The ptrtoint tag is lost when the integer goes through memory (store, then load), so a pointer difference that is stored and reloaded loses the same-object check. This is lenient but within what the task says (\"remembers\" is per integer value).\n- trial/setup/bridge.md (outside this task's files) still describes Env.junk.\n",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T01:48:27Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T01:48:27Z",
+    "kind": "work",
+    "nonce": "1f0937a71285649b",
+    "spec": "fe5691fd0c415ccd",
+    "spec_rev": "7e666fa7be104eb9bac79ebc6d869629b5667fd8",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-strict-memory/e1",
