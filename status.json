@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 9,
+  "epoch": 10,
   "failed_at": "2026-12-18T14:13:54Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Completed the prooflib upgrade to code-verification d0650dd3a2ec5f02e3fb75f21ecaca0e26ebc979 on Lean 4.36. Added kernel-checked bridges that preserve the original strict callee assumptions and caller guarantees for both Huffman-length theorems, myfeof, BZ2_bz__AssertH__fail, and BZ2_bzCompressEnd, including all four bzfree callbacks. The reviewer command exited 0 and printed \"verify: 64 records, 0 failing\". Standalone regen-check passed for all 61 functions with generated blocks. The two MTF failures, the unpruned BZ2_blockSort failure, and assertion-path cold blocks reproduced. Compared all record levels against origin/master, checked unchanged object hashes, and confirmed all 70 changed files are in scope, the Dockerfile changes are comment-only, and the worktree is clean. Committed through 32039f92.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T16:18:34Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T16:18:34Z",
+    "kind": "review",
+    "nonce": "7032a4f208714ef0",
+    "spec": "af6df77ba7017963",
+    "spec_rev": "2dbe205e9459bfb929fa532f028eb7d26b702041",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-upgrade/e3",
