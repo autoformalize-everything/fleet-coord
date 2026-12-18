@@ -1,21 +1,35 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-18T14:03:34Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T14:03:34Z",
-    "kind": "work",
-    "nonce": "8c79034c00c76152",
+  "failed_at": "2026-12-18T14:03:45Z",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "xhigh",
+      "exit": null,
+      "model": null,
+      "reason": "error",
+      "session": null,
+      "turns": 0
+    },
+    "at": "2026-12-18T14:03:45Z",
+    "debug": {
+      "detail": "cannot start the attempt: prepare failed (exit 1): use-image-packages: /opt/code-verification is not at 72cffaefbd014bdc9dea1765251eb851cf02914a; rebuild the image",
+      "kind": "infra",
+      "transcript_tail": ""
+    },
+    "epoch": 1,
+    "outcome": "failure",
+    "progress": null,
     "spec": "73342dcc7f5bb986",
-    "spec_rev": "253789abc27741643a4d05ed91ba558fd41f6c76",
+    "summary": "",
     "worker": "imlvts/corey-sol3"
   },
+  "lease": null,
   "need": "work",
   "pr": null,
   "rounds": 0,
-  "strikes": 0,
+  "strikes": 1,
   "task": "bzip2/toolchain/prooflib-upgrade",
   "v": 1
 }
