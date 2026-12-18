@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Addressed both changes the previous review asked for. (1) rows_diff.c now cites `png-3.md \u00a711.2.1, Table 12` for the 15 colour type / bit depth pairs. I re-read the table at png-3.md lines 1960-1972; the old citation was \u00a711.2.2, which is PLTE. (2) The run of png_read_push_finish_row now goes until pass is 7, at most 70 * 70 * 7 calls, for every image on both sides. The C side drops `calls_max = interlaced ? MAX_CALLS : height + 1` and loops to MAX_CALLS. The Lean side drops `callLimit` and `calls`. In their place is `fold`, which loops to `maxCalls` and hands each call's (start, after) states to `steps` and `expand` without storing them. `steps` now pushes the tuples straight into a ByteArray. Both header comments now say that a non-interlaced image's pass never leaves 0 (pngpread.c:841-842, re-read), so its run always makes the 70 * 70 * 7 calls. Checks: `verify.sh && check_fuzz.py --build && run.sh rows 60 -runs=0` exited 0 with `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `verify: ok`, `check_fuzz: ok (2 programs: ffi_smoke, rows_diff)`. Two hand-made inputs also pass: 70x70 RGBA16 non-interlaced (34300 calls) and the same image interlaced with handling on. `projects/libpng/fuzz/run.sh rows 60` gave `Done 9074 runs in 61 second(s)`, `stat::number_of_executed_units: 9074`, `stat::average_exec_per_sec:     148`, `stat::new_units_added:          287`, `stat::slowest_unit_time_sec:    0`, `stat::peak_rss_mb:              334`. No finding: no AFE-FUZZ line. `git diff --stat origin/master...HEAD` lists only projects/libpng/fuzz/ffi/Png/Ffi/Unit/Rows.lean and projects/libpng/fuzz/unit/rows_diff.c, and `git status` is clean.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T00:07:39Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T00:07:39Z",
+    "kind": "review",
+    "nonce": "20b57a6ab832a613",
+    "spec": "27e01fc5a7828513",
+    "spec_rev": "d07356869f831abf6cf5d1a1508b2e3a56342307",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/fuzz/unit-rows/e1",
