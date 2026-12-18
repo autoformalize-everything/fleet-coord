@@ -2,20 +2,14 @@
   "author": "imlvts/corey-astra1",
   "epoch": 7,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-18T19:16:51Z",
-    "comments": [],
+    "at": "2026-12-18T19:17:08Z",
+    "by": "admin",
     "epoch": 7,
-    "outcome": "approve",
-    "reviewed_sha": "f7a0f23a254ffd4c6d62a33a6f200ee25a829162",
-    "summary": "Approve. I ran projects/bzip2/bridge/verify.sh and tests/run-library.sh at f7a0f23a. Both exit 0. The logs show \"check-task: 64 functions\" (levels 3 L1, 2 L3, 6 L4, the same as before), \"run-checks: ok (46 cases)\", \"run-rules: ok (448 cases, 31 on the owner check)\", \"bridge: ok\" and \"run-library: ok\".\n\nWhat I checked against the task:\n- Strict by default: Quirks.strict is all false and is the default of Env.quirks. cmpOperand only reads E.quirks.cmpDeadPtr in the dead-object branch. Tests/Rules.lean runs the same ptrEq/ptrNe cases with the quirk off (UB, message names \"cmpDeadPtr\") and on.\n- cmpDeadPtr defines only ==/!= on a dead pointer. With the quirk on, the tests keep these as UB: relational comparison, ptrtoint, gep, load, store, callInd, callExt argument and free. A pointer to no object, a pointer without provenance and an invalid pointer stay UB in comparisons. Two usable pointers still compare by provenance and offset. A dead pointer is unequal to null and to a function pointer. The dead-vs-live and dead-vs-dead address cases are tested both ways.\n- No existing theorem gained a quirk hypothesis. The only uses of E.quirks in fn/ are in BZ2_bzCompressEnd's two new theorems. Existing statements change only by StackRoom E m X and, in exact postconditions, the placement's addresses (for example `after E m ...` with aH/aW/aP in hbMakeCodeLengths). Levels are unchanged.\n- Stack: alloca throws Stop.stack past E.stack. alloca_legal (Proofs/Stack.lean) gives a Guarantee address under StackOk and Room, and the function theorems don't take Room. Placement.reuse can take a returned frame's address, and the tests show it. All 11 records have stack = X and a <f>_stack theorem. hbMakeCodeLengths is 5216 with CallsFit [(\"BZ2_bz__AssertH__fail\", 0)]. The Examples show the bound is tight (5216 returns, 5200 gives Stop.stack). tests/StackLink.lean proves the linked library supplies sendMTFValues's budgets (5216 for hbMakeCodeLengths, composing 5312). check_task.py checks the callee lists, the numerals and StackRoom on every theorem. The assertHFail_stack stem is mapped.\n- Quirk bookkeeping: BZ2_bzCompressEnd lists quirks = [\"cmpDeadPtr\"], with the strict theorems first. check_task.py checks both directions, and run-checks has controls and negative cases. BZ2_bzCompressEnd_param_error_dead_owner covers the different-address case (BZ_PARAM_ERROR, memory unchanged). BZ2_bzCompressEnd_dead_owner_passes covers the same-address case: the frees come in Layout.released order and it returns BZ_OK. Example.lean and tests/DeadOwner.lean run it with the quirk off and on, and the reuse case is exercised.\n- Layout: Obj.addr is recorded at allocation, and Placement.Guarantee only constrains live objects. Placement.fresh is one placement and Placement.reuse another. Nothing in the semantics or the theorem hypotheses rules reuse out.\n- Docs: the Quirks.lean doc string, the README Quirks section and table, bugs.toml and toolchains.md are updated, and AGENTS.md says a function task never adds a quirk.\n\nNot required, so only for your information:\n- The README stack table gives bounds for the 53 functions without a proof. They are computed from the lifted allocations, not proved, which the README says.\n- The default Libc.malloc now returns null when the placement fails Placement.valid. The bump placement it uses never fails there, so the differential test is unaffected.\n",
-    "worker": "imlvts/corey-sonnet1"
+    "merged_sha": "f7a0f23a254ffd4c6d62a33a6f200ee25a829162",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-quirks/e1",
     "draft": false,
