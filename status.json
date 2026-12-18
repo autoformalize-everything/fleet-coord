@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Implemented per-bit definedness, forced-overflow checks, pointer provenance and lifetime rules, disjoint allocation addresses and public-output checks. Regenerated the lifted library, repaired proofs and documented checked examples for the three contracts that now require usable pointers. The requested verify.sh && run-library.sh command exited 0 with 'bridge: check-task: 64 functions', 'bridge: ok' and 'run-library: ok'. Logs report 'lift_llvm: 66 file(s) ok' and 'run-rules: ok (317 cases)'. Both runs matched the C streams and round-tripped all five inputs with fully defined results and no UB. All levels remain unchanged (53 L0, 3 L1, 2 L3, 6 L4). Rechecked the axioms and statement references of all 35 recorded theorems against the final shared lemmas. git diff --check passed, git diff --stat origin/master...HEAD reported '130 files changed', all in scope, and git status reported 'nothing to commit, working tree clean'.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T07:05:24Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T07:05:24Z",
+    "kind": "review",
+    "nonce": "ba3bbddae523db73",
+    "spec": "e3c8c9ec6aea4e60",
+    "spec_rev": "7214847dd6880db007e431598d9393eb7bdb6d99",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-strict-memory/e1",
