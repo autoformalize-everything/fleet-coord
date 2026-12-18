@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 11,
+  "epoch": 12,
   "failed_at": "2026-12-18T18:53:47Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Completed VDec V2 scalar floating-point and low-word stack-address lifting through bfd9bf63. Fixed the reviewed frameless SP-alias cases for W-source DUP and INS and UXTB, UXTH, SXTB, and SXTH with matching Rust lifting, Lean soundness proofs, and regression fixtures. A shared operand reader reuses a full-width value when available and otherwise widens the stack word for consumers that only observe its low bits. The required reviewer command exited 0. It reported \"engine-check: ok\" after all 61 existing functions reported \"same\" and both new functions decompiled and certified from the inferred configuration. Verified that sendMTFValues passes the FDIV result as the ninth argument of fprintf with signature [8, 0, 1, 0], and that generateMTFValues truncates the alloca address before sub32. All 382 arm64-decompile tests and 34 vdec-arm64 tests passed. The package builds reported \"Build completed successfully (1913 jobs).\" and \"Build completed successfully (2151 jobs).\" The Lean fixture build also passed. #print axioms on the lifting proofs, new fixtures, and both generated certificates listed only propext, Classical.choice, and Quot.sound. git status reported \"nothing to commit, working tree clean\" and all 58 changed files are in scope. The upstream PR description is in out/pr-description.md.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T23:40:52Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T23:40:52Z",
+    "kind": "review",
+    "nonce": "60603ed9b0dd781a",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
