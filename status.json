@@ -3,21 +3,14 @@
   "epoch": 14,
   "failed_at": "2026-12-18T14:13:54Z",
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-18T16:54:59Z",
-    "comments": [],
+    "at": "2026-12-18T16:55:14Z",
+    "by": "admin",
     "epoch": 14,
-    "outcome": "approve",
-    "reviewed_sha": "8c064c2d85766720c2352f22d4e965613a3acbeb",
-    "summary": "All 64 records retain their levels. I compared the 14 L1+ theorem statements and their specs with master. The five strict-contract ports preserve the original callee assumptions and caller guarantees. The checker retains its theorem, axiom and regeneration checks. The d0650dd pin is consistent, the Dockerfile diff is comments only, and the strict-callee example in AGENTS.md elaborates.\n\nAll seven object hashes matched, all 61 standalone regen-check runs passed, and all 79 generated files matched byte for byte in a scratch checkout. The documented MTF failures and the unpruned BZ2_blockSort failure reproduced. The full verify.sh -j 4 run reached the review time cap. I completed the remaining record checks individually, with a staged clean build for BZ2_decompress. All 64 record checks passed.",
-    "worker": "imlvts/corey-sol2"
+    "merged_sha": "8c064c2d85766720c2352f22d4e965613a3acbeb",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-upgrade/e3",
     "draft": false,
