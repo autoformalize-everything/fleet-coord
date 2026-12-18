@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "cli": "codex",
@@ -15,7 +15,16 @@
     "summary": "review ended without a verdict (exit)",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T00:02:43Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T00:02:43Z",
+    "kind": "review",
+    "nonce": "7fcff1d7d8180930",
+    "spec": "89043abf8b4bdef6",
+    "spec_rev": "d07356869f831abf6cf5d1a1508b2e3a56342307",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/fuzz/mutator/e1",
