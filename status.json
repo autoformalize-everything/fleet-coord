@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 9,
+  "epoch": 10,
   "last": {
     "agent": {
       "cli": "codex",
@@ -46,7 +46,16 @@
     "summary": "The PR is confined to the four files allowed by the task. Please make the IDAT split fit the available space, correct the harness\u2019s large-input checks, and complete its diagnostics and citations.\n\nI ran the checks from a scratch checkout of b17a8dcd0ca9161af5d78ae3cd1668bf56cf4447. `check_fuzz.py --build` passed on all 191 committed PNG seeds, and `run.sh mutator 60 -runs=0` passed. The full minute run finished with no finding.\n\n```text\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\n```\n\n```text\nstat::number_of_executed_units: 580579\nstat::average_exec_per_sec:     9517\nstat::new_units_added:          1104\nstat::slowest_unit_time_sec:    0\nstat::peak_rss_mb:              426\n```\n\nI spot-checked the chunk length and CRC scope and byte order (`png-3.md \u00a75.3`, `png-3.md \u00a75.5`, `pngrutil.c:62-72`, `pngrutil.c:196-202`, `pngrutil.c:288-294`), critical CRC handling and the optional PLTE and IEND exceptions (`pngrutil.c:342-351`, `pngrutil.c:1048-1051`, `pngrutil.c:1092-1101`), when a progressive inflate error suppresses a row (`pngpread.c:541-566`), the progressive IHDR length check (`pngpread.c:240-246`), packed scanlines and Adam7 pass geometry (`png-3.md \u00a77.2`, `png-3.md \u00a77.3`, `png-3.md \u00a78.1`, `pngrutil.c:25-35`), and IDAT ordering and arbitrary split boundaries (`png-3.md \u00a710.2`, `png-3.md \u00a711.2.3`).",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T00:25:08Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T00:25:08Z",
+    "kind": "work",
+    "nonce": "98632fb41f3cd76f",
+    "spec": "89043abf8b4bdef6",
+    "spec_rev": "64c7a14271e37ffc915b396ad312c4dd76b6e85c",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/fuzz/mutator/e1",
