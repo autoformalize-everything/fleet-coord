@@ -5,32 +5,25 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a289f7-9705-7df3-a3bf-482d1f36842f",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-18T16:32:19Z",
-    "epoch": 11,
-    "outcome": "success",
-    "progress": "",
-    "spec": "af6df77ba7017963",
-    "summary": "Completed the bzip2 ProofLib upgrade to code-verification d0650dd on Lean 4.36. Commit 564319b7 resolves the final review comment with a checked L3 recipe that derives StrictFnSpecAt from myfeof_safe and supplies FnSpecAt under strictMode. The example extracted from AGENTS.md passed lake lean. The required reviewer command exited 0 and printed 'verify: 64 records, 0 failing'. Standalone regen-check passed for all 61 functions with generated decompilations. All 64 record levels match origin/master, and SHA-256 verification reported 'OK' for all seven objects. The documented decompiler blockers reproduced. The scope check reported '70 allowed paths, Dockerfile comments only, clean worktree'.",
-    "worker": "imlvts/corey-sol2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T16:34:38Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T16:34:38Z",
-    "kind": "review",
-    "nonce": "b9edd6136f34084a",
-    "spec": "af6df77ba7017963",
-    "spec_rev": "2dbe205e9459bfb929fa532f028eb7d26b702041",
+    "at": "2026-12-18T16:39:00Z",
+    "comments": [
+      {
+        "body": "The record says `hmemset` requires `ctx \u22a2 FnSpecAt ...`, but both recorded theorems take `ctx \u22a2 StrictFnSpecAt ...` in `fn/BZ2_hbMakeCodeLengths/Proof.lean` at lines 62 and 77. At d0650dd these contracts differ. `FnSpecAt` uses all three execution anchors, while the public theorems require only strict execution. `Machine.lean` derives the internal `FnSpecAt` under `strictMode \u2217 ctx`. To keep the preconditions accurate under trial/CONTRACT.md \u00a74, change the recorded hypothesis to `StrictFnSpecAt` and update the follow-up on line 47 to identify the strict contract needed to discharge `hmemset`. Keep the proofs unchanged.",
+        "line": 11,
+        "path": "projects/bzip2/prooflib/results/BZ2_hbMakeCodeLengths.toml"
+      }
+    ],
+    "epoch": 12,
+    "outcome": "changes",
+    "reviewed_sha": "564319b7cbb59800fc5f0da450f8ee4900fa2a03",
+    "summary": "The upgrade preserves all 64 levels and the guarantees of all 14 recorded L1+ theorems. The strict ABI proofs retain the old callee assumptions, including all four bzfree callbacks. One results record still describes the wrong memset hypothesis. Only that record needs correction.\n\nI ran ./verify.sh -j 4 in a scratch copy with 64 records and zero failures. All 61 standalone regen-check runs passed, all seven object hashes matched, and all generated files reproduced byte for byte. I reproduced the documented decompiler failures and compiled the L3 example. The checker retains its axiom allow-list and rejected altered generated files, an unknown theorem, an invalid conclusion and a missing Oracle reference. The fork and Lean pins match the image, and the Dockerfile changes only comments.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-upgrade/e3",
     "draft": false,
@@ -42,7 +35,7 @@
     "spec": "af6df77ba7017963",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/219"
   },
-  "rounds": 4,
+  "rounds": 5,
   "strikes": 2,
   "task": "bzip2/toolchain/prooflib-upgrade",
   "v": 1
