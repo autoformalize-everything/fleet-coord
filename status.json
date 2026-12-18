@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -56,7 +56,16 @@
     "summary": "The harness reproduces all nine traces from `checks/oracle/vm.lean`, and the 38 generated seeds replay successfully. In scratch builds, changing one oracle row produced `AFE-FUZZ: push-vm: the traces differ in a row event`, and skipping destruction produced `AFE-FUZZ: push-vm: libpng leaked memory`. The blocking trace issue is that the C harness drops a `SETCRC` warning on a valid PNG if the preceding feed ended after `tEXt`. Apply the PLAN\u2019s text-prefix rule on both sides and fix the cleanup and diagnostics noted inline.\n\nI checked framing and CRC coverage (`png-3.md \u00a75.3`), IDAT splits and ordering (`png-3.md \u00a710.2` and `\u00a711.2.3`, `pngpread.c:203-237` and `269-278`), Adam7 expansion (`png-3.md \u00a78.1`, `pngpread.c:612-619` and `656-661`, `pngrutil.c:3720-3728`), PLTE and tRNS (`png-3.md \u00a711.2.2` and `\u00a711.3.1.1`, `pngget.c:1130-1146` and `1211-1254`), the Adler-32 difference between whole and bytewise feeds (`pngpread.c:541-592` and both seed traces), and IEND termination (`png-3.md \u00a711.2.4`, `pngpread.c:249-255` and `133-136`). All changed files are within the task\u2019s scope.\n\nIn a scratch checkout, `verify.sh` reported `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, and `verify: ok`. `check-task.sh oracle/vm`, `check_fuzz.py --build`, `vmprog.py --check`, `vmcheck.py`, and `run.sh push_vm 60 -runs=0` also passed.\n\nRerun the one-minute acceptance campaign with the corrected harness and report its final `stat::` and `AFE-FUZZ:` lines. Keep the reported strict-mode ancillary-chunk discrepancies under `followups`, along with unprefixed sPLT warnings under the required normalization. I also confirmed the oracle follow-up for limits lowered between IHDR and the info callback. `png_get_IHDR` rechecks those limits (`pngget.c:974-976`, `png.c:2011-2018` and `2120-2121`), while the oracle emits the info event immediately.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T00:13:30Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T00:13:30Z",
+    "kind": "work",
+    "nonce": "2bafcd66f74f0202",
+    "spec": "6db674ef35d14b31",
+    "spec_rev": "a9336c8fa46df7725f03a232a135b2689d5b0238",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/fuzz/push-vm/e1",
