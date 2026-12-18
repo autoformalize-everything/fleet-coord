@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 12,
+  "epoch": 13,
   "failed_at": "2026-12-18T14:13:54Z",
   "last": {
     "agent": {
@@ -22,7 +22,16 @@
     "summary": "The upgrade preserves all 64 levels and the guarantees of all 14 recorded L1+ theorems. The strict ABI proofs retain the old callee assumptions, including all four bzfree callbacks. One results record still describes the wrong memset hypothesis. Only that record needs correction.\n\nI ran ./verify.sh -j 4 in a scratch copy with 64 records and zero failures. All 61 standalone regen-check runs passed, all seven object hashes matched, and all generated files reproduced byte for byte. I reproduced the documented decompiler failures and compiled the L3 example. The checker retains its axiom allow-list and rejected altered generated files, an unknown theorem, an invalid conclusion and a missing Oracle reference. The fork and Lean pins match the image, and the Dockerfile changes only comments.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T16:39:03Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T16:39:03Z",
+    "kind": "work",
+    "nonce": "b66e3f14973971db",
+    "spec": "af6df77ba7017963",
+    "spec_rev": "2dbe205e9459bfb929fa532f028eb7d26b702041",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-upgrade/e3",
