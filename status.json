@@ -5,31 +5,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "29d671b6-7ac7-48aa-bc9a-f0dac2245713",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-18T00:25:40Z",
-    "epoch": 4,
-    "outcome": "success",
-    "progress": "",
-    "spec": "9c1e9cc30b422043",
-    "summary": "The two harness files (projects/libpng/fuzz/unit/ihdr_diff.c, projects/libpng/fuzz/ffi/Png/Ffi/Unit/Ihdr.lean) were already on the branch from an earlier commit (247fdf1b). I re-read them against png.c:1960-2122 (signature, MNG/filter block at 2089-2108, png_error at 2120-2121) and pngset.c:1869-1882 (png_set_user_limits). They match the task's layout: 13+ byte input, user limits in bytes 13-14 (0 means 1,000,000, otherwise 1+v), and a skip for inputs shorter than 13 bytes. The compared result is the error flag plus the ordered warning texts. The three stable AFE-FUZZ words are the ones the task names. I made no changes after the merge of origin/master. Checks run: `verify.sh` printed `verify: packages: ok`, `sources`, `build`, `style`, `axioms`, `lint`, `test` ok and then `verify: ok`. `check_fuzz.py --build` printed `check_fuzz: ok (3 programs: ffi_smoke, ihdr_diff, rows_diff)`. `run.sh ihdr 60 -runs=0` replayed the corpus: `Done 534 runs in 0 second(s)`. Real 60 s campaign `run.sh ihdr 60`: no finding (no AFE-FUZZ line). Final stat lines: stat::number_of_executed_units: 3885350; stat::average_exec_per_sec: 63694; stat::new_units_added: 136; stat::slowest_unit_time_sec: 0; stat::peak_rss_mb: 479. `git diff --stat origin/master...HEAD` lists only the two allowed files (233 insertions), and `git status` is clean.",
-    "worker": "imlvts/corey-sonnet1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T00:27:26Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T00:27:26Z",
-    "kind": "review",
-    "nonce": "40dec28bbecfee6f",
-    "spec": "9c1e9cc30b422043",
-    "spec_rev": "64c7a14271e37ffc915b396ad312c4dd76b6e85c",
+    "at": "2026-12-18T00:30:12Z",
+    "comments": [],
+    "epoch": 5,
+    "outcome": "approve",
+    "reviewed_sha": "c0561e7518a397680580b379c23188593bf4687b",
+    "summary": "The change adds only the two allowed files (fuzz/unit/ihdr_diff.c and fuzz/ffi/Png/Ffi/Unit/Ihdr.lean) and does what the task asks.\n\nChecks I ran:\n- `verify.sh` printed packages, sources, build, style, axioms, lint and test ok, then `verify: ok`.\n- `check_fuzz.py --build` printed `check_fuzz: ok (3 programs: ffi_smoke, ihdr_diff, rows_diff)`.\n- `run.sh ihdr 20` found nothing: no AFE-FUZZ line, 1,349,977 units executed.\n- `git status` is clean.\n\nSpot-checks against the C source:\n- png.c:1960-1965 has the `png_check_IHDR` signature the harness redeclares, with `int` parameters. The harness passes each field as a byte, and the oracle takes bytes.\n- png.c:2012 and png.c:2034 compare against `user_width_max` and `user_height_max`. pngset.c:1869-1882 sets them in `png_set_user_limits`. The harness's 0-means-1,000,000, otherwise 1+v mapping matches the task. 1,000,000 is the default (PNG_USER_WIDTH_MAX in scripts/pnglibconf.h.prebuilt:224).\n- png.c:2120-2121 raises `png_error` \"Invalid IHDR data\". The harness's longjmp-based error function records this as the error byte.\n- png.c:2089-2108 is the MNG block. It reads `mode` and `mng_features_permitted`, both 0 on a fresh struct, so the 'MNG features are not allowed' and 'Invalid filter method' warnings are unreachable on both sides.\n- pngpriv.h:1911 declares the function as PRIVATE but it is a global symbol, as the harness header says.\n\nThe layout and skip behaviour match the task. An input shorter than 13 bytes returns 0, and bytes past the end read as 0. The three stable AFE-FUZZ words are the task's. The failure message carries no numbers. The numbers go on separate detail lines first.\n\nThe Lean module is documented and follows STYLE.md. It reads nine words, builds the oracle `Config` with only the two limits changed, and returns the error byte plus the warnings in order. It exports `png_unit_lean_ihdr`.\n\nNot a reason for changes: the harness header cites the C lines at the ranges where the code reads or checks them. The author's `run.sh ihdr 60` summary quotes stat lines and no finding, which matches my shorter run. No followups from this review.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/fuzz/unit-ihdr/e1",
     "draft": false,
