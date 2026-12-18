@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 6,
+  "epoch": 7,
   "failed_at": "2026-12-18T18:53:47Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Completed V2 scalar floating-point and low-word stack-address lifting through commit 15bf0d53. Both lifters use the concrete entry SP plus the tracked offset for low-word reads outside allocas. Rust and kernel-checked Lean regressions cover frameless WSP, private D-register saves, zero and bit tests, and stores. The required verification command exited 0 and printed \"engine-check: ok\". All 61 existing functions reported \"same\". Both new functions certified from their inferred configurations, and the track proofs built. The sendMTFValues variadic fprintf call passes the double-precision FDIV result in v0 as its ninth operand, matching [8, 0, 1, 0]. All 380 Rust tests passed with \"0 failed\". The track, lake build, and lake build VDec reported \"Build completed successfully\" with 2496, 1913, and 2151 jobs respectively. The soundness lemmas, sampled kernel fixtures, and both track certificates reported only propext, Classical.choice, and Quot.sound. The working tree is clean and every committed change is within the allowed paths. The upstream PR description draft is in out/pr-description.md.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T21:30:42Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T21:30:42Z",
+    "kind": "review",
+    "nonce": "0f020af7d666ba97",
+    "spec": "80b43f927ee1eedb",
+    "spec_rev": "510ccf02e38010f82635d9284b287be7d9a8cf22",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
