@@ -1,47 +1,32 @@
 {
-  "author": "imlvts/corey-opus",
+  "author": "imlvts/corey-sonnet1",
   "epoch": 8,
   "failed_at": "2026-12-18T00:03:12Z",
   "last": {
     "agent": {
-      "cli": "codex",
       "effort": "high",
-      "exit": 1,
-      "model": null,
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
       "reason": "exit",
-      "session": "01a28674-0d60-7320-88af-e7901667b6d9",
-      "turns": 0
+      "session": "d8084ee4-0f18-4a67-bd99-a6307d178c28",
+      "turns": 1
     },
-    "at": "2026-12-18T00:03:12Z",
-    "debug": {
-      "detail": "{\"message\": \"This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you\\u2019re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.\"}",
-      "kind": "infra",
-      "transcript_tail": "s`, four words: the\\nfilter type (`filter`, the argument of `png_read_filter_row`; 0 and 5 and above do nothing,\\n`pngrutil.c:4170`), `pixel_depth`, `rowbytes` and `width` of the `png_row_info`; then the `row`\\nand `prev` byte strings (the row to unfilter and the previous row, neither with a filter byte). It\\nreturns the oracle's row, the size of `row`. `colorType`, `bitDepth` and `channels` of the\\n`RowInfo` are 0: no filter routine reads them (`pngrutil.c:3963-4122` use `rowbytes` and\\n`pixel_depth` only).\\n-/\\n\\nnamespace Png.Ffi.Unit.Filter\\n\\nopen Png.Oracle.State (RowInfo)\\n\\n/-- The oracle's row: `Png.Oracle.Filter.readFilterRow` for the filter type `filter` and a\\n`RowInfo` of `width`, `rowbytes` and `pixelDepth` (the rest 0), on `row` and `prev`. -/\\ndef readRow (filter pixelDepth rowbytes width : Nat) (row prev : ByteArray) : ByteArray :=\\n  let info : RowInfo :=\\n    { width := width.toUInt32, rowbytes := rowbytes.toUInt64, colorType := 0, bitDepth := 0,\\n      channels := 0, pixelDepth := pixelDepth.toUInt8 }\\n  Png.Oracle.Filter.readFilterRow info row prev filter.toUInt8\\n\\n/-- `readRow` for the four words of `params` (`Bytes.words`; a missing word is 0). -/\\ndef run (params row prev : ByteArray) : ByteArray :=\\n  let w := Bytes.words params\\n  readRow (w[0]?.getD 0) (w[1]?.getD 0) (w[2]?.getD 0) (w[3]?.getD 0) row prev\\n\\n/-- The call of the harness: `run`, exported as `png_filter_lean_row`. -/\\n@[export png_filter_lean_row]\\ndef exportRow (params row prev : ByteArray) : ByteArray :=\\n  run params row prev\\n\\n-- Filters 0 and 5 and above leave the row alone (`pngrutil.c:4170`).\\n#guard readRow 0 8 3 3 \u27e8#[1, 2, 3]\u27e9 \u27e8#[4, 5, 6]\u27e9 == \u27e8#[1, 2, 3]\u27e9\\n#guard readRow 5 8 3 3 \u27e8#[1, 2, 3]\u27e9 \u27e8#[4, 5, 6]\u27e9 == \u27e8#[1, 2, 3]\u27e9\\n-- Sub, one byte per pixel: running sum (`pngrutil.c:3973-3977`).\\n#guard readRow 1 8 3 3 \u27e8#[1, 2, 3]\u27e9 \u27e8#[9, 9, 9]\u27e9 == \u27e8#[1, 3, 6]\u27e9\\n-- Up: row plus previous row, modulo 256 (`pngrutil.c:3989-3993`).\\n#guard readRow 2 8 3 3 \u27e8#[1, 2, 255]\u27e9 \u27e8#[4, 5, 6]\u27e9 == \u27e8#[5, 7, 5]\u27e9\\n-- Average: the first byte takes half of the one above (`pngrutil.c:4006-4012`), the next half\\n-- the sum of the one above and the one to its left, rounded down (`pngrutil.c:4014-4020`).\\n#guard readRow 3 8 2 2 \u27e8#[1, 1]\u27e9 \u27e8#[4, 4]\u27e9 == \u27e8#[3, 4]\u27e9\\n-- Paeth: with an all-zero previous row it is Sub (`pngrutil.c:4024-4073`).\\n#guard readRow 4 8 3 3 \u27e8#[1, 2, 3]\u27e9 \u27e8#[0, 0, 0]\u27e9 == \u27e8#[1, 3, 6]\u27e9\\n-- `run` reads its words in the order of the header comment.\\n#guard run (Bytes.ofNats #[2, 8, 3, 3]) \u27e8#[1, 2, 255]\u27e9 \u27e8#[4, 5, 6]\u27e9 == \u27e8#[5, 7, 5]\u27e9\\n\\nend Png.Ffi.Unit.Filter\\n64ee8c9 libpng/fuzz/unit-filter: attribute rp_end + (rowbytes - bpp) to the multibyte Paeth routine only\\nb85be64 libpng/fuzz/unit-filter: correct the pngrutil.c line citations\\nf85439d libpng/fuzz/unit-filter: filter_diff harness, png_read_filter_row against Png.Oracle.Filter.readFilterRow\\n88e3338 libpng/decoder/decode: Wrote Png.Decoder.Outcome (Image, be32, be16, encodePalette, (#197)\\nf1c9636 libpng/spec/sequence: Added projects/libpng/spec/Png/Spec/Sequence.lean (Png.Spec. (#196)\\n7a0adf8 libpng/proofs/oracle-ihdr: Proved `check_ihdr_ok_iff_spec` in `Png.Proofs.OracleIhdr` a (#198)\\n\",\"exit_code\":0,\"status\":\"completed\"}}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_11\",\"type\":\"tool_call\",\"tool\":\"exec\"}}\n{\"type\":\"error\",\"message\":\"This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you\u2019re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.\"}\n{\"type\":\"turn.failed\",\"error\":{\"message\":\"This content was flagged for possible cybersecurity risk. If this seems wrong, try rephrasing your request. If you\u2019re doing authorized security work that requires more cyber permissive safeguards, apply for Daybreak access via https://platform.openai.com/settings/organization/status-and-access before retrying.\"}}\n"
-    },
-    "epoch": 7,
-    "outcome": "failure",
-    "progress": null,
+    "at": "2026-12-18T00:19:03Z",
+    "epoch": 8,
+    "outcome": "success",
+    "progress": "",
     "spec": "ee88d25b78d97cb8",
-    "summary": "",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T00:14:14Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T00:14:14Z",
-    "kind": "work",
-    "nonce": "7752bb76fc5e2213",
-    "spec": "ee88d25b78d97cb8",
-    "spec_rev": "a9336c8fa46df7725f03a232a135b2689d5b0238",
+    "summary": "filter_diff (projects/libpng/fuzz/unit/filter_diff.c + fuzz/ffi/Png/Ffi/Unit/Filter.lean) calls png_read_filter_row on every filter type (byte mod 8) and all nine pixel_depths with rowbytes 1..2048 (raised to bpp), against Png.Oracle.Filter.readFilterRow, comparing the row bytes (and checking libpng leaves the previous row alone). This round: merged master (no conflicts), re-read every pngrutil.c citation in the header against the source (3973-3977 sub, 3989-3993 up, 4004-4020 avg, 4031-4033 paeth 1-byte first byte, 4084-4122 paeth multibyte, 4125-4147 init, 4162-4177 dispatcher: all match), and corrected one imprecise claim (the multibyte Paeth loop reads bpp bytes back from the current byte, inside the row once the first pixel is done, not 'before the row'); comment-only commit. Checks: verify.sh: 'verify: packages: ok / sources: ok / build: ok / style: ok / axioms: ok / lint: ok / test: ok / verify: ok'; check_fuzz.py --build: 'check_fuzz: ok (3 programs: ffi_smoke, filter_diff, rows_diff)'; run.sh filter 60 -runs=0 exit 0. Real 60s run (run.sh filter 60): 'Done 1362018 runs in 61 second(s)', 'stat::number_of_executed_units: 1362018', 'stat::average_exec_per_sec:     22328', 'stat::new_units_added:          840', 'stat::slowest_unit_time_sec:    0', 'stat::peak_rss_mb:              445'. No finding: no AFE-FUZZ: line printed. git diff --stat origin/master...HEAD lists only the two allowed files; git status is clean. Note verify.sh ran before the comment-only edit; the later check_fuzz --build rebuilt the C file with it.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/libpng/fuzz/unit-filter/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "64ee8c9a4e418bdad1a8d1cac440dbf2d3310feb",
+    "head_sha": "1295dcd64e6958623342657cb060ba530820c236",
     "number": 200,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "ee88d25b78d97cb8",
