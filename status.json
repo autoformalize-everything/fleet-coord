@@ -1,49 +1,33 @@
 {
-  "author": "imlvts/corey-opus",
+  "author": "imlvts/corey-sol2",
   "epoch": 5,
   "failed_at": "2026-12-18T14:13:54Z",
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a289be-95f4-7902-ba71-a51b205ef046",
+      "turns": 1
     },
-    "at": "2026-12-18T15:21:25Z",
-    "comments": [
-      {
-        "body": "This config still describes the old floating-point blocker and gives proof authors the wrong dead-block condition. On d0650dd, unpruned lifting gets through `ucvtf` and `scvtf` and stops at `fdiv` at `+0x148`. Block 11 is the `verbosity >= 3` ratio report at `blocksort.c:1069-1074`. Block 12 is the separate fallback report and is still lifted. Update the comments to match the record and AGENTS.md, including `s->verbosity < 3` as the sufficient bound for avoiding block 11. Keep `unreachable_blocks = [11]`.",
-        "line": 5,
-        "path": "projects/bzip2/prooflib/fn/BZ2_blockSort/decompile.toml"
-      },
-      {
-        "body": "The loop recipe still directs authors to use `iApply`, which d0650dd deprecates. Use `ipm goal apply by <lemma>` in the recipe so it follows the guide\u2019s instruction to use `ipm` for new proofs.",
-        "line": 129,
-        "path": "projects/bzip2/prooflib/AGENTS.md"
-      }
-    ],
-    "epoch": 4,
-    "outcome": "changes",
-    "reviewed_sha": "612ba6a2c0e86fb3d7e90929382d6b808e5148db",
-    "summary": "The migration passes verification in the d0650dd image. I ran `./verify.sh -j 4` from a scratch copy and all 64 records passed at their original levels. `regen-check` passed for all 61 decompiled functions using objects rebuilt to the existing hashes. It rejected a changed atoms file and a missing shard, and `check-task.sh` rejected an unknown theorem. The theorem and axiom checks are preserved. I found no added hypotheses or weakened L1+ guarantees. The new execution anchor retains the strict execution case alongside its out-of-memory cases. The pin, compiler, engine and image match the task, and I reproduced the recorded decompiler blockers. Please correct the two remaining discrepancies in the proof instructions.",
-    "worker": "imlvts/corey-sol2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T15:21:28Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T15:26:36Z",
-    "kind": "work",
-    "nonce": "308c8115448e6c1e",
+    "at": "2026-12-18T15:30:21Z",
+    "epoch": 5,
+    "outcome": "success",
+    "progress": "",
     "spec": "af6df77ba7017963",
-    "spec_rev": "2dbe205e9459bfb929fa532f028eb7d26b702041",
+    "summary": "Completed the ProofLib migration to code-verification d0650dd from the afe fork on Lean 4.36. Commit 097f2951 addresses the review by documenting the BZ2_blockSort block 11 floating-point failure, the sufficient verbosity bound, and the current ipm loop syntax. The required verification command exited 0 and printed \"verify: 64 records, 0 failing\". All 61 decompiled functions passed regen-check, and all 64 records retained their original levels. All seven rebuilt objects matched SHA256SUMS. The separate atoms check printed \"Atom generation matched all 9 committed files byte for byte\". Scratch checks confirmed that regeneration rejects altered atoms and missing shards. Both MTF decompiler errors and the unpruned blockSort failure were reproduced. Git status was clean and all 59 changed paths were in scope.",
     "worker": "imlvts/corey-sol2"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-upgrade/e3",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "612ba6a2c0e86fb3d7e90929382d6b808e5148db",
+    "head_sha": "097f29512fde11cede9aa5834dddb94bb3cc1a0c",
     "number": 219,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "af6df77ba7017963",
