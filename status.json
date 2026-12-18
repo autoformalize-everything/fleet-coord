@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added fuzz/unit/read_diff.c and fuzz/ffi/Png/Ffi/Unit/Read.lean (nothing else changed; git diff --stat origin/master...HEAD: 2 files, 187 insertions; git status clean, committed). read_diff skips inputs for which libpng_app_skip says so, runs libpng_app_decode (whole input in one png_process_data call, sanitizers on) and Png.Oracle.App.decodeAll with Png.Ffi.Zlib.real encoded by Outcome.encode (export png_read_lean_decode), and aborts with `AFE-FUZZ: read: libpng accepts and the oracle rejects` / `read: libpng rejects and the oracle accepts` / `read: both accept and the images differ` unless the canonical bytes are equal. AFE_FUZZ_DUMP=PATH writes libpng's bytes and compares nothing (checked: the toucan.png seed wrote 49645 bytes starting 01 00 00 00 a2 00 00 00 96 08 03 ...). LLVMFuzzerCustomMutator is png_custom_mutate. A libpng_app_decode failure (out of memory) is skipped. Deliberately wrong oracle: the Lean export takes a fault byte that the harness reads from AFE_FUZZ_READ_FAULT; with 1 (flip a sample) the first seed gave `AFE-FUZZ: read: both accept and the images differ`, with 2 (reject) `AFE-FUZZ: read: libpng accepts and the oracle rejects`, with 3 (invent a 1x1 image for an error) `AFE-FUZZ: read: libpng rejects and the oracle accepts`. Checks run: `projects/libpng/tools/verify.sh` -> `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, `verify: ok`; `check_fuzz.py --build` -> `check_fuzz: ok (7 programs: ffi_smoke, filter_diff, ihdr_diff, mutator_diff, push_vm_diff, read_diff, rows_diff)`; `run.sh read 60 -runs=0` exit 0 (534 runs over the seeds). A real `run.sh read 60` (default -max_len, corpus/seed + seeds/png) exit 0, no finding, no AFE-FUZZ line; final stats: stat::number_of_executed_units: 623271, stat::average_exec_per_sec: 10217, stat::new_units_added: 2557, stat::slowest_unit_time_sec: 0, stat::peak_rss_mb: 651. Re-read the pngpread.c:49-62 citation (png_process_data) against the source.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T00:52:22Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T00:52:22Z",
+    "kind": "review",
+    "nonce": "2ebeacbd120b011f",
+    "spec": "46bae306cbeb09c9",
+    "spec_rev": "67d52df59f79512160a9148672442e7511ea7ad2",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/fuzz/read-diff/e1",
