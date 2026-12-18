@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "82d468f1-071b-4167-9f97-71427773f07a",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-18T01:19:30Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": "",
-    "spec": "c10e08751aba5370",
-    "summary": "Addressed the review of epoch 2 (commit 962380c). (1) Off-by-one fixed: tests/tools/import_vectors.py:137 flipped base[-17], the low byte of the Adler-32 at the end of the IDAT data. It now flips base[-13], the last byte of the IDAT CRC (base[-16:-12]; base[-12:] is the 12-byte IEND chunk). The regenerated image-damaged-idat-crc.png differs from image-grey2x2.png only in that byte (CRC ...86 e4 -> ...86 e5), and the Adler-32 (01 76 00 a1) is now intact, so README.md line 44 ('damaged in one way each ... an IDAT CRC') is true of the file. (2) Re-recorded on a fuzz build (fuzz/build.sh in a scratch copy, /tmp/scratch/libpng): `sh tests/tools/record.sh image-damaged-idat-crc` gave rc 0 and the outcome is still `00`, so the .out file is unchanged. Then `sh tests/tools/record.sh --check` over all vectors printed `record.sh: 271 vector name(s) reproduced`, rc 0. (3) Both non-blocking notes: README.md now names `bad_iCCP` with the `huge_*_chunk` files as crashers with no IDAT chunk (stored.py says 'no IDAT chunk' for it; I checked all 23 crashers). The Tests.lean module doc now says a `Png.Tests.X` module 'would be built only if this module imported it'. Checks: rerunning import_vectors.py changed only image-damaged-idat-crc.png in the repo, and a fresh run into /tmp/iv2 matches the committed inputs (diff -r empty). `sh projects/libpng/tools/verify.sh`: `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `libpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input`, `verify: test: ok`, `verify: ok`. git status is clean. Every file in `git diff --name-only origin/master...HEAD` is under tests/Png/Tests.lean, tests/Png/Tests/, tests/vectors/ or tests/tools/.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T01:20:29Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T01:20:29Z",
-    "kind": "review",
-    "nonce": "43915a2762f91e17",
-    "spec": "c10e08751aba5370",
-    "spec_rev": "8cea2dd77ad97106aee7c4df188eb86ea8e88a66",
+    "at": "2026-12-18T01:23:41Z",
+    "comments": [],
+    "epoch": 4,
+    "outcome": "approve",
+    "reviewed_sha": "962380cd0e538ee4d53e194ee05050abffe413f3",
+    "summary": "Approved. The change does what the task asks, and I found nothing to fix.\n\nChecks I ran:\n- `projects/libpng/tools/verify.sh` passed in full: `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `libpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input`, `verify: test: ok`, `verify: ok`.\n- I built the fuzz harnesses in a scratch copy with `fuzz/build.sh` (rc 0). There, `sh tests/tools/record.sh --check` printed `record.sh: 271 vector name(s) reproduced` (rc 0), so every `.out` and `.trace` matches what libpng produces now.\n- `import_vectors.py` run into an empty directory reproduces all 271 committed inputs byte for byte.\n- Every changed file is under `tests/Png/Tests.lean`, `tests/vectors/` or `tests/tools/`.\n\nSpot-checks against the sources:\n- The 22 `witness-*.png` files are byte-identical to the Lean byte lists in `checks/spec/decode.lean`. That is the 21 quirk witnesses plus `unusedInFinalIdat`, which the README correctly says is not a departure.\n- The `png-3.md` line about unused trailing bytes (line 2059) sits in \u00a711.2.3, as cited.\n- `pngpread.c:49-62` is `png_process_data`, a single call that loops until the buffer is consumed, as the runner doc says.\n- The `.vm` split (length byte `n`, program, stream, skip if shorter than `1+n`) matches `LLVMFuzzerTestOneInput` in `fuzz/unit/push_vm_diff.c`.\n- The vendored `contrib/pngsuite` has no `x*` files, only `bas*`, `ft*`, `ibas*` and `ift*`. The README is right to note that the damaged files are not part of it.\n- `image-damaged-idat-crc` is recorded as `00` (error).\n\nCounts: pngsuite 27, testpngs 65, badpal 7, crashers 2, seed 100, which meets the 20-per-source minimum. There are 31 `.vm` vectors and 22 witnesses. The README gives the sources, the rules and how to add a vector, and says what is not covered. `pending/` is absent and the README says \"None\". The runner imports only Oracle, Decoder and `Spec.Quirks`, so it does not load Mathlib.\n\nNotes for the author, not blocking:\n- The runner is one module, `Png.Tests`, rather than `Png.Tests.*` submodules. The module doc explains why, since the lakefile has no glob, and the task's Files list allows either.\n- Several seed vectors repeat inputs of other vectors. The README says so.\n- `.vm` vectors are checked against the oracle only. The task asks for that, because the decoder has no chunking.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/tests/golden/e1",
     "draft": false,
