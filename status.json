@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -29,7 +29,16 @@
     "summary": "Wrote projects/libpng/spec/Png/Spec/Scanline.lean (passSizes, rowSizes, dataSize, unpackRow via a total `sample`, plus theorems length_unpackRow, sample_lt, dataSize_of_interlaceMethod_ne, length_rowSizes) and tests/Png/Test/SpecScanline.lean (#guards for non-interlaced and interlaced pass/row/data sizes, and unpackRow at depths 1, 2, 4, 8, 16, including padding bits). Committed. `verify.sh` passes: 'verify: packages: ok', 'sources: ok', 'build: ok', 'style: ok', 'axioms: ok', 'lint: ok', 'test: ok', 'verify: ok'. Changed files are only those two; git status is clean. `check-task.sh spec/scanline` fails only because of the check file itself (see spec_issue); with `open Png.Spec Png.Spec.Header Png.Spec.Scanline` in a scratch copy outside the repo, the check elaborates with no error and all its #guards hold.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T00:29:32Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T00:29:32Z",
+    "kind": "work",
+    "nonce": "81bc51c9f60e10cd",
+    "spec": "a5da1761863caf1b",
+    "spec_rev": "7d7ec5be75f9f9bf31c4e13cf1f4aca0cff9cfa2",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/spec/scanline/e1",
