@@ -7,25 +7,52 @@
       "effort": "high",
       "model": null
     },
-    "at": "2026-12-18T00:02:39Z",
-    "comments": [],
-    "epoch": 6,
-    "outcome": "abstain",
+    "at": "2026-12-18T00:07:13Z",
+    "comments": [
+      {
+        "body": "The fixed 4 MiB limit rejects input buffers, inflated data and assembled output independently of `max_size`. In a compiled check, a valid 4,145-byte PNG containing a 2048\u00d72048 zero-filled 8-bit grayscale image inflated to 4,196,352 filtered bytes. The mutator returned it byte-for-byte for seeds 0, 1 and 2 with 8 MiB of output space. Remove the fixed eligibility limit, grow the working buffers as needed, and enforce `max_size` on the encoded result. Cover the small compressed input whose filtered data crosses 4 MiB with a regression check.",
+        "line": 388,
+        "path": "projects/libpng/fuzz/ffi/png_mutator.c"
+      },
+      {
+        "body": "The `uInt` cast truncates `length + 4` for an in-bounds chunk with a length field of `0xfffffffc` or greater on this build. At `0xfffffffc`, `crc32` receives zero bytes. The standard rejects such lengths, but this framing helper accepts arbitrary bytes and promises to repair every complete chunk it walks. Feed the type and all payload bytes to `crc32` in representable increments, as libpng does in `png.c:169-195`. A check with a reduced per-call limit can exercise multiple updates without allocating a multi-gigabyte fixture.",
+        "line": 44,
+        "path": "projects/libpng/fuzz/ffi/png_mutator.c"
+      },
+      {
+        "body": "The harness skips every input above 128 KiB before either comparison. A larger input can still use the documented seed and chunk layout, and the task says the harness takes any bytes. Remove the harness-level cutoff so such inputs exercise both checks. The fuzzer's run-level size limit can bound generated inputs.",
+        "line": 264,
+        "path": "projects/libpng/fuzz/unit/mutator_diff.c"
+      },
+      {
+        "body": "For a wrong return size, `fail` dumps both buffers using the expected size, so the actual return value is lost. The `n > max_size` branch likewise dumps only `max_size` bytes. Print the returned size and the expected size or limit before `unit_fail`, as the task requires both results in the disagreement details. Include the actual and expected report fields when reporting an inconsistent unchanged result.",
+        "line": 99,
+        "path": "projects/libpng/fuzz/unit/mutator_diff.c"
+      },
+      {
+        "body": "Qualify the CRC and Adler-32 claims for the default progressive reader used by the reference application. A bad CRC is fatal for chunks checked as critical under the default flags (`pngrutil.c:342-351`), but optional PLTE and IEND are checked as ancillary (`pngrutil.c:1047-1051`, `pngrutil.c:1092-1103`). An inflate error can suppress delivery of the last row because the error check runs first, while an error after the last row triggers a warning (`pngpread.c:541-592`). Replace the blanket error claim with those conditions or use the narrower claim that broken checksums can prevent the image from reaching the row comparison.",
+        "line": 3,
+        "path": "projects/libpng/fuzz/ffi/png_mutator.h"
+      },
+      {
+        "body": "The row geometry is a heuristic for arbitrary input. It can produce rows for an invalid IHDR, such as one with a length greater than 13, because `h.valid` is set for any IHDR of at least 13 bytes. The progressive reader requires 13 bytes (`pngpread.c:240-243`). Document the actual heuristic in place of the validity claim. The extension comment at line 223 should also match its lower bound of 1 byte and upper bound of 64 bytes plus the first row's length when a row is available.",
+        "line": 145,
+        "path": "projects/libpng/fuzz/ffi/png_mutator.c"
+      },
+      {
+        "body": "Use complete `png-3.md \u00a75.3` and `png-3.md \u00a75.5` citations in the required format. The bare `\u00a75.5` omits the source name. State the standard's `2^31 - 1` maximum separately from the harness's choice to walk complete chunks using the full unsigned field. The vendored reader enforces that maximum in `pngrutil.c:40-48`.",
+        "line": 17,
+        "path": "projects/libpng/fuzz/ffi/Png/Ffi/Unit/Mutator.lean"
+      }
+    ],
+    "epoch": 7,
+    "outcome": "changes",
     "reviewed_sha": "91795e15de36427a89ca9ffbf29cbafc03bc4e83",
-    "summary": "review ended without a verdict (exit)",
+    "summary": "The mutator and harness build, and the seed suite and minute run passed. Please fix the cases where a valid IDAT stream or an in-bounds chunk is skipped or checksummed only in part. The harness also skips a range of inputs covered by the task. The inline comments give the expected fixes and identify documentation and diagnostics that need correction.\n\nI checked CRC coverage and byte order (`png-3.md \u00a75.3`, `png-3.md \u00a75.5`, `pngrutil.c:196-202` and `pngrutil.c:288-294`), the chunk length limit (`png-3.md \u00a75.3`, `pngrutil.c:40-48`), the palette sample width and scanline packing (`png-3.md \u00a77.2`, `png-3.md \u00a711.2.1`, `pngrutil.c:943-967`), Adam7's pass geometry and empty passes (`png-3.md \u00a78.1`, `png-3.md \u00a713.10`, `pngpread.c:865-878`), and the progressive reader's rejection of filter byte 5 (`png-3.md \u00a79.1`, `png.h:1546`, `pngpread.c:621-627`). I also checked zero-length IDATs and arbitrary split points (`png-3.md \u00a710.2`, `png-3.md \u00a711.2.3`) and how the progressive reader handles zlib errors before and after the last row (`pngpread.c:541-592`).\n\nThe diff is confined to the four task files. I ran the checks in a scratch checkout. This task has no `check-task.sh` check.\n\n```text\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\ncheck_fuzz: ok (2 programs: ffi_smoke, mutator_diff)\n```\n\n`fuzz/run.sh mutator 60` completed in 61 seconds with no finding.\n\n```text\nstat::number_of_executed_units: 560883\nstat::average_exec_per_sec:     9194\nstat::new_units_added:          1011\nstat::slowest_unit_time_sec:    0\nstat::peak_rss_mb:              363\n```",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": {
-    "claimed_at": "2026-12-18T00:02:43Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T00:02:43Z",
-    "kind": "review",
-    "nonce": "7fcff1d7d8180930",
-    "spec": "89043abf8b4bdef6",
-    "spec_rev": "d07356869f831abf6cf5d1a1508b2e3a56342307",
-    "worker": "imlvts/corey-sol1"
-  },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/libpng/fuzz/mutator/e1",
     "draft": false,
@@ -37,7 +64,7 @@
     "spec": "89043abf8b4bdef6",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/199"
   },
-  "rounds": 2,
+  "rounds": 3,
   "strikes": 0,
   "task": "libpng/fuzz/mutator",
   "v": 1
