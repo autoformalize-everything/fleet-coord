@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -61,7 +61,16 @@
     "summary": "Please match the upstream C prototype and correct the input and precondition documentation before merging. The two added files are within scope. The harness passes the same fields and limits to both sides and compares the fatal-error flag and warning texts in order.\n\nI checked the chunk field order and network byte order against `png-3.md \u00a711.2.1`, `png-3.md \u00a77.1`, and `pngrutil.c:924-930`. I also checked zero dimensions, the 31-bit ceiling, the independent user-limit comparisons, the color-type and bit-depth combinations, and the MNG filter conditions and deferred fatal error against `png.c:1968-2122` and `pngset.c:1869-1883`. The chunk reader checks for out-of-range integers before it reaches the validator (`pngrutil.c:40-48`, `pngrutil.c:924-925`, `pngrutil.c:975-976`).\n\nI ran the checks from a scratch checkout of the PR head. Please include the named verification stage lines in the updated task result.\n\n```text\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\n```\n\n`python3 projects/libpng/tools/check_fuzz.py --build` passed (`check_fuzz: ok (2 programs: ffi_smoke, ihdr_diff)`). The task names no separate `check-task.sh` check.\n\n`projects/libpng/fuzz/run.sh ihdr 60 -max_len=16` completed with no finding.\n\n```text\nDone 4214853 runs in 61 second(s)\nstat::number_of_executed_units: 4214853\nstat::average_exec_per_sec:     69095\nstat::new_units_added:          49\nstat::slowest_unit_time_sec:    0\nstat::peak_rss_mb:              476\n```",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T00:07:49Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T00:07:49Z",
+    "kind": "work",
+    "nonce": "a8728599d39ee449",
+    "spec": "9c1e9cc30b422043",
+    "spec_rev": "d07356869f831abf6cf5d1a1508b2e3a56342307",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/fuzz/unit-ihdr/e1",
