@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 3,
+  "epoch": 4,
   "failed_at": "2026-12-18T14:13:54Z",
   "last": {
     "agent": {
@@ -19,7 +19,16 @@
     "summary": "Moved projects/bzip2/prooflib from code-verification 72cffaef (Lean 4.35) to d0650dd3a2ec5f02e3fb75f21ecaca0e26ebc979 from the fork autoformalize-everything/code-verification (branch afe), Lean 4.36. Four commits: f772fe36, 4593b340, 3fed682c, 612ba6a2. (1) Pin and Lean: lean-toolchain is the engine's (v4.36.0). lakefile.lean now requires \u00abprooflib-arm64\u00bb from vendor/code-verification/arm64-semantics/ProofLib/Arm64, and its doc names the pin and the fork. lake-manifest.json is refreshed (four path packages). use-image-packages.sh and rebuild.sh use the new pin; rebuild.sh clones the fork, fetches branch afe if needed, checks lean-toolchain, builds ProofLib/Arm64 and VDec, and builds elf2lean. (2) Generators: prooflib.py runs elf2lean (same options) and writes the module doc's config path from the repository root. Atoms were regenerated: bodies are identical and only provenance lines changed. All 61 Decomp.lean were regenerated: identical except BZ2_decompress's shards, which hold the same blocks with different boundaries. regen-check still compares bodies. Tried and restored: a changed Decomp byte, a changed atoms byte and a missing shard each make it FAIL. (3) check-task.sh: the theorem meta-check uses `lake lean` instead of `lake env lean`. With prooflib-core and prooflib-arm64 both building ProofLib/*, LEAN_PATH resolves ProofLib.olean in the wrong package. The checks and the axiom allow-list are unchanged: the engine's axioms did not change, and every theorem still rests on propext/Classical.choice/Quot.sound only. Wrong atom, missing oracle, unknown theorem and non-AbiCallOk conclusion each still FAIL (tried). (4) Proofs: none changed. Every fn/ module builds unchanged, and each L1+ statement is word for word the old one; fn/ diffs outside Decomp are comments only. The vocabulary kept its names and definitions: AbiCallOk, FnSpecAt, CallSpec/toAbiSpec, CodeAtomLoaded, AtomVeneersLoaded, checkFnDecompiled and the liftFn_abiCallOk_decompiled* bridges. Bridge default side tactics are now `decide +kernel`/`v2_chk_spec`, and there are new _mod16 variants. One change underneath, documented in AGENTS.md 'Moving to d0650dd': ExecAt (ProofLib/Core/ModelCore.lean:1205-1209) is now the old strict anchor (ExecAtStrictRawCore, 1162-1169) AND two out-of-memory-tolerant anchors. AbiCallOk/FnSpecAt statements therefore state the same contract in a model that also covers OOM. I judged this the same meaning, not a weakening; the reviewer may want to confirm. (5) Records: engine file:line citations moved to d0650dd's files (each checked at its line). sendMTFValues' blocked now says: arm64-decompile lifts fmov d8, x10 (+0x164, not +0x168 as written before) and scvtf s0, w26, then stops at `scvtf s1, s1` (+0x280, 0x5e21d821). Pruning block 28 instead fails with '32-bit load from private slot 2 expected i32, got Some(SavedD(0))'. generateMTFValues' blocked: still `cannot materialize32 EntrySp(-320)`; the C line is corrected to compress.c:205. BZ2_blockSort's note is corrected: dead block 11 is the verbosity >= 3 report (blocksort.c:1069-1074), so proofs need verbosity < 3, not < 2; unpruned, the decompiler stops at fdiv +0x148. No blocked record became unblocked. 'Lean 4.35 package' phrases now name what still keeps ../proofs out: Mathlib. (6) Docs: AGENTS.md has the pin, fork, Lean 4.36, current guides (AGENT_MEMORY.md is gone), `lake lean`, recipes in ipm syntax, `elf2lean layout`, and a what-became-what section. Also updated: a README.md note, trial/setup/prooflib.md (move section, times, corrections), the three prooflib cells in trial/toolchains.md, an interventions.toml entry (fleet, 0.7 h), and comment-only fixes in .dockerignore and the Dockerfile. Checks: the exact acceptance command `sh -c 'cd projects/bzip2/prooflib && ./verify.sh -j 4 && for d in fn/*/; ... regen-check ...'` on HEAD exits 0. It printed 'verify: 64 records, 0 failing' with levels 50 L0, 4 L1, 1 L3, 6 L4, 3 none, unchanged from master, in 220 s wall, peak 2.70 GB. A cold verify (no .lake, no objects) took 3:34.55 wall. The regen-check loop: 61 functions ok in 6.7 s. git status is clean. `git diff --stat origin/master...HEAD`: 58 files changed, 730 insertions(+), 480 deletions(-), all under the allowed paths. objects/SHA256SUMS and SOURCES.sha256 are unchanged, and the Dockerfile diff is comments only.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T15:16:11Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T15:16:11Z",
+    "kind": "review",
+    "nonce": "e9f7b25fcd97912d",
+    "spec": "af6df77ba7017963",
+    "spec_rev": "2dbe205e9459bfb929fa532f028eb7d26b702041",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-upgrade/e3",
