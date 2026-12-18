@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -29,7 +29,16 @@
     "summary": "Wrote Png.Proofs.Adam7 (projects/libpng/proofs/Png/Proofs/Adam7.lean) with two submodules, Png.Proofs.Adam7.Deinterlace and Png.Proofs.Adam7.Unpack (proofs/Png/Proofs/Adam7/). Proved exactly as checks/proofs/adam7.lean states them: decoder_pass_params_eq_spec, decoder_pass_width_eq_spec, decoder_pass_height_eq_spec, decoder_position_eq_spec, and decoder_deinterlace_eq_spec, stated as: for all {\u03b1} [Inhabited \u03b1] width height passes, Png.Decoder.Adam7.deinterlace width height passes = Png.Spec.Adam7.deinterlace width height passes. It holds for every input, including passes with missing or extra rows or pixels and lists of other than seven passes. Proof: decoder_deinterlace_eq_foldl rewrites the decoder's three for-loops in Id into folds. An invariant (Fills width height (pixelAt pre) out) then shows that after each prefix pre of the passes, the arrays hold the spec's image of pre. It rests on passOf_eq_iff (the positions of pass k are exactly xStart + i*xStep, yStart + j*yStep, from the spec's passOf_position/position_passOf) and lt_passWidth_iff/lt_passHeight_iff. The other three statements of the check are false (see debug). They are proved on the inputs where they hold, under other names: decoder_pass_sizes_eq_spec_of_le and decoder_data_size_eq_spec_of_le for h.interlaceMethod <= 1, and decoder_unpack_row_eq_spec_of_mem for depth in [1, 2, 4, 8, 16]. These use induction lemmas for the decoder's unpackBits/unpackBytes loops against Png.Spec.Scanline.sample. Merged origin/master (#208, tests only; no conflict). Checked with sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/adam7' on the merged tree: 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok' ('libpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed'), 'verify: ok'; then 'check-task: proofs/adam7: FAILED', with only 'Unknown identifier' errors for decoder_pass_sizes_eq_spec (checks/proofs/adam7.lean:24:2), decoder_data_size_eq_spec (28:2) and decoder_unpack_row_eq_spec (32:2). The other four examples and the #check elaborate. git diff --stat origin/master...HEAD lists only the three allowed files; git status is clean.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T06:24:18Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T06:24:18Z",
+    "kind": "work",
+    "nonce": "f99098c0718a54a3",
+    "spec": "967cf52f13e27bf7",
+    "spec_rev": "ce47978e68edf8836b19d6e5de70d31fbd56c303",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/proofs/adam7/e1",
