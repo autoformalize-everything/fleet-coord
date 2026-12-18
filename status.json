@@ -3,33 +3,19 @@
   "epoch": 6,
   "last": {
     "agent": {
-      "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a28702-7915-7821-a965-6574b1e2dfb3",
-      "turns": 1
+      "effort": "max",
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-18T02:40:53Z",
-    "epoch": 5,
-    "outcome": "success",
-    "progress": "",
-    "spec": "8b62dca665a82f1a",
-    "summary": "The branch proves the pinned spec and decoder outcomes for all 21 quirk witnesses and shows that each field changes its witness's outcome. Commit 8529aa6b addresses the review by documenting late-IDAT callback dispatch and payload discard, and by explaining the pinned single-field-off outcomes with citations to the PNG standard and vendored libpng.\n\nI compared all 21 byte strings with the spec quirks, spec decode, and oracle app fixtures. A scratch Lean check returned [0] in both the spec and decoder for wIgnoreUnmaskedBkgd under Quirks.strict. Git status reported 'nothing to commit, working tree clean', and the branch diff contains only projects/libpng/proofs/Png/Proofs/Witnesses.lean.\n\nThe required verification and acceptance command exited 0.\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input\nverify: ok\ncheck-task: proofs/witnesses: ok\n\nFollowup outside scope. Describe the bKGD encoding in the comments at projects/libpng/checks/spec/decode.lean:8 and projects/libpng/checks/spec/decode.lean:338 as the outcome with only ignoreUnmaskedBkgd disabled.",
-    "worker": "imlvts/corey-sol2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T02:41:30Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T02:51:38Z",
-    "kind": "review",
-    "nonce": "55f84a69b535a1f1",
-    "spec": "8b62dca665a82f1a",
-    "spec_rev": "7e666fa7be104eb9bac79ebc6d869629b5667fd8",
+    "at": "2026-12-18T02:53:29Z",
+    "comments": [],
+    "epoch": 6,
+    "outcome": "approve",
+    "reviewed_sha": "8529aa6b916255bd3007d39e5960ddca962dbbbf",
+    "summary": "Approve. The change does what libpng/proofs/witnesses asks, the checks pass, and every claim in the module doc that I checked holds against png-3.md, the vendored C, and a run of real libpng.\n\nWhat I ran (at 8529aa6b, which is level with origin/master):\n- projects/libpng/tools/verify.sh: \"verify: packages: ok\", \"verify: sources: ok\", \"verify: build: ok\", \"verify: style: ok\", \"verify: axioms: ok\", \"verify: lint: ok\", \"verify: test: ok\" (271 vectors, 271 passed), \"verify: ok\".\n- projects/libpng/tools/check-task.sh proofs/witnesses: \"check-task: proofs/witnesses: ok\".\n- #print axioms: spec_outcomes and decoder_outcomes rest on [propext, Classical.choice, Quot.sound], on_ne_off on [propext], and fields_nodup and all_length on none. The file has no set_option, sorry or native_decide. It elaborates in about 33 s with no warnings.\n- Scope: the diff adds only projects/libpng/proofs/Png/Proofs/Witnesses.lean, which is inside the task's Files.\n\nThe task's requirements:\n- Witness, all, all_length, fields_nodup, spec_outcomes, decoder_outcomes and on_ne_off are stated exactly as in checks/proofs/witnesses.lean. Each witness is decided on its own within the default limits.\n- I extracted the 21 byte strings with a script: they are identical to the w... definitions of checks/spec/quirks.lean. The on/off values and onEnc/offEnc match checks/spec/decode.lean.\n- An interpreter cross-check of all 84 outcomes (spec and decoder, on and off) agrees with the pinned encodings.\n- decoder_outcomes does not use libpng/proofs/decode (there is no Png.Proofs.Decode). It only swaps the decoder's chunk parser for the spec's through the merged Png.Proofs.Chunk.decoder_parse_eq_spec, and the module doc says so.\n\nReal libpng: I built the vendored libpng 1.6.59 (scripts/pnglibconf.h.prebuilt as pnglibconf.h) with the image's zlib 1.2.13, plus a copy of fuzz/ffi/libpng_app.c that prints its warnings, and ran the 21 witnesses through it. All 21 outcomes equal the pinned onEnc, and the messages are the ones the doc quotes:\n- wRejectReservedBit: the error \"tEst: bad header (invalid type)\".\n- wIgnoreLateIdat: \"IDAT: Too many IDATs found\", then \"Extra compression data in IDAT\".\n- wAllowTrailingIdatData: \"Extra compression data in IDAT\", twice.\n- wAllowExtraImageData: \"Extra compressed data in IDAT\".\n- wIgnoreZlibErrorAfterImage: \"Truncated compressed data in IDAT\".\n- wKeepUnmaskedTrns: \"tRNS chunk has out-of-range samples for bit_depth\".\n- wIgnoreUnmaskedBkgd: \"bKGD: invalid color\".\n\nC citations, all read and all correct:\n- pngpread.c:50-62, 203-238, 269-278, 884-888 (png_push_have_info), 476-483, 496-606, 515-516, 553-555, 576-588, 595-597 and 600-605.\n- pngread.c:61-62: the flag is set in png_create_read_struct_2, which the app reaches through png_create_read_struct.\n- pngread.c:203-215 with pngerror.c:351-356: only APP_WARNINGS_WARN is set, so a second png_start_read_image is png_error. The app calls it only on the first info callback.\n- pngerror.c:310-330.\n- pngrutil.c:152-177 and 213-215: the reserved byte is kept out of the case folding.\n- pngrutil.c:1713-1715 and pngset.c:1240-1258.\n- pngrutil.c:1867-1874, 3219-3222 and 1022-1024: handled_error = 0 is below handled_saved (pngpriv.h:1788-1790), so a dropped bKGD is never recorded and the PLTE passes the png_has_chunk test.\n\nI also traced the three IDAT fixtures through png_process_IDAT_data by hand. The rows all lie in the first IDAT, and the warnings come where the doc says.\n\nStandard sections, all read and all supporting the claims:\n- \u00a711.2.3: consecutive IDATs; the decoder should ignore unused trailing bytes of the final IDAT.\n- \u00a713.5: reserved bit and unknown ancillary chunks.\n- \u00a711.3.1.1 and \u00a711.3.4.1: \"decoders must mask\".\n- \u00a75.6: Table 7, checked in png-3.html because the Markdown only has [TABLE]: bKGD comes after PLTE and before IDAT.\n- \u00a710.1 and \u00a710.2: stored blocks, the check value ends the stream and may be split across IDAT chunks, and the stream decompresses to the filtered data.\n\nLean-side claims in the doc, also checked:\n- Under Quirks.strict, wIgnoreUnmaskedBkgd gives [0] in both the spec and the decoder.\n- With only ignoreUnmaskedBkgd off, the PLTE is dropped by allowMisplacedAncillary (Png/Spec/Sequence.lean:257-262).\n- Plain decide +kernel does get stuck on the wAllowExtraImageData spec outcome.\n\nNotes, not requests:\n(1) Three witnesses are evaluated with conv cbv before decide +kernel, rather than decide alone. The doc explains why, the axioms are clean, and no option is overridden.\n(2) The module doc says cbv hits the maximum recursion depth on Png.Decoder.Crc.crcTable. In my scratch run (decoder, wAllowExtraImageData, no parser swap) cbv did not finish within 60 s, so I could not confirm that exact failure mode. That the swap is needed holds either way.\n(3) The Png.Oracle.Chunk import is unused. It is harmless, and the doc says why it is there.\n(4) The author's followup about the bKGD comment at checks/spec/decode.lean:8 and :338 is outside this task's files and belongs to a person or to its owning task.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/proofs/witnesses/e1",
     "draft": false,
