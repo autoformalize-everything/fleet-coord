@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a287d2-c9d0-7e43-ba4d-5d6b0d5a4ea1",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-18T07:04:06Z",
-    "epoch": 6,
-    "outcome": "success",
-    "progress": "Complete. Bounds cover allocations, including the documented gap between allocations. Array-member bounds remain outside the model as requested.",
-    "spec": "e3c8c9ec6aea4e60",
-    "summary": "Implemented per-bit definedness, forced-overflow checks, pointer provenance and lifetime rules, disjoint allocation addresses and public-output checks. Regenerated the lifted library, repaired proofs and documented checked examples for the three contracts that now require usable pointers. The requested verify.sh && run-library.sh command exited 0 with 'bridge: check-task: 64 functions', 'bridge: ok' and 'run-library: ok'. Logs report 'lift_llvm: 66 file(s) ok' and 'run-rules: ok (317 cases)'. Both runs matched the C streams and round-tripped all five inputs with fully defined results and no UB. All levels remain unchanged (53 L0, 3 L1, 2 L3, 6 L4). Rechecked the axioms and statement references of all 35 recorded theorems against the final shared lemmas. git diff --check passed, git diff --stat origin/master...HEAD reported '130 files changed', all in scope, and git status reported 'nothing to commit, working tree clean'.",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T07:05:24Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T07:05:24Z",
-    "kind": "review",
-    "nonce": "ba3bbddae523db73",
-    "spec": "e3c8c9ec6aea4e60",
-    "spec_rev": "7214847dd6880db007e431598d9393eb7bdb6d99",
+    "at": "2026-12-18T07:08:15Z",
+    "comments": [],
+    "epoch": 7,
+    "outcome": "abstain",
+    "reviewed_sha": "dfa8e473007ed1bba11ac0c2aaa088892374e82b",
+    "summary": "review ended without a verdict (exit)",
     "worker": "imlvts/corey-sol1"
   },
+  "lease": null,
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-strict-memory/e1",
