@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "failed_at": "2026-12-18T18:53:47Z",
   "last": {
     "agent": {
@@ -30,7 +30,16 @@
     "summary": "Ran the required baseline verification on d0650dd3. Engine-check reported 61 functions as \"same\" and the track reported \"Build completed successfully (2488 jobs).\" Engine-check then exited 1 with \"engine-check: FAIL: 2 function(s) differ or do not decompile\" for the two requested additions. Ran the remaining commands independently because the verification chain stopped. Cargo reported 373 passed and 0 failed across its test suites. The engine reported \"Build completed successfully (1913 jobs).\" for lake build and \"Build completed successfully (2147 jobs).\" for lake build VDec. git status reported \"nothing to commit, working tree clean\" and git diff --stat origin/afe...HEAD was empty.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T18:57:02Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T18:57:02Z",
+    "kind": "work",
+    "nonce": "4d5d836c977add4c",
+    "spec": "80b43f927ee1eedb",
+    "spec_rev": "90011912ddf4007dc0f4353bd1991b8996a46eb9",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": null,
   "rounds": 0,
