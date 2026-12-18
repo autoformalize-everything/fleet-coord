@@ -4,105 +4,40 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a28721-65fd-7f40-96a9-9eb22590a1c1",
+      "turns": 1
     },
-    "at": "2026-12-18T03:10:27Z",
-    "comments": [
-      {
-        "body": "TASK.md makes every result bit undefined when any input bit of a `select` is undefined. `Bits.select true 9 undef` currently returns `9` with mask `0xff`, and Rules.lean:159 requires that result. Apply the rule to both data operands after checking the condition, and test an undefined bit in the unchosen operand next to the same select with two fully defined operands. If this exposes an LLVM select synthesized from a C conditional that only evaluates one arm, preserve that C control flow in the lift and show the affected run. [C11 6.5.15p4](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf)",
-        "line": 322,
-        "path": "projects/bzip2/bridge/Bzip2/Bridge/Semantics.lean"
+    "at": "2026-12-18T03:39:02Z",
+    "debug": {
+      "detail": "Isolated Lean runs reproduced both conflicts on origin/master and on the merged branch. The inherited BZ2_bzCompressEnd contract already adds Usable to the wrongOwner hypothesis at projects/bzip2/bridge/fn/BZ2_bzCompressEnd/Spec.lean:43. Lean proved the original hypothesis on the dead-owner input and refuted the original return guarantee under the lifetime rule.",
+      "kind": "spec_broken",
+      "spec_issue": {
+        "evidence": "TASK.md:55-57 requires UB on dead-pointer comparisons, while TASK.md:71-75 requires the existing statements to be preserved. On origin/master, projects/bzip2/bridge/fn/BZ2_bzCompressEnd/Spec.lean:38-41 admits a live stream, a live state with a readable owner backpointer to a different dead object, and Proof.lean:60-62 guarantees -2. The C comparison is at projects/bzip2/upstream/bzlib.c:474. The same four-block Lean run returned -2 on origin/master and stopped with 'comparison of a pointer to an object whose lifetime ended (C11 6.2.4p2)' on this branch. The live-owner neighbor returned -2, as also checked in projects/bzip2/bridge/fn/BZ2_bzCompressEnd/Example.lean:58-63. Separately, task.json:14 requires every old UB to remain UB, while TASK.md:49-54 explicitly allows copying a pointer loaded after overwriting one of its bytes. A store-null, overwrite-byte-zero, load-and-copy run stopped with 'pointer load of bytes that are not a pointer's' on origin/master (projects/bzip2/bridge/Bzip2/Bridge/Semantics.lean:224-228) and returned Ptr.invalid on this branch.",
+        "kind": "contradictory_check",
+        "suggested_fix": "In TASK.md:71-75, replace the unconditional statement-preservation requirement with 'Keep each record at its existing level and preserve its conclusion on the original inputs that meet the new memory rules. Strengthen a precondition only when a checked counterexample satisfies the old preconditions and triggers a newly required UB. Cite that run in the affected record.' In project.review_prompt in task.json, replace 'nothing got weaker: every UB of the old semantics is still UB' with 'Preserve each existing UB rule except where TASK.md expressly allows the operation or defers the stop until the invalid value is used.'"
       },
-      {
-        "body": "The semantics can consume a pointer fragment as an integer. I ran `loadByte` on a stored null pointer, ANDed the fragment with zero, compared the result to zero, and branched successfully. Casts and comparisons also accept fragments, and `inttoptr` consumes one without checking it. The lifter's direct-load analysis does not enforce the rule for Semantics.lean itself. Make fragments copy-only in the semantic operations, while preserving `i8` load/store and `memcpy` copies. Replace the guards at Rules.lean:473\u2013478 that bless non-copy uses with UB cases next to ordinary integer operations and the successful eight-byte copy.",
-        "line": 276,
-        "path": "projects/bzip2/bridge/Bzip2/Bridge/Semantics.lean"
-      },
-      {
-        "body": "Partial definedness suppresses existing overflow UB even when the defined bits already force overflow. I ran `shl false true (Bits.or undef8 0x80) 1` and it returned successfully. Every old concrete completion of this byte triggers `shl nuw overflow` because bit 7 is set. The same gating affects `add`, `sub`, and `mul`. Retain the old overflow checks when the defined bits establish overflow, including for a discarded result. Add an adjacent test with the high bit known zero and the same undefined low bits.",
-        "line": 681,
-        "path": "projects/bzip2/bridge/Bzip2/Bridge/Semantics.lean"
-      },
-      {
-        "body": "`sitofp32` and the other integer-to-float conversions stop at the conversion on undefined input. TASK.md calls for a result with every bit undefined. A discarded conversion should therefore run, while handing its result to an external call should stop. Carry definedness through the supported float values, operations, and calls, and implement bitwise mask preservation for `bitcast`. The lifter at line 991 currently only accepts pointer-to-pointer bitcasts. Support `undef` operands of the float types the lifter already models. Add paired tests for conversion and for a bitcast that preserves both known and unknown bits.",
-        "line": 744,
-        "path": "projects/bzip2/bridge/Bzip2/Bridge/Semantics.lean"
-      },
-      {
-        "body": "A literal `undef` GEP index reaches `LiftError` instead of the undefined-address rule. I checked `%r = getelementptr i8, i8* %p, i64 undef` with the parser and emitter. Lower an undefined integer index through the checked `Bits.index` path. Test the lift and run with the literal `undef`, a defined in-bounds index, and an out-of-bounds index without `inbounds`. The constant-expression path at line 869 also checks only the total. For a four-byte global, offsets `[8, -8]` currently emit the plain global address. Check each partial sum for constant expressions as well, with `[0, 0]` as the valid neighbor.",
-        "line": 911,
-        "path": "projects/bzip2/bridge/tools/lift_llvm.py"
-      },
-      {
-        "body": "`undef` is accepted as an operand only for integer types. A pointer `undef` is rejected at lift time, so a function cannot copy it or reach the required semantic stop when it calls or dereferences it. Lower pointer `undef` to an undefined or invalid pointer value and test copying it, consuming it, and the same use of a valid pointer.",
-        "line": 861,
-        "path": "projects/bzip2/bridge/tools/lift_llvm.py"
-      },
-      {
-        "body": "The new switch helper rejects boolean case constants (`switch case ('bool', True)`), so a previously supported `switch i1` cannot reach the mask check. Lower `i1` case constants as one-bit vectors and add a paired lift-and-run test for a defined and undefined scrutinee.",
-        "line": 886,
-        "path": "projects/bzip2/bridge/tools/lift_llvm.py"
-      },
-      {
-        "body": "`gep` checks the enclosing allocation, so it can cross the C array object that the pointer came from. For `struct S { int a[2]; int b[2]; }`, the lifter emits `gep s []` for `&s.a[0]` and then `gep p [12]` for `p + 3`. A 16-byte allocation passes both checks, although C11 6.5.6p8 permits only through `p + 2` for `a`. Carry the relevant array bounds through field derivation and check them in pointer arithmetic and subtraction. Test `p + 2` next to `p + 3`. [C11 6.5.6p7\u20139](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf)",
-        "line": 517,
-        "path": "projects/bzip2/bridge/Bzip2/Bridge/Semantics.lean"
-      },
-      {
-        "body": "The same-object subtraction check can be bypassed. `ptrtoint null` produces an untagged zero, so subtraction from another `ptrtoint` succeeds even though the pair shares no object. Storing and reloading both converted values likewise drops the tags, and casts such as `setWidth` lose them too. Preserve the information needed to check subtraction of pointer-derived integers across copies, and distinguish a null-derived integer from an ordinary integer. If the lift distinguishes genuine C integer subtraction from lowered pointer subtraction, test that distinction explicitly. Add null/object and copied cross-object cases next to a copied same-object difference that yields a plain integer.",
-        "line": 626,
-        "path": "projects/bzip2/bridge/Bzip2/Bridge/Semantics.lean"
-      },
-      {
-        "body": "Structural pointer equality misses C11's one-past/start case. With two eight-byte objects whose supplied base addresses are 8 and 16, `ptrtoint (.mem 0 8)` and `ptrtoint (.mem 1 0)` both returned 16, but `ptrEq` returned false. C11 6.5.9p6 requires equality when the second array immediately follows the first. Account for adjacent arrays in the layout and in both equality predicates, or enforce and document a layout that excludes adjacency. Exercise the boundary case and a nearby distinct address. [C11 6.5.9p6](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf)",
-        "line": 595,
-        "path": "projects/bzip2/bridge/Bzip2/Bridge/Semantics.lean"
-      },
-      {
-        "body": "Only the differential harness calls `handBack` or `handBackVal`. I ran `BZ2_bzReadGetUnused` through `Library.link` with an undefined `avail_in` and a valid `next_in`. It returned normally and left the caller's `*nUnused` with mask zero. Setting only `avail_in` to a defined value makes the mask full. Calling `handBack` on the valid pointer written into `*unused` itself reports an undefined bit because it has eight fragments. Provide a checked public entry path and use it in the differential test. Check the output ranges each API produces, including typed pointer outputs, and cover both `BZ2_bzReadGetUnused` cases through that path.",
-        "line": 814,
-        "path": "projects/bzip2/bridge/Bzip2/Bridge/Semantics.lean"
-      },
-      {
-        "body": "The proof contracts newly require fully defined results from calls whose results are ignored. `myfeof` succeeds with a defined character from `fgetc` and an undefined `i32` from `ungetc`. `BZ2_bz__AssertH__fail` likewise still exits with status 3 when both `fprintf` calls return undefined `i32`s, even though its `Callees.fprintf1` and `fprintf2` now quantify over `BitVec 32`. I ran both cases. Quantify over `Bits 32` for those ignored results in the assumptions and postconditions, and update the proof records. Keep the justified check for the character that `myfeof` actually uses.",
-        "line": 20,
-        "path": "projects/bzip2/bridge/fn/myfeof/Spec.lean"
-      },
-      {
-        "body": "TASK.md calls for one shared `run_` lemma per operation covering the masks and pointer rules. The load and store lemmas here cover fully defined integers, `run_loadByte` covers a defined integer byte, and there are no shared lemmas for operations including `ptrLt`/`ptrLe`, `ptrtoint`/`inttoptr`, the division and remainder operations, `memcpy`, or the output checks. Complete the shared lemmas, including partial-mask loads and stores, pointer-fragment copies, and the new pointer conditions, then use them where the migrated proofs need those facts.",
-        "line": 254,
-        "path": "projects/bzip2/bridge/Bzip2/Bridge/Proofs/Ops.lean"
-      },
-      {
-        "body": "Some claimed rule pairs still lack an end-to-end case. The test labelled 'a fragment of another pointer' substitutes fragment 3 from the same pointer into position 4. A decoder that checked positions and ignored pointer identity would pass it. Replace it or add a case substituting the same-position fragment of a different pointer, compared with a same-pointer copy. Document the final rules and their C11 clauses or stricter-than-C status in the semantics docstrings and README, and update the scorecard and intervention counts after the fixes.",
-        "line": 360,
-        "path": "projects/bzip2/bridge/tests/Rules.lean"
-      }
-    ],
-    "epoch": 4,
-    "outcome": "changes",
-    "reviewed_sha": "e4c689622c7771fd7f0f164b0681f6229d0085b0",
-    "summary": "`verify.sh` passed all 64 function checks and 243 rule guards, and the lifter check matched 66 generated files. The standalone `tests/run-library.sh` also passed on all five inputs, with defined outputs, matching compressed streams, and matching decompressed bytes. All 11 proof records retain their levels and theorem names. The requested changes cover gaps in the strict memory rules, a regression in overflow checking, and stronger proof assumptions for ignored external return values. The lifted examples justify the new lifetime preconditions. I found no newly reproduced upstream C defect to record in `trial/bugs.toml`.",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T03:10:31Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T03:35:42Z",
-    "kind": "work",
-    "nonce": "871cc0ee19d0bfe1",
+      "verify_log": "bridge: check-task: 64 functions\nbridge:      53 level = \"L0\"\nbridge:       3 level = \"L1\"\nbridge:       2 level = \"L3\"\nbridge:       6 level = \"L4\"\nbridge: ok\nrun-library: hello: same stream\nrun-library: hello: round trip\nrun-library: empty: same stream\nrun-library: empty: round trip\nrun-library: run2000: same stream\nrun-library: run2000: round trip\nrun-library: lcg3000mod256: same stream\nrun-library: lcg3000mod256: round trip\nrun-library: lcg20000mod4: same stream\nrun-library: lcg20000mod4: round trip\nrun-library: ok\n",
+      "verify_ok": true
+    },
+    "epoch": 5,
+    "outcome": "partial",
+    "progress": "Align the theorem-preservation requirement and the review criteria with the strict memory rules before resuming the remaining review fixes.",
     "spec": "fe5691fd0c415ccd",
-    "spec_rev": "a7969cf0b3aa95c0ec23e9f62aa227a0e254f564",
+    "summary": "Ran the requested verify.sh and standalone run-library.sh on the supplied merge a316f5fe. The command exited 0 and printed 'bridge: check-task: 64 functions', 'bridge: ok', and 'run-library: ok'. The generation and rule logs printed 'lift_llvm: 66 file(s) ok' and 'run-rules: ok (243 cases)'. Both differential invocations matched the C compressed streams and round-tripped all five inputs. git diff --stat origin/master...HEAD reported '127 files changed', all within scope. git status reported 'nothing to commit, working tree clean'.",
     "worker": "imlvts/corey-sol3"
   },
+  "lease": null,
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-strict-memory/e1",
-    "draft": false,
+    "draft": true,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "e4c689622c7771fd7f0f164b0681f6229d0085b0",
+    "head_sha": "a316f5fe8ca2a0355bcb39ec4d8aab2d6cd41bcd",
     "number": 209,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "fe5691fd0c415ccd",
