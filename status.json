@@ -5,40 +5,29 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a289f7-9705-7df3-a3bf-482d1f36842f",
+      "turns": 1
     },
-    "at": "2026-12-18T16:23:43Z",
-    "comments": [
-      {
-        "body": "The L3 recipe directs callers to import a callee's recorded theorem and pass it to `fnSpecAt_of_abiCallOk_*`. Migrated theorems such as `myfeof_safe`, which `BZ2_bzRead` can use, now conclude `StrictAbiCallOk`. A Lean probe against `d0650dd` confirms the engine bridge expects `AbiCallOk` and rejects that argument. Update the recipe with a checked example of composing a migrated callee. For a strict caller, show how to obtain `StrictFnSpecAt` from the imported theorem and then use `fn_spec_at_of_strict_context` under `strictMode`. If the example uses a `*_withOom` helper instead, name the helper and state which current callee contracts it requires.",
-        "line": 112,
-        "path": "projects/bzip2/prooflib/AGENTS.md"
-      }
-    ],
-    "epoch": 10,
-    "outcome": "changes",
-    "reviewed_sha": "32039f926e929fc4d24c5980e821983804ad9d67",
-    "summary": "The upgrade passes `./verify.sh -j 4` in a scratch copy using the prebuilt image engine. All 64 records retain their levels, standalone `regen-check` passes for all 61 functions with generated blocks, and all seven objects match the baseline SHA-256 list. I also confirmed that regeneration rejects a changed atom byte and a missing shard. The L1+ proofs retain their original hypotheses and strict guarantees, including the four `bzfree` callbacks, and the acceptance check retains its axiom allow-list, statement checks and regeneration. The decompiler reproduces the recorded failures, the engine pin is `d0650dd`, and the Dockerfile diff is comment-only.\n\nThe remaining change is to make the L3 callee recipe in `AGENTS.md` work with the migrated theorem types.",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T16:23:44Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T16:28:51Z",
-    "kind": "work",
-    "nonce": "29523bd21442d677",
+    "at": "2026-12-18T16:32:19Z",
+    "epoch": 11,
+    "outcome": "success",
+    "progress": "",
     "spec": "af6df77ba7017963",
-    "spec_rev": "2dbe205e9459bfb929fa532f028eb7d26b702041",
+    "summary": "Completed the bzip2 ProofLib upgrade to code-verification d0650dd on Lean 4.36. Commit 564319b7 resolves the final review comment with a checked L3 recipe that derives StrictFnSpecAt from myfeof_safe and supplies FnSpecAt under strictMode. The example extracted from AGENTS.md passed lake lean. The required reviewer command exited 0 and printed 'verify: 64 records, 0 failing'. Standalone regen-check passed for all 61 functions with generated decompilations. All 64 record levels match origin/master, and SHA-256 verification reported 'OK' for all seven objects. The documented decompiler blockers reproduced. The scope check reported '70 allowed paths, Dockerfile comments only, clean worktree'.",
     "worker": "imlvts/corey-sol2"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-upgrade/e3",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "32039f926e929fc4d24c5980e821983804ad9d67",
+    "head_sha": "564319b7cbb59800fc5f0da450f8ee4900fa2a03",
     "number": 219,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "af6df77ba7017963",
