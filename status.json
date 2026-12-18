@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "Proved the five statements the previous attempt (e679dd7, already on this branch) had to leave open, so Png.Proofs.Header now has every definition and theorem of checks/proofs/header.lean with exactly its statements: toSpec, dispositionToSpec, decoder_parse_eq_spec, decoder_channels_eq_spec, decoder_bits_per_pixel_eq_spec, decoder_row_bytes_eq_spec, decoder_plte_eq_spec, decoder_trns_eq_spec, decoder_bkgd_eq_spec. They hold for every decoder header and every Quirks, with no hypothesis on the colour type, because the decoder now has the spec's catch-all cases: Header.channels `| _ => 4` (decoder/Png/Decoder/Header.lean:94, spec/Png/Spec/Header.lean:95), plte `.reject` (decoder/Png/Decoder/Palette.lean:85, spec/Png/Spec/Palette.lean:118), bkgd `false` (decoder/Png/Decoder/Palette.lean:146, spec/Png/Spec/Palette.lean:172, none gives false). One commit, 05a613c, changing only projects/libpng/proofs/Png/Proofs/Header.lean: the five new theorems, sections reordered (IHDR, sizes, PLTE, tRNS, bKGD), and the module doc rewritten (the 'What is not here' section is gone; choices and edge cases added).\n\nProofs: channels by cases on the colour type and rfl; bitsPerPixel and rowBytes by rewriting with the one before; plte by cases on the colour type, `simp +decide only` to decide the tests on it, `split_ifs`, `omega` for the branches whose tests on d.length and 2 ^ bitDepth contradict each other, and `simp_all [dispositionToSpec, decoder_triples_eq_spec]` for the rest (the kept palettes: the decoder's triples collects the first n of the spec's entries, by induction, with spec_entries_length); bkgd by cases on the colour type, `simp [decoder_samplesInRange_eq_spec, beq_eq_decide]` and rfl (what simp leaves differs only inside a Decidable instance, where simp does not rewrite an unreduced (toSpec _).bitDepth).\n\nChecked: ran `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/header'` on the committed tree, exit 0, with these lines: 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok', 'check-task: proofs/header: ok'. `git status` is clean with nothing untracked, and `git diff --stat origin/master...HEAD` shows 'projects/libpng/proofs/Png/Proofs/Header.lean | 275 +++', 1 file changed, a file the task allows. `#print axioms` on all 15 theorems of the module (scratch file outside the repo): each depends on propext, Classical.choice and Quot.sound at most; no sorry, no native_decide, no new axiom. The colour type 1 header the previous attempt used as counterexample (width 1, height 1, bit depth 8) now agrees on both sides, by decide in a scratch file: channels 4 and 4, bitsPerPixel 32 and 32, rowBytes of 1 pixel 4 and 4, plte .strict [1,2,3] reject on both, bkgd .strict [0,0] false on both. Read png-3.md \u00a77.1, \u00a77.2, \u00a77.3, \u00a711.2.1, \u00a711.2.2, \u00a711.3.1.1 and \u00a711.3.4.1 before citing them. Re-read each claim of the module doc against the code: the decoder's plte tests an empty chunk (decoder/Png/Decoder/Palette.lean:86) before the length rule where the spec tests it after for colour types 2 and 6 (spec/Png/Spec/Palette.lean:114-117); the spec's maskSamples keeps a lone last byte (spec/Png/Spec/Palette.lean:128-132) and the decoder's drops it (decoder/Png/Decoder/Palette.lean:104-108), which is why decoder_maskSamples_eq_spec needs whole samples; Quirks.strict has truncatePalette false (spec/Png/Spec/Quirks.lean:206), so strict rejects an oversized indexed palette. The module follows no C source and so cites no C lines. Nothing outside the task's files was touched; no followups.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T01:00:47Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T01:00:47Z",
+    "kind": "review",
+    "nonce": "0524ce27040cc298",
+    "spec": "bd2c9a2b61b79426",
+    "spec_rev": "b8061107e7059d0c93c19b0591a5f84b3b05fcda",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/proofs/header/e1",
