@@ -3,33 +3,30 @@
   "epoch": 4,
   "last": {
     "agent": {
-      "cli": "codex",
-      "effort": "xhigh",
-      "exit": 1,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2867f-5a45-7093-996b-6c619aef9f19",
-      "turns": 0
+      "effort": "max",
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-18T00:18:01Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": null,
-    "spec": "6db674ef35d14b31",
-    "summary": "",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T00:18:29Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T00:33:37Z",
-    "kind": "review",
-    "nonce": "6c0cb9c50369232f",
-    "spec": "6db674ef35d14b31",
-    "spec_rev": "a9336c8fa46df7725f03a232a135b2689d5b0238",
+    "at": "2026-12-18T00:36:59Z",
+    "comments": [
+      {
+        "body": "No change needed. This `png_get_IHDR` call runs `png_check_IHDR` again with the limits of the moment (`pngget.c:974-976`). After `FEED 33, SETLIMITS 1 1, FEEDALL` on the 2x2 image, libpng warns `Image width exceeds user limit in IHDR` and errors `Invalid IHDR data` here, while the oracle's `pushHaveInfo` records the info event. The comment above documents that this is the reference application's behaviour, so the mismatch belongs to the oracle (followup (c) in the summary).",
+        "line": 361,
+        "path": "projects/libpng/fuzz/vm/vm.c"
+      },
+      {
+        "body": "No change needed. This line is not among the task's stable words, but it fires only when an encoder writes a malformed trace (I reached it only by corrupting the oracle's bytes), and it carries no numbers.",
+        "line": 177,
+        "path": "projects/libpng/fuzz/unit/push_vm_diff.c"
+      }
+    ],
+    "epoch": 4,
+    "outcome": "approve",
+    "reviewed_sha": "b824cb73c36766649ccb2b384dca96a4f4007094",
+    "summary": "Approve. The change does what the task asks, every file it touches is in the task's Files, and every check I ran passes. Nothing below asks for a change.\n\nWhat I ran, on HEAD b824cb7:\n- `projects/libpng/tools/verify.sh` passes every stage: `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `verify: ok`. The task names no `checks/` file. `tools/check-task.sh oracle/vm` passes at this head.\n- `python3 projects/libpng/tools/check_fuzz.py --build`: `check_fuzz: ok (3 programs: ffi_smoke, push_vm_diff, rows_diff)`.\n- `projects/libpng/fuzz/run.sh push_vm 60 -runs=0` (the last step of the task's verify): all 39 seeds run (`Done 40 runs`) with no finding.\n- `fuzz/vm/vmprog.py --check`: `vmprog: ok (39 seeds)`.\n- `fuzz/vm/vmcheck.py`: all 9 programs of `checks/oracle/vm.lean` give the bytes of the guards (44, 44, 44, 0, 93, 93, 237, 237 and 17 bytes), both compared and dumped. Output: `vmcheck: ok`.\n- `lake build Png.Ffi.Unit.PushVm` (verify.sh does not build PngFfi) gives no warning. The module has its module doc and a doc string on each def, and no line is over 100 characters. `clang -Wall -Wextra` gives no warning on `vm.c` or `push_vm_diff.c`.\n\nThrowaway builds, all in /tmp and outside the repository:\n- `vm_run` without `png_destroy_read_struct`:\n  - prints `AFE-FUZZ: push-vm: libpng leaked memory` on the whole-gray2 and error-stops seeds, with the live blocks and their allocation stacks;\n  - prints nothing on resume-after-error;\n  - still reports the leak for `RESUME 1, FEEDALL` with no FEED after the error, which matches the task: the struct was not fed again.\n- A `png_free` of a pointer not in the table prints `AFE-FUZZ: push-vm: libpng freed a pointer it did not allocate`.\n- A harness that corrupts the oracle's trace aborts with `the traces differ in an info event`, `... in a row event`, `... in an error`, `the oracle's trace ends early` or `libpng's trace ends early`, depending on where the trace is corrupted.\n\nSeeds: I decoded libpng's trace for every seed (`AFE_FUZZ_DUMP`), and each one does what `vmprog.py` says:\n- adler-whole loses row 1 and warns `IDAT: IDAT: ADLER32 checksum mismatch`;\n- adler-bytes keeps row 1 and ends with `Truncated compressed data in IDAT`;\n- extra-bytes warns three times and extra-whole once;\n- late-idat has two info events around `IDAT: Too many IDATs found`, and late-idat-strict ends in that error;\n- the crc-* seeds follow the actions of `png.h:1501-1506`;\n- the limits-* seeds end in `Invalid IHDR data`;\n- palette-trns ends with 4 palette entries and the tRNS bytes 00 80 ff;\n- crc-warning-after-text keeps the unprefixed setting warning.\n\nSpot-checks against the C and the standard. Each claim holds, and every C citation in `vm.c`, `vm.h`, `push_vm_diff.c`, `PushVm.lean` and `vmprog.py` points at the lines it describes (`check_citations.py` does not scan C or Python, so I checked them by hand):\n1. `png_get_IHDR` checks the header again with `png_check_IHDR` (`pngget.c:974-976`), as `vm.c:350-353` says.\n2. A second `png_start_read_image` is `png_app_error` (`pngread.c:209-215`). That is a warning only once `png_set_benign_errors(1)` has set `PNG_FLAG_APP_ERRORS_WARN` (`pngset.c:1936-1938`, `pngerror.c:350-356`). A new read struct gets only `BENIGN_ERRORS_WARN` and `APP_WARNINGS_WARN` (`pngread.c:61-68`).\n3. Row bytes: the row starts as `iwidth` pixels (`pngpread.c:614`). `png_do_read_interlace` widens it to `iwidth * png_pass_inc[pass]` (`pngrutil.c:3728`, `3953-3954`), and only when the image is interlaced, `PNG_INTERLACE` is set and the pass is below 6 (`pngpread.c:656-661`). `png_set_interlace_handling` sets `PNG_INTERLACE` only for an interlaced image (`pngtrans.c:131-133`).\n4. A late IDAT is `Too many IDATs found` (`pngpread.c:221-229`), and then the info callback runs again (`pngpread.c:269-278`).\n5. A critical `PNG_CRC_WARN_DISCARD` warns without a chunk prefix (`pngrtran.c:65-67`).\n6. A chunk cache of 1 skips tEXt silently (`pngrutil.c:2394-2408`). A tEXt over the malloc limit fails `png_read_buffer` (`pngrutil.c:380`), which the handler reports as `out of memory` (`pngrutil.c:2412-2418`).\n7. The allocator sees every block. `png_create_png_struct` installs the memory functions on its temporary struct before the first allocation (`png.c:299`, `331-332`), and zlib allocates through `png_zalloc` (`png.c:339-341`).\n8. `vm.c` reads the private struct while compiled without the `-DPNG_*_OPT=0` flags libpng gets, and still sees the same layout. The fields it reads (`pngstruct.h:159-240`) all come before the one field that depends on those flags (`riffled_palette`, `pngstruct.h:378-380`).\n9. The standard:\n   - the CRC covers the chunk type and data but not the length (`png-3.md \u00a75.3`), as `vmprog.chunk` computes it;\n   - IDAT chunks are consecutive and their data fields may be empty (`png-3.md \u00a711.2.3`);\n   - `vmprog`'s Adam7 offsets match `png-3.md \u00a78.1`.\n\nFuzzing. A 60 s run with `run.sh`'s flags (corpus in /tmp) printed:\n- `stat::number_of_executed_units: 80900`, `stat::average_exec_per_sec: 16180`, `stat::new_units_added: 803`, `stat::slowest_unit_time_sec: 0`, `stat::peak_rss_mb: 351`.\n- One finding, `AFE-FUZZ: push-vm: the traces differ in an error`. libpng raises `eXIf: invalid`: `png_chunk_benign_error` at `pngrutil.c:2038` is an error after `SETBENIGN 0`. The oracle skips the eXIf chunk and later fails with `[5B][5B][5B][5B]: bad header (invalid type)`.\n\nA 75 s `-fork=4 -ignore_crashes=1 -max_len=2048` run (about 3.1M executions, 110 crashes) produced only three distinct lines: `the traces differ in an error`, `the traces differ in a warning` and `the oracle's trace ends early`. All of them come from the handlers of the 19 skipped chunks. There was no sanitizer report, no memory finding, no malformed trace, and nothing I could trace to the harness.\n\nFollowups for the push-vm campaign. All three are the oracle's work, so list them under `followups` if your result does not already:\n(a) Under `SETBENIGN 0`, the handlers of skipped chunks raise errors the oracle never says: pCAL (`unrecognized equation type`, `invalid parameter count`, `invalid`), zTXt (`unknown compression type`, `truncated`, `incorrect header check`, `bad keyword`), iCCP (`too short`), iTXt (`bad compression info`, `truncated`), gAMA (`invalid`) and eXIf (`invalid`). PLAN \u00a77 says to mirror such a chunk's check.\n(b) Some warnings have no `name: ` prefix, so the PLAN's rule keeps them: `sPLT chunk has bad length` and `malformed sPLT chunk` (sPLT), and `Invalid cICP matrix coefficients` (cICP). Your final commit reverted the harness-side filter for these, and that is right: the C side now applies exactly the oracle's `filterWarnings`, and the crc-warning-after-text seed covers the case that filter broke.\n(c) `FEED 33, SETLIMITS 1 1, FEEDALL` on the 2x2 image: libpng's trace starts with `Image width exceeds user limit in IHDR` and ends in `Invalid IHDR data`, raised by `png_get_IHDR` in the info callback. The oracle's `Rows.pushHaveInfo` cites `pngget.c:948-968` but not the check at `pngget.c:974-976`, so it records the info event (`the traces differ in a warning`).\n\nNotes, no change requested:\n- The harness has two failure lines the task does not list: `push-vm: a trace is not a sequence of events`, which only a broken encoder can cause, and `push-vm: libpng raised an error while it was destroyed`. Both carry no numbers and are reasonable.\n- There are 39 seeds where the task says \"20 or so\". All are at most 365 bytes.\n- Commit de8d02e's message describes the `in_skipped_chunk` filter that the last commit removed. The last commit is the fleet's \"uncommitted changes at end of attempt\". Master squash-merges PRs, so neither message lands there.\n- An OOM is possible in theory. With `SETCHUNKMALLOC 0`, `png_chunk_max` is `PNG_SIZE_MAX`, so a crafted iCCP header can make `png_read_buffer` ask for up to 4 GB (`png.c:1606`, `pngrutil.c:380`), which libFuzzer's default malloc limit turns into an OOM report with no `AFE-FUZZ:` line. My runs never hit it, and the task forbids making allocations fail, so this is only something for the campaign to know.\n- The epoch-3 run left an empty summary in task.json. Make sure the PR description quotes the `verify:` lines, the `stat::` lines, the `AFE-FUZZ:` line and the followups, as the task's \"Done when\" asks.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/fuzz/push-vm/e1",
     "draft": false,
