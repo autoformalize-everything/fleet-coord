@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "cli": "codex",
@@ -30,7 +30,16 @@
     "summary": "Ran the requested verify.sh and standalone run-library.sh on the supplied merge a316f5fe. The command exited 0 and printed 'bridge: check-task: 64 functions', 'bridge: ok', and 'run-library: ok'. The generation and rule logs printed 'lift_llvm: 66 file(s) ok' and 'run-rules: ok (243 cases)'. Both differential invocations matched the C compressed streams and round-tripped all five inputs. git diff --stat origin/master...HEAD reported '127 files changed', all within scope. git status reported 'nothing to commit, working tree clean'.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T06:24:16Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T06:24:16Z",
+    "kind": "work",
+    "nonce": "93f83ef8f5810493",
+    "spec": "e3c8c9ec6aea4e60",
+    "spec_rev": "ce47978e68edf8836b19d6e5de70d31fbd56c303",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-strict-memory/e1",
