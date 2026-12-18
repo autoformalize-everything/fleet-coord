@@ -1,5 +1,5 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet1",
   "epoch": 2,
   "last": {
     "agent": {
@@ -7,48 +7,28 @@
       "exit": 0,
       "model": "claude-sonnet-5-5",
       "reason": "exit",
-      "session": "55fe65c6-dc37-42ba-aa7f-f61ce2bbe52b",
+      "session": "4ee9f681-6fbf-419e-8f17-900afeaf7543",
       "turns": 1
     },
-    "at": "2026-12-17T22:15:46Z",
-    "debug": {
-      "detail": "checks/spec/scanline.lean:5 has `open Png.Spec.Header Png.Spec.Scanline` and then uses the type `Header` (lines 7-13), but the structure is `Png.Spec.Header` (declared in `namespace Png.Spec`, as STYLE.md requires to avoid linter.dupNamespace) and there is no `Png.Spec.Header.Header`. So `Header` cannot resolve: 'checks/spec/scanline.lean:7:20: error(lean.unknownIdentifier): Unknown identifier `Header`'. Other checks (header.lean:5, palette.lean:5) open `Png.Spec` as well. A workaround (an alias `Header` in Png.Spec.Scanline) would put a spurious declaration in the spec, so I did not add one.",
-      "kind": "spec_broken",
-      "spec_issue": {
-        "evidence": "checks/spec/scanline.lean:5 `open Png.Spec.Header Png.Spec.Scanline` then `#check (passSizes : Header \u2192 List (Nat \u00d7 Nat))` (line 7): check-task.sh prints 'checks/spec/scanline.lean:7:20: error(lean.unknownIdentifier): Unknown identifier `Header`'. STYLE.md and spec/Png/Spec/Header.lean declare the structure as Png.Spec.Header, with no Png.Spec.Header.Header. checks/spec/header.lean:5 and checks/spec/palette.lean:5 use `open Png.Spec Png.Spec.Header ...`.",
-        "kind": "contradictory_check",
-        "suggested_fix": "In checks/spec/scanline.lean line 5, change `open Png.Spec.Header Png.Spec.Scanline` to `open Png.Spec Png.Spec.Header Png.Spec.Scanline`. With that change the check passes against the committed Scanline.lean."
-      },
-      "verify_log": "verify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: no golden vectors yet\nverify: ok\nchecks/spec/scanline.lean:7:20: error(lean.unknownIdentifier): Unknown identifier `Header`\nchecks/spec/scanline.lean:8:19: error(lean.unknownIdentifier): Unknown identifier `Header`\nchecks/spec/scanline.lean:9:19: error(lean.unknownIdentifier): Unknown identifier `Header`\nunpackRow : \u2115 \u2192 \u2115 \u2192 List UInt8 \u2192 List \u2115\nchecks/spec/scanline.lean:13:2: error: invalid {...} notation, expected type is not of the form (C ...)\n  Header\nchecks/spec/scanline.lean:16:17: error: expected structure\nchecks/spec/scanline.lean:17:16: error: expected structure\nchecks/spec/scanline.lean:18:17: error: expected structure\nchecks/spec/scanline.lean:19:16: error: expected structure\nchecks/spec/scanline.lean:20:16: error: expected structure\nchecks/spec/scanline.lean:21:16: error: expected structure\nchecks/spec/scanline.lean:22:17: error: expected structure\nchecks/spec/scanline.lean:23:16: error: expected structure\nchecks/spec/scanline.lean:24:16: error: expected structure\ncheck-task: spec/scanline: FAILED (see checks/spec/scanline.lean for what the task must provide)\n",
-      "verify_ok": false
-    },
-    "epoch": 1,
-    "outcome": "partial",
-    "progress": "Nothing left on my side; once checks/spec/scanline.lean opens Png.Spec, check-task.sh should pass unchanged against the committed module.",
-    "spec": "b936345a7bd142b3",
-    "summary": "Wrote projects/libpng/spec/Png/Spec/Scanline.lean (passSizes, rowSizes, dataSize, unpackRow via a total `sample`, plus theorems length_unpackRow, sample_lt, dataSize_of_interlaceMethod_ne, length_rowSizes) and tests/Png/Test/SpecScanline.lean (#guards for non-interlaced and interlaced pass/row/data sizes, and unpackRow at depths 1, 2, 4, 8, 16, including padding bits). Committed. `verify.sh` passes: 'verify: packages: ok', 'sources: ok', 'build: ok', 'style: ok', 'axioms: ok', 'lint: ok', 'test: ok', 'verify: ok'. Changed files are only those two; git status is clean. `check-task.sh spec/scanline` fails only because of the check file itself (see spec_issue); with `open Png.Spec Png.Spec.Header Png.Spec.Scanline` in a scratch copy outside the repo, the check elaborates with no error and all its #guards hold.",
-    "worker": "imlvts/corey-sonnet1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T00:29:32Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T00:29:32Z",
-    "kind": "work",
-    "nonce": "81bc51c9f60e10cd",
+    "at": "2026-12-18T00:32:18Z",
+    "epoch": 2,
+    "outcome": "success",
+    "progress": "",
     "spec": "a5da1761863caf1b",
-    "spec_rev": "7d7ec5be75f9f9bf31c4e13cf1f4aca0cff9cfa2",
+    "summary": "Scanline.lean (passSizes, rowSizes, dataSize, unpackRow, plus sample and small lemmas) and tests/Png/Test/SpecScanline.lean were already on the branch from the earlier attempt; the task note says checks/spec/scanline.lean now opens Png.Spec, so no code change was needed. I reran `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/scanline'` after the origin/master merge; it exited 0. Output: 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok', then 'check-task: spec/scanline: ok'. git status is clean (nothing untracked). `git diff --stat origin/master...HEAD` lists only spec/Png/Spec/Scanline.lean (112 lines) and tests/Png/Test/SpecScanline.lean (68 lines), both inside the task's paths. I re-read the standard citations: png-3.md \u00a77.2 (Scanlines), \u00a77.3 (Filtering) and \u00a78.1 (Interlace methods) are headings at lines 1577, 1604 and 1643, and lines 1711 and 4254-4256 say filter bytes belong only to non-empty scanlines and that an empty reduced image has none, which is the reason passSizes drops empty passes.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/libpng/spec/scanline/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "168a61aba056494b17d2b4b4e61cb6516d7624cf",
+    "head_sha": "f8e2394a659cdc406b33d1d258dab07956df24b8",
     "number": 193,
     "repo": "autoformalize-everything/afe-oss",
-    "spec": "b936345a7bd142b3",
+    "spec": "a5da1761863caf1b",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/193"
   },
   "rounds": 0,
