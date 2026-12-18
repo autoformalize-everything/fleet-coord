@@ -3,29 +3,30 @@
   "epoch": 11,
   "last": {
     "agent": {
-      "cli": "codex",
       "effort": "high",
-      "model": null
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-18T07:17:46Z",
-    "comments": [],
-    "epoch": 10,
-    "outcome": "abstain",
+    "at": "2026-12-18T07:33:26Z",
+    "comments": [
+      {
+        "body": "Add the entry for bzlib.c:474 here (and the same check at bzlib.c:414, 815, 868). Comparing `s->strm` with `strm` when `s->strm` points into an object whose lifetime ended is UB in C11 (6.2.4p2, J.2), not only under the bridge's rules. Record where = \"bzip2\", severity = \"ub\", the reachable input (a copied-then-freed bz_stream passed to BZ2_bzCompressEnd) and the run (fn/BZ2_bzCompressEnd/Example.lean, the dead-owner `#guard stop ...` and `dead_owner_not_bad`).",
+        "line": 173,
+        "path": "projects/bzip2/trial/bugs.toml"
+      },
+      {
+        "body": "This row says only that the sentinel loop passes. Add the UB the strict rules did find (the comparison of a dead owner pointer at bzlib.c:474 and its three siblings) and point to the bugs.toml entry.",
+        "line": 51,
+        "path": "projects/bzip2/trial/toolchains.md"
+      }
+    ],
+    "epoch": 11,
+    "outcome": "changes",
     "reviewed_sha": "dfa8e473007ed1bba11ac0c2aaa088892374e82b",
-    "summary": "review ended without a verdict (cancelled)",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T07:18:11Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T07:33:20Z",
-    "kind": "review",
-    "nonce": "80bea219b2bbcccc",
-    "spec": "e3c8c9ec6aea4e60",
-    "spec_rev": "594566c49bfb906147f892c80831488b79442c85",
+    "summary": "I ran projects/bzip2/bridge/verify.sh on the PR head. It exits 0 with \"bridge: ok\": the shared library builds without warnings, `lift_llvm.py --all --check` passes, `check-task.sh` passes for all 64 records (53 L0, 3 L1, 2 L3, 6 L4, the same counts as on master), and `tests/run-rules.sh` passes. I also ran RunLibrary.lean and the C reference myself. All five streams are byte-identical to the C library's, all five round trips return the input, and there is no UB or fuel stop, with the outputs checked fully defined through handBack.\n\nWhat I checked and found sound:\n- Semantics.lean has every rule of TASK.md, and each carries a C11 clause or \"stricter than C\" in its doc string. This covers per-bit masks, the MSan-style propagation, select and phi keeping the chosen arm's mask, and the UB sites for undefined bits (branch, switch, select, gep index, divisor, shift amount, called pointer, external argument, handBack). It also covers gep bounds with or without inbounds and only `+ 0` on null, relational comparison needing one object, ptrtoint tags and the same-object subtraction, and inttoptr giving `noprov`. The remaining rules are the fragment-based pointer load (invalid when changed in place), lifetime end for free and for `frame`, byte-by-byte pointer copy through `loadByte`/`storeByte`/`memcpy`, and the gap in `E.addr`. E.junk is gone and E.arb gives undefined bits.\n- Nothing got weaker. The old UBs (access checks, constants, shifts, division, overflow, call through a non-function, free rules) all remain. The only relaxations are the ones TASK.md allows (copying an invalid pointer, loading and copying undefined bytes, and `+ 0` on null). callInd and callExt are now stricter than before.\n- I checked `forcedOverflow` exhaustively at width 4 for add, sub and mul against all four flag combinations and all (value, mask) pairs. It matches the \"every completion overflows\" definition with no mismatches.\n- tests/Rules.lean has about 680 lines of paired fire / no-fire `#guard`s for each rule, including the three named in TASK.md (one byte of a pointer overwritten and stored back then dereferenced, the same pointer copied byte by byte, and inttoptr of a ptrtoint dereferenced). The sentinel loop of `fallbackSort` passes with no special case.\n- Levels and conclusions are kept. The only Spec change besides `callExt` is `Option Nat` for the leftover local arrays in hbMakeCodeLengths. Those are leftovers, not part of the conclusion. The CompressEnd, AssertH__fail and myfeof records cite checked runs (Example.lean) that meet the old hypotheses and reach the new UB, which is what TASK.md requires for a strengthening. I found no sorry or axiom added.\n- The README \"The semantics\" section, the toolchains.md scorecard, the known gap for array members in structs, the adjacency note, and the interventions.toml entry are in place and match the code.\n\nOne thing is missing, and TASK.md asks for it explicitly.\n\n**The UB the new rules found in bzip2 is not checked against the C standard or recorded in trial/bugs.toml.** The PR's own results record for BZ2_bzCompressEnd and fn/BZ2_bzCompressEnd/Example.lean show that bzlib.c:474 (`if (s->strm != strm) return BZ_PARAM_ERROR;`) is UB under the new rules when `s->strm` points into an object whose lifetime ended. That UB is reachable from the public API: copy a bz_stream and free the original, and the check that is meant to catch this then compares a dangling pointer. By the TASK.md procedure the author has to decide whether this is UB in C. It is: the pointer's value became indeterminate (C11 6.2.4p2, listed in J.2), and a comparison uses the value. A real C UB goes in trial/bugs.toml (place `bzip2`) with the input and the run. The same comparison is at bzlib.c:414 (BZ2_bzCompress), :815 (BZ2_bzDecompress) and :868 (BZ2_bzDecompressEnd). bugs.toml is untouched in this PR, and the toolchains.md row \"What it found in bzip2\" says only that the sentinel loop passes. Please add a `[[bug]]` entry (where = \"bzip2\", severity = \"ub\", the C11 6.2.4p2 reasoning, the four lines, and the Example.lean runs as the input and run; the existing `bzip2-decompress-call-after-error` entry shows the shape and the \"outside the documented contract\" status wording). Update the toolchains.md row to mention it. If you conclude it is not C UB, say why in the record. Also state in the record's wording whether stricter-than-C rules (not C UB) were the cause of any other new stop; I found none.\n\nPreferences, not required changes:\n- `ptrRel` makes `null < null` UB, which is stricter than C but consistent with \"needs both in the same object\"; worth one line in the README.\n- `sub` makes `ptrtoint null - ptrtoint null` UB (C11 6.5.6p9 allows neither null). It is documented, and fine.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-strict-memory/e1",
     "draft": false,
@@ -37,7 +38,7 @@
     "spec": "e3c8c9ec6aea4e60",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/209"
   },
-  "rounds": 2,
+  "rounds": 3,
   "strikes": 0,
   "task": "bzip2/toolchain/bridge-strict-memory",
   "v": 1
