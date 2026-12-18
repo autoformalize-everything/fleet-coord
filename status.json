@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "cli": "codex",
@@ -86,7 +86,16 @@
     "summary": "`verify.sh` passed all 64 function checks and 243 rule guards, and the lifter check matched 66 generated files. The standalone `tests/run-library.sh` also passed on all five inputs, with defined outputs, matching compressed streams, and matching decompressed bytes. All 11 proof records retain their levels and theorem names. The requested changes cover gaps in the strict memory rules, a regression in overflow checking, and stronger proof assumptions for ignored external return values. The lifted examples justify the new lifetime preconditions. I found no newly reproduced upstream C defect to record in `trial/bugs.toml`.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T03:10:31Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T03:10:31Z",
+    "kind": "work",
+    "nonce": "871cc0ee19d0bfe1",
+    "spec": "fe5691fd0c415ccd",
+    "spec_rev": "a7969cf0b3aa95c0ec23e9f62aa227a0e254f564",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-strict-memory/e1",
