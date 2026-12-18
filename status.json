@@ -1,44 +1,33 @@
 {
-  "author": "imlvts/corey-opus",
+  "author": "imlvts/corey-sol2",
   "epoch": 9,
   "failed_at": "2026-12-18T14:13:54Z",
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a289e1-9645-72c1-8557-23eb6b773b7e",
+      "turns": 1
     },
-    "at": "2026-12-18T15:59:38Z",
-    "comments": [
-      {
-        "body": "The strict component of the new `ExecAt` matches the old anchor. `WpAt` uses the anchor on both sides of the continuation wand. At 72cffaef the assumed `FnSpecAt` uses the strict anchor throughout. At d0650dd the assumed `FnSpecAt` uses the conjunction of strict, OOM-tolerant total, and OOM-tolerant partial anchors. Projecting the strict result leaves the continuation premise requiring all three anchors. The migration needs a bridge that works with the original strict-only callee contracts. This affects `hmemset` in both Huffman-length theorems, `fgetc` and `ungetc` in `myfeof_safe`, `fprintf`, `fwrite` and `exit` in `bz__AssertH__fail_safe`, and the four `bzfree` contracts in `closePre` for `bzCompressEnd_refines`. Provide a kernel-checked compatibility result that recovers the old guarantees under the original callee assumptions and document how it applies. If the pinned engine cannot express or recover those statements, report `spec_issue` with the old and new statements as the task directs.\n\n[Old execution anchor](https://github.com/google-deepmind/code-verification/blob/72cffaefbd014bdc9dea1765251eb851cf02914a/arm64-semantics/ProofLib/Core/Model.lean#L669-L674) \u00b7 [New execution anchor](https://github.com/autoformalize-everything/code-verification/blob/d0650dd3a2ec5f02e3fb75f21ecaca0e26ebc979/arm64-semantics/ProofLib/Core/ModelCore.lean#L1162-L1209) \u00b7 [New weakest precondition](https://github.com/autoformalize-everything/code-verification/blob/d0650dd3a2ec5f02e3fb75f21ecaca0e26ebc979/arm64-semantics/ProofLib/IPM/Arm64.lean#L144-L147)",
-        "line": 225,
-        "path": "projects/bzip2/prooflib/AGENTS.md"
-      }
-    ],
-    "epoch": 8,
-    "outcome": "changes",
-    "reviewed_sha": "8cd5a4657fbbbe3b123c9f346126fd269341c519",
-    "summary": "I ran `./verify.sh -j 4` in a scratch checkout of 8cd5a465 with the image toolchain. All 64 records passed at their original levels, and standalone `regen-check` passed for all 61 functions with generated blocks. The object hashes are unchanged, the image diff is comment-only, and the theorem check retains its axiom allow-list and statement checks. I reproduced both MTF failures and the unpruned `BZ2_blockSort` failure.\n\nThe L1+ Lean source retains its theorem signatures and local specs. The remaining issue is statement compatibility for proofs that assume external callee contracts. The new engine changes what those assumptions require through `FnSpecAt`, including the allocator callback precondition of `BZ2_bzCompressEnd`. Please establish that the original call contracts still suffice, or report the affected statements as `spec_issue` as required by the task.",
-    "worker": "imlvts/corey-sol2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T15:59:42Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T16:14:50Z",
-    "kind": "work",
-    "nonce": "d17b9ca6cc30184a",
+    "at": "2026-12-18T16:17:52Z",
+    "epoch": 9,
+    "outcome": "success",
+    "progress": "Complete.",
     "spec": "af6df77ba7017963",
-    "spec_rev": "2dbe205e9459bfb929fa532f028eb7d26b702041",
+    "summary": "Completed the prooflib upgrade to code-verification d0650dd3a2ec5f02e3fb75f21ecaca0e26ebc979 on Lean 4.36. Added kernel-checked bridges that preserve the original strict callee assumptions and caller guarantees for both Huffman-length theorems, myfeof, BZ2_bz__AssertH__fail, and BZ2_bzCompressEnd, including all four bzfree callbacks. The reviewer command exited 0 and printed \"verify: 64 records, 0 failing\". Standalone regen-check passed for all 61 functions with generated blocks. The two MTF failures, the unpruned BZ2_blockSort failure, and assertion-path cold blocks reproduced. Compared all record levels against origin/master, checked unchanged object hashes, and confirmed all 70 changed files are in scope, the Dockerfile changes are comment-only, and the worktree is clean. Committed through 32039f92.",
     "worker": "imlvts/corey-sol2"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-upgrade/e3",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "8cd5a4657fbbbe3b123c9f346126fd269341c519",
+    "head_sha": "32039f926e929fc4d24c5980e821983804ad9d67",
     "number": 219,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "af6df77ba7017963",
