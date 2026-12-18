@@ -5,32 +5,30 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a28ad6-f501-7293-86b1-408a53a23c19",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-18T20:50:12Z",
-    "epoch": 4,
-    "outcome": "success",
-    "progress": "",
-    "spec": "80b43f927ee1eedb",
-    "summary": "Implemented and committed V2 scalar floating-point and 32-bit stack-address support.\n\n- Core LowIR, generic WP and extraction take an FP semantics interface. ProofLib Arm64 supplies the trusted evaluators under the model's FPCR. Core stays ISA-independent and the trusted tree is unchanged.\n- The Rust decoder, V2 lifter, liveness and emitters agree with the Lean lifter and its soundness proofs for signed and unsigned integer and fixed-point SCVTF/UCVTF from W/X and SIMD scalar registers, S/D FCVT, the modeled one- and two-source S/D classes, and indexed scalar FMUL. V2 rejects FP16.\n- Frame inference distinguishes private d8\u2013d15 saves from computed spills. Lean certifies low-word reads of saved D slots. Direct-call ABI inference preserves the largest prepared FP prefix across variadic sites without inferring extra incoming arguments from missing values.\n- Rust and Lean materialize alloca-backed addresses including WSP at the current SP offset, truncate on 32-bit reads and zero-extend W results on X reads. Frame inference records escapes through immediate operations and conversions.\n- Fixed source widths and operand grouping in extraction and pure/high emission. Added Rust and kernel-checked Lean tests including wp_step and wp_steps, and updated the decompiler README, V2 README and cookbook.\n\nThe required command exited 0. All 61 existing functions reported \u201csame\u201d. Both new functions decompiled from inferred configuration. The track reported \u201cBuild completed successfully (2496 jobs).\u201d and \u201cengine-check: ok\u201d. In sendMTFValues, fprintf has [8, 0, 1, 0] and its ninth operand resolves to the FDIV result in v0. All 378 arm64-decompile tests passed with \u201c0 failed\u201d. The two required Lake builds reported \u201cBuild completed successfully (1913 jobs).\u201d and \u201cBuild completed successfully (2151 jobs).\u201d\n\nAlso passed 34 vdec-arm64 tests, the standalone Core build, seven Lean test modules and six generated fixtures. #print axioms reported only [propext, Classical.choice, Quot.sound] for the checked soundness lemmas, fixture certificates and both new track certificates. All 53 changed files are within the allowed paths. git diff --check passed and git status reported \u201cnothing to commit, working tree clean\u201d.",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T20:50:34Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T21:00:41Z",
-    "kind": "review",
-    "nonce": "42068f3624cf5e23",
-    "spec": "80b43f927ee1eedb",
-    "spec_rev": "510ccf02e38010f82635d9284b287be7d9a8cf22",
+    "at": "2026-12-18T21:04:49Z",
+    "comments": [
+      {
+        "body": "This still requires an alloca at the address being truncated. The valid leaf `add w0, wsp, #1; ret` fails with `entrySp(0) (rel 0) does not point into any alloca`. The same add fails after `sub sp, sp, #16; str d8, [sp]` in a function that restores d8, because SP points at the private save slot. I confirmed both failures in Rust and Lean. A zero-size alloca is rejected by Lean's frame checker. Materialize the concrete entry SP plus the tracked offset for low-word reads in both lifters, including when the address has no alloca or points at a private slot. Preserve private-slot ownership and certify the resulting truncation. Add Rust and kernel-checked regressions for the frameless and private-save cases.",
+        "line": 275,
+        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/state.rs"
+      },
+      {
+        "body": "The inferred layout still misses supported consumers when they are the only use of a stack-derived value. In a 16-byte frame, `mov x1, sp; cbz w1, label` fails to lift. So does `mov x1, sp; str w1, [sp, #8]` followed by a reload of that word. Both lift with `--allocas 0:16`, which isolates the default-path failure. Cover 32-bit terminator operands and store values in frame inference or route them through the general stack-address materialization path. Add inferred-layout regression tests so the support covers these existing consumers as well as arithmetic.",
+        "line": 1025,
+        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/frame.rs"
+      }
+    ],
+    "epoch": 5,
+    "outcome": "changes",
+    "reviewed_sha": "045566264e99d0175ad12a84000dfe65523790bf",
+    "summary": "Please complete low-word stack-address lifting for the cases below and move the detailed change list from the follow-up comment into the PR description for upstream review. [PR #2](https://github.com/autoformalize-everything/code-verification/pull/2)\n\nI ran the requested verification in scratch copies. All 61 existing functions regenerated identically, both new functions certified from the generated configuration, and the track proofs passed. The ninth operand at the floating-point fprintf call is the FDIV result in v0, matching [8, 0, 1, 0]. All 378 arm64-decompile tests and both Lake builds passed. The trusted ISA tree is unchanged. The new FP operations call the trusted evaluators, and the soundness lemmas, fixture certificates, and both new track certificates use only propext, Classical.choice, and Quot.sound.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
@@ -42,7 +40,7 @@
     "spec": "80b43f927ee1eedb",
     "url": "https://github.com/autoformalize-everything/code-verification/pull/2"
   },
-  "rounds": 1,
+  "rounds": 2,
   "strikes": 1,
   "task": "bzip2/toolchain/prooflib-decompiler",
   "v": 1
