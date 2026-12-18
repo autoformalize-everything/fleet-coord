@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 6,
+  "epoch": 7,
   "failed_at": "2026-12-18T14:13:54Z",
   "last": {
     "agent": {
@@ -22,7 +22,16 @@
     "summary": "The `d0650dd` migration preserves all 64 record levels and the L1+ contracts, including the strict execution guarantee. All seven rebuilt objects matched the pinned hashes, and all 61 generated functions passed `regen-check`. I reproduced the recorded decompiler failures and confirmed that the checks reject a missing shard and a lifting certificate substituted for an L1 theorem. The engine pin and comment-only Dockerfile change are in scope.\n\nI ran `./verify.sh -j 4` in the image. It reached the review time cap with 33 records passing. The other 31 passed in smaller checks. For `BZ2_decompress`, I completed the kernel build separately and reused the freshly built shards for the rest of its acceptance check.\n\nPlease correct the Musl proof guidance so it matches the pinned engine.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T15:37:27Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T15:37:27Z",
+    "kind": "work",
+    "nonce": "2f59fa578b8f8bc3",
+    "spec": "af6df77ba7017963",
+    "spec_rev": "2dbe205e9459bfb929fa532f028eb7d26b702041",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-upgrade/e3",
