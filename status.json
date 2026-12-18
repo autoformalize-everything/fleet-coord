@@ -4,60 +4,40 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a288ac-fb59-7571-9817-9ff71f76ea2c",
+      "turns": 1
     },
-    "at": "2026-12-18T10:22:34Z",
-    "comments": [
-      {
-        "body": "Lifted `alloca` always creates a positional object. `Mem.addrOf` places it above earlier dead frames, so a later stack frame cannot reuse a dead frame\u2019s address. The bug entry includes a case with a stack-allocated original. Make the normal allocation paths, including lifted `alloca`, honor placement choices subject to the live-object guarantees. Preserve the existing theorem contracts across those placements, keep the bump layout available for tests, and exercise reuse across two stack frames.",
-        "line": 595,
-        "path": "projects/bzip2/bridge/Bzip2/Bridge/Semantics.lean"
+    "at": "2026-12-18T11:07:34Z",
+    "debug": {
+      "detail": "The review requires every successful lifted stack allocation to satisfy the finite-address placement guarantees while preserving existing theorem contracts. Lean checked a symbolic input satisfying the existing Huffman preconditions for which no legal first stack allocation exists. A second Lean check showed that even with room, a legal placement can disagree with the exact existing postcondition.",
+      "kind": "spec_broken",
+      "spec_issue": {
+        "evidence": "projects/bzip2/bridge/fn/BZ2_hbMakeCodeLengths/Proof.lean:77-83 requires successful return with exact memory for every Env under Hyps and maxLen bounds. Lifted.lean:544 starts by allocating 1040 bytes. Under Bzip2/Bridge/Semantics.lean:800-805, one live object at address 16 of size 2^64 - 17 occupies every eligible address for that allocation. Its first eight zero bytes serve as the two zero frequencies and overlapping length buffer allowed by Hyps. Lean checked both Hyps and that every candidate fails Placement.Guarantee. Independently, Init.lean:187-189 and Mem.lean:250-251 force the returned arrays to have positional addresses. Lean checked a valid input with a dead frame slot at 4096 where reuse legally places the next array at 4096, while the exact current postcondition gives it address 4128.",
+        "kind": "spec_mismatch",
+        "suggested_fix": "Amend TASK.md and the no-contract-change review criterion to permit a precondition requiring legal placements for the stack allocations executed by a theorem, and allow its memory postcondition to retain the actual selected stack addresses, including addresses of dead locals. Permit the lifted stack allocator to stop on address-space exhaustion outside the premise. Keep the existing theorem levels, non-layout assumptions, and caller-visible functional conclusions, and require the revised theorems to cover every legal placement without ruling out reuse."
       },
-      {
-        "body": "A placement can satisfy `Placement.Ok` and still allocate a live block at address zero. I checked a policy that uses `Placement.fresh` except when memory contains just one dead block at `2^62`, when it returns zero. `Room` is false in that state, so `Placement.Ok` accepts the policy and `mallocAt` records zero. Require `Placement.Guarantee` for each successful allocation. Check the address range and alignment and enforce separation from the live objects at that allocation.",
-        "line": 75,
-        "path": "projects/bzip2/bridge/Bzip2/Bridge/Link.lean"
-      },
-      {
-        "body": "The equal-address fixture appends the original owner as block 4 at the address of the live copy in block 0. Block numbers follow allocation order, so that history would require the younger owner to overlap the already-live copy. Allocate the owner first, end its lifetime, and allocate the copy at its address using a legal placement. Use that memory for the guards and for the witness that the equal-address lemma applies.",
-        "line": 182,
-        "path": "projects/bzip2/bridge/fn/BZ2_bzCompressEnd/Example.lean"
-      },
-      {
-        "body": "`quirkHyp?` accepts any argument to `Env.quirks`, and the Python set discards duplicate hypotheses. It accepts a hypothesis on `other` for a call through `E`, and even `({E with quirks := Quirks.strict}).quirks.cmpDeadPtr = true`. The checker also accepted a scratch L1 record listing only `Example.other_address_param_error`, with `quirks` omitted, because the call hides the enabled field in `envQ true`. Check for one positive hypothesis per quirk on the quantified environment used by the call. Reject hard-coded quirk settings on `lifted` or `entry`, including settings hidden behind an environment definition, and add regression cases for these forms.",
-        "line": 80,
-        "path": "projects/bzip2/bridge/tools/check_task.py"
-      },
-      {
-        "body": "This named theorem proves the quirk-only result using `envQ true` and is absent from the record. Use an anonymous example here, as for the equal-address instantiation below, or give the result an explicit quirk hypothesis and list it in the record.",
-        "line": 242,
-        "path": "projects/bzip2/bridge/fn/BZ2_bzCompressEnd/Example.lean"
-      }
-    ],
-    "epoch": 2,
-    "outcome": "changes",
-    "reviewed_sha": "9be77b1a75a958b96aac3b77a3cf6d2a7fcc3cb6",
-    "summary": "The PR preserves the recorded strict theorems and their levels, and adds both requested `BZ2_bzCompressEnd` results. The `cmpDeadPtr` guards cover the address comparisons and the operations that still stop with UB. The placement model needs to support reuse on the lifted allocation paths and enforce the live-object guarantees on successful allocations. The equal-address example needs a valid allocation history, and the checker needs to reject quirk assumptions hidden in the environment or stated on the wrong environment.\n\nI ran `verify.sh` in a scratch copy with `BRIDGE_SKIP_RUN=1` and ran `tests/run-library.sh` separately. Both passed. Verification checked all 64 records, seven checker cases, and 431 rule and owner-check cases. All five differential inputs matched the C streams and round-tripped.",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T10:22:38Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T11:02:47Z",
-    "kind": "work",
-    "nonce": "950e2e81776534c9",
+      "verify_log": "bridge: check-task: 64 functions\nbridge:      53 level = \"L0\"\nbridge:       3 level = \"L1\"\nbridge:       2 level = \"L3\"\nbridge:       6 level = \"L4\"\nrun-checks: ok (13 cases)\nbridge: ok\nrun-library: hello: same stream\nrun-library: hello: round trip\nrun-library: empty: same stream\nrun-library: empty: round trip\nrun-library: run2000: same stream\nrun-library: run2000: round trip\nrun-library: lcg3000mod256: same stream\nrun-library: lcg3000mod256: round trip\nrun-library: lcg20000mod4: same stream\nrun-library: lcg20000mod4: round trip\nrun-library: ok\n",
+      "verify_ok": true
+    },
+    "epoch": 3,
+    "outcome": "partial",
+    "progress": "Placement-aware lifted alloca and the regression for reuse across two stack frames remain pending a change to the task definition.",
     "spec": "377673a3ab6aeffa",
-    "spec_rev": "9b5f432ed227d945b7535876bdbdbc39eccfdc78",
+    "summary": "Committed checked heap placement, valid allocation histories for the dead-owner examples, and stricter quirk statement checks. The required verify.sh and run-library.sh command exited 0. It reported \"bridge: check-task: 64 functions\", \"run-checks: ok (13 cases)\", \"bridge: ok\", and \"run-library: ok\". The rule log reported \"run-rules: ok (406 cases, 31 on the owner check)\". All five differential streams matched C and round-tripped. Checked git status and git diff --stat origin/master...HEAD. All 41 changed paths are in scope and the working tree is clean.",
     "worker": "imlvts/corey-sol3"
   },
+  "lease": null,
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-quirks/e1",
-    "draft": false,
+    "draft": true,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "9be77b1a75a958b96aac3b77a3cf6d2a7fcc3cb6",
+    "head_sha": "dd5b8dd28a75f4b5680fb3b32bcc241bcc16f3df",
     "number": 218,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "377673a3ab6aeffa",
