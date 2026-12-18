@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Commit e24a58e2 adds all 21 quirk witnesses and proves their enabled and disabled encoded outcomes for both the spec and the decoder, including that the encodings differ and the field names are distinct. Checked that all 21 datastreams match the quirk fixtures byte for byte. The required verification command reported:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input\nverify: ok\ncheck-task: proofs/witnesses: ok\nGit reported \u201cnothing to commit, working tree clean\u201d. The diff against origin/master contains only projects/libpng/proofs/Png/Proofs/Witnesses.lean, and git diff --check passed.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T01:57:04Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T01:57:04Z",
+    "kind": "review",
+    "nonce": "810a2ce7995f06dd",
+    "spec": "8b62dca665a82f1a",
+    "spec_rev": "7e666fa7be104eb9bac79ebc6d869629b5667fd8",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/proofs/witnesses/e1",
