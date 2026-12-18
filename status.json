@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -31,7 +31,16 @@
     "summary": "The 21 witness byte strings match the task fixtures byte for byte. The acceptance check pins both encodings for every witness, and the vendored libpng 1.6.59 reference application reproduced all 21 enabled encodings. Both theorem families check the required statements under the default Lean limits. The diff is confined to the permitted proof module. Please fix the Oracle import and the module documentation described inline.\n\nI checked the reserved-bit rule against `png-3.md \u00a715.3.3` and `pngrutil.c:152-177`, the progressive reader's post-IDAT type-check bypass against `png-3.md \u00a75.3` and `pngpread.c:194-199` and `pngpread.c:412-428`, and the early unknown-chunk dispatch against `png-3.md \u00a711.2.1` and `pngrutil.c:3132-3144`. I also checked palette truncation against `png-3.md \u00a711.2.2` and `pngrutil.c:1028-1041`, tRNS masking against `png-3.md \u00a711.3.1.1` and `pngset.c:1240-1258`, and the three IDAT cases against `png-3.md \u00a710.1`, `png-3.md \u00a710.2`, `png-3.md \u00a711.2.3` and `pngpread.c:543-605`.\n\nI ran both required checks on a scratch checkout of the PR head, keeping build output outside the review workspace.\n\n```\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input\nverify: ok\ncheck-task: proofs/witnesses: ok\n```",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T02:01:24Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T02:01:24Z",
+    "kind": "work",
+    "nonce": "a15515c8731ef9b1",
+    "spec": "8b62dca665a82f1a",
+    "spec_rev": "7e666fa7be104eb9bac79ebc6d869629b5667fd8",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/proofs/witnesses/e1",
