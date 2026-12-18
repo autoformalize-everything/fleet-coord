@@ -2,20 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-18T01:09:57Z",
-    "comments": [],
+    "at": "2026-12-18T01:10:32Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "16109f1126223514e75d2c6f5d5a1dad56619cac",
-    "summary": "The PR adds only the two files the task lists (fuzz/unit/decoder_diff.c, fuzz/ffi/Png/Ffi/Unit/Decoder.lean) and does what the task asks.\n\nWhat I ran:\n- `projects/libpng/tools/verify.sh`: packages, sources, build, style, axioms, lint and test are all ok, then `verify: ok`.\n- `python3 projects/libpng/tools/check_fuzz.py --build`: `check_fuzz: ok (7 programs: decoder_diff, ...)`.\n- `fuzz/run.sh decoder 20`: it hits the stack overflow the author reports. ASan says `stack-overflow`, and libFuzzer finishes with `stat::` lines (19521 executed units) and writes the artifact. There is no AFE-FUZZ line.\n\nWhat I checked against the sources:\n- The Lean module exports `png_decoder_lean_decoder` and `png_decoder_lean_oracle`. The first is `Png.Decoder.Outcome.encode (Decode.decode Png.Ffi.Zlib.inflate Quirks.libpng input.toList)`. The second is `Png.Oracle.Outcome.encode (Png.Oracle.App.decodeAll Png.Ffi.Zlib.real input)`. `decode` and `decodeAll` have the signatures the module relies on (decoder/Png/Decoder/Decode.lean:238, oracle/Png/Oracle/App.lean:324).\n- The cited C lines match their text: pngpread.c:49-62 (`png_process_data` takes one buffer and loops while `buffer_size` is non-zero), pngpread.c:53-54 (the NULL check on both structs), pngpread.c:922-935 (`png_set_progressive_read_fn`), and libpng_app.c:359-373 (create read and info structs, install callbacks, one `png_process_data` call under `setjmp`).\n- The `lean_inc` before the two owned calls is right. The results are released on the equal path. On the difference path `unit_fail` aborts.\n- The harness skips inputs over 64 kB and `libpng_app_skip` inputs, and returns 0 for them, so it never fails on layout. It runs `libpng_app_decode` only after a mismatch. The three stable AFE-FUZZ words are the ones in the task, and the details are printed on lines of their own first. The extra `decoder: the reference application failed` line for LIBPNG_APP_FAILED is reasonable. `png_custom_mutate` is the custom mutator, and `LLVMFuzzerInitialize` calls `unit_init(initialize_libpng_Png_Ffi_Unit_Decoder)`.\n\nThe 4 MB alternate signal stack installed after `unit_init` is not in the task. It is confined to the harness file and has a stated reason, so I accept it.\n\nFor `followups` (not for this PR to fix): the first minute found no decoder/oracle disagreement. It found an ASan stack overflow in the decoder's `Png.Decoder.Zlib.readImage` (`List.foldr` inside `List.sum`) on long lists. That is the decoder owners' file, so it should be filed under the `decoder` campaign.\n\nNon-blocking: the task wants the summary to say how each `unit_fail` line was provoked. The author did that with a scratch `--wrap` binary outside the repo, and the three provoked lines are in the author's summary. I did not rerun that.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "16109f1126223514e75d2c6f5d5a1dad56619cac",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/fuzz/decoder-diff/e1",
     "draft": false,
