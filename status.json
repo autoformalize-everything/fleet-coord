@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Scanline.lean (passSizes, rowSizes, dataSize, unpackRow, plus sample and small lemmas) and tests/Png/Test/SpecScanline.lean were already on the branch from the earlier attempt; the task note says checks/spec/scanline.lean now opens Png.Spec, so no code change was needed. I reran `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/scanline'` after the origin/master merge; it exited 0. Output: 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok', then 'check-task: spec/scanline: ok'. git status is clean (nothing untracked). `git diff --stat origin/master...HEAD` lists only spec/Png/Spec/Scanline.lean (112 lines) and tests/Png/Test/SpecScanline.lean (68 lines), both inside the task's paths. I re-read the standard citations: png-3.md \u00a77.2 (Scanlines), \u00a77.3 (Filtering) and \u00a78.1 (Interlace methods) are headings at lines 1577, 1604 and 1643, and lines 1711 and 4254-4256 say filter bytes belong only to non-empty scanlines and that an empty reduced image has none, which is the reason passSizes drops empty passes.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T00:37:06Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T00:37:06Z",
+    "kind": "review",
+    "nonce": "c4f2bff2b305b89e",
+    "spec": "a5da1761863caf1b",
+    "spec_rev": "efafe971ae6a3129e95cd8a27d1385d20e0614d3",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/spec/scanline/e1",
