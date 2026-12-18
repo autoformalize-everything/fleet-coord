@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "cli": "codex",
@@ -41,7 +41,16 @@
     "summary": "The harness performs the requested differential comparison and changes only the two permitted files. Please correct the direct import, test placement and source documentation in the inline comments.\n\nI checked the defined filter types and bytewise reconstruction against `png-3.md \u00a77.2` and `\u00a79.1\u20139.4`, and the pixel-depth set against `\u00a711.2.1` and `pngrutil.c:943-967`. I also checked the dispatcher\u2019s no-op range and table initialization (`pngrutil.c:4137-4175`), the Sub stride and Up wraparound (`pngrutil.c:3966-3993`), the unsigned Average bound and widened average (`pngrutil.c:4000-4020`), and the two Paeth paths and their tie order (`pngrutil.c:4024-4122`).\n\nI ran the checks in a temporary checkout. `check_fuzz.py --build` passed on all 191 committed seeds. The compiled harness also passed 592 cases spanning all eight filter values, all nine pixel depths, row-length boundaries and short inputs. The task names no separate `check-task.sh` check.\n\n```\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\n```\n\n`projects/libpng/fuzz/run.sh filter 60` completed in 61 seconds with no finding.\n\n```\nstat::number_of_executed_units: 1367382\nstat::average_exec_per_sec:     22416\nstat::new_units_added:          764\nstat::slowest_unit_time_sec:    0\nstat::peak_rss_mb:              435\n```",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T00:01:11Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T00:01:11Z",
+    "kind": "work",
+    "nonce": "e76b56999f266b02",
+    "spec": "ee88d25b78d97cb8",
+    "spec_rev": "d07356869f831abf6cf5d1a1508b2e3a56342307",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/fuzz/unit-filter/e1",
