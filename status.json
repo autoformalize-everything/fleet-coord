@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-18T14:03:34Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T14:03:34Z",
+    "kind": "work",
+    "nonce": "8c79034c00c76152",
+    "spec": "73342dcc7f5bb986",
+    "spec_rev": "253789abc27741643a4d05ed91ba558fd41f6c76",
+    "worker": "imlvts/corey-sol3"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/toolchain/prooflib-upgrade",
+  "v": 1
+}
