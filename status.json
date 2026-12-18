@@ -3,32 +3,31 @@
   "epoch": 4,
   "last": {
     "agent": {
-      "effort": "max",
-      "exit": 0,
-      "model": "claude-sonnet-5-5",
-      "reason": "exit",
-      "session": "d88d38f0-1c37-4788-ab5b-10a526435116",
-      "turns": 1
+      "cli": "codex",
+      "effort": "xhigh",
+      "model": null
     },
-    "at": "2026-12-18T02:32:34Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": "Nothing left in scope: the three review comments are addressed and both required checks pass.",
-    "spec": "8b62dca665a82f1a",
-    "summary": "Follow-up to the first review of PR 212 (libpng/proofs/witnesses). I answered its three inline comments in projects/libpng/proofs/Png/Proofs/Witnesses.lean, the only file changed (commit e66727dd on top of e24a58e2). The theorems, `all` and every proof script are unchanged: the diff is one import, the module doc and three doc strings.\n\n1. Added the direct `import Png.Oracle.Chunk` (the oracle layer entered only through Png.Proofs.Chunk -> Png.Proofs.Crc). The new \"Imports\" section of the module doc says what is true: no statement or proof here depends on it.\n2. The module doc now identifies the reference application (docs/PLAN.md section 3; fuzz/ffi/libpng_app.c in C, Png.Oracle.App in Lean) and the default configuration the libpng column is measured in: libpng 1.6.59, scripts/pnglibconf.h.prebuilt as pnglibconf.h, zlib 1.2.13, the progressive reader given the whole datastream in one png_process_data call (pngpread.c:50-62). It gives the C lines the encodings depend on: PNG_BENIGN_READ_ERRORS_SUPPORTED makes benign errors warnings (pngread.c:61-62, pngerror.c:310-330; wIgnoreLateIdat's \"Too many IDATs found\" is pngpread.c:228-229); a late IDAT calls the info callback again (pngpread.c:269-278); a second png_start_read_image is an application error (pngread.c:203-215; png_app_error stops unless png_set_benign_errors was called, pngerror.c:351-356 and pngset.c:1936-1938, which the application never calls).\n3. The IDAT paragraph said the stored streams test image data across IDAT boundaries; none does. It now describes what the fixtures exercise, read off their bytes: in all three the filtered rows (00 10 20, 00 30 40) lie in the first IDAT. wAllowExtraImageData: one IDAT whose stored block holds 8 bytes for 6 (pngpread.c:576-588; png-3.md section 10.2). wAllowTrailingIdatData: the zlib stream ends in IDAT 1 with one unused byte after it and IDAT 2 holds one more (pngpread.c:600-605; png-3.md section 11.2.3 covers only the final IDAT). wIgnoreZlibErrorAfterImage: IDAT 1 ends with the last row and has no Adler-32, IDAT 2 holds only 01 02 03 04 (pngpread.c:553-555; png-3.md sections 10.1 and 10.2). The doc strings of the three fixtures say the same.\n\nWhat I checked, against the files and not against the review or the old doc:\n- Read every C range the doc cites at its place (pngpread.c:50-62, 228-229, 269-278 with png_push_have_info at 884-888, 496-606, 553-555, 576-588, 600-605; pngread.c:61-62, 203-215; pngerror.c:310-330, 351-356; pngset.c:1936-1938) and png-3.md sections 10.1, 10.2 and 11.2.3. PNG_FLAG_APP_ERRORS_WARN is set only in png_set_benign_errors (pngset.c:1938) and tested only in png_app_error (pngerror.c:353); libpng_app.c never calls png_set_benign_errors; scripts/pnglibconf.h.prebuilt:23 defines PNG_BENIGN_READ_ERRORS_SUPPORTED.\n- Parsed the witnesses with a script: all 21 byte strings in the module equal those of checks/spec/quirks.lean and of checks/spec/decode.lean (0 mismatches); the chunk dumps of the three IDAT witnesses show exactly the layout described, every CRC correct.\n- tools/check_citations.py passes, and a negative control through its own functions flags wrong function/line pairings and accepts each pairing used in the doc.\n- A forced rebuild of Png.Proofs.Witnesses gives no warning from our sources; #print axioms of all five theorems lists only propext, Classical.choice, Quot.sound.\n- git status is clean and nothing is untracked; git diff --stat origin/master...HEAD is one file, projects/libpng/proofs/Png/Proofs/Witnesses.lean (allowed by the task), 448 insertions.\n\nResult of sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/witnesses' on the final tree:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input\nverify: ok\ncheck-task: proofs/witnesses: ok",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T02:32:48Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T02:32:48Z",
-    "kind": "review",
-    "nonce": "382824b2ee2fc142",
-    "spec": "8b62dca665a82f1a",
-    "spec_rev": "7e666fa7be104eb9bac79ebc6d869629b5667fd8",
+    "at": "2026-12-18T02:36:46Z",
+    "comments": [
+      {
+        "body": "Please define a late IDAT as a subsequent IDAT separated from the preceding IDAT by a non-IDAT chunk (`png-3.md \u00a711.2.3`, `pngpread.c:203-238`). The first IDAT also follows another chunk type. For this witness, `png_push_read_chunk` dispatches the info callback again (`pngpread.c:269-278`, `pngpread.c:884-888`), and the zlib stream remains marked ended, so libpng warns and discards the late payload (`pngpread.c:515-516`, `pngpread.c:600-605`). State both effects in place of \u201cread as if it were the first.\u201d",
+        "line": 39,
+        "path": "projects/libpng/proofs/Png/Proofs/Witnesses.lean"
+      },
+      {
+        "body": "Please describe this column as the pinned outcome with only the witness\u2019s field disabled. For `wIgnoreUnmaskedBkgd`, `png-3.md \u00a711.3.4.1` requires masking before use, and `png-3.md \u00a75.6` puts bKGD after PLTE when both are present. The single-field-off model counts bKGD as accepted and drops the later PLTE because `allowMisplacedAncillary` is still enabled. `Quirks.strict` returns `[0]` on these bytes. Keep the pinned encodings and attribute the palette recovery to the enabled quirk.\n\nPlease also cite the standard and C checks for the three exceptions described here. Use `png-3.md \u00a713.5` and `pngrutil.c:152-177` and `pngrutil.c:213-215` for the reserved bit, `png-3.md \u00a711.3.1.1` and `pngrutil.c:1713-1715` and `pngset.c:1240-1258` for tRNS, and `pngrutil.c:1867-1874` and `pngrutil.c:3219-3222` for libpng dropping the bKGD and leaving the following PLTE eligible (`pngrutil.c:1022-1024`).",
+        "line": 48,
+        "path": "projects/libpng/proofs/Png/Proofs/Witnesses.lean"
+      }
+    ],
+    "epoch": 4,
+    "outcome": "changes",
+    "reviewed_sha": "e66727dd7ca649672e6138613cd4d204cb0cedd4",
+    "summary": "The Lean deliverable passes. The 21 witness byte strings match both spec checks, the five required theorems elaborate, and all 21 `onEnc` values match the compiled reference application using vendored libpng 1.6.59 and zlib 1.2.13. The two requested changes concern the module documentation.\n\nI checked reserved-bit handling, late-IDAT ordering and callback dispatch, indexed palette truncation, tRNS and bKGD high bits, and the three zlib endings against the standard and the vendored C. The `wIgnoreUnmaskedBkgd` witness is the one case where `Quirks.strict` and the pinned single-field-off outcome differ. Strict decoding returns `[0]`, while the pinned configuration produces the image without a palette.\n\nBoth required scripts passed in a scratch checkout of the reviewed commit.\n\n```text\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input\nverify: ok\ncheck-task: proofs/witnesses: ok\n```",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/libpng/proofs/witnesses/e1",
     "draft": false,
@@ -40,7 +39,7 @@
     "spec": "8b62dca665a82f1a",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/212"
   },
-  "rounds": 1,
+  "rounds": 2,
   "strikes": 0,
   "task": "libpng/proofs/witnesses",
   "v": 1
