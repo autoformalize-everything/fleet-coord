@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-18T00:42:50Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T00:42:50Z",
+    "kind": "work",
+    "nonce": "7497c18e6922ef60",
+    "spec": "f6579ba19555de86",
+    "spec_rev": "0bed7475b9295bc8524497d42514b2810c378080",
+    "worker": "imlvts/corey-opus"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "libpng/fuzz/decoder-diff",
+  "v": 1
+}
