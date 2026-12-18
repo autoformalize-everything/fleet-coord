@@ -1,5 +1,5 @@
 {
-  "author": "imlvts/corey-sonnet1",
+  "author": "imlvts/corey-astra1",
   "epoch": 6,
   "last": {
     "agent": {
@@ -8,48 +8,28 @@
       "exit": 0,
       "model": null,
       "reason": "exit",
-      "session": "01a28721-65fd-7f40-96a9-9eb22590a1c1",
+      "session": "01a287d2-c9d0-7e43-ba4d-5d6b0d5a4ea1",
       "turns": 1
     },
-    "at": "2026-12-18T03:39:02Z",
-    "debug": {
-      "detail": "Isolated Lean runs reproduced both conflicts on origin/master and on the merged branch. The inherited BZ2_bzCompressEnd contract already adds Usable to the wrongOwner hypothesis at projects/bzip2/bridge/fn/BZ2_bzCompressEnd/Spec.lean:43. Lean proved the original hypothesis on the dead-owner input and refuted the original return guarantee under the lifetime rule.",
-      "kind": "spec_broken",
-      "spec_issue": {
-        "evidence": "TASK.md:55-57 requires UB on dead-pointer comparisons, while TASK.md:71-75 requires the existing statements to be preserved. On origin/master, projects/bzip2/bridge/fn/BZ2_bzCompressEnd/Spec.lean:38-41 admits a live stream, a live state with a readable owner backpointer to a different dead object, and Proof.lean:60-62 guarantees -2. The C comparison is at projects/bzip2/upstream/bzlib.c:474. The same four-block Lean run returned -2 on origin/master and stopped with 'comparison of a pointer to an object whose lifetime ended (C11 6.2.4p2)' on this branch. The live-owner neighbor returned -2, as also checked in projects/bzip2/bridge/fn/BZ2_bzCompressEnd/Example.lean:58-63. Separately, task.json:14 requires every old UB to remain UB, while TASK.md:49-54 explicitly allows copying a pointer loaded after overwriting one of its bytes. A store-null, overwrite-byte-zero, load-and-copy run stopped with 'pointer load of bytes that are not a pointer's' on origin/master (projects/bzip2/bridge/Bzip2/Bridge/Semantics.lean:224-228) and returned Ptr.invalid on this branch.",
-        "kind": "contradictory_check",
-        "suggested_fix": "In TASK.md:71-75, replace the unconditional statement-preservation requirement with 'Keep each record at its existing level and preserve its conclusion on the original inputs that meet the new memory rules. Strengthen a precondition only when a checked counterexample satisfies the old preconditions and triggers a newly required UB. Cite that run in the affected record.' In project.review_prompt in task.json, replace 'nothing got weaker: every UB of the old semantics is still UB' with 'Preserve each existing UB rule except where TASK.md expressly allows the operation or defers the stop until the invalid value is used.'"
-      },
-      "verify_log": "bridge: check-task: 64 functions\nbridge:      53 level = \"L0\"\nbridge:       3 level = \"L1\"\nbridge:       2 level = \"L3\"\nbridge:       6 level = \"L4\"\nbridge: ok\nrun-library: hello: same stream\nrun-library: hello: round trip\nrun-library: empty: same stream\nrun-library: empty: round trip\nrun-library: run2000: same stream\nrun-library: run2000: round trip\nrun-library: lcg3000mod256: same stream\nrun-library: lcg3000mod256: round trip\nrun-library: lcg20000mod4: same stream\nrun-library: lcg20000mod4: round trip\nrun-library: ok\n",
-      "verify_ok": true
-    },
-    "epoch": 5,
-    "outcome": "partial",
-    "progress": "Align the theorem-preservation requirement and the review criteria with the strict memory rules before resuming the remaining review fixes.",
-    "spec": "fe5691fd0c415ccd",
-    "summary": "Ran the requested verify.sh and standalone run-library.sh on the supplied merge a316f5fe. The command exited 0 and printed 'bridge: check-task: 64 functions', 'bridge: ok', and 'run-library: ok'. The generation and rule logs printed 'lift_llvm: 66 file(s) ok' and 'run-rules: ok (243 cases)'. Both differential invocations matched the C compressed streams and round-tripped all five inputs. git diff --stat origin/master...HEAD reported '127 files changed', all within scope. git status reported 'nothing to commit, working tree clean'.",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T06:24:16Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T06:59:26Z",
-    "kind": "work",
-    "nonce": "93f83ef8f5810493",
+    "at": "2026-12-18T07:04:06Z",
+    "epoch": 6,
+    "outcome": "success",
+    "progress": "Complete. Bounds cover allocations, including the documented gap between allocations. Array-member bounds remain outside the model as requested.",
     "spec": "e3c8c9ec6aea4e60",
-    "spec_rev": "ce47978e68edf8836b19d6e5de70d31fbd56c303",
+    "summary": "Implemented per-bit definedness, forced-overflow checks, pointer provenance and lifetime rules, disjoint allocation addresses and public-output checks. Regenerated the lifted library, repaired proofs and documented checked examples for the three contracts that now require usable pointers. The requested verify.sh && run-library.sh command exited 0 with 'bridge: check-task: 64 functions', 'bridge: ok' and 'run-library: ok'. Logs report 'lift_llvm: 66 file(s) ok' and 'run-rules: ok (317 cases)'. Both runs matched the C streams and round-tripped all five inputs with fully defined results and no UB. All levels remain unchanged (53 L0, 3 L1, 2 L3, 6 L4). Rechecked the axioms and statement references of all 35 recorded theorems against the final shared lemmas. git diff --check passed, git diff --stat origin/master...HEAD reported '130 files changed', all in scope, and git status reported 'nothing to commit, working tree clean'.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-strict-memory/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "a316f5fe8ca2a0355bcb39ec4d8aab2d6cd41bcd",
+    "head_sha": "dfa8e473007ed1bba11ac0c2aaa088892374e82b",
     "number": 209,
     "repo": "autoformalize-everything/afe-oss",
-    "spec": "fe5691fd0c415ccd",
+    "spec": "e3c8c9ec6aea4e60",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/209"
   },
   "rounds": 2,
