@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Replaced the stub projects/libpng/tests/Png/Tests.lean with the golden-vector runner (libpng_tests [DIR], default tests/vectors). Each NAME.png is run through Png.Oracle.App.decodeAll Png.Oracle.Zlib.stored and Png.Decoder.Decode.decode Png.Decoder.Zlib.stored Png.Spec.Quirks.libpng and both encodings are compared with NAME.out. Each NAME.vm is split as push_vm_diff.c splits it and encodeTrace (filterWarnings (run stored (decodeProgram prog) data)) is compared with NAME.trace. It prints one FAIL line per failing vector and a summary, exits 1 on any failure, an orphan recording or an empty directory, and does not enter pending/. Added tests/tools/{stored.py,record.sh,import_vectors.py} and tests/vectors/README.md. 271 vectors, all recorded from libpng with the fuzz build (fuzz/build.sh, read_diff, push_vm_diff with AFE_FUZZ_DUMP): 22 witness-* (the 21 quirk witnesses of checks/spec/decode.lean plus unusedInFinalIdat), 17 image-* (2x2 grey, interlaced 3x3, the 3 IDAT streams of checks/oracle/idat.lean, 12 damaged 2x2 files), pngsuite 27, testpngs 65, testpngs-badpal 7, testpngs-crashers 2, seed 100 (107 re-encode at <=2 kB), and 31 vm-* (chunking cases of checks/oracle/idat.lean and vm.lean, interlace handling on and off, CRC actions, benign errors, limits, RESUME). Every vector passes with the oracle and the decoder as they are, so pending/ is empty. Checked: `sh projects/libpng/tools/verify.sh` printed 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'libpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input', 'verify: ok'; lake test takes about 1 s. `sh tests/tools/record.sh --check` on the fuzz build printed 'record.sh: 271 vector name(s) reproduced' (exit 0). It exits 1 when I corrupted one .trace, and a corrupted .out and .trace make lake test print FAIL lines. import_vectors.py is idempotent. git status is clean and every changed file is under tests/Png/Tests.lean, tests/tools/ or tests/vectors/.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T01:08:14Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T01:08:14Z",
+    "kind": "review",
+    "nonce": "c74e845333ec153f",
+    "spec": "c10e08751aba5370",
+    "spec_rev": "b8061107e7059d0c93c19b0591a5f84b3b05fcda",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/tests/golden/e1",
