@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "cli": "codex",
@@ -26,7 +26,16 @@
     "summary": "The Lean deliverable passes. The 21 witness byte strings match both spec checks, the five required theorems elaborate, and all 21 `onEnc` values match the compiled reference application using vendored libpng 1.6.59 and zlib 1.2.13. The two requested changes concern the module documentation.\n\nI checked reserved-bit handling, late-IDAT ordering and callback dispatch, indexed palette truncation, tRNS and bKGD high bits, and the three zlib endings against the standard and the vendored C. The `wIgnoreUnmaskedBkgd` witness is the one case where `Quirks.strict` and the pinned single-field-off outcome differ. Strict decoding returns `[0]`, while the pinned configuration produces the image without a palette.\n\nBoth required scripts passed in a scratch checkout of the reviewed commit.\n\n```text\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input\nverify: ok\ncheck-task: proofs/witnesses: ok\n```",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T02:36:45Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T02:36:45Z",
+    "kind": "work",
+    "nonce": "7e7120729d5f2907",
+    "spec": "8b62dca665a82f1a",
+    "spec_rev": "7e666fa7be104eb9bac79ebc6d869629b5667fd8",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/proofs/witnesses/e1",
