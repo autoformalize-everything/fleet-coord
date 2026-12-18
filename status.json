@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet3",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-17T22:59:19Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T01:19:37Z",
-    "kind": "work",
-    "nonce": "137f9566fb33ceba",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "4b3b3469-2474-49c5-9e91-69dc2829ec92",
+      "turns": 1
+    },
+    "at": "2026-12-18T01:20:23Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "fe5691fd0c415ccd",
-    "spec_rev": "ad9c10e2c1327f8626c4ed2157ed105b2ce1f26d",
+    "summary": "Made the bridge track's semantics as strict as C, in both parts, and repaired every proof at its old level.\n\nWhat changed (all under projects/bzip2/bridge/, plus trial/toolchains.md and trial/interventions.toml; 15 commits):\n- Semantics.lean/Link.lean: an integer is Bits (value, mask of defined bits, tag); a byte is val/undef/part/frag; a pointer is null/mem/fn/noprov/invalid. alloca and Libc.malloc start with no defined bit, E.junk is gone, E.arb gives undefined bits. and/or/xor/not/trunc/zext/sext/bitcast/shifts propagate the mask as specified, everything else makes every result bit undefined. UB (Stop.ub with the rule in the message) when an undefined bit reaches a branch/switch/select condition, a gep index or pointer offset, a divisor, a shift amount, a called pointer, an argument of an external function (callExt/callInd) or bytes handed back (handBack, used by the differential test). Pointers follow C11 6.5.6, 6.5.8, 6.5.9, 6.2.4 (each doc string cites its clause or says stricter than C): arithmetic within [0,size] with or without inbounds, only +0 on null; relational comparison needs one object; ptrtoint remembers the object and a difference needs one; inttoptr gives a pointer without provenance; a pointer changed in place is invalid; pointers are 8 fragments and only an in-order load of all 8 gives a valid one; after free or return every pointer to the object is indeterminate; byte-by-byte copy (i8 load/store, memcpy) keeps it valid, any other use of a fragment is UB.\n- tools/lift_llvm.py updated; every Lifted.lean, Lifted/Globals.lean and Lifted/Library.lean regenerated.\n- All 11 proofs repaired with the same level and (apart from two forms below) the same statements: L4 hbAssignCodes, hbCreateDecodeTables, hbMakeCodeLengths, add_pair_to_block, bsW, mainGtU; L3 BZ2_bzCompressEnd, unRLE_obuf_to_output_FAST; L1 BZ2_bz__AssertH__fail, BZ2_bzlibVersion, myfeof. Shared lemmas in Proofs/Ops.lean are now in Bits form, with a bits_simp simp set (Proofs/Attr.lean).\n- Tests: tests/Rules.lean (237 #guard cases: for each rule a case that fires and the nearest that does not, incl. the sentinel loop of fallbackSort, the task's three named pointer cases, memset/memcpy, and the poison/shift/division/access/call rules the semantics already had) with tests/run-rules.sh wired into verify.sh as a new step; tests/RunLibrary.lean checks the handed-back buffers are fully defined.\n- Docs: README.md \"The semantics\" rewritten (rules, undefined-bit table, coverage, where stricter than C/LLVM, what the library exercises); AGENTS.md and RECIPES.md updated; trial/toolchains.md: bridge rows for the memory model, where it is stricter, what it found in bzip2, cost; trial/interventions.toml: the entry for this task (track bridge, by fleet, hours = 2, measured = false: an estimate from the container clock); the 8 results records that cite lines or describe changed things were re-read and updated.\n\nResult for bzip2: no C undefined behaviour found, so trial/bugs.toml is unchanged. fallbackSort's sentinel loop passes with no special case (the word nblock/32 + 2 of bhtab is read uninitialised and written back with one bit set; no undefined bit is tested), and the differential test passes with no UB.\n\nWhat I checked, with the results:\n- The reviewer's command, run twice on the committed state (the second time on the final HEAD 6ed80ad, 889 s): sh -c 'sh projects/bzip2/bridge/verify.sh && sh projects/bzip2/bridge/tests/run-library.sh' printed 'bridge: check-task: 64 functions', levels '53 L0, 3 L1, 2 L3, 6 L4' (the same as on origin/master), 'bridge: ok', then for the five inputs '<name>: same stream' and '<name>: round trip', 'run-library: ok', exit=0. verify.sh includes the shared-library build with no warning, lift_llvm.py --all --check, the library build, check-task for all 64 records and run-rules ('run-rules: ok (237 cases)').\n- Replaying the saved build log (lake build of the 55 spec/proof/example modules of the 11 functions, plus Link) after the final verify: 76 warnings, all of the module-system kind, none other. The repair had first left 454 unused simp arguments and some 160 lines over 100 characters in the function sources (STYLE.md); the lint cleanup is its own commit. The module-system warning is for 'import Mathlib.Tactic' in Proofs/Ops.lean, which master has too and verify.sh filters.\n- git status: clean, nothing untracked. git diff --stat origin/master...HEAD: 125 files changed, all under projects/bzip2/bridge/ plus trial/toolchains.md and trial/interventions.toml.\n- Every file:line reference in the results records was re-read at its place (the Lifted.lean, Link.lean, Semantics.lean, RunLibrary.lean, AGENTS.md, lift_llvm.py ones were stale after the regeneration and edits, and are fixed); a script checked that every UB message in Semantics.lean and Link.lean but one (the internal, unreachable 'unreachable' branch of loadByte) is the expected text of some case in Rules.lean; negative control: deliberately false #guards fail the file.\n\nThings to know:\n- The task text gives fallbackSort's sentinel loop as blocksort.c:248-251 and the bhtab clearing as 241-242; in upstream/blocksort.c the loop is 254-257 and the clearing 242-243 (nBhtab at 242, the for loop at 243). I used the real numbers in README.md, Rules.lean and toolchains.md. trial/setup/bridge.md:155 and :158 still have the old numbers; it is not a file this task may change.\n- Statement changes beyond syntax (typed numerals, Bits.ofBitVec): (1) myfeof's Callees/Post and BZ2_bz__AssertH__fail's Callees/Io talk about callExt E \"f\" args instead of E.call \"f\" args, because an external call now checks its arguments first (a stream pointer must be usable); (2) BZ2_hbMakeCodeLengths's theorems leave its three dead local arrays existential as Nat -> Option Nat instead of Nat -> Nat (an alloca's words are undefined until stored). Both are noted in the records.\n- More lenient than C11 in one place: null + 0 is allowed (C11 6.5.6p8 gives it no meaning; C++ allows it), as the task says; the README says so.\n- inttoptr, relational pointer comparisons and llvm.memcpy are defined, lifted and tested in Rules.lean, but no function of the 64 uses them.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/toolchain/bridge-strict-memory/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "6ed80adb736bad874d29e9acc011633946fd35b5",
+    "number": 209,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "fe5691fd0c415ccd",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/209"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/toolchain/bridge-strict-memory",
