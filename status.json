@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 12,
+  "epoch": 13,
   "failed_at": "2026-12-18T18:53:47Z",
   "last": {
     "agent": {
@@ -27,7 +27,16 @@
     "summary": "The required verification command passed, including all 382 arm64-decompile tests and both Lake builds. All 61 existing functions regenerated unchanged. Both new functions certified with the inferred configuration, and sendMTFValues passes the FDIV result in V0 as fprintf\u2019s ninth argument. I found no trusted-base or package dependency changes. The FP forms match the trusted evaluators, and #print axioms showed only standard Lean axioms for the lifting proofs, fixtures and both track certificates. Two reproducible gaps remain in low-word stack reads. The author\u2019s out/pr-description.md was unavailable in the review workspace, so I could not verify its coverage.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T23:57:20Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T23:57:20Z",
+    "kind": "work",
+    "nonce": "875df8e623f5d571",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
