@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-18T08:37:27Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T10:07:42Z",
-    "kind": "work",
-    "nonce": "debcadbe1251aa7a",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "e931ec91-5e0f-4350-9c89-3846458e872f",
+      "turns": 1
+    },
+    "at": "2026-12-18T10:08:47Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing required is left. Known limitation, documented in README.md and AGENTS.md: only heap blocks from Libc.mallocAt/extAt record an address and can take a dead object's; stack slots, globals, Libc.malloc objects and hand-built test objects are positional (above all earlier objects, dead ones included), so a stack slot never reuses a dead frame's address. Making them placement-chosen would put an `addr` field into every statement that pins exact objects (BZ2_hbMakeCodeLengths/Mem.lean, BZ2_bzlibVersion globalMem_version, add_pair_to_block/CrcTable.lean); a later setup task can do it together with those statements.",
     "spec": "377673a3ab6aeffa",
-    "spec_rev": "9b5f432ed227d945b7535876bdbdbc39eccfdc78",
+    "summary": "Added quirks to the bridge track (5 commits on top of a8513fa3; nothing pushed).\n\nMECHANISM. Bzip2/Bridge/Quirks.lean: `structure Quirks`, one Bool field per quirk (only `cmpDeadPtr`), all false; `Quirks.strict`; `Env.quirks : Quirks := Quirks.strict`. The field's doc string gives the C clause (C11 6.2.4p2, 6.5.9), the definition, why it is reasonable (gcc/clang compare addresses, the bugs.toml experiment, WG14 N2369), the code (upstream/bzlib.c:474, and :414, :815, :868; BZFREE at bzlib_private.h:103) and the bugs.toml entry `bzip2-owner-check-dangling-pointer`. The Stop.ub for a dead pointer in ==/!= says \"comparison of a pointer to an object whose lifetime ended (C11 6.2.4p2; defined under quirk cmpDeadPtr)\".\n\nSEMANTICS OF cmpDeadPtr. `ptrEq E`/`ptrNe E` (the lifter emits them; 19 Lifted.lean files regenerated, only those call lines changed). With E.quirks.cmpDeadPtr = true a dead `.mem b o` is accepted and compared by address (object address + o, as ptrtoint computes it, without its other checks); a dead pointer is unequal to null and to a function pointer; two usable pointers still compare by provenance and offset. Relational comparison, ptrtoint, load/store, arithmetic, call, free and an external-function argument stay UB, and noprov/invalid stay UB in comparisons. With the quirk off the semantics is the strict one: Proofs/Ops.lean `Comparable.iff_usable`, `ptrEq_strict`, `ptrNe_strict`, and `run_ptrEq`/`run_ptrNe` keep their old statements (an implicit {E : Env} only, no quirk hypothesis).\n\nTHEOREM RULES. No existing theorem gained a hypothesis or changed: the only Proof.lean touched is BZ2_bzCompressEnd's, by appended lines (136 insertions, 0 deletions); the only deleted theorem lines in the shared proofs are the old run_ptrEq/run_ptrNe statements, replaced by the same statements with an implicit E. The two quirk theorems have the hypothesis `E.quirks.cmpDeadPtr = true` and nothing else about quirks.\n\nLAYOUT. `Obj.addr : Option Nat` records the address an allocator chose, kept after death. `Libc.mallocAt P` / `Libc.extAt P` allocate heap blocks at `P m n`; `Placement.Guarantee`/`Placement.Ok` state C's guarantees (nonzero, 16-aligned, below 2^64, strictly separated) among LIVE objects only; `Placement.fresh` (bump) and `Placement.reuse` (just above the highest live object) are proved Ok in Proofs/Layout.lean, and `reuse_takes_dead_address` proves that a valid placement gives a new block a dead block's address. Nothing in the semantics or in the quirk theorems' hypotheses rules reuse out for these blocks; the quirk theorems quantify over every Env and memory, hence over every placement. LIMITATION (documented in README and AGENTS.md): stack slots (alloca), globals, Libc.malloc objects and hand-built test objects carry no recorded address and are laid out above all earlier objects, dead ones included (`Env.addr_bump`: numerically the old bump layout). I kept them that way so that no existing statement that pins exact objects (BZ2_hbMakeCodeLengths/Mem.lean, BZ2_bzlibVersion's globalMem_version, add_pair_to_block/CrcTable.lean) changes; the consequence is that a stack slot never takes a dead frame's address, and the placement is a parameter of the allocator model (Libc.mallocAt/extAt) rather than an Env field.\n\nBZ2_bzCompressEnd. The three strict theorems are untouched. New, under E.quirks.cmpDeadPtr = true: `BZ2_bzCompressEnd_param_error_dead_owner` (a dead owner whose address differs from the stream's: BZ_PARAM_ERROR, memory unchanged) and `BZ2_bzCompressEnd_dead_owner_passes` (the equal-address case, its own lemma: owner is not the stream, the call returns BZ_OK and frees, in this order, arr1, arr2 and ftab (each if it is not null) and then the state: `Layout.released`; the final memory and owned list are given). Both proved, axioms only propext/Classical.choice/Quot.sound. Example.lean instantiates the hypotheses of the second on a concrete memory (`same_address_pre`), so it is not vacuous. The record lists `quirks = [\"cmpDeadPtr\"]`, the three strict theorems first, level L3. The other records whose lifted code compares pointers (18: BZ2_bzCompressInit, BZ2_bzBuffToBuffCompress, ...) are L0 with `theorems = []`, so none narrowed a precondition for a dead-pointer equality; myfeof and AssertH__fail mention a dead stream only as the argument of an external function (fgetc, ungetc, fprintf), which stays UB under the quirk, and hbMakeCodeLengths only leaves its three stack arrays dead.\n\nCHECK. tools/check_task.py: optional `quirks` list; every name must be a field of Quirks; the list must equal the quirks whose constant Bzip2.Bridge.Quirks.<name> occurs in a theorem statement; a statement may mention a quirk only as the hypothesis E.quirks.<name> = true; strict theorems first; level/oracle/Spec checks over the strict theorems only. tests/run-checks.sh (tests/check_quirks.py) runs the real check on changed copies of the record: needs-but-unlisted, listed-but-unneeded, not-a-field, quirk theorems first, only quirk theorems, quirks not a list, plus the unchanged control: 7 cases, wired into verify.sh.\n\nTESTS. tests/Rules.lean (400 #guard cases): dead pointer off (UB naming cmpDeadPtr) and on, equal and different address, usable pointers unchanged, relational/ptrtoint/gep/load/store/callInd/callExt/free UB with the quirk on, noprov and invalid compared UB, placements that reuse. fn/BZ2_bzCompressEnd/Example.lean: dead owner off (UB), on at another address (-2, memory unchanged), on at the stream's address (0, live flags #[true,false,false,true,false]); a dead workspace with the quirk on still stops at the bzfree argument. tests/DeadOwner.lean: all four functions, 31 guards on the owner check.\n\nDOCS. README.md \"Quirks\" section and table, layout and pointer notes; AGENTS.md (function tasks never add a quirk; how to state a quirk theorem and its record; propose in `followups`); trial/toolchains.md memory-model cell names the quirks; trial/interventions.toml entry (track bridge, by fleet); trial/bugs.toml `bzip2-owner-check-dangling-pointer` names the quirk, line refs updated.\n\nCHECKED (on HEAD 9be77b1a, clean tree). `sh -c 'sh projects/bzip2/bridge/verify.sh && sh projects/bzip2/bridge/tests/run-library.sh'` printed: `bridge: check-task: 64 functions`, levels `53 L0 / 3 L1 / 2 L3 / 6 L4` (same as at the base commit), `run-checks: ok (7 cases)`, `bridge: ok`, five inputs `same stream` and `round trip`, `run-library: ok`, `gate exit 0`, `elapsed 798s`. build/run-rules.log: `run-rules: ok (400 cases, 31 on the owner check)`. `git status --short`: empty; untracked files: none. `git diff --stat origin/master...HEAD | tail -1`: `41 files changed, 2069 insertions(+), 305 deletions(-)`; every path is under projects/bzip2/bridge/ or is trial/{toolchains.md,interventions.toml,bugs.toml}. All 5 commits end with the Co-Authored-By line. Re-read against the code: upstream/bzlib.c:414/474/815/868 are the four `if (s->strm != strm) return BZ_PARAM_ERROR;` lines; bzlib_private.h:103 is BZFREE; the Example.lean references in README/bugs.toml/toolchains.md (72; 211-227; 220-222) point at the dead-owner guard, the quirk-on guards and the equal-address run; the TOML files parse (tomllib); the new interventions entry has the same keys as its neighbours.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/toolchain/bridge-quirks/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "9be77b1a75a958b96aac3b77a3cf6d2a7fcc3cb6",
+    "number": 218,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "377673a3ab6aeffa",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/218"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/toolchain/bridge-quirks",
