@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-18T08:37:27Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T08:37:27Z",
+    "kind": "work",
+    "nonce": "debcadbe1251aa7a",
+    "spec": "377673a3ab6aeffa",
+    "spec_rev": "9b5f432ed227d945b7535876bdbdbc39eccfdc78",
+    "worker": "imlvts/corey-sonnet2"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/toolchain/bridge-quirks",
+  "v": 1
+}
