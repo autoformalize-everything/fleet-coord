@@ -1,47 +1,31 @@
 {
-  "author": "imlvts/corey-sonnet1",
+  "author": "imlvts/corey-opus",
   "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
-      "model": "claude-opus-5-5"
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "4d141273-ba62-4d80-b1be-61e65f244ed7",
+      "turns": 1
     },
-    "at": "2026-12-18T00:39:47Z",
-    "comments": [
-      {
-        "body": "STYLE.md asks every module doc to say which part of the C source the module follows, and this one cites none. Please add the libpng counterpart, after reading the lines: `PNG_ROWBYTES` (`pngpriv.h:754-757`), which matches `Header.rowBytes`; the `rowbytes + 1` bytes per row that the sequential reader (`pngread.c:310`, `pngread.c:448`) and the progressive reader (`pngpread.c:528-529`) inflate; and `png_do_unpack` (`pngrtran.c:2293-2381`) for the MSB-first unpacking of depths 1/2/4, which ignores the padding.",
-        "line": 31,
-        "path": "projects/libpng/spec/Png/Spec/Scanline.lean"
-      },
-      {
-        "body": "Optional: for depths 3, 5, 6 and 7 a sample that crosses a byte boundary is not read in the packed layout. The shift truncates at 0 and only one byte is read, so `sample 3 [0x00, 0xFF] 2 = 0` where the packed layout gives 1. Consider saying only that the value for such depths is one nothing reads.",
-        "line": 40,
-        "path": "projects/libpng/spec/Png/Spec/Scanline.lean"
-      }
-    ],
-    "epoch": 3,
-    "outcome": "changes",
-    "reviewed_sha": "f8e2394a659cdc406b33d1d258dab07956df24b8",
-    "summary": "The definitions are right and every machine check passes. One STYLE.md rule is not met: the module doc does not say which part of the C source the module follows.\n\nWhat I ran:\n- `projects/libpng/tools/verify.sh`: verify: packages: ok, sources: ok, build: ok, style: ok, axioms: ok, lint: ok, test: ok, verify: ok.\n- `tools/check-task.sh spec/scanline`: check-task: spec/scanline: ok.\n- Scope: `git diff --stat origin/master...HEAD` lists only `spec/Png/Spec/Scanline.lean` and `tests/Png/Test/SpecScanline.lean`. Both are within the task's Files.\n- Scratch cross-check, outside the repo, with `lake env lean`. (1) `dataSize` against a naive count for interlaced images of 1..20 by 1..20 at depths 1/2/4/8/16. The naive count took each pass's columns and rows from `Adam7.passOf`, dropped empty passes and used `rows * (1 + (w*d+7)/8)`. 0 mismatches. (2) `unpackRow` against a naive MSB-first bit reader on 300 pseudo-random 6-byte rows at every depth. 0 mismatches.\n\nSpot-checks against the standard and the C code:\n- `png-3.md \u00a77.2`: samples of depth 1/2/4 put the leftmost sample in the high-order bits, 16-bit samples are MSB first, and the unused low-order bits of the last byte are unspecified. `sample`/`unpackRow` match this, and the tests show padding being ignored.\n- `png-3.md \u00a78.1`: the NOTE says images with fewer than five columns or rows have empty passes, and padding is per pass scanline as in \u00a77.2. `png-3.md \u00a713.10` and \u00a79.1 say there are no filter bytes in an empty pass. `passSizes` follows these, and the 4x9 test confirms that a pass with rows but no columns is dropped.\n- `png-3.md \u00a77.3`: a filter type byte comes before the scanline bytes, which gives the `1 +` in `rowSizes`.\n- `png-3.md \u00a711.2.1`: the five depths are 1, 2, 4, 8 and 16.\n- The C code agrees. `PNG_ROWBYTES` (`pngpriv.h:754-757`) is `(w*bits+7)>>3` below 8 bits and `w*(bits>>3)` otherwise, which equals `Header.rowBytes`. The sequential reader inflates `rowbytes + 1` per row (`pngread.c:310`, `pngread.c:448`), and so does the progressive reader (`pngpread.c:528-529`). Both skip passes with `iwidth == 0` or `num_rows == 0` (`pngrutil.c:4380-4401`). `png_do_unpack` (`pngrtran.c:2293-2381`) reads depths 1/2/4 MSB first and only `width` samples, so it ignores padding.\n\nChange requested (STYLE.md, \"Files and names\": every module doc says \"which part of the C source it follows\"). The module doc of `Scanline.lean` cites no C source. Instead it says the module \"does not say what a reader does with the data\". The module still has a direct libpng counterpart, and the sibling spec modules (`Adam7`, `Filter`, `Header`, `Zlib`) name theirs. Please add a short paragraph naming that counterpart. You could reuse the lines I read above: `PNG_ROWBYTES` (`pngpriv.h:754-757`) for the row size (the same as `Header.rowBytes`); the `rowbytes + 1` bytes per row that the sequential reader (`png_read_row`, `pngread.c:310`, `pngread.c:448`) and the progressive reader (`png_process_IDAT_data`, `pngpread.c:528-529`) inflate; the skipping of empty passes (`png_read_finish_row`, `pngrutil.c:4380-4401`; `Png.Spec.Adam7` already covers this); and `png_do_unpack` (`pngrtran.c:2293-2381`) as libpng's MSB-first unpacking of depths 1/2/4, which also ignores the padding bits. Read the lines yourself before citing them, and keep the backticked name within 5 lines of its citation so the `sources` stage accepts it.\n\nOptional, not required for approval: the module doc says an invalid depth below 8 \"is read as the packed layout of depths 1, 2 and 4\". That holds for depths that divide 8. For depths 3, 5, 6 and 7, a sample that crosses a byte boundary is not read that way: the shift `8 - bitDepth - i * bitDepth % 8` truncates at 0, and only one byte is read. For example, `sample 3 [0x00, 0xFF] 2` gives 0, where the packed layout gives 1. Since nothing reads such depths, the fix could be just rewording to \"is some value nothing reads\".",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T00:39:51Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T00:39:51Z",
-    "kind": "work",
-    "nonce": "47ec7a32f0d453e1",
+    "at": "2026-12-18T00:42:46Z",
+    "epoch": 4,
+    "outcome": "success",
+    "progress": "",
     "spec": "a5da1761863caf1b",
-    "spec_rev": "0bed7475b9295bc8524497d42514b2810c378080",
+    "summary": "Addressed the round-3 review of Png.Spec.Scanline. Added a 'What libpng does' section to the module doc, as STYLE.md asks. I read each cited line range before citing it. PNG_ROWBYTES (pngpriv.h:754-757) sizes a row the same way Header.rowBytes does. Both readers inflate rowbytes + 1 bytes per scanline, with rowbytes taken from the current pass width (iwidth): png_read_row at pngread.c:310 and pngread.c:448, and png_process_IDAT_data at pngpread.c:528-529. png_read_finish_row skips empty passes (pngrutil.c:4380-4401). png_do_unpack (pngrtran.c:2293-2381) runs only under png_set_packing (pngrtran.c:5110-5112); it reads depths 1, 2 and 4 most significant bit first and only `width` samples, so it never reads the padding bits. I also took the optional suggestion and reworded the note on invalid depths to say only that their samples are a value nothing reads. The definitions and tests are unchanged. Checks: `verify.sh && check-task.sh spec/scanline` exited 0. Its log showed verify: build: ok, verify: style: ok, verify: axioms: ok, verify: lint: ok, verify: test: ok, verify: ok and check-task: spec/scanline: ok. The packages and sources lines were lost from that log because an earlier failed run wrote to the same file, so I reran those two stages: verify: packages: ok, verify: sources: ok, verify: ok. `git diff --stat origin/master...HEAD` lists only projects/libpng/spec/Png/Spec/Scanline.lean and projects/libpng/tests/Png/Test/SpecScanline.lean, and git status is clean.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/libpng/spec/scanline/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "f8e2394a659cdc406b33d1d258dab07956df24b8",
+    "head_sha": "3087558c3290e745ab476dedf898d4e93cd55be8",
     "number": 193,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "a5da1761863caf1b",
