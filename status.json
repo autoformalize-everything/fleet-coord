@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "4d141273-ba62-4d80-b1be-61e65f244ed7",
-      "turns": 1
+      "model": "claude-sonnet-5-5"
     },
-    "at": "2026-12-18T00:42:46Z",
-    "epoch": 4,
-    "outcome": "success",
-    "progress": "",
-    "spec": "a5da1761863caf1b",
-    "summary": "Addressed the round-3 review of Png.Spec.Scanline. Added a 'What libpng does' section to the module doc, as STYLE.md asks. I read each cited line range before citing it. PNG_ROWBYTES (pngpriv.h:754-757) sizes a row the same way Header.rowBytes does. Both readers inflate rowbytes + 1 bytes per scanline, with rowbytes taken from the current pass width (iwidth): png_read_row at pngread.c:310 and pngread.c:448, and png_process_IDAT_data at pngpread.c:528-529. png_read_finish_row skips empty passes (pngrutil.c:4380-4401). png_do_unpack (pngrtran.c:2293-2381) runs only under png_set_packing (pngrtran.c:5110-5112); it reads depths 1, 2 and 4 most significant bit first and only `width` samples, so it never reads the padding bits. I also took the optional suggestion and reworded the note on invalid depths to say only that their samples are a value nothing reads. The definitions and tests are unchanged. Checks: `verify.sh && check-task.sh spec/scanline` exited 0. Its log showed verify: build: ok, verify: style: ok, verify: axioms: ok, verify: lint: ok, verify: test: ok, verify: ok and check-task: spec/scanline: ok. The packages and sources lines were lost from that log because an earlier failed run wrote to the same file, so I reran those two stages: verify: packages: ok, verify: sources: ok, verify: ok. `git diff --stat origin/master...HEAD` lists only projects/libpng/spec/Png/Spec/Scanline.lean and projects/libpng/tests/Png/Test/SpecScanline.lean, and git status is clean.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T00:44:25Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T00:44:25Z",
-    "kind": "review",
-    "nonce": "69e265c89c43d1ac",
-    "spec": "a5da1761863caf1b",
-    "spec_rev": "0bed7475b9295bc8524497d42514b2810c378080",
+    "at": "2026-12-18T00:46:12Z",
+    "comments": [],
+    "epoch": 5,
+    "outcome": "approve",
+    "reviewed_sha": "3087558c3290e745ab476dedf898d4e93cd55be8",
+    "summary": "Approved. `Png.Spec.Scanline` defines passSizes, rowSizes, dataSize and unpackRow with the signatures in checks/spec/scanline.lean. Only the two files in the task's \"Files\" list are changed: Spec/Scanline.lean and tests/Png/Test/SpecScanline.lean.\n\nI ran `projects/libpng/tools/verify.sh`. Every stage printed ok (packages, sources, build, style, axioms, lint, test) and the last line was `verify: ok`. `tools/check-task.sh spec/scanline` printed `check-task: spec/scanline: ok`.\n\nI checked these claims against the sources:\n- PNG_ROWBYTES is at pngpriv.h:754-757 and equals Header.rowBytes: width*(bits>>3) from 8 bits per pixel on, otherwise (w*bits+7)>>3.\n- Both readers inflate rowbytes+1 bytes per scanline: pngread.c:310 and 448, and pngpread.c:528-529 with the pass's iwidth.\n- The empty-pass skip loop at pngrutil.c:4380-4401 steps over a pass while num_rows == 0 or iwidth == 0. That is the same filter as passSizes (0 < width && 0 < height).\n- png_do_unpack is at pngrtran.c:2293-2381. It takes only `width` samples, so the padding bits are never read.\n- png-3.md \u00a77.2 gives MSB-first packing, big-endian 16-bit samples and unspecified padding bits.\n- png-3.md \u00a78.1 and \u00a713.10 say no filter byte is present in an empty pass.\n- The interlaced #guards match the Adam7 pass parameters. A 3x3 image gives passes (1,1),(1,1),(2,1),(1,2),(3,1). A 4x9 image drops the pass with no column but a row.\n\nThe module doc keeps the standard's rules, libpng's behaviour and the choices made separately. The extra lemmas (length_unpackRow, sample_lt, dataSize_of_interlaceMethod_ne, length_rowSizes) are proved and pass the axioms stage. The tests cover non-interlaced and interlaced sizes and unpackRow at depths 1, 2, 4, 8 and 16, including padding bits that are ignored.\n\nPreference, not required: `passSizes` treats any interlace method other than 1 as method 0. The module doc says why.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/spec/scanline/e1",
     "draft": false,
