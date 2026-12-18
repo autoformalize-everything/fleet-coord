@@ -1,19 +1,47 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-18T01:19:36Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T01:44:45Z",
-    "kind": "work",
-    "nonce": "5685aebc8f08bd9a",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "03ad1ffe-4e0a-49a5-8277-928cd779a6b4",
+      "turns": 1
+    },
+    "at": "2026-12-18T01:49:16Z",
+    "debug": {
+      "detail": "Three statements of checks/proofs/adam7.lean are false. Each counterexample was checked with `decide` in a scratch file outside the repository. (1) decoder_pass_sizes_eq_spec and decoder_data_size_eq_spec, for h := {width := 3, height := 3, bitDepth := 8, colorType := 0, compressionMethod := 0, filterMethod := 0, interlaceMethod := 2}: Png.Decoder.Scanline.passSizes h = [(1, 1), (1, 1), (2, 1), (1, 2), (3, 1)], but Png.Spec.Scanline.passSizes (toSpec h) = [(3, 3)]; dataSize is 15 on the decoder side and 12 on the spec side. The cause: decoder/Png/Decoder/Scanline.lean:48 reads 'if h.interlaceMethod = 0 then [(h.width, h.height)] else <Adam7>', and spec/Png/Spec/Scanline.lean:63 reads 'if h.interlaceMethod = 1 then <Adam7> else [(h.width, h.height)]'. (2) decoder_unpack_row_eq_spec, for depth 3, n 1, row []: the decoder gives [] (decoder/Png/Decoder/Scanline.lean:91 'else []') and the spec gives [0]. The spec maps sample over List.range count (spec/Png/Spec/Scanline.lean:96-97; Png.Spec.Scanline.length_unpackRow). More: depth 32, n 1, [1, 2] gives [] vs [258], and depth 0, n 2, [0xFF] gives [] vs [0, 0]. The two sides disagree only on headers that Png.Decoder.Header.parse rejects (interlace method > 1; png-3.md \u00a711.2.1, \u00a78.1 'reserved') and on depths no header has. As the TASK asks, the statements were not weakened under the check's names; the *_of_le/*_of_mem theorems are additional ones.",
+      "kind": "spec_broken",
+      "spec_issue": {
+        "evidence": "checks/proofs/adam7.lean:22-32 asks, for every decoder header and every depth, that Png.Decoder.Scanline.passSizes/dataSize/unpackRow equal Png.Spec.Scanline's. The code does not do that. decoder/Png/Decoder/Scanline.lean:48 treats every interlace method but 0 as Adam7; spec/Png/Spec/Scanline.lean:63 treats every method but 1 as one pass. decoder/Png/Decoder/Scanline.lean:91 returns [] for a depth outside 1, 2, 4, 8, 16, while spec/Png/Spec/Scanline.lean:96-97 returns count samples. For the header {width := 3, height := 3, bitDepth := 8, colorType := 0, compressionMethod := 0, filterMethod := 0, interlaceMethod := 2}, passSizes is [(1,1),(1,1),(2,1),(1,2),(3,1)] vs [(3,3)] and dataSize is 15 vs 12. unpackRow 3 1 [] is [] vs [0]. Each was checked by `decide`. check-task output: 'checks/proofs/adam7.lean:24:2: error(lean.unknownIdentifier): Unknown identifier `decoder_pass_sizes_eq_spec`' (likewise 28:2 decoder_data_size_eq_spec, 32:2 decoder_unpack_row_eq_spec), 'check-task: proofs/adam7: FAILED'.",
+        "kind": "spec_mismatch",
+        "suggested_fix": "Reopen libpng/decoder/adam7, as the TASK advises when the decoder does not meet the statement, and change decoder/Png/Decoder/Scanline.lean in two places. First, passSizes should test 'h.interlaceMethod = 1' for Adam7 and return [(h.width, h.height)] otherwise, as Png.Spec.Scanline.passSizes does. Second, unpackRow should give the spec's samples at every depth: 'unpackBytes true' from 16 bits on, 'unpackBytes false' from 8, unpackBits for 1, 2 and 4, and for 0, 3, 5, 6 and 7 '(List.range count).map' of the spec's sub-byte formula, the last branch of Png.Spec.Scanline.sample. The three statements then hold as written for every header and depth. Alternative: amend checks/proofs/adam7.lean:22-32 to take '(hi : h.interlaceMethod \u2264 1)' in the passSizes and dataSize examples and '(hd : depth \u2208 [1, 2, 4, 8, 16])' in the unpackRow example. This is what Png.Decoder.Header.parse guarantees (png-3.md \u00a711.2.1). Png.Proofs.Adam7 already proves exactly these statements as decoder_pass_sizes_eq_spec_of_le, decoder_data_size_eq_spec_of_le and decoder_unpack_row_eq_spec_of_mem."
+      },
+      "verify_log": "verify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input\nverify: ok\n@decoder_deinterlace_eq_spec : \u2200 {\u03b1 : Type} [inst : Inhabited \u03b1] (width height : \u2115) (passes : List (List (List \u03b1))),\n  Png.Decoder.Adam7.deinterlace width height passes = Png.Spec.Adam7.deinterlace width height passes\nchecks/proofs/adam7.lean:24:2: error(lean.unknownIdentifier): Unknown identifier `decoder_pass_sizes_eq_spec`\nchecks/proofs/adam7.lean:28:2: error(lean.unknownIdentifier): Unknown identifier `decoder_data_size_eq_spec`\nchecks/proofs/adam7.lean:32:2: error(lean.unknownIdentifier): Unknown identifier `decoder_unpack_row_eq_spec`\ncheck-task: proofs/adam7: FAILED (see checks/proofs/adam7.lean for what the task must provide)\n",
+      "verify_ok": false
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "Left: decoder_pass_sizes_eq_spec, decoder_data_size_eq_spec and decoder_unpack_row_eq_spec under the check's names, once the task is fixed (spec_issue). If the decoder is fixed, each takes a few lines on top of the *_of_le/*_of_mem proofs. The new cases are interlace methods >= 2, which would then be method 0, and depths outside the five, where the decoder would compute the spec's formula. If the check is amended instead, the three theorems only need renaming.",
     "spec": "dfe48d7e69df0e5f",
-    "spec_rev": "8cea2dd77ad97106aee7c4df188eb86ea8e88a66",
+    "summary": "Wrote Png.Proofs.Adam7 (projects/libpng/proofs/Png/Proofs/Adam7.lean) with two submodules, Png.Proofs.Adam7.Deinterlace and Png.Proofs.Adam7.Unpack (proofs/Png/Proofs/Adam7/). Proved exactly as checks/proofs/adam7.lean states them: decoder_pass_params_eq_spec, decoder_pass_width_eq_spec, decoder_pass_height_eq_spec, decoder_position_eq_spec, and decoder_deinterlace_eq_spec, stated as: for all {\u03b1} [Inhabited \u03b1] width height passes, Png.Decoder.Adam7.deinterlace width height passes = Png.Spec.Adam7.deinterlace width height passes. It holds for every input, including passes with missing or extra rows or pixels and lists of other than seven passes. Proof: decoder_deinterlace_eq_foldl rewrites the decoder's three for-loops in Id into folds. An invariant (Fills width height (pixelAt pre) out) then shows that after each prefix pre of the passes, the arrays hold the spec's image of pre. It rests on passOf_eq_iff (the positions of pass k are exactly xStart + i*xStep, yStart + j*yStep, from the spec's passOf_position/position_passOf) and lt_passWidth_iff/lt_passHeight_iff. The other three statements of the check are false (see debug). They are proved on the inputs where they hold, under other names: decoder_pass_sizes_eq_spec_of_le and decoder_data_size_eq_spec_of_le for h.interlaceMethod <= 1, and decoder_unpack_row_eq_spec_of_mem for depth in [1, 2, 4, 8, 16]. These use induction lemmas for the decoder's unpackBits/unpackBytes loops against Png.Spec.Scanline.sample. Merged origin/master (#208, tests only; no conflict). Checked with sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/adam7' on the merged tree: 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok' ('libpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed'), 'verify: ok'; then 'check-task: proofs/adam7: FAILED', with only 'Unknown identifier' errors for decoder_pass_sizes_eq_spec (checks/proofs/adam7.lean:24:2), decoder_data_size_eq_spec (28:2) and decoder_unpack_row_eq_spec (32:2). The other four examples and the #check elaborate. git diff --stat origin/master...HEAD lists only the three allowed files; git status is clean.",
     "worker": "imlvts/corey-opus"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/libpng/proofs/adam7/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "dc37e5b4e0033e379dd47e9e2713032d075119fd",
+    "number": 211,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "dfe48d7e69df0e5f",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/211"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/proofs/adam7",
