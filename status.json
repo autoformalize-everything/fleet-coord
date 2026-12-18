@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -41,7 +41,16 @@
     "summary": "The PR preserves the recorded strict theorems and their levels, and adds both requested `BZ2_bzCompressEnd` results. The `cmpDeadPtr` guards cover the address comparisons and the operations that still stop with UB. The placement model needs to support reuse on the lifted allocation paths and enforce the live-object guarantees on successful allocations. The equal-address example needs a valid allocation history, and the checker needs to reject quirk assumptions hidden in the environment or stated on the wrong environment.\n\nI ran `verify.sh` in a scratch copy with `BRIDGE_SKIP_RUN=1` and ran `tests/run-library.sh` separately. Both passed. Verification checked all 64 records, seven checker cases, and 431 rule and owner-check cases. All five differential inputs matched the C streams and round-tripped.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T10:22:38Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T10:22:38Z",
+    "kind": "work",
+    "nonce": "950e2e81776534c9",
+    "spec": "377673a3ab6aeffa",
+    "spec_rev": "9b5f432ed227d945b7535876bdbdbc39eccfdc78",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-quirks/e1",
