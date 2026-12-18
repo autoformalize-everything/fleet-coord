@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 6,
+  "epoch": 7,
   "failed_at": "2026-12-18T01:38:44Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "The branch proves Png.Proofs.Sequence.decoder_effective_eq_spec for every Quirks and chunk list using CheckOrder.libpng, with the exact acceptance-check statement. Commit 8bca6768 adds the reviewer-requested citation for the optional PLTE discard branch in pngrutil.c:1074-1083. Rechecked that branch and the proof documentation against the vendored PNG standard, libpng C sources, and Lean definitions. git status reported a clean worktree, and git diff --stat origin/master...HEAD listed only the five allowed sequence proof files. The required command exited 0:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input\nverify: ok\ncheck-task: proofs/sequence: ok",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T07:05:35Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T07:05:35Z",
+    "kind": "review",
+    "nonce": "dc3e04632dbfbcd0",
+    "spec": "dd6f069a6ec80017",
+    "spec_rev": "7214847dd6880db007e431598d9393eb7bdb6d99",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/proofs/sequence/e2",
