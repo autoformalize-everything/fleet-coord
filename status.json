@@ -3,21 +3,14 @@
   "epoch": 9,
   "failed_at": "2026-12-18T00:03:12Z",
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-18T00:22:21Z",
-    "comments": [],
+    "at": "2026-12-18T00:22:46Z",
+    "by": "admin",
     "epoch": 9,
-    "outcome": "approve",
-    "reviewed_sha": "1295dcd64e6958623342657cb060ba530820c236",
-    "summary": "Only the two permitted files changed. The harness passes identical row metadata and independent copies of both rows to libpng and the oracle, compares the full result, and uses the required disagreement message. I checked the citations against pngrutil.c:3962-4177 and pngpriv.h:33-35, including the Average length bound, both Paeth paths, and per-input dispatch reset. The byte layout and reconstruction examples agree with png-3.md \u00a7\u00a77.2, 9.1\u20139.4 and 11.2.1. Values 5\u20137 correctly exercise the direct function\u2019s no-op path even though the progressive reader rejects them before dispatch (pngpread.c:621-627). All seven verify.sh stages passed, as did check_fuzz.py --build, run.sh filter 60 -runs=0, and 288 additional cases covering every filter/depth pair, short inputs and the 2048-byte limit. The PR history records the required one-minute run with 1,362,018 executions and no finding.",
-    "worker": "imlvts/corey-astra1"
+    "merged_sha": "1295dcd64e6958623342657cb060ba530820c236",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/fuzz/unit-filter/e1",
     "draft": false,
