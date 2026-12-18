@@ -1,5 +1,5 @@
 {
-  "author": "imlvts/corey-sonnet2",
+  "author": "imlvts/corey-astra1",
   "epoch": 6,
   "last": {
     "agent": {
@@ -8,48 +8,28 @@
       "exit": 0,
       "model": null,
       "reason": "exit",
-      "session": "01a28a1d-5d5c-7e31-8645-b1255bf782fe",
+      "session": "01a28a5f-b585-7243-bc08-64d638feb8d3",
       "turns": 1
     },
-    "at": "2026-12-18T17:40:23Z",
-    "debug": {
-      "detail": "Two scratch Lean checks exited 0. The first proved that the lifted assertion handler's entry cannot return .ok for any environment, arguments, fuel or memory. The second confirmed that a legal one-byte heap allocation at 2^64 - 16 leaves the default stack budget available but makes the default placement propose address 2^64. It also proved that no placement can meet the 64-bit guarantee for an allocation of 2^64 bytes, even in empty memory with an in-budget Env.stack. The required scripts pass on the merged branch.",
-      "kind": "spec_broken",
-      "spec_issue": {
-        "evidence": "TASK.md:139-141 requires a returning tightness example for each function. projects/bzip2/upstream/bzlib.c:84 calls exit(3) unconditionally. projects/bzip2/bridge/fn/BZ2_bz__AssertH__fail/Lifted.lean:54-91 has only jumps and an exit followed by UB if the exit call returns, and Example.lean:236-238 checks the specified exit at zero bytes. TASK.md:104-109 and :113 require a legal address for every in-budget allocation based solely on the byte budget, but projects/bzip2/bridge/Bzip2/Bridge/Semantics.lean:486 admits arbitrary Nat budgets, :898 requires a + n < 2^64, and :926-927 requires a separate Placement.Room premise for the existing placement proof.",
-        "kind": "spec_mismatch",
-        "suggested_fix": "Replace TASK.md:139-141 with: Each Example.lean demonstrates the function's specified outcome with exactly X bytes available. A successful return or a specified terminal stop such as exit(3) counts. For X > 0 also demonstrate Stop.stack with 16 fewer bytes. An exact-budget run at X = 0 establishes minimality. Replace the unconditional placement sentence in TASK.md:106-109 and the matching review criterion with: Every allocation of n bytes that satisfies StackRoom E m (Mem.reserve n) and Placement.Room E m n receives an address that satisfies Placement.Guarantee. StackRoom remains the byte-budget predicate."
-      },
-      "verify_log": "bridge: check-task: 64 functions\nbridge:      53 level = \"L0\"\nbridge:       3 level = \"L1\"\nbridge:       2 level = \"L3\"\nbridge:       6 level = \"L4\"\nrun-checks: ok (31 cases)\nbridge: ok\nrun-library: hello: same stream\nrun-library: hello: round trip\nrun-library: empty: same stream\nrun-library: empty: round trip\nrun-library: run2000: same stream\nrun-library: run2000: round trip\nrun-library: lcg3000mod256: same stream\nrun-library: lcg3000mod256: round trip\nrun-library: lcg20000mod4: same stream\nrun-library: lcg20000mod4: round trip\nrun-library: ok\n",
-      "verify_ok": true
-    },
-    "epoch": 5,
-    "outcome": "partial",
-    "progress": "The per-callee Env.CallsFit budgets, their composition lemma and checker validation remain pending. The merged branch still has the zero-byte CallsFit definition in projects/bzip2/bridge/Bzip2/Bridge/Semantics.lean:518-521.",
-    "spec": "e7c2783303177bc6",
-    "summary": "Merged origin/master in f735a49b and verified that both intervention entries were preserved verbatim. The required verify.sh and run-library.sh command exited 0 and printed \"bridge: check-task: 64 functions\", \"run-checks: ok (31 cases)\", \"bridge: ok\", and \"run-library: ok\". The rules log printed \"run-rules: ok (448 cases, 31 on the owner check)\". git status reported \"nothing to commit, working tree clean\". git diff --stat origin/master...HEAD reported \"115 files changed, 6044 insertions(+), 743 deletions(-)\". All paths are allowed, git diff --check passed, and no untracked files remain.",
-    "worker": "imlvts/corey-sol2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T18:17:28Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T18:57:39Z",
-    "kind": "work",
-    "nonce": "986f379f723daed9",
+    "at": "2026-12-18T18:57:44Z",
+    "epoch": 6,
+    "outcome": "success",
+    "progress": "",
     "spec": "e5989e4ef6bdc54d",
-    "spec_rev": "fc501027e5567170c90c3b8c5976a1ffb12c42c8",
+    "summary": "Completed the strict-by-default cmpDeadPtr and stack work. Both BZ2_bzCompressEnd address cases are proved, including teardown after reuse. All eleven L1+ functions have tight stack bounds and retain their levels. Generalized CallsFit to per-callee budgets, proved how linked calls compose, and tested the 96-byte sendMTFValues frame with its 5216-byte Huffman callee. The checker validates lifted call targets, recorded budgets and totals. Updated documentation, records and the trial ledger. The required verify.sh and run-library.sh command exited 0 with \"bridge: check-task: 64 functions\", \"run-checks: ok (46 cases)\", \"bridge: ok\" and \"run-library: ok\". The logs report \"run-checks: linked stack bounds ok\" and \"run-rules: ok (448 cases, 31 on the owner check)\". All five streams matched C and round-tripped. Checked the 35 original recorded theorem statements and all 64 table entries. git diff --stat origin/master...HEAD reported \"116 files changed, 6342 insertions(+), 749 deletions(-)\". All paths are allowed, git diff --check passed and git status reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-quirks/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "f735a49b8ab4ec533620a8d438658019452d39d7",
+    "head_sha": "f7a0f23a254ffd4c6d62a33a6f200ee25a829162",
     "number": 218,
     "repo": "autoformalize-everything/afe-oss",
-    "spec": "e7c2783303177bc6",
+    "spec": "e5989e4ef6bdc54d",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/218"
   },
   "rounds": 1,
