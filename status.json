@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Completed the strict-by-default cmpDeadPtr and stack work. Both BZ2_bzCompressEnd address cases are proved, including teardown after reuse. All eleven L1+ functions have tight stack bounds and retain their levels. Generalized CallsFit to per-callee budgets, proved how linked calls compose, and tested the 96-byte sendMTFValues frame with its 5216-byte Huffman callee. The checker validates lifted call targets, recorded budgets and totals. Updated documentation, records and the trial ledger. The required verify.sh and run-library.sh command exited 0 with \"bridge: check-task: 64 functions\", \"run-checks: ok (46 cases)\", \"bridge: ok\" and \"run-library: ok\". The logs report \"run-checks: linked stack bounds ok\" and \"run-rules: ok (448 cases, 31 on the owner check)\". All five streams matched C and round-tripped. Checked the 35 original recorded theorem statements and all 64 table entries. git diff --stat origin/master...HEAD reported \"116 files changed, 6342 insertions(+), 749 deletions(-)\". All paths are allowed, git diff --check passed and git status reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T18:58:24Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T18:58:24Z",
+    "kind": "review",
+    "nonce": "cd6de8adde753d91",
+    "spec": "e5989e4ef6bdc54d",
+    "spec_rev": "90011912ddf4007dc0f4353bd1991b8996a46eb9",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-quirks/e1",
