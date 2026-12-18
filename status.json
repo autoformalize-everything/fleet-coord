@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T00:18:29Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T00:18:29Z",
+    "kind": "review",
+    "nonce": "6c0cb9c50369232f",
+    "spec": "6db674ef35d14b31",
+    "spec_rev": "a9336c8fa46df7725f03a232a135b2689d5b0238",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/fuzz/push-vm/e1",
