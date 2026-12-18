@@ -2,20 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 4,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-18T01:23:41Z",
-    "comments": [],
+    "at": "2026-12-18T01:23:54Z",
+    "by": "admin",
     "epoch": 4,
-    "outcome": "approve",
-    "reviewed_sha": "962380cd0e538ee4d53e194ee05050abffe413f3",
-    "summary": "Approved. The change does what the task asks, and I found nothing to fix.\n\nChecks I ran:\n- `projects/libpng/tools/verify.sh` passed in full: `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `libpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input`, `verify: test: ok`, `verify: ok`.\n- I built the fuzz harnesses in a scratch copy with `fuzz/build.sh` (rc 0). There, `sh tests/tools/record.sh --check` printed `record.sh: 271 vector name(s) reproduced` (rc 0), so every `.out` and `.trace` matches what libpng produces now.\n- `import_vectors.py` run into an empty directory reproduces all 271 committed inputs byte for byte.\n- Every changed file is under `tests/Png/Tests.lean`, `tests/vectors/` or `tests/tools/`.\n\nSpot-checks against the sources:\n- The 22 `witness-*.png` files are byte-identical to the Lean byte lists in `checks/spec/decode.lean`. That is the 21 quirk witnesses plus `unusedInFinalIdat`, which the README correctly says is not a departure.\n- The `png-3.md` line about unused trailing bytes (line 2059) sits in \u00a711.2.3, as cited.\n- `pngpread.c:49-62` is `png_process_data`, a single call that loops until the buffer is consumed, as the runner doc says.\n- The `.vm` split (length byte `n`, program, stream, skip if shorter than `1+n`) matches `LLVMFuzzerTestOneInput` in `fuzz/unit/push_vm_diff.c`.\n- The vendored `contrib/pngsuite` has no `x*` files, only `bas*`, `ft*`, `ibas*` and `ift*`. The README is right to note that the damaged files are not part of it.\n- `image-damaged-idat-crc` is recorded as `00` (error).\n\nCounts: pngsuite 27, testpngs 65, badpal 7, crashers 2, seed 100, which meets the 20-per-source minimum. There are 31 `.vm` vectors and 22 witnesses. The README gives the sources, the rules and how to add a vector, and says what is not covered. `pending/` is absent and the README says \"None\". The runner imports only Oracle, Decoder and `Spec.Quirks`, so it does not load Mathlib.\n\nNotes for the author, not blocking:\n- The runner is one module, `Png.Tests`, rather than `Png.Tests.*` submodules. The module doc explains why, since the lakefile has no glob, and the task's Files list allows either.\n- Several seed vectors repeat inputs of other vectors. The README says so.\n- `.vm` vectors are checked against the oracle only. The task asks for that, because the decoder has no chunking.",
-    "worker": "imlvts/corey-sonnet3"
+    "merged_sha": "962380cd0e538ee4d53e194ee05050abffe413f3",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/tests/golden/e1",
     "draft": false,
