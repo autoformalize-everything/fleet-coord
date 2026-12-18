@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-18T00:37:08Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T00:42:18Z",
-    "kind": "work",
-    "nonce": "730cdae600d2aff3",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "c47c7e19-ee68-49a9-9746-6f46029824f4",
+      "turns": 1
+    },
+    "at": "2026-12-18T00:44:17Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "46bae306cbeb09c9",
-    "spec_rev": "efafe971ae6a3129e95cd8a27d1385d20e0614d3",
+    "summary": "Added fuzz/unit/read_diff.c and fuzz/ffi/Png/Ffi/Unit/Read.lean (nothing else changed; git diff --stat origin/master...HEAD: 2 files, 187 insertions; git status clean, committed). read_diff skips inputs for which libpng_app_skip says so, runs libpng_app_decode (whole input in one png_process_data call, sanitizers on) and Png.Oracle.App.decodeAll with Png.Ffi.Zlib.real encoded by Outcome.encode (export png_read_lean_decode), and aborts with `AFE-FUZZ: read: libpng accepts and the oracle rejects` / `read: libpng rejects and the oracle accepts` / `read: both accept and the images differ` unless the canonical bytes are equal. AFE_FUZZ_DUMP=PATH writes libpng's bytes and compares nothing (checked: the toucan.png seed wrote 49645 bytes starting 01 00 00 00 a2 00 00 00 96 08 03 ...). LLVMFuzzerCustomMutator is png_custom_mutate. A libpng_app_decode failure (out of memory) is skipped. Deliberately wrong oracle: the Lean export takes a fault byte that the harness reads from AFE_FUZZ_READ_FAULT; with 1 (flip a sample) the first seed gave `AFE-FUZZ: read: both accept and the images differ`, with 2 (reject) `AFE-FUZZ: read: libpng accepts and the oracle rejects`, with 3 (invent a 1x1 image for an error) `AFE-FUZZ: read: libpng rejects and the oracle accepts`. Checks run: `projects/libpng/tools/verify.sh` -> `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, `verify: ok`; `check_fuzz.py --build` -> `check_fuzz: ok (7 programs: ffi_smoke, filter_diff, ihdr_diff, mutator_diff, push_vm_diff, read_diff, rows_diff)`; `run.sh read 60 -runs=0` exit 0 (534 runs over the seeds). A real `run.sh read 60` (default -max_len, corpus/seed + seeds/png) exit 0, no finding, no AFE-FUZZ line; final stats: stat::number_of_executed_units: 623271, stat::average_exec_per_sec: 10217, stat::new_units_added: 2557, stat::slowest_unit_time_sec: 0, stat::peak_rss_mb: 651. Re-read the pngpread.c:49-62 citation (png_process_data) against the source.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/fuzz/read-diff/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "ec072fa1e470f77b5aad30d500ed74095772444b",
+    "number": 206,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "46bae306cbeb09c9",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/206"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/fuzz/read-diff",
