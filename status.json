@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 5,
+  "epoch": 6,
   "failed_at": "2026-12-18T14:13:54Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Completed the ProofLib migration to code-verification d0650dd from the afe fork on Lean 4.36. Commit 097f2951 addresses the review by documenting the BZ2_blockSort block 11 floating-point failure, the sufficient verbosity bound, and the current ipm loop syntax. The required verification command exited 0 and printed \"verify: 64 records, 0 failing\". All 61 decompiled functions passed regen-check, and all 64 records retained their original levels. All seven rebuilt objects matched SHA256SUMS. The separate atoms check printed \"Atom generation matched all 9 committed files byte for byte\". Scratch checks confirmed that regeneration rejects altered atoms and missing shards. Both MTF decompiler errors and the unpruned blockSort failure were reproduced. Git status was clean and all 59 changed paths were in scope.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T15:31:08Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T15:31:08Z",
+    "kind": "review",
+    "nonce": "fa23fe9cdaaa5d5b",
+    "spec": "af6df77ba7017963",
+    "spec_rev": "2dbe205e9459bfb929fa532f028eb7d26b702041",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-upgrade/e3",
