@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-18T00:55:49Z",
-    "comments": [],
+    "at": "2026-12-18T00:56:15Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "ec072fa1e470f77b5aad30d500ed74095772444b",
-    "summary": "Approved. The change adds only the two files the task allows (fuzz/unit/read_diff.c and fuzz/ffi/Png/Ffi/Unit/Read.lean).\n\nI ran the checks myself:\n- `projects/libpng/tools/verify.sh` passes at every stage: packages, sources, build, style, axioms, lint and test, ending in `verify: ok`.\n- `python3 projects/libpng/tools/check_fuzz.py --build` passes: `check_fuzz: ok (7 programs: ffi_smoke, filter_diff, ihdr_diff, mutator_diff, push_vm_diff, read_diff, rows_diff)`. That includes `read_diff` on all 191 seed files.\n- Deliberately wrong oracle: `AFE_FUZZ_READ_FAULT` works for all three kinds.\n  - Fault 1 prints `AFE-FUZZ: read: both accept and the images differ`, on toucan.png.\n  - Fault 2 prints `AFE-FUZZ: read: libpng accepts and the oracle rejects`, on toucan.png.\n  - Fault 3 prints `AFE-FUZZ: read: libpng rejects and the oracle accepts`, on bad_iCCP.png.\n- `AFE_FUZZ_DUMP` writes libpng's canonical bytes and compares nothing. It wrote a 01-prefixed image even with fault 1 set. The empty input returns 0.\n- `fuzz/run.sh read 60` ran for 61 s: 575492 executions at about 9434 exec/s and no `AFE-FUZZ:` line, so no finding and no followups. The stat lines were `stat::number_of_executed_units: 575492`, `stat::average_exec_per_sec: 9434`, `stat::new_units_added: 2571`, `stat::slowest_unit_time_sec: 0`, `stat::peak_rss_mb: 667`.\n\nFor the C side, I read `pngpread.c:49-62` and it matches the harness comment: `png_process_data` is called once on the whole input. I also read the `libpng_app.h` contract, and the harness handles its preconditions (NULL data, the skip guard, LIBPNG_APP_FAILED). The fail words are the stable ones from the task, with no numbers.\n\nFor the Lean side, `decode` is `Outcome.encode` of `App.decodeAll Png.Ffi.Zlib.real`, which agrees with `oracle/Png/Oracle/App.lean` and `Outcome.lean`. The export name `png_read_lean_decode` is unique per harness, and the fault is passed as an argument, so the module stays pure.\n\nOne observation, not a request: the kinds of failure are classified only by the first byte of each outcome, which is exactly what the task specifies.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "ec072fa1e470f77b5aad30d500ed74095772444b",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/fuzz/read-diff/e1",
     "draft": false,
