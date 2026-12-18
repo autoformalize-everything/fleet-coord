@@ -2,20 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 4,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-18T00:11:00Z",
-    "comments": [],
+    "at": "2026-12-18T00:11:32Z",
+    "by": "admin",
     "epoch": 4,
-    "outcome": "approve",
-    "reviewed_sha": "24d6a16719f236096def19da6e4ef4017718f620",
-    "summary": "The change adds only the two files the task lists (`fuzz/unit/rows_diff.c` and `fuzz/ffi/Png/Ffi/Unit/Rows.lean`) and does what the task asks.\n\nChecks I ran:\n- `projects/libpng/tools/verify.sh`: every stage ok, ending `verify: ok`.\n- `python3 projects/libpng/tools/check_fuzz.py --build`: `check_fuzz: ok (2 programs: ffi_smoke, rows_diff)`.\n- `fuzz/run.sh rows 30`: exit 0, 5007 runs in 31 s, 0 `AFE-FUZZ:` lines, so no finding. The task asks for 60 s. The author must quote libFuzzer's final `stat::` lines from their own 60 s run. Mine were `number_of_executed_units: 5007`, `average_exec_per_sec: 161`, `new_units_added: 191`, `slowest_unit_time_sec: 0`, `peak_rss_mb: 321`.\n\nCitations I read against `upstream/`, all matching the claims:\n- `pngrutil.c:4423-4443`: `PNG_INTERLACE` only changes `num_rows` for an interlaced image (`num_rows = height` when set, pass-0 row count otherwise). `iwidth` is computed the same way for both.\n- `pngpread.c:838-881`: `png_read_push_finish_row` returns while `row_number < num_rows`. A non-interlaced image's `pass` never leaves 0, so its run goes to the 70*70*7 cap, which the harness and the Lean `fold` both do.\n- `pngpread.c:656-661`: the `png_do_read_interlace` call is guarded by `interlaced && PNG_INTERLACE && pass < 6`, and `expands` and the C loop use the same guard.\n- `pngtrans.c:126-138`: `png_set_interlace_handling` sets `PNG_INTERLACE` only when `interlaced != 0`.\n- `pngrutil.c:3719-3728`: the expanded width is `row_info->width * png_pass_inc[pass]`, so `xrowbytes` and `rowBuffer` are sized correctly.\n- `pngrutil.c:4606-4645`: `row_bytes + 48` is the `old_big_row_buf_size`.\n- `pngrutil.c:4684-4687`: the zstream owner is `png_IDAT` and `PNG_FLAG_ROW_INIT` is set.\n- `pngread.c:202-217`: `png_start_read_image` is where `png_read_start_row` runs.\n- `png-3.md \u00a711.2.1`, Table 12 (line 1974): the 15 colour type and depth pairs in `kinds[]` match.\n\nThe harness follows the task and `fuzz/README.md`:\n- `LLVMFuzzerInitialize` calls `unit_init(initialize_libpng_Png_Ffi_Unit_Rows)`.\n- The three stable words are present, plus `rows: libpng reports an error`.\n- Every input maps into the layout, so none fails to fit it.\n- Details go on their own lines before `unit_fail`, and the words carry no numbers.\n- The header comment gives the layout, what each side is given and the preconditions with their C lines.\n\nThe Lean module has no `sorry`, `partial` or `unsafe`.\n\nNot required, for the author's information:\n- The `lib_*` buffers are modified after `setjmp` and are not `volatile`. `png_read_start_row` is the only call that can reach `png_error`, and it runs before they change, so this is harmless today.\n- A run of 34300 calls per input holds the harness to about 160 exec/s. The task's 70*70*7 cap requires that.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "24d6a16719f236096def19da6e4ef4017718f620",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/fuzz/unit-rows/e1",
     "draft": false,
