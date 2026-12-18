@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 10,
+  "epoch": 11,
   "failed_at": "2026-12-18T14:13:54Z",
   "last": {
     "agent": {
@@ -22,7 +22,16 @@
     "summary": "The upgrade passes `./verify.sh -j 4` in a scratch copy using the prebuilt image engine. All 64 records retain their levels, standalone `regen-check` passes for all 61 functions with generated blocks, and all seven objects match the baseline SHA-256 list. I also confirmed that regeneration rejects a changed atom byte and a missing shard. The L1+ proofs retain their original hypotheses and strict guarantees, including the four `bzfree` callbacks, and the acceptance check retains its axiom allow-list, statement checks and regeneration. The decompiler reproduces the recorded failures, the engine pin is `d0650dd`, and the Dockerfile diff is comment-only.\n\nThe remaining change is to make the L3 callee recipe in `AGENTS.md` work with the migrated theorem types.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T16:23:44Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T16:23:44Z",
+    "kind": "work",
+    "nonce": "29523bd21442d677",
+    "spec": "af6df77ba7017963",
+    "spec_rev": "2dbe205e9459bfb929fa532f028eb7d26b702041",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-upgrade/e3",
