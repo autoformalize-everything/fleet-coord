@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-opus",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-18T00:42:50Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T00:57:59Z",
-    "kind": "work",
-    "nonce": "7497c18e6922ef60",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "d100718a-281b-4920-bef1-5ff0ff08bd7d",
+      "turns": 1
+    },
+    "at": "2026-12-18T01:00:41Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing left for this task. The stack-overflow finding is for the decoder's owners (see followups).",
     "spec": "f6579ba19555de86",
-    "spec_rev": "0bed7475b9295bc8524497d42514b2810c378080",
+    "summary": "Added the decoder_diff harness (2 commits: 1f6b9c8, 16109f1). There are two files.\n\n- fuzz/ffi/Png/Ffi/Unit/Decoder.lean (Png.Ffi.Unit.Decoder) exports png_decoder_lean_decoder and png_decoder_lean_oracle. The first is Png.Decoder.Outcome.encode (Png.Decoder.Decode.decode Png.Ffi.Zlib.inflate Png.Spec.Quirks.libpng input.toList). The second is Png.Oracle.Outcome.encode (Png.Oracle.App.decodeAll Png.Ffi.Zlib.real input). Both take a ByteArray and return a ByteArray.\n- fuzz/unit/decoder_diff.c treats the whole input as the datastream. It skips inputs over 65536 bytes and inputs that libpng_app_skip flags. It compares the decoder's and the oracle's canonical bytes. Only when they differ does it run libpng_app_decode. It then prints the input size, the first differing byte, and each result from the start and from 16 bytes before that byte, and calls unit_fail with one of: `decoder: the decoder differs from the oracle and libpng`, `decoder: the oracle differs from the decoder and libpng`, `decoder: the three differ`. A fourth line, `decoder: the reference application failed`, covers LIBPNG_APP_FAILED (out of memory). The custom mutator is png_custom_mutate. The header comment gives the input layout, what each side is given, and the preconditions of libpng_app_decode/png_process_data (pngpread.c:49-62, 53-54, 922-935; libpng_app.c:359-366, 368-373).\n\nAn extra measure in the harness: the Lean runtime start-up replaces ASan's 32 kB alternate signal stack with an 8 kB one. sigaltstack reported 32768 before unit_init and 8192 after, the 8192 also with ASAN_OPTIONS=use_sigaltstack=0. On a stack overflow in Lean code, ASan's report then overflowed that 8 kB stack and the process died of a second SIGSEGV with no artifact. LLVMFuzzerInitialize now installs a 4 MB alternate stack after unit_init. I checked this on the 88-byte crash input in a corpus directory: without the larger stack, exit 139 and no artifact; with it, a full ASan report and 'Test unit written to .../crash-14d453c3...'.\n\nHow each unit_fail line was provoked: I built a scratch binary outside the repo. It links the same build/obj/unit/decoder_diff.o and libraries with -Wl,--wrap=png_decoder_lean_decoder,--wrap=png_decoder_lean_oracle,--wrap=libpng_app_decode, so the committed file is unchanged. I ran it on corpus/seed/contrib__pngsuite__basn0g08.png.\n- PROVOKE=decoder XORs the last byte of the decoder's result with 1, which printed 'AFE-FUZZ: decoder: the decoder differs from the oracle and libpng'.\n- PROVOKE=oracle does the same to the oracle's result: 'AFE-FUZZ: decoder: the oracle differs from the decoder and libpng'.\n- PROVOKE=three flips the decoder's last byte with 1 and libpng's last byte with 2: 'AFE-FUZZ: decoder: the three differ'.\nAll three exited 77, with the detail lines (decoder/oracle/libpng hex dumps, 'first differ at byte 2064') printed before.\n\nChecks run:\n- `sh -c 'projects/libpng/tools/verify.sh && python3 projects/libpng/tools/check_fuzz.py --build && projects/libpng/fuzz/run.sh decoder 60 -runs=0'` exited 0. Its output included: 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok', 'check_fuzz: ok (7 programs: decoder_diff, ffi_smoke, filter_diff, ihdr_diff, mutator_diff, push_vm_diff, rows_diff)'. The -runs=0 run ended with 'Done 604 runs in 5 second(s)', stat::number_of_executed_units: 604.\n- build/decoder_diff -runs=0 on the 191 files of fuzz/corpus/seed: 'Done 192 runs in 5 second(s)', exit 0. No disagreement on any seed.\n\nThe acceptance run, `projects/libpng/fuzz/run.sh decoder 60`, crashed after about 7 s on a stack overflow, not on an AFE-FUZZ line. libFuzzer wrote the artifact. Its final stat lines: 'stat::number_of_executed_units: 20367', 'stat::average_exec_per_sec:     2909', 'stat::new_units_added:          17', 'stat::slowest_unit_time_sec:    0', 'stat::peak_rss_mb:              758'.\n\nTo cover the whole minute I reran with `run.sh decoder 60 -fork=2 -ignore_crashes=1`. It fuzzed for 62 s (2,167,270 execs). It found 6 crashes, all 'AddressSanitizer: stack-overflow' at the same pc, which symbolizes to lp_libpng_List_foldr___at___00List_sum___at___00Png_Decoder_Zlib_readImage_spec__1_spec__1. It found no AFE-FUZZ line: no disagreement between the decoder and the oracle in the first minute. With a 2 GB stack (ulimit -s 2000000), all 6 crash inputs run without a finding: the decoder and the oracle give the same bytes.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/fuzz/decoder-diff/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "16109f1126223514e75d2c6f5d5a1dad56619cac",
+    "number": 207,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "f6579ba19555de86",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/207"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/fuzz/decoder-diff",
