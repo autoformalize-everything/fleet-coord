@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 7,
+  "epoch": 8,
   "last": {
     "agent": {
       "cli": "codex",
@@ -51,7 +51,16 @@
     "summary": "The mutator and harness build, and the seed suite and minute run passed. Please fix the cases where a valid IDAT stream or an in-bounds chunk is skipped or checksummed only in part. The harness also skips a range of inputs covered by the task. The inline comments give the expected fixes and identify documentation and diagnostics that need correction.\n\nI checked CRC coverage and byte order (`png-3.md \u00a75.3`, `png-3.md \u00a75.5`, `pngrutil.c:196-202` and `pngrutil.c:288-294`), the chunk length limit (`png-3.md \u00a75.3`, `pngrutil.c:40-48`), the palette sample width and scanline packing (`png-3.md \u00a77.2`, `png-3.md \u00a711.2.1`, `pngrutil.c:943-967`), Adam7's pass geometry and empty passes (`png-3.md \u00a78.1`, `png-3.md \u00a713.10`, `pngpread.c:865-878`), and the progressive reader's rejection of filter byte 5 (`png-3.md \u00a79.1`, `png.h:1546`, `pngpread.c:621-627`). I also checked zero-length IDATs and arbitrary split points (`png-3.md \u00a710.2`, `png-3.md \u00a711.2.3`) and how the progressive reader handles zlib errors before and after the last row (`pngpread.c:541-592`).\n\nThe diff is confined to the four task files. I ran the checks in a scratch checkout. This task has no `check-task.sh` check.\n\n```text\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\ncheck_fuzz: ok (2 programs: ffi_smoke, mutator_diff)\n```\n\n`fuzz/run.sh mutator 60` completed in 61 seconds with no finding.\n\n```text\nstat::number_of_executed_units: 560883\nstat::average_exec_per_sec:     9194\nstat::new_units_added:          1011\nstat::slowest_unit_time_sec:    0\nstat::peak_rss_mb:              363\n```",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T00:07:34Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T00:07:34Z",
+    "kind": "work",
+    "nonce": "9757885a5355d38b",
+    "spec": "89043abf8b4bdef6",
+    "spec_rev": "d07356869f831abf6cf5d1a1508b2e3a56342307",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/fuzz/mutator/e1",
