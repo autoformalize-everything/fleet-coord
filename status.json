@@ -6,31 +6,18 @@
     "agent": {
       "cli": "codex",
       "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a287f5-69c3-7731-8e0b-31f9d5d1c2d8",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-18T07:05:25Z",
-    "epoch": 6,
-    "outcome": "success",
-    "progress": "None.",
-    "spec": "dd6f069a6ec80017",
-    "summary": "The branch proves Png.Proofs.Sequence.decoder_effective_eq_spec for every Quirks and chunk list using CheckOrder.libpng, with the exact acceptance-check statement. Commit 8bca6768 adds the reviewer-requested citation for the optional PLTE discard branch in pngrutil.c:1074-1083. Rechecked that branch and the proof documentation against the vendored PNG standard, libpng C sources, and Lean definitions. git status reported a clean worktree, and git diff --stat origin/master...HEAD listed only the five allowed sequence proof files. The required command exited 0:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input\nverify: ok\ncheck-task: proofs/sequence: ok",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T07:05:35Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T07:05:35Z",
-    "kind": "review",
-    "nonce": "dc3e04632dbfbcd0",
-    "spec": "dd6f069a6ec80017",
-    "spec_rev": "7214847dd6880db007e431598d9393eb7bdb6d99",
+    "at": "2026-12-18T07:08:27Z",
+    "comments": [],
+    "epoch": 7,
+    "outcome": "approve",
+    "reviewed_sha": "8bca6768597a61ef3e907fad35db17f1f995b1b7",
+    "summary": "`Png.Proofs.Sequence.decoder_effective_eq_spec` has the exact statement in the acceptance check. The proof covers every `Quirks` and chunk list under `CheckOrder.libpng`, proves that the static placement tables agree, and uses induction over the decoder\u2019s chunk loop to show equality of rejection and retained chunks. All five changed files are within the task\u2019s scope.\n\nI checked the citations against the vendored standard and libpng source, including these cases.\n\n- hIST requires a preceding PLTE and must come before IDAT. The C dispatch row requires both conditions (`png-3.md \u00a75.6`, `png-3.md \u00a711.3.4.2`, `pngrutil.c:3074`).\n- The progressive reader closes the consecutive IDAT run on a non-IDAT chunk, including an ignored chunk (`png-3.md \u00a711.2.3`, `pngpread.c:232-238`).\n- Placement and duplicate checks precede the CRC check on the skipped-ancillary path (`pngrutil.c:3147-3161`, `pngrutil.c:3204-3222`).\n- A zero-length truecolour PLTE passes the handler\u2019s length checks. An accepted tRNS or bKGD can cause the handler to discard it as misplaced. If it reaches the setter under default PNG settings, zero entries are fatal (`png-3.md \u00a711.2.2`, `pngrutil.c:1005-1024`, `pngrutil.c:1040-1064`, `pngrutil.c:1074-1083`, `pngset.c:777-785`).\n- Table 7 puts eXIf before IDAT. Libpng\u2019s dispatch row lacks that restriction, and the handler accepts valid eXIf data without a placement test (`png-3.md \u00a75.6`, `pngrutil.c:3066`, `pngrutil.c:2006-2045`).\n- The documented limits of the Lean models are accurate. Libpng\u2019s four-byte minimum leaves the duplicate slot open after an empty gAMA, and its indexed bKGD handler discards an out-of-range palette index before the dispatcher can record the chunk (`pngrutil.c:3060`, `pngrutil.c:3163-3164`, `pngrutil.c:1824-1834`, `pngrutil.c:3219-3222`).\n\nI ran both required commands on the PR head in a scratch checkout.\n\n```text\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input\nverify: ok\ncheck-task: proofs/sequence: ok\n```",
     "worker": "imlvts/corey-sol2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/proofs/sequence/e2",
     "draft": false,
