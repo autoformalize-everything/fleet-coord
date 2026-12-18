@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -25,7 +25,16 @@
     "summary": "Mostly a solid PR. I'm requesting one change: the IDAT CRC vector has an off-by-one (details below).\n\nWhat I ran and checked:\n- `sh projects/libpng/tools/verify.sh`: every stage ok (packages, sources, build, style, axioms, lint, test). The test stage printed `libpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input` and then `verify: ok`. No `checks/` file exists for this task, so there was no check-task.sh to run.\n- Scope: every file the commit changes is under tests/Png/Tests.lean, tests/tools/ or tests/vectors/.\n- I built the fuzz harnesses with fuzz/build.sh in a scratch copy of the project. There, `sh tests/tools/record.sh --check` printed `record.sh: 271 vector name(s) reproduced` (exit 0). After I corrupted one `.out`, it exited 1 and named that file.\n- `python3 -I tests/tools/import_vectors.py /tmp/iv` regenerates exactly the 271 committed inputs, byte for byte. The counts match the README: pngsuite 27/51, testpngs 65/106, badpal 7, crashers 2, seeds 100 of 107.\n- The 22 witness `.out` files are equal to the `.libpng` `#guard` values in checks/spec/decode.lean.\n- Spot checks against the sources:\n  - `png_process_data` is at pngpread.c:49-62.\n  - png-3.md \u00a711.2.3 does say a decoder should ignore unused trailing bytes in the final IDAT.\n  - The vendored pngsuite really has no `x*` files, so the README's note on that is right.\n  - The VM operands are little-endian, as fuzz/vm/vm.h says and import_vectors.py writes them.\n  - vm-crc-critical-2 records \"Can't discard critical data on CRC error\", which matches pngrtran.c:65-68. vm-crc-critical-4 has no warning, which matches the QUIET_USE ignore flag (pngrtran.c:59-62).\n  - vm-limits-* record the png.c:2017/2039 warning followed by \"Invalid IHDR data\" (png.c:2121).\n  - vm-idat-badadler-whole loses row 1 with the ADLER32 benign error (pngpread.c:560). The bytewise run keeps the row and warns \"Truncated compressed data in IDAT\" (pngpread.c:555), as the README says.\n  - Png.Spec.Quirks imports nothing, so the runner does not load Mathlib.\n\nChange requested:\n- `image-damaged-idat-crc` is not damaged \"in one way\". import_vectors.py:137 flips `base[-17]`, which is the last byte of the Adler-32 in the IDAT data, not a byte of the IDAT CRC (that is `base[-16:-12]`). The file therefore has a wrong Adler-32 and a stale CRC. On the fuzz build, libpng first reports `IDAT: IDAT: ADLER32 checksum mismatch` and drops row 1, and only then reports `IDAT: CRC error`. With a CRC byte flipped instead, it delivers both rows and then reports `IDAT: CRC error`. The README's claim (line 44) does not match the file. Fix it as described in the inline comment and re-record.\n\nNot blocking:\n- README line 48 leaves `bad_iCCP` out of the crashers that don't re-encode. stored.py reports \"no IDAT chunk\" for it, the same as the `huge_*` files.\n- The module doc says a module `Png.Tests.X` \"would not be built\". That is only true when Png.Tests does not import it.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T01:12:26Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T01:12:26Z",
+    "kind": "work",
+    "nonce": "eb84878b7501e10e",
+    "spec": "c10e08751aba5370",
+    "spec_rev": "8cea2dd77ad97106aee7c4df188eb86ea8e88a66",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/tests/golden/e1",
