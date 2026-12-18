@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 9,
+  "epoch": 10,
   "failed_at": "2026-12-18T18:53:47Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Completed V2 scalar FP and low-word stack address lifting and verification. The branch supplies the trusted FP semantics from prooflib-arm64 via FpSemantics, keeping Core ISA-independent. It handles saved D registers and variadic FP calls. Commit 5592a817 extends the Rust regression to check both the converted double and the undefined vector at the shorter call. Wrote the upstream description to out/pr-description.md.\n\nThe required command exited 0 at 5592a817. It reported \u201cengine-check: ok\u201d and \u201cBuild completed successfully (2496 jobs).\u201d All 61 existing functions regenerated unchanged. Both new functions decompiled and certified from the generated configuration. The repeat run reported 63 identical outputs including the two new ones. In sendMTFValues, fprintf has [8, 0, 1, 0] and the ninth argument is the FDIV result in v0. In generateMTFValues the stack address is truncated before sub32.\n\nAll 380 arm64-decompile tests passed with \u201c0 failed\u201d. The two Lake builds reported \u201cBuild completed successfully (1913 jobs).\u201d and \u201cBuild completed successfully (2151 jobs).\u201d All 34 vdec-arm64 tests and seven targeted Lean test modules passed. The axiom checks on both generated certificates, lifting proofs, 18 fixtures and an extra CLI-to-Lean example used only propext, Classical.choice and Quot.sound. git diff --check passed, all 58 files are within the permitted paths, and git status reported \u201cnothing to commit, working tree clean\u201d.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T23:05:53Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T23:05:53Z",
+    "kind": "review",
+    "nonce": "b7b1b3f0dea235db",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
