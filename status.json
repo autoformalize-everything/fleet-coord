@@ -5,32 +5,30 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a28b59-bcfc-7c22-ad0b-9724a6659a6b",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-18T23:05:46Z",
-    "epoch": 9,
-    "outcome": "success",
-    "progress": "",
-    "spec": "25c81249fe274552",
-    "summary": "Completed V2 scalar FP and low-word stack address lifting and verification. The branch supplies the trusted FP semantics from prooflib-arm64 via FpSemantics, keeping Core ISA-independent. It handles saved D registers and variadic FP calls. Commit 5592a817 extends the Rust regression to check both the converted double and the undefined vector at the shorter call. Wrote the upstream description to out/pr-description.md.\n\nThe required command exited 0 at 5592a817. It reported \u201cengine-check: ok\u201d and \u201cBuild completed successfully (2496 jobs).\u201d All 61 existing functions regenerated unchanged. Both new functions decompiled and certified from the generated configuration. The repeat run reported 63 identical outputs including the two new ones. In sendMTFValues, fprintf has [8, 0, 1, 0] and the ninth argument is the FDIV result in v0. In generateMTFValues the stack address is truncated before sub32.\n\nAll 380 arm64-decompile tests passed with \u201c0 failed\u201d. The two Lake builds reported \u201cBuild completed successfully (1913 jobs).\u201d and \u201cBuild completed successfully (2151 jobs).\u201d All 34 vdec-arm64 tests and seven targeted Lean test modules passed. The axiom checks on both generated certificates, lifting proofs, 18 fixtures and an extra CLI-to-Lean example used only propext, Classical.choice and Quot.sound. git diff --check passed, all 58 files are within the permitted paths, and git status reported \u201cnothing to commit, working tree clean\u201d.",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T23:05:53Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T23:21:01Z",
-    "kind": "review",
-    "nonce": "b7b1b3f0dea235db",
-    "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "at": "2026-12-18T23:21:50Z",
+    "comments": [
+      {
+        "body": "The generic GPR forms of DUP and INS still require a full 64-bit materialization when the instruction reads a W operand. In a frameless function, `mov x1, sp` followed by `dup v0.4s, w1` or `mov v0.s[0], w1` fails at the SIMD instruction with `entrySp(0) (rel 0) does not point into any alloca`. Both operations lift when w1 comes from an ordinary input. Use the shared low-word materialization for the B/H/S forms, widening the result as needed by LowIR. Make the matching change in the Lean lifter and its soundness proof, and add Rust and kernel-checked regression fixtures with a frameless SP alias.",
+        "line": 1008,
+        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/simd.rs"
+      },
+      {
+        "body": "A frameless `mov x1, sp` followed by `add x0, x0, w1, uxtb` still fails with `entrySp(0) (rel 0) does not point into any alloca`. UXTH, SXTB and SXTH fail the same way. These forms consume a W operand, but this path and Lean's `liftFnExtend64` require a full 64-bit read. Route all four forms through the shared low-word materialization, apply the requested byte or halfword extension to the result, and cover the change with Rust and Lean fixtures.",
+        "line": 302,
+        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/alu.rs"
+      }
+    ],
+    "epoch": 10,
+    "outcome": "changes",
+    "reviewed_sha": "5592a81792d915d4c0764a91edecf332675c6dad",
+    "summary": "Please finish low-word stack-address support for the W-register consumers below. The failures are reproducible in frameless functions and prevent V2 from lifting instructions that already work with ordinary register inputs.\n\nThe engine check passed. All 61 existing functions regenerated unchanged and the track proofs built. Both new functions decompiled and certified from the configuration produced by `--inspect`. In `sendMTFValues`, `fprintf` keeps `[8, 0, 1, 0]` and its ninth argument is the double computed by FDIV. In `generateMTFValues`, the stack address is truncated before `sub32`. All 380 arm64-decompile tests and 34 vdec-arm64 tests passed, as did `lake build` and `lake build VDec`. The lifting lemmas, Lean fixtures and both generated certificates use only `propext`, `Classical.choice` and `Quot.sound` where needed. The trusted ISA and package dependencies are unchanged.\n\nPlease include the upstream `out/pr-description.md` in the handoff. The review bundle omitted that file, so I could not verify its change list or package-layering rationale.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
@@ -42,7 +40,7 @@
     "spec": "25c81249fe274552",
     "url": "https://github.com/autoformalize-everything/code-verification/pull/2"
   },
-  "rounds": 3,
+  "rounds": 4,
   "strikes": 1,
   "task": "bzip2/toolchain/prooflib-decompiler",
   "v": 1
