@@ -3,32 +3,51 @@
   "epoch": 9,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "39c63930-b285-4e40-8241-99cc5246b5cc",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-18T00:18:22Z",
-    "epoch": 8,
-    "outcome": "success",
-    "progress": "",
-    "spec": "89043abf8b4bdef6",
-    "summary": "Addressed all seven review comments from epoch 7 in the four task files (commit on top of 91795e1).\n\npng_mutator.c / .h:\n- No fixed 4 MiB limit any more. Buffers grow as needed; inflate and deflate are fed in uInt-sized pieces; deflate stops once its output passes max_size. A first deflate that fails or does not fit is retried at level 9. IDAT chunks longer than 2^31 - 1 are split. The result is checked against max_size.\n- CRCs are computed in pieces a uInt can hold, the same loop as png_calculate_crc (png.c:174-195). png_mutate_fix_crcs_in_steps(data, size, step) exposes the per-call limit so a test can run several updates per chunk.\n- The row geometry is documented as a guess that only aims the mutations: it comes from the first IHDR of at least 13 bytes, and nothing else is checked (the progressive reader requires exactly 13, pngpread.c:242-243). It is computed per pass, with no n-sized tables. The extend comment now gives the real bounds: 1 to 64 bytes, or up to 64 plus the first row's length.\n- The header's checksum claims are narrowed to the progressive reader with default flags. A bad CRC on a chunk checked as critical is an error (pngrutil.c:342-351). An optional PLTE and IEND are checked as ancillary (pngrutil.c:1049-1051, pngrutil.c:1101). A zlib or Adler-32 error reported before the last row is delivered loses the remaining rows, and after the last row it is a warning (pngpread.c:541-566).\n- Citations are in the full `png-3.md \u00a7N` form. The standard's 2^31 - 1 maximum (png-3.md \u00a75.3, enforced by png_get_uint_31, pngrutil.c:40-48, called at pngrutil.c:197) is stated separately from the walk over the full unsigned field.\n\nmutator_diff.c:\n- Takes any bytes. The size skips (<8 and >128 KiB) are gone, because unit_u32 reads past the end as 0.\n- Every disagreement prints the seed, size, max_size, returned size, the report fields (mutated, filtered NULL or set, filtered_size), the input, the output and the reported bytes, then calls unit_fail.\n- Test 1 also runs png_mutate_fix_crcs_in_steps with a step of 1 to 16 bytes from the seed, against the oracle's crc32.\n- Regression check in LLVMFuzzerInitialize: a 4,145-byte 2048x2048 8-bit greyscale PNG of zeros, whose IDAT inflates to 4,196,352 filtered bytes, must be mutated for seeds 0-2 with 8 MiB of room. All of test 2's checks run on it.\n\nMutator.lean: the module doc gives full citations and states the 2^31 - 1 maximum separately; the #guard comment is corrected.\n\nChecks run:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\ncheck_fuzz: ok (2 programs: ffi_smoke, mutator_diff)\n`run.sh mutator 60 -runs=0`: rc=0 (850 runs).\n`run.sh mutator 60`: no finding (no AFE-FUZZ line, rc=0). Done 553239 runs in 61 second(s):\nstat::number_of_executed_units: 553239\nstat::average_exec_per_sec:     9069\nstat::new_units_added:          1034\nstat::slowest_unit_time_sec:    0\nstat::peak_rss_mb:              426\ngit status is clean, and `git diff --stat origin/master...HEAD` lists only the four task files.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T00:18:41Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T00:18:41Z",
-    "kind": "review",
-    "nonce": "b4e49bac1e3fb6b6",
-    "spec": "89043abf8b4bdef6",
-    "spec_rev": "a9336c8fa46df7725f03a232a135b2689d5b0238",
+    "at": "2026-12-18T00:23:42Z",
+    "comments": [
+      {
+        "body": "The seeded split can make a fitting mutation appear too large. With a 1\u00d71 8-bit grayscale image containing filtered bytes `00 00` compressed at level 0, seed 19 leaves the 70-byte input unchanged at `max_size = 70`. With extra room the same seed gives filtered bytes `00 20` in a 10-byte zlib stream. Its six IDAT chunks take 127 bytes total, and one IDAT chunk takes 67 bytes total. Account for the copied bytes and IDAT framing when choosing a split. Keep the seeded split when it fits and fall back to fewer chunks when the same stream fits that way. Cover the tight budget in the harness.",
+        "line": 478,
+        "path": "projects/libpng/fuzz/ffi/png_mutator.c"
+      },
+      {
+        "body": "`check_inflates` stops on `Z_OK` whenever output space remains, even if `inflate` has consumed a full input window and more input remains. In a scratch copy with the window reduced to 16 bytes, a valid 35-byte stored stream was rejected after consuming its first 16 bytes with output space left. Refill either exhausted window and continue while progress is possible. Keep the existing end-of-stream and exact-consumption checks, and exercise an input-window refill with a small artificial window.",
+        "line": 189,
+        "path": "projects/libpng/fuzz/unit/mutator_diff.c"
+      },
+      {
+        "body": "`Bytes.ofNats` writes offsets modulo 2\u00b3\u00b2, but the harness promises to walk any input. Even two complete chunks of the standard\u2019s maximum length put the next chunk\u2019s offset above 2\u00b3\u00b2. The C side reads one word and would compare or copy bytes at the wrapped offset. Encode offsets as two words or use an equivalent lossless representation, and reconstruct them in C as `size_t`. A small serialization test with a synthetic offset above 2\u00b3\u00b2 can cover this without allocating a multi-gigabyte image.",
+        "line": 59,
+        "path": "projects/libpng/fuzz/ffi/Png/Ffi/Unit/Mutator.lean"
+      },
+      {
+        "body": "When the inflated bytes and reported bytes have equal lengths and first differ after byte 255, `unit_show` prints identical prefixes and the diagnostic omits the differing values. The task requires both results in the details before `unit_fail`. Print the first differing offset and both byte values for an equal-length mismatch. For length mismatches, print both lengths.",
+        "line": 197,
+        "path": "projects/libpng/fuzz/unit/mutator_diff.c"
+      },
+      {
+        "body": "The task requires the harness header to give the preconditions and cite the C lines they come from. Cite `png_mutator.c:75-77` for the writable `size` bytes CRC repair needs and `png_mutator.c:487-494` for the `max_size` buffer and in-place IDAT result. The large-image calculation in the same header also counts a filter byte per scanline. Cite `png-3.md \u00a77.3` alongside `png-3.md \u00a77.2` for that byte.",
+        "line": 22,
+        "path": "projects/libpng/fuzz/unit/mutator_diff.c"
+      },
+      {
+        "body": "The cited helper proves that `png_get_uint_31` rejects the value, while the reader claim also needs the call sites and the reader named under STYLE.md. Specify the default progressive reader and cite `pngpread.c:194-198` with `pngrutil.c:196-197` for its ordinary chunk headers, and `pngpread.c:406-417` for headers while reading IDAT. Keep `pngrutil.c:40-48` for the actual range check.",
+        "line": 20,
+        "path": "projects/libpng/fuzz/ffi/Png/Ffi/Unit/Mutator.lean"
+      }
+    ],
+    "epoch": 9,
+    "outcome": "changes",
+    "reviewed_sha": "b17a8dcd0ca9161af5d78ae3cd1668bf56cf4447",
+    "summary": "The PR is confined to the four files allowed by the task. Please make the IDAT split fit the available space, correct the harness\u2019s large-input checks, and complete its diagnostics and citations.\n\nI ran the checks from a scratch checkout of b17a8dcd0ca9161af5d78ae3cd1668bf56cf4447. `check_fuzz.py --build` passed on all 191 committed PNG seeds, and `run.sh mutator 60 -runs=0` passed. The full minute run finished with no finding.\n\n```text\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\n```\n\n```text\nstat::number_of_executed_units: 580579\nstat::average_exec_per_sec:     9517\nstat::new_units_added:          1104\nstat::slowest_unit_time_sec:    0\nstat::peak_rss_mb:              426\n```\n\nI spot-checked the chunk length and CRC scope and byte order (`png-3.md \u00a75.3`, `png-3.md \u00a75.5`, `pngrutil.c:62-72`, `pngrutil.c:196-202`, `pngrutil.c:288-294`), critical CRC handling and the optional PLTE and IEND exceptions (`pngrutil.c:342-351`, `pngrutil.c:1048-1051`, `pngrutil.c:1092-1101`), when a progressive inflate error suppresses a row (`pngpread.c:541-566`), the progressive IHDR length check (`pngpread.c:240-246`), packed scanlines and Adam7 pass geometry (`png-3.md \u00a77.2`, `png-3.md \u00a77.3`, `png-3.md \u00a78.1`, `pngrutil.c:25-35`), and IDAT ordering and arbitrary split boundaries (`png-3.md \u00a710.2`, `png-3.md \u00a711.2.3`).",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/libpng/fuzz/mutator/e1",
     "draft": false,
@@ -40,7 +59,7 @@
     "spec": "89043abf8b4bdef6",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/199"
   },
-  "rounds": 3,
+  "rounds": 4,
   "strikes": 0,
   "task": "libpng/fuzz/mutator",
   "v": 1
