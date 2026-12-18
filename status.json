@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Addressed the review of epoch 2 (commit 962380c). (1) Off-by-one fixed: tests/tools/import_vectors.py:137 flipped base[-17], the low byte of the Adler-32 at the end of the IDAT data. It now flips base[-13], the last byte of the IDAT CRC (base[-16:-12]; base[-12:] is the 12-byte IEND chunk). The regenerated image-damaged-idat-crc.png differs from image-grey2x2.png only in that byte (CRC ...86 e4 -> ...86 e5), and the Adler-32 (01 76 00 a1) is now intact, so README.md line 44 ('damaged in one way each ... an IDAT CRC') is true of the file. (2) Re-recorded on a fuzz build (fuzz/build.sh in a scratch copy, /tmp/scratch/libpng): `sh tests/tools/record.sh image-damaged-idat-crc` gave rc 0 and the outcome is still `00`, so the .out file is unchanged. Then `sh tests/tools/record.sh --check` over all vectors printed `record.sh: 271 vector name(s) reproduced`, rc 0. (3) Both non-blocking notes: README.md now names `bad_iCCP` with the `huge_*_chunk` files as crashers with no IDAT chunk (stored.py says 'no IDAT chunk' for it; I checked all 23 crashers). The Tests.lean module doc now says a `Png.Tests.X` module 'would be built only if this module imported it'. Checks: rerunning import_vectors.py changed only image-damaged-idat-crc.png in the repo, and a fresh run into /tmp/iv2 matches the committed inputs (diff -r empty). `sh projects/libpng/tools/verify.sh`: `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `libpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input`, `verify: test: ok`, `verify: ok`. git status is clean. Every file in `git diff --name-only origin/master...HEAD` is under tests/Png/Tests.lean, tests/Png/Tests/, tests/vectors/ or tests/tools/.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T01:20:29Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T01:20:29Z",
+    "kind": "review",
+    "nonce": "43915a2762f91e17",
+    "spec": "c10e08751aba5370",
+    "spec_rev": "8cea2dd77ad97106aee7c4df188eb86ea8e88a66",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/tests/golden/e1",
