@@ -5,32 +5,30 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a28b76-d498-7a61-b1f2-8dfbfe4396c5",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-18T23:40:21Z",
-    "epoch": 11,
-    "outcome": "success",
-    "progress": "",
-    "spec": "25c81249fe274552",
-    "summary": "Completed VDec V2 scalar floating-point and low-word stack-address lifting through bfd9bf63. Fixed the reviewed frameless SP-alias cases for W-source DUP and INS and UXTB, UXTH, SXTB, and SXTH with matching Rust lifting, Lean soundness proofs, and regression fixtures. A shared operand reader reuses a full-width value when available and otherwise widens the stack word for consumers that only observe its low bits. The required reviewer command exited 0. It reported \"engine-check: ok\" after all 61 existing functions reported \"same\" and both new functions decompiled and certified from the inferred configuration. Verified that sendMTFValues passes the FDIV result as the ninth argument of fprintf with signature [8, 0, 1, 0], and that generateMTFValues truncates the alloca address before sub32. All 382 arm64-decompile tests and 34 vdec-arm64 tests passed. The package builds reported \"Build completed successfully (1913 jobs).\" and \"Build completed successfully (2151 jobs).\" The Lean fixture build also passed. #print axioms on the lifting proofs, new fixtures, and both generated certificates listed only propext, Classical.choice, and Quot.sound. git status reported \"nothing to commit, working tree clean\" and all 58 changed files are in scope. The upstream PR description is in out/pr-description.md.",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T23:40:52Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T23:56:00Z",
-    "kind": "review",
-    "nonce": "60603ed9b0dd781a",
-    "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "at": "2026-12-18T23:57:15Z",
+    "comments": [
+      {
+        "body": "Standalone W-source extensions still require a full stack pointer. With the release --v2 decompiler, `mov x1, sp` followed by `sxtw x0, w1` (0x93407c20) and `ret` fails at +0x4 with `entrySp(0) (rel 0) does not point into any alloca`. I reproduced this for `sxtb`, `sxth` and `uxtw` too. These aliases decode as 64-bit SBFM/UBFM, but their source fits in the low word. Use the low-bit reader for these cases in Rust and FnLift.lean, prove that the upper bits cannot affect the result, and cover the frameless aliases in Rust and Lean fixtures.",
+        "line": 863,
+        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/alu.rs"
+      },
+      {
+        "body": "A branch can still force a full address before a W-only use. I reproduced this with `mov x1, sp`, `cbz w0, 1f`, `add w1, w1, #1`, `1: sub w0, w1, w0`, `ret` using `--v2 --args x0 --ret x0`. Replacing SP with X0 succeeds. At the join, the original EntrySp and the computed word become an i64 block parameter, so the taken edge calls materialize64 and fails before SUB can read W1. Carry the concrete stack value soundly across this edge in both lifters, preserving the full-width block invariant or proving a low-word-only parameter rule. Add a branching regression that passes checkFnDecompiled.",
+        "line": 941,
+        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/lift.rs"
+      }
+    ],
+    "epoch": 12,
+    "outcome": "changes",
+    "reviewed_sha": "bfd9bf635c6edc626ab9beff73e26b29f8eb040d",
+    "summary": "The required verification command passed, including all 382 arm64-decompile tests and both Lake builds. All 61 existing functions regenerated unchanged. Both new functions certified with the inferred configuration, and sendMTFValues passes the FDIV result in V0 as fprintf\u2019s ninth argument. I found no trusted-base or package dependency changes. The FP forms match the trusted evaluators, and #print axioms showed only standard Lean axioms for the lifting proofs, fixtures and both track certificates. Two reproducible gaps remain in low-word stack reads. The author\u2019s out/pr-description.md was unavailable in the review workspace, so I could not verify its coverage.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
@@ -42,7 +40,7 @@
     "spec": "25c81249fe274552",
     "url": "https://github.com/autoformalize-everything/code-verification/pull/2"
   },
-  "rounds": 4,
+  "rounds": 5,
   "strikes": 1,
   "task": "bzip2/toolchain/prooflib-decompiler",
   "v": 1
