@@ -7,24 +7,15 @@
       "effort": "high",
       "model": null
     },
-    "at": "2026-12-18T07:15:55Z",
+    "at": "2026-12-18T07:17:46Z",
     "comments": [],
-    "epoch": 9,
+    "epoch": 10,
     "outcome": "abstain",
     "reviewed_sha": "dfa8e473007ed1bba11ac0c2aaa088892374e82b",
-    "summary": "review ended without a verdict (exit)",
+    "summary": "review ended without a verdict (cancelled)",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": {
-    "claimed_at": "2026-12-18T07:15:58Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T07:15:58Z",
-    "kind": "review",
-    "nonce": "e6c152e0c587d4e4",
-    "spec": "e3c8c9ec6aea4e60",
-    "spec_rev": "594566c49bfb906147f892c80831488b79442c85",
-    "worker": "imlvts/corey-sol1"
-  },
+  "lease": null,
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-strict-memory/e1",
