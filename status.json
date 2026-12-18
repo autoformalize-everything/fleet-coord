@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -29,7 +29,16 @@
     "summary": "checks/proofs/header.lean cannot be met as written (see spec_issue), so the task is reported spec_broken. Within the task's paths I committed what holds now (e679dd7, projects/libpng/proofs/Png/Proofs/Header.lean, module Png.Proofs.Header). It defines toSpec (field by field, Png.Decoder.Header.Header -> Png.Spec.Header) and dispositionToSpec (constructor by constructor). It proves decoder_parse_eq_spec and decoder_trns_eq_spec (every Quirks) with the check's exact statements, plus the lemmas the rest needs: decoder_uint32_eq_spec, decoder_validDepth_eq_spec, decoder_maskSample(s)_eq_spec, decoder_triples_eq_spec with spec_entries_length (PLTE) and decoder_samplesInRange_eq_spec (bKGD). The module doc records the counterexamples. Checked: `projects/libpng/tools/verify.sh` -> 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok'. `check-task.sh proofs/header` -> 'check-task: proofs/header: FAILED'. Its only errors are 'checks/proofs/header.lean:7:45: Unknown constant `Png.Spec.Header.Header`' and 'Unknown identifier' for the five false theorems (lines 13, 16, 19, 26, 35); the parse and trns examples (lines 10, 31) elaborate. git diff --stat origin/master...HEAD: that one file only, nothing untracked. Scratch checks (outside the repo): (1) `by decide` confirms each counterexample in debug. (2) A Lean theorem, axioms propext/Classical.choice/Quot.sound only, proves that no toSpec and dispositionToSpec at all satisfy decoder_parse_eq_spec, decoder_channels_eq_spec, decoder_plte_eq_spec and decoder_bkgd_eq_spec together. (3) On the current decoder the five failing statements are proved for colour types 0, 2, 3, 4 and 6. (4) On a copy with the 3-hunk decoder patch in suggested_fix, all seven statements of the check (line 7 corrected) are proved for every header, with axioms propext/Classical.choice/Quot.sound. The patched decoder still passes checks/decoder/header.lean, decoder/sequence.lean and decoder/adam7.lean, builds the DecoderHeader, DecoderSequence, DecoderScanline and DecoderAdam7 unit tests, and builds this module unchanged.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T00:30:17Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T00:30:17Z",
+    "kind": "work",
+    "nonce": "6fb78a204ea43b7d",
+    "spec": "bd2c9a2b61b79426",
+    "spec_rev": "7d7ec5be75f9f9bf31c4e13cf1f4aca0cff9cfa2",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/proofs/header/e1",
