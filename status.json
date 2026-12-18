@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-18T18:46:25Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T18:46:25Z",
+    "kind": "work",
+    "nonce": "1eddb29311807466",
+    "spec": "22c4a4b702da61f2",
+    "spec_rev": "77a0cc142abf8a35c0e52f674f58c3dee295b5b2",
+    "worker": "imlvts/corey-sol2"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/toolchain/prooflib-decompiler",
+  "v": 1
+}
