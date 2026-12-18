@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 8,
+  "epoch": 9,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Addressed all seven review comments from epoch 7 in the four task files (commit on top of 91795e1).\n\npng_mutator.c / .h:\n- No fixed 4 MiB limit any more. Buffers grow as needed; inflate and deflate are fed in uInt-sized pieces; deflate stops once its output passes max_size. A first deflate that fails or does not fit is retried at level 9. IDAT chunks longer than 2^31 - 1 are split. The result is checked against max_size.\n- CRCs are computed in pieces a uInt can hold, the same loop as png_calculate_crc (png.c:174-195). png_mutate_fix_crcs_in_steps(data, size, step) exposes the per-call limit so a test can run several updates per chunk.\n- The row geometry is documented as a guess that only aims the mutations: it comes from the first IHDR of at least 13 bytes, and nothing else is checked (the progressive reader requires exactly 13, pngpread.c:242-243). It is computed per pass, with no n-sized tables. The extend comment now gives the real bounds: 1 to 64 bytes, or up to 64 plus the first row's length.\n- The header's checksum claims are narrowed to the progressive reader with default flags. A bad CRC on a chunk checked as critical is an error (pngrutil.c:342-351). An optional PLTE and IEND are checked as ancillary (pngrutil.c:1049-1051, pngrutil.c:1101). A zlib or Adler-32 error reported before the last row is delivered loses the remaining rows, and after the last row it is a warning (pngpread.c:541-566).\n- Citations are in the full `png-3.md \u00a7N` form. The standard's 2^31 - 1 maximum (png-3.md \u00a75.3, enforced by png_get_uint_31, pngrutil.c:40-48, called at pngrutil.c:197) is stated separately from the walk over the full unsigned field.\n\nmutator_diff.c:\n- Takes any bytes. The size skips (<8 and >128 KiB) are gone, because unit_u32 reads past the end as 0.\n- Every disagreement prints the seed, size, max_size, returned size, the report fields (mutated, filtered NULL or set, filtered_size), the input, the output and the reported bytes, then calls unit_fail.\n- Test 1 also runs png_mutate_fix_crcs_in_steps with a step of 1 to 16 bytes from the seed, against the oracle's crc32.\n- Regression check in LLVMFuzzerInitialize: a 4,145-byte 2048x2048 8-bit greyscale PNG of zeros, whose IDAT inflates to 4,196,352 filtered bytes, must be mutated for seeds 0-2 with 8 MiB of room. All of test 2's checks run on it.\n\nMutator.lean: the module doc gives full citations and states the 2^31 - 1 maximum separately; the #guard comment is corrected.\n\nChecks run:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\ncheck_fuzz: ok (2 programs: ffi_smoke, mutator_diff)\n`run.sh mutator 60 -runs=0`: rc=0 (850 runs).\n`run.sh mutator 60`: no finding (no AFE-FUZZ line, rc=0). Done 553239 runs in 61 second(s):\nstat::number_of_executed_units: 553239\nstat::average_exec_per_sec:     9069\nstat::new_units_added:          1034\nstat::slowest_unit_time_sec:    0\nstat::peak_rss_mb:              426\ngit status is clean, and `git diff --stat origin/master...HEAD` lists only the four task files.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T00:18:41Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T00:18:41Z",
+    "kind": "review",
+    "nonce": "b4e49bac1e3fb6b6",
+    "spec": "89043abf8b4bdef6",
+    "spec_rev": "a9336c8fa46df7725f03a232a135b2689d5b0238",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/fuzz/mutator/e1",
