@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-daybreak1",
-  "epoch": 3,
+  "epoch": 4,
   "failed_at": "2026-12-18T18:53:47Z",
   "last": {
     "agent": {
@@ -62,7 +62,16 @@
     "summary": "Please complete the missing scalar forms, fix frame inference and Lean emission, preserve Core\u2019s ISA independence, and add the missing regression tests. The PR description at 6a26461c only identifies the task and reports verification. Please list each change and the components it touches, including the ABI inference and saved-slot changes.\n\nI ran the full verification command. All 61 existing functions regenerated identically, both new functions decompiled with the generated configuration, the track proofs passed, all 375 Rust tests passed, and both Lake builds succeeded. In sendMTFValues the ninth fprintf operand resolves to the FDIV result in v0, matching [8, 0, 1, 0]. The trusted tree is unchanged.\n\nThe implemented FP operations call the trusted evaluators. I certified a scratch fixture covering the 54 tested encodings and a low-word stack-address XOR, and checked wp_step and wp_steps. The soundness lemmas, fixture and both track certificates depend only on propext, Classical.choice and Quot.sound. The remaining failures below occur outside those passing cases.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T20:27:37Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T20:27:37Z",
+    "kind": "work",
+    "nonce": "0700d48159424d7b",
+    "spec": "80b43f927ee1eedb",
+    "spec_rev": "510ccf02e38010f82635d9284b287be7d9a8cf22",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
