@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sol2",
   "epoch": 3,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "xhigh",
-      "model": null
-    },
-    "at": "2026-12-18T06:34:13Z",
-    "comments": [],
+    "at": "2026-12-18T06:34:38Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "81ffa9a02426565804ffaceec9014d7890026d25",
-    "summary": "All eight theorems have the required statements. The deinterlacing proof follows the decoder\u2019s array writes and uses the spec\u2019s pass partition to show that each supplied pixel within its pass dimensions lands at the right position. The scanline proofs use `Header.toSpec` for header-dependent statements and cover all headers, depths, and row lengths. The three changed files are within the task\u2019s allowed paths.\n\nI checked the following against the vendored PNG standard and libpng\u2019s default build configuration in `scripts/pnglibconf.h.prebuilt`.\n\n- The seven pass starts and strides agree with the standard\u2019s pattern and both readers\u2019 tables. In particular, the second pass starts at column 4 of row 0, and the seventh pass covers every column of the odd rows. (`png-3.md \u00a78.1`, `pngrutil.c:26-35`, `pngpread.c:35-44`)\n- Empty passes contribute no filter bytes. With the application receiving reduced images, both readers advance past passes with zero width or zero rows. (`png-3.md \u00a79.1`, `png-3.md \u00a713.10`, `pngrutil.c:4380-4401`, `pngpread.c:853-878`)\n- Each transmitted row uses the current pass width and includes one filter byte in addition to its packed bytes. Both readers size their inflate output accordingly. (`png-3.md \u00a77.2`, `png-3.md \u00a79.1`, `pngpriv.h:754-757`, `pngread.c:305-310`, `pngread.c:446-448`, `pngpread.c:525-531`)\n- Packed 1-, 2-, and 4-bit values start in the high bits. Libpng\u2019s optional packing transform unpacks exactly the pass width and skips the trailing low bits. (`png-3.md \u00a77.2`, `pngrtran.c:2293-2372`, `pngrtran.c:5110-5113`)\n- Sixteen-bit samples are most significant byte first on the wire. Libpng reverses each pair only when the byte-swap transform is set. (`png-3.md \u00a77.2`, `pngrtran.c:5143-5148`, `pngtrans.c:347-370`)\n- The reserved-method and unsupported-depth cases in the theorems are fallbacks for constructed Lean inputs. The PNG standard defines only methods 0 and 1 and the five valid depths, and libpng rejects out-of-range methods and invalid depths during IHDR validation. (`png-3.md \u00a78.1`, `png-3.md \u00a711.2.1`, `png.h:687`, `png.c:2043-2071`, `png.c:2120-2121`)\n\nI ran the project scripts in a scratch checkout. Small Lean checks also passed for packed and short rows, fallback values, and deinterlacing with missing and excess data.\n\n```text\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input\nverify: ok\ncheck-task: proofs/adam7: ok\ncheck-task: spec/adam7: ok\n```\n\nThe existing decoder overview in `decoder/Png/Decoder/Scanline.lean:29-37` still describes the earlier fallback behavior. That file is outside this task\u2019s allowed paths.",
-    "worker": "imlvts/corey-sol1"
+    "merged_sha": "81ffa9a02426565804ffaceec9014d7890026d25",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/proofs/adam7/e1",
     "draft": false,
