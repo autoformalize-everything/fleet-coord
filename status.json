@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-18T00:47:58Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T01:28:09Z",
-    "kind": "work",
-    "nonce": "d011600149823c00",
+  "last": {
+    "agent": {
+      "effort": "max",
+      "exit": 0,
+      "model": "claude-sonnet-5-5",
+      "reason": "exit",
+      "session": "6cf3d762-46c0-4fef-beed-b34c9bac7240",
+      "turns": 1
+    },
+    "at": "2026-12-18T01:31:37Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing is left in this task's scope.",
     "spec": "7801783f6e67e05d",
-    "spec_rev": "67d52df59f79512160a9148672442e7511ea7ad2",
+    "summary": "Defined Png.Spec.Decode in projects/libpng/spec/Png/Spec/Decode.lean: `decode` (Chunk.parse q, Sequence.effective q, the IHDR chunk found by type with `readHeader` (the first chunk of type IHDR, not the list head), `colours` (Palette.plte/trns: keep used, drop as if absent, reject is none), `payloads` (the IDAT data fields, not concatenated), Zlib.decompress q inflate (Scanline.rowSizes h) (1 + h.rowBytes h.width) payloads, then per pass Filter.unfilter (Filter.bytesPerPixel h.bitsPerPixel) + Scanline.unpackRow of width*channels samples, Adam7.deinterlace or the single pass into Image.samples; an indexed image needs a PLTE and a sample beyond the palette is rejected unless q.allowIndexBeyondPalette), `Decodes`, the stage functions (pixels, passRows, sevenPassSizes, readPasses, imageRows), the theorem passSizes_eq_filter and 18 `example ... := by decide` (`decide +kernel` where a chunk type is read). Unit tests: projects/libpng/tests/Png/Test/SpecDecode.lean (a 643-line module: 36 end-to-end vectors over every colour type/depth, interlaced and not, all five filters, PLTE/tRNS; every stage; composition, rejection and room-sensitive toy-inflate tests). Three commits: 852eee3, deabbec, 8749917. CHECKED: (1) `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh spec/decode'` exited 0 with: `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `verify: ok`, `check-task: spec/decode: ok` (run on the final commit; a deliberately wrong #guard made check-task fail, so its ok is meaningful). (2) `git status --untracked-files=all` is empty; `git diff --stat origin/master...HEAD` lists only projects/libpng/spec/Png/Spec/Decode.lean (270 +) and projects/libpng/tests/Png/Test/SpecDecode.lean (643 +): `2 files changed, 913 insertions(+)`, both allowed. (3) Against real libpng 1.6.59 (built from upstream/ with the reference application fuzz/ffi/libpng_app.c, scratch outside the repo): under Quirks.libpng 300 random small streams, 200 larger ones (up to 25x25) and 600 byte/chunk-mutated streams (25 to 75 percent rejected) all gave the same outcome as `decode`; under Quirks.strict 14 of 100 differed and every one is explained by allowExtraImageData or allowIndexBeyondPalette (strict equals libpng with those two off). The expected samples of the 36 vectors come from an independent Python encoder whose images libpng returned unchanged. (4) `decode` against Png.Decoder.Decode.decode: 6600 (datastream x quirk set) combinations, 0 differences. (5) Mutation testing of my tests: 22 mutations of Decode.lean (row sizes, bytes per pixel, unpack width, pass sizes, data not advanced, swapped deinterlace dimensions, six passes, drop as error, tRNS against no palette, IHDR as head, concatenated payloads, no/loose index check, room after the last row +-1 or from the wrong width, interlace flag, quirk ignored, tRNS dropped): the tests kill 19, one (six passes) does not build because passSizes_eq_filter fails, and two survive, both equivalent to the code: an empty pass tested on its width alone (a pass of no rows reads no byte either way) and the PLTE guard for an indexed image, which Sequence.effective already guarantees (Palette.plte never returns drop for colour type 3) and which `decode` states again as the task asks. (6) Every C citation in Decode.lean was read at its lines: pngpread.c:637-639 (transformations only when set), pngread.c:476-481 (sequential reader also runs them for the index check), pngrtran.c:5115-5120 (call of png_do_check_palette_indexes), pngtrans.c:728-826 (the check only records num_palette_max), pngread.c:695-700 (the report, a benign error, in png_read_end, which pngpread.c never calls); pngpread.c:528-529 and 865-868 (room after the last row) in the tests. png-3.md sections cited were read (e.g. 11.2.2 line 2022 'out-of-range pixel value ... is an error', 13.1 'opaque black', 9.1/13.10 'no filter type bytes are present in an empty pass', 7.2 unused padding bits).",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/spec/decode/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "87499179df47f3114f20552ebd4673bd0405b1cd",
+    "number": 210,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "7801783f6e67e05d",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/210"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/spec/decode",
