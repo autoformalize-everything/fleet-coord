@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -30,7 +30,16 @@
     "summary": "Committed checked heap placement, valid allocation histories for the dead-owner examples, and stricter quirk statement checks. The required verify.sh and run-library.sh command exited 0. It reported \"bridge: check-task: 64 functions\", \"run-checks: ok (13 cases)\", \"bridge: ok\", and \"run-library: ok\". The rule log reported \"run-rules: ok (406 cases, 31 on the owner check)\". All five differential streams matched C and round-tripped. Checked git status and git diff --stat origin/master...HEAD. All 41 changed paths are in scope and the working tree is clean.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T14:01:51Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T14:01:51Z",
+    "kind": "work",
+    "nonce": "a62dd71dfca317b7",
+    "spec": "00435a91461c5ea8",
+    "spec_rev": "f63000abe5f2ef7f7e81c7c361142d84369dff2f",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-quirks/e1",
