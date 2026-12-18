@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 4,
+  "epoch": 5,
   "failed_at": "2026-12-18T14:13:54Z",
   "last": {
     "agent": {
@@ -27,7 +27,16 @@
     "summary": "The migration passes verification in the d0650dd image. I ran `./verify.sh -j 4` from a scratch copy and all 64 records passed at their original levels. `regen-check` passed for all 61 decompiled functions using objects rebuilt to the existing hashes. It rejected a changed atoms file and a missing shard, and `check-task.sh` rejected an unknown theorem. The theorem and axiom checks are preserved. I found no added hypotheses or weakened L1+ guarantees. The new execution anchor retains the strict execution case alongside its out-of-memory cases. The pin, compiler, engine and image match the task, and I reproduced the recorded decompiler blockers. Please correct the two remaining discrepancies in the proof instructions.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T15:21:28Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T15:21:28Z",
+    "kind": "work",
+    "nonce": "308c8115448e6c1e",
+    "spec": "af6df77ba7017963",
+    "spec_rev": "2dbe205e9459bfb929fa532f028eb7d26b702041",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-upgrade/e3",
