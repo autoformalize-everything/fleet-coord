@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "Epoch 3. The reviewer's one blocking change was that three results records (BZ2_bzCompressEnd, BZ2_bz__AssertH__fail, myfeof) narrowed their statements (a `Usable` hypothesis, `callExt` for the external calls) but cited no run showing the UB. Now each cites runs of the lifted function.\n\nWhat I did (3 commits on top of the merged origin/master; HEAD e4c68962):\n- fn/BZ2_bzCompressEnd/Example.lean and fn/myfeof/Example.lean are new, and fn/BZ2_bz__AssertH__fail/Example.lean got memDead/memChanged/outcomeIn. Each runs the lifted function in a small memory as #guards: a dead, invalid or provenance-less pointer gives the named UB (\"... of a pointer to an object whose lifetime ended (C11 6.2.4p2)\", \"... invalid pointer (changed in place: stricter than C)\", \"undefined bit in a branch condition\"), next to the nearest run that is not UB (live, null, function, EOF). BZ2_bzCompressEnd also has theorems live_owner_bad / dead_owner_not_bad showing the new `Usable owner` field of BadParameter excludes exactly the dead-owner state. check-task clean-builds all of them: BZ2_bzCompressEnd ok (L3), BZ2_bz__AssertH__fail ok (L1), myfeof ok (L1).\n- The three records (BZ2_bzCompressEnd.toml preconditions 1 and 4, BZ2_bz__AssertH__fail.toml preconditions 2 and 3, myfeof.toml both Callees preconditions) now cite those Example.lean lines and the matching tests/Rules.lean cases.\n- Non-blocking notes: README gets a section \"Where it reads a rule in the narrower way\" (null + 0; select/phi take the value they pick; the ptrtoint tag is per integer value and memory drops it; pure Bits operations do not look at a pointer byte's tag, the lifter's copy_only_loads is what keeps one away), and the loadByte doc says the same. tests/Rules.lean has 6 more #guards that pin these (243 cases).\n- Stale text fixed: the sentinel loop is blocksort.c:243-244 (README, toolchains.md; the task's 248-251 does not match upstream/blocksort.c); BZ2_bzlibVersion.toml follow-up (3) cited a check_task.py line range that was wrong; mainGtU.toml's Semantics.lean alloca lines; the AssertH Example header still said `Io := fun _ => True`.\n- trial/toolchains.md \"Cost of the strict rules\" said one statement changed; it is four (three narrower: BZ2_bzCompressEnd, BZ2_bz__AssertH__fail, myfeof; BZ2_hbMakeCodeLengths restated with Nat -> Option Nat). Numbers recomputed with git diff --numstat against origin/master: semantics+link+lifter +684/-189, Ops+Attr +438/-8, tests +623/-14, proofs +937/-746 in 37 files, 5 Example.lean files +296/-15, 63 of 64 Lifted.lean differ. interventions.toml says three statements are narrower and 243 cases.\n\nWhat I checked, with the results:\n- `sh -c 'sh projects/bzip2/bridge/verify.sh && sh projects/bzip2/bridge/tests/run-library.sh'` on HEAD e4c68962 (a full rebuild): \"bridge: check-task: 64 functions\", 53 L0, 3 L1, 2 L3, 6 L4 (the 11 records keep their levels), \"bridge: ok\", then \"run-library: ok\" (hello, empty, run2000, lcg3000mod256, lcg20000mod4: same stream and round trip). tests/run-rules.sh: \"run-rules: ok (243 cases)\". No FAILED or error line in the log.\n- git status: clean, nothing untracked. `git diff --stat origin/master...HEAD`: 127 files, +20073/-16876, every path under projects/bzip2/bridge/ or trial/toolchains.md or trial/interventions.toml; bugs.toml is untouched (I found no C undefined behaviour in bzip2).\n- Citations: a script listed every file:line citation on the lines this branch adds to README, AGENTS.md, results/*.toml, toolchains.md, interventions.toml, Semantics.lean and Rules.lean: 75 citations, 0 unresolved after the fixes above; I read the cited lines of Rules.lean (158-160, 201-202, 344-345, 380, 383), the Example.lean lines and Semantics.lean:527-531 (alloca).\n- The new #guards are live: in a scratch copy with wrong expectations every one of the 7 drafted cases failed; a wrong expectation in an Example.lean #guard also fails.\n- Claims about the lifter checked against the lifted code (call sites, lines with `\u2190 name`, in fn/*/Lifted.lean): 0 uses of inttoptr, ptrLt, ptrLe, memcpy; 1 memset; 17 loadByte; 5 ptrtoint; 46 ptrEq; 113 ptrNe; 20 callInd; 61 callExt; 32 alloca.\n\nOutside my paths, so not changed: trial/setup/bridge.md:173 still mentions Env.junk (gone). `lake build Bzip2Bridge` as one target reports a bogus \"no such file bridge/fn.lean\" (glob quirk that was already there); verify.sh builds explicit modules.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T02:55:32Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T02:55:32Z",
+    "kind": "review",
+    "nonce": "95ba5f0a2bf80789",
+    "spec": "fe5691fd0c415ccd",
+    "spec_rev": "7e666fa7be104eb9bac79ebc6d869629b5667fd8",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-strict-memory/e1",
