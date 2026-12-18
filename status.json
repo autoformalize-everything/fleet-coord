@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 10,
+  "epoch": 11,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Committed as f473019. IDAT splitting now accounts for copied PNG bytes and chunk framing. The mutator keeps the seeded split when it fits and uses the minimum chunk count for the same compressed stream when space is tight. The harness refills zlib windows, preserves 64-bit chunk offsets across Lean and C, and reports the first differing byte or both lengths. Added regressions for the split budget, input-window refill, and an offset above 4 GiB.\n\nThe focused seed 19 check produced the same compressed stream in 67 bytes with one IDAT chunk under a 70-byte budget and in 127 bytes with six chunks under a 134-byte budget.\n\nThe requested reviewer command exited 0. verify.sh reported:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\n\ncheck_fuzz.py --build passed on the 191 committed PNG seeds. It reported:\ncheck_fuzz: ok (4 programs: ffi_smoke, filter_diff, mutator_diff, rows_diff)\n\nThe mutator seed run (-runs=0) reported:\n#534\tDONE   cov: 420 ft: 1155 corp: 71/26Kb lim: 8831 exec/s: 0 rss: 180Mb\n\nThe separate run.sh mutator 60 run completed with no finding. It reported:\nDone 572312 runs in 61 second(s)\nstat::number_of_executed_units: 572312\nstat::average_exec_per_sec:     9382\nstat::new_units_added:          1199\nstat::slowest_unit_time_sec:    0\nstat::peak_rss_mb:              440\n\ngit status reported \u201cnothing to commit, working tree clean\u201d. git diff --stat origin/master...HEAD listed exactly the four allowed files. git diff --check origin/master...HEAD exited 0.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T00:32:57Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T00:32:57Z",
+    "kind": "review",
+    "nonce": "62161335deeaa577",
+    "spec": "89043abf8b4bdef6",
+    "spec_rev": "080394e490991f739060e24a9e5f9f36edb8680c",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/fuzz/mutator/e1",
