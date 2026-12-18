@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 4,
+  "epoch": 5,
   "failed_at": "2026-12-18T18:53:47Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Implemented and committed V2 scalar floating-point and 32-bit stack-address support.\n\n- Core LowIR, generic WP and extraction take an FP semantics interface. ProofLib Arm64 supplies the trusted evaluators under the model's FPCR. Core stays ISA-independent and the trusted tree is unchanged.\n- The Rust decoder, V2 lifter, liveness and emitters agree with the Lean lifter and its soundness proofs for signed and unsigned integer and fixed-point SCVTF/UCVTF from W/X and SIMD scalar registers, S/D FCVT, the modeled one- and two-source S/D classes, and indexed scalar FMUL. V2 rejects FP16.\n- Frame inference distinguishes private d8\u2013d15 saves from computed spills. Lean certifies low-word reads of saved D slots. Direct-call ABI inference preserves the largest prepared FP prefix across variadic sites without inferring extra incoming arguments from missing values.\n- Rust and Lean materialize alloca-backed addresses including WSP at the current SP offset, truncate on 32-bit reads and zero-extend W results on X reads. Frame inference records escapes through immediate operations and conversions.\n- Fixed source widths and operand grouping in extraction and pure/high emission. Added Rust and kernel-checked Lean tests including wp_step and wp_steps, and updated the decompiler README, V2 README and cookbook.\n\nThe required command exited 0. All 61 existing functions reported \u201csame\u201d. Both new functions decompiled from inferred configuration. The track reported \u201cBuild completed successfully (2496 jobs).\u201d and \u201cengine-check: ok\u201d. In sendMTFValues, fprintf has [8, 0, 1, 0] and its ninth operand resolves to the FDIV result in v0. All 378 arm64-decompile tests passed with \u201c0 failed\u201d. The two required Lake builds reported \u201cBuild completed successfully (1913 jobs).\u201d and \u201cBuild completed successfully (2151 jobs).\u201d\n\nAlso passed 34 vdec-arm64 tests, the standalone Core build, seven Lean test modules and six generated fixtures. #print axioms reported only [propext, Classical.choice, Quot.sound] for the checked soundness lemmas, fixture certificates and both new track certificates. All 53 changed files are within the allowed paths. git diff --check passed and git status reported \u201cnothing to commit, working tree clean\u201d.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T20:50:34Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T20:50:34Z",
+    "kind": "review",
+    "nonce": "42068f3624cf5e23",
+    "spec": "80b43f927ee1eedb",
+    "spec_rev": "510ccf02e38010f82635d9284b287be7d9a8cf22",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
