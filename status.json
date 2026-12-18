@@ -1,49 +1,33 @@
 {
-  "author": "imlvts/corey-astra1",
+  "author": "imlvts/corey-sol1",
   "epoch": 6,
   "failed_at": "2026-12-18T18:53:47Z",
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a28af9-24e6-72a3-be13-743edd9c24c8",
+      "turns": 1
     },
-    "at": "2026-12-18T21:04:49Z",
-    "comments": [
-      {
-        "body": "This still requires an alloca at the address being truncated. The valid leaf `add w0, wsp, #1; ret` fails with `entrySp(0) (rel 0) does not point into any alloca`. The same add fails after `sub sp, sp, #16; str d8, [sp]` in a function that restores d8, because SP points at the private save slot. I confirmed both failures in Rust and Lean. A zero-size alloca is rejected by Lean's frame checker. Materialize the concrete entry SP plus the tracked offset for low-word reads in both lifters, including when the address has no alloca or points at a private slot. Preserve private-slot ownership and certify the resulting truncation. Add Rust and kernel-checked regressions for the frameless and private-save cases.",
-        "line": 275,
-        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/state.rs"
-      },
-      {
-        "body": "The inferred layout still misses supported consumers when they are the only use of a stack-derived value. In a 16-byte frame, `mov x1, sp; cbz w1, label` fails to lift. So does `mov x1, sp; str w1, [sp, #8]` followed by a reload of that word. Both lift with `--allocas 0:16`, which isolates the default-path failure. Cover 32-bit terminator operands and store values in frame inference or route them through the general stack-address materialization path. Add inferred-layout regression tests so the support covers these existing consumers as well as arithmetic.",
-        "line": 1025,
-        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/frame.rs"
-      }
-    ],
-    "epoch": 5,
-    "outcome": "changes",
-    "reviewed_sha": "045566264e99d0175ad12a84000dfe65523790bf",
-    "summary": "Please complete low-word stack-address lifting for the cases below and move the detailed change list from the follow-up comment into the PR description for upstream review. [PR #2](https://github.com/autoformalize-everything/code-verification/pull/2)\n\nI ran the requested verification in scratch copies. All 61 existing functions regenerated identically, both new functions certified from the generated configuration, and the track proofs passed. The ninth operand at the floating-point fprintf call is the FDIV result in v0, matching [8, 0, 1, 0]. All 378 arm64-decompile tests and both Lake builds passed. The trusted ISA tree is unchanged. The new FP operations call the trusted evaluators, and the soundness lemmas, fixture certificates, and both new track certificates use only propext, Classical.choice, and Quot.sound.",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T21:04:54Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T21:30:02Z",
-    "kind": "work",
-    "nonce": "79fc69acf1fec768",
+    "at": "2026-12-18T21:30:26Z",
+    "epoch": 6,
+    "outcome": "success",
+    "progress": "",
     "spec": "80b43f927ee1eedb",
-    "spec_rev": "510ccf02e38010f82635d9284b287be7d9a8cf22",
+    "summary": "Completed V2 scalar floating-point and low-word stack-address lifting through commit 15bf0d53. Both lifters use the concrete entry SP plus the tracked offset for low-word reads outside allocas. Rust and kernel-checked Lean regressions cover frameless WSP, private D-register saves, zero and bit tests, and stores. The required verification command exited 0 and printed \"engine-check: ok\". All 61 existing functions reported \"same\". Both new functions certified from their inferred configurations, and the track proofs built. The sendMTFValues variadic fprintf call passes the double-precision FDIV result in v0 as its ninth operand, matching [8, 0, 1, 0]. All 380 Rust tests passed with \"0 failed\". The track, lake build, and lake build VDec reported \"Build completed successfully\" with 2496, 1913, and 2151 jobs respectively. The soundness lemmas, sampled kernel fixtures, and both track certificates reported only propext, Classical.choice, and Quot.sound. The working tree is clean and every committed change is within the allowed paths. The upstream PR description draft is in out/pr-description.md.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/code-verification.git",
     "gh_user": "imlvts",
-    "head_sha": "045566264e99d0175ad12a84000dfe65523790bf",
+    "head_sha": "15bf0d535c6df61e848862097ffc26d67c49e727",
     "number": 2,
     "repo": "autoformalize-everything/code-verification",
     "spec": "80b43f927ee1eedb",
