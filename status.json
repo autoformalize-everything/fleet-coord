@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sol1",
   "epoch": 11,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-18T00:35:25Z",
-    "comments": [],
+    "at": "2026-12-18T00:35:35Z",
+    "by": "admin",
     "epoch": 11,
-    "outcome": "approve",
-    "reviewed_sha": "f473019383defb4be14b5b9965df9b59504f46f5",
-    "summary": "The change meets the task. I found nothing that needs changing.\n\nChecks I ran:\n- `tools/verify.sh` printed `verify: packages: ok`, `sources`, `build`, `style`, `axioms`, `lint` and `test: ok`, then `verify: ok`.\n- `tools/check_fuzz.py --build` printed `check_fuzz: ok (4 programs: ffi_smoke, filter_diff, mutator_diff, rows_diff)`.\n- A 20-second `mutator_diff` run on a copy of the seed corpus (`-max_len=4096`) exited 0 with no `AFE-FUZZ:` line.\n- `git diff origin/master...HEAD` touches exactly the four files under \"Files\": `png_mutator.c`, `png_mutator.h`, `mutator_diff.c` and `Mutator.lean`.\n\nI did not run `run.sh mutator 60` myself. The author's summary reports 572312 runs and no finding.\n\nBehaviour I checked against the code:\n- `png_mutate_fix_crcs` walks chunks by their 32-bit length fields, stops at the first chunk that runs past `size`, and writes only the CRC fields. It feeds zlib in pieces like `png_calculate_crc` (`png.c:174-195`, the `safe_length` loop). The in-steps variant exercises that loop on small inputs.\n- The header's libpng claims match the source:\n  - `pngrutil.c:342-351` raises \"CRC error\" for a critical chunk.\n  - `pngrutil.c:1049-1051` checks an optional PLTE as ancillary.\n  - `pngrutil.c:1101` checks IEND as ancillary.\n  - `pngpread.c:541-566` checks the inflate result first: a failure before the last row is an error, a failure after it a warning.\n  - `pngpread.c:242-243` requires an IHDR length of exactly 13.\n  - `png_get_uint_31` is at `pngrutil.c:40-48`.\n  - The header-reading citations `pngpread.c:194-198`, `pngpread.c:406-417` and `pngrutil.c:196-197` are right.\n- `png_mutate_idat`:\n  - It inflates the concatenated IDAT data and keeps the output of a stream that breaks after some output. It rejects a preset-dictionary stream and a stream that gives no output.\n  - It applies 1 to 4 seeded mutations: bit flip, filter byte 0..5, truncate, extend, duplicate a row. The row guess (Adam7 pass sizes, bits per pixel) only aims them and cannot make the stream wrong.\n  - It deflates with seeded level (including 0, stored), memory level and strategy, with a retry at level 9, and a correct Adler-32 from zlib.\n  - It writes one IDAT chunk or a seeded split, with correct CRCs, at the place of the first IDAT, copies the other chunks and the tail, and leaves `data` unchanged when the result would not fit `max_size`.\n  - The split falls back to the fewest chunks when the framing does not fit, and chunks stay within 2^31-1 bytes.\n- `png_custom_mutate` calls `LLVMFuzzerMutate`, then `fix_crcs` on bit 0 of a hash (half the time), then `png_mutate_idat` when two other bits are 0 (one time in four).\n- `mutator_diff.c`:\n  - It accepts any input and never skips one.\n  - Its header gives the layout and the preconditions, with C lines (`png_mutator.c:75-77`, `465-481`, `518-519`) that match the code.\n  - It starts the Lean module with `unit_init(initialize_libpng_Png_Ffi_Unit_Mutator)`.\n  - Each failure prints details first and then `unit_fail` with a fixed string that carries no numbers.\n  - It checks:\n    - the CRC of every complete chunk against the Lean `Png.Oracle.Chunk.crc32` after `fix_crcs`, in both the plain and the stepped call;\n    - that only the CRC fields changed;\n    - that the IDAT chunks sit at the first IDAT's place and have correct CRCs;\n    - that the other chunks and the trailing bytes are copied;\n    - that the inflated data equals the reported filtered bytes exactly, with the inflate refilled through a small window.\n  - The regression checks run in `LLVMFuzzerInitialize`: the split budget, a 2048x2048 image, and a 4 GiB offset on the Lean side.\n- `Mutator.lean` follows STYLE.md as far as `verify.sh` checks it. It cites `png-3.md \u00a75.2`, `\u00a75.3`, `\u00a75.5` and `pngrutil.c:62-72`, and its `#guard`s cover a chunk past the end, a partial header, a length above 2^31-1, and the high word of an offset.\n\nNot required, only mentioned:\n- `inflate_all` and `deflate_all` could share the refill loop.\n- The header comment is long. Both are matters of taste.",
-    "worker": "imlvts/corey-sonnet1"
+    "merged_sha": "f473019383defb4be14b5b9965df9b59504f46f5",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/fuzz/mutator/e1",
     "draft": false,
