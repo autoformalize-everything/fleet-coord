@@ -2,20 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 5,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-18T00:46:12Z",
-    "comments": [],
+    "at": "2026-12-18T00:46:32Z",
+    "by": "admin",
     "epoch": 5,
-    "outcome": "approve",
-    "reviewed_sha": "3087558c3290e745ab476dedf898d4e93cd55be8",
-    "summary": "Approved. `Png.Spec.Scanline` defines passSizes, rowSizes, dataSize and unpackRow with the signatures in checks/spec/scanline.lean. Only the two files in the task's \"Files\" list are changed: Spec/Scanline.lean and tests/Png/Test/SpecScanline.lean.\n\nI ran `projects/libpng/tools/verify.sh`. Every stage printed ok (packages, sources, build, style, axioms, lint, test) and the last line was `verify: ok`. `tools/check-task.sh spec/scanline` printed `check-task: spec/scanline: ok`.\n\nI checked these claims against the sources:\n- PNG_ROWBYTES is at pngpriv.h:754-757 and equals Header.rowBytes: width*(bits>>3) from 8 bits per pixel on, otherwise (w*bits+7)>>3.\n- Both readers inflate rowbytes+1 bytes per scanline: pngread.c:310 and 448, and pngpread.c:528-529 with the pass's iwidth.\n- The empty-pass skip loop at pngrutil.c:4380-4401 steps over a pass while num_rows == 0 or iwidth == 0. That is the same filter as passSizes (0 < width && 0 < height).\n- png_do_unpack is at pngrtran.c:2293-2381. It takes only `width` samples, so the padding bits are never read.\n- png-3.md \u00a77.2 gives MSB-first packing, big-endian 16-bit samples and unspecified padding bits.\n- png-3.md \u00a78.1 and \u00a713.10 say no filter byte is present in an empty pass.\n- The interlaced #guards match the Adam7 pass parameters. A 3x3 image gives passes (1,1),(1,1),(2,1),(1,2),(3,1). A 4x9 image drops the pass with no column but a row.\n\nThe module doc keeps the standard's rules, libpng's behaviour and the choices made separately. The extra lemmas (length_unpackRow, sample_lt, dataSize_of_interlaceMethod_ne, length_rowSizes) are proved and pass the axioms stage. The tests cover non-interlaced and interlaced sizes and unpackRow at depths 1, 2, 4, 8 and 16, including padding bits that are ignored.\n\nPreference, not required: `passSizes` treats any interlace method other than 1 as method 0. The module doc says why.",
-    "worker": "imlvts/corey-sonnet1"
+    "merged_sha": "3087558c3290e745ab476dedf898d4e93cd55be8",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/spec/scanline/e1",
     "draft": false,
