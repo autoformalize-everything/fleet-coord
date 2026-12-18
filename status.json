@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 2,
+  "epoch": 3,
   "failed_at": "2026-12-18T01:38:44Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Proved Png.Proofs.Sequence.decoder_effective_eq_spec for every Quirks and chunk list in CheckOrder.libpng. The proof compares the placement tables and relates the state and retained output of both loops. Merged the updated origin/master and ran the required verification command on the merged branch. Lean reported only propext, Classical.choice and Quot.sound for the theorem. Git status was clean and the diff against origin/master contained exactly five allowed proof files. Verification output:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input\nverify: ok\ncheck-task: proofs/sequence: ok",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T06:48:48Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T06:48:48Z",
+    "kind": "review",
+    "nonce": "4b9fb26f6a585970",
+    "spec": "dd6f069a6ec80017",
+    "spec_rev": "7214847dd6880db007e431598d9393eb7bdb6d99",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/proofs/sequence/e2",
