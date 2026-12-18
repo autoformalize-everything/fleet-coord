@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-18T01:47:52Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T01:47:52Z",
+    "kind": "work",
+    "nonce": "b2477a12c579d272",
+    "spec": "8b62dca665a82f1a",
+    "spec_rev": "7e666fa7be104eb9bac79ebc6d869629b5667fd8",
+    "worker": "imlvts/corey-sol1"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "libpng/proofs/witnesses",
+  "v": 1
+}
