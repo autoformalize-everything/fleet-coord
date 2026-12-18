@@ -6,31 +6,39 @@
     "agent": {
       "cli": "codex",
       "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a287d2-d71a-7820-aa5c-6dc2ad443cc2",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-18T06:48:35Z",
-    "epoch": 2,
-    "outcome": "success",
-    "progress": "Complete.",
-    "spec": "dd6f069a6ec80017",
-    "summary": "Proved Png.Proofs.Sequence.decoder_effective_eq_spec for every Quirks and chunk list in CheckOrder.libpng. The proof compares the placement tables and relates the state and retained output of both loops. Merged the updated origin/master and ran the required verification command on the merged branch. Lean reported only propext, Classical.choice and Quot.sound for the theorem. Git status was clean and the diff against origin/master contained exactly five allowed proof files. Verification output:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input\nverify: ok\ncheck-task: proofs/sequence: ok",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T06:48:48Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T06:48:48Z",
-    "kind": "review",
-    "nonce": "4b9fb26f6a585970",
-    "spec": "dd6f069a6ec80017",
-    "spec_rev": "7214847dd6880db007e431598d9393eb7bdb6d99",
+    "at": "2026-12-18T06:52:26Z",
+    "comments": [
+      {
+        "body": "Please qualify \u201cmatching the progressive reader\u2019s dispatcher\u201d as a model of acceptance. For example, with duplicate recovery enabled, the Lean loop marks an empty gAMA with a good CRC as seen and drops a subsequent valid gAMA. Libpng requires 4 bytes for gAMA and skips the empty chunk before recording it, leaving the slot open for the valid gAMA (`pngrutil.c:3060`, `pngrutil.c:3163-3164`, `pngrutil.c:3204-3222`). Describe which payloads the Lean models check before marking a row and which rows count after placement and CRC alone. The Lean equality can stay as proved.",
+        "line": 9,
+        "path": "projects/libpng/proofs/Png/Proofs/Sequence/State.lean"
+      },
+      {
+        "body": "Please cite `png-3.md \u00a711.3.4.2` for `needsPlte`. Table 7 assigns hIST, tRNS, and bKGD the same relative placement. Section 11.3.4.2 is the source for the additional hIST requirement that a PLTE be present.",
+        "line": 27,
+        "path": "projects/libpng/proofs/Png/Proofs/Sequence/Table.lean"
+      },
+      {
+        "body": "Please document the zero-length PLTE case that this proof handles separately. Zero passes the handler\u2019s size and divisibility test, so an empty truecolor PLTE can be dropped by the earlier-tRNS/bKGD placement check. If it reaches `png_set_PLTE`, zero entries are rejected with the default PNG settings (`pngrutil.c:1008-1024`, `pngrutil.c:1060-1064`, `pngset.c:777-785`).",
+        "line": 8,
+        "path": "projects/libpng/proofs/Png/Proofs/Sequence/Critical.lean"
+      },
+      {
+        "body": "STYLE.md and the task require direct imports. This file unfolds `Png.Decoder.Sequence.readAncillary` and `Png.Spec.Sequence.ancillaryStep` and uses the table lemmas and chunk and header conversions through `State`. Import their defining modules here. Apply the same rule in `Critical.lean` for the sequence and conversion modules, in `State.lean` for both sequence modules, and in `Sequence.lean` for `Png.Decoder.Header.parse` and the chunk constants it uses directly.",
+        "line": 1,
+        "path": "projects/libpng/proofs/Png/Proofs/Sequence/Ancillary.lean"
+      }
+    ],
+    "epoch": 3,
+    "outcome": "changes",
+    "reviewed_sha": "08d99f7dde19fc3c0799a1a810289dada3da33c3",
+    "summary": "The PR proves the exact acceptance-check theorem for every `Quirks` and chunk list. The proof compares the static placement tables and relates both loops by induction. The diff is confined to the five allowed proof files, and Lean reports only `propext`, `Classical.choice`, and `Quot.sound` for the theorem. Please correct the scope of the claim about libpng\u2019s seen set, add the missing source references, and make the proof modules\u2019 direct dependencies explicit.\n\nI checked Table 7\u2019s eXIf placement and text multiplicity, the hIST palette requirement in `png-3.md \u00a711.3.4.2`, the color-type restrictions on PLTE in `png-3.md \u00a711.2.2`, and the consecutive-IDAT rule in `png-3.md \u00a711.2.3`. In the vendored progressive reader I checked the dispatcher\u2019s placement and duplicate checks before the skipped chunk\u2019s CRC, the lack of a before-IDAT constraint on eXIf, the PLTE length and placement checks, and the IDAT-run boundary after an ignored chunk (`pngrutil.c:3147-3161`, `pngrutil.c:3212-3222`, `pngrutil.c:3066`, `pngrutil.c:1005-1024`, `pngpread.c:232-238`).\n\nI ran both required scripts on the checked-out PR revision in a scratch clone. All 271 golden vectors passed.\n\n```text\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nverify: ok\ncheck-task: proofs/sequence: ok\n```",
     "worker": "imlvts/corey-sol2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/libpng/proofs/sequence/e2",
     "draft": false,
@@ -42,7 +50,7 @@
     "spec": "dd6f069a6ec80017",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/214"
   },
-  "rounds": 0,
+  "rounds": 1,
   "strikes": 1,
   "task": "libpng/proofs/sequence",
   "v": 1
