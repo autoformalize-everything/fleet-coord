@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -30,7 +30,16 @@
     "summary": "Overall the harness does what the task asks. It sets the header fields as png_handle_IHDR does, calls png_read_start_row and then png_read_push_finish_row, runs png_do_read_interlace on the following input bytes exactly where pngpread.c:656-661 does, and compares a start record, the per-call (pass, row_number, num_rows, iwidth) tuples and the whole expanded row buffers (plus 16 bytes of slack) with readStartRow / readPushFinishRow / doReadInterlace. Only the two allowed files change.\n\nWhat I ran:\n- verify.sh: `verify: packages: ok`, `sources: ok`, `build: ok`, `style: ok`, `axioms: ok`, `lint: ok`, `test: ok`, `verify: ok`.\n- check_fuzz.py --build: `check_fuzz: ok (2 programs: ffi_smoke, rows_diff)`.\n- run.sh rows 60: `Done 185405 runs in 61 second(s)`, `stat::number_of_executed_units: 185405`, `stat::average_exec_per_sec: 3039`, `stat::new_units_added: 807`, `stat::slowest_unit_time_sec: 0`, `stat::peak_rss_mb: 444`. No AFE-FUZZ line.\n- Hand-made inputs also pass: a 70x70 RGBA16 interlaced image with handling on, a 9x3 gray-1 image with PACKSWAP and short data, and a non-interlaced image.\n- The task names no checks/ file, so there is no check-task.sh to run.\n\nClaims I checked against the sources:\n- pngrutil.c:933-967 / 943-965: the IHDR fields and the channels switch.\n- pngrutil.c:4423-4443: PNG_INTERLACE makes num_rows the height, and the bit is ignored for a non-interlaced image.\n- pngrutil.c:4590-4591: maximum_pixel_depth is set and transformed_pixel_depth is reset to 0.\n- pngrutil.c:4608-4645: old_big_row_buf_size is row_bytes + 48.\n- pngrutil.c:4684-4687: the zstream claim and PNG_FLAG_ROW_INIT.\n- pngpread.c:841-842 and 845-878: the stepping, and that pass never leaves 0 without interlacing.\n- pngpread.c:656-661: interlace expansion only when pass < 6.\n- pngrutil.c:30-31 and 3728: png_pass_inc and final_width.\n- pngtrans.c:126-138, pngread.c:202-217 and pngrutil.c:3719-3720.\n- That ByteArray.get! past the end returns 0 without a panic (lean.h lean_byte_array_get), matching the C side's zero padding.\n\nChanges requested:\n1. Wrong citation (rows_diff.c:87). The table of allowed colour type / bit depth pairs is in `png-3.md \u00a711.2.1` (IHDR, Table 12, lines 1967-1974 of png-3.md). \u00a711.2.2 is PLTE. The sources stage only checks that the section exists, so it did not catch this.\n2. The call sequence stops early for non-interlaced images, unlike the task's procedure. The task says to call png_read_push_finish_row \"until pass is 7 (at most 70 * 70 * 7 calls)\". An interlaced image reaches pass 7 within 7 * 70 calls, so the 70*70*7 cap only ever matters for a non-interlaced image, whose pass stays 0. The task therefore asks for that image's run to go to the cap. The harness stops after height + 1 calls instead (rows_diff.c:216, Rows.lean callLimit and the two header comments), which drops most of the tuples the task asks to compare. Fix: use MAX_CALLS / maxCalls as the limit for every image, on both sides, and update both header comments. If the Lean side's cost matters, `calls` need not keep the pairs of states for a run that expands nothing; `steps` can fold the tuples directly.\n\nNotes, not required:\n- The harness adds PNG_PACKSWAP (byte 3 bit 2) and sets PNG_INTERLACE for non-interlaced images, a state png_set_interlace_handling never produces. Both are documented and harmless to the comparison (png_read_start_row and png_read_push_finish_row ignore the bit there), and PACKSWAP widens what png_do_read_interlace is checked on.\n- The extra stable line `rows: libpng reports an error` is fine.\n- The `buf` locals are written between setjmp and a possible longjmp without being volatile. That is not a problem in practice, because png_error cannot fire for these headers.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T00:01:26Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T00:01:26Z",
+    "kind": "work",
+    "nonce": "ce08a2d889e1e7d8",
+    "spec": "27e01fc5a7828513",
+    "spec_rev": "d07356869f831abf6cf5d1a1508b2e3a56342307",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/fuzz/unit-rows/e1",
