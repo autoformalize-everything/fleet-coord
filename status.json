@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 4,
+  "epoch": 5,
   "failed_at": "2026-12-18T01:38:44Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Committed 567c3da4. The branch proves decoder_effective_eq_spec for every Quirks and chunk list using CheckOrder.libpng. Added direct proof imports, clarified how the Lean models count ancillary rows, and cited hIST's palette requirement and the zero-length truecolour PLTE case. Rechecked the claims against the Lean definitions, the vendored PNG standard and libpng C source. git status is clean, and git diff --stat origin/master...HEAD lists only the five allowed proof files.\n\nRan the required verify.sh and check-task.sh proofs/sequence command on the committed revision. It exited 0 and reported:\nverify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nlibpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed, 0 recordings without input\nverify: ok\ncheck-task: proofs/sequence: ok\n\nLean reported that decoder_effective_eq_spec depends on axioms [propext, Classical.choice, Quot.sound].",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T06:58:28Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T06:58:28Z",
+    "kind": "review",
+    "nonce": "1fba59d71c89b063",
+    "spec": "dd6f069a6ec80017",
+    "spec_rev": "7214847dd6880db007e431598d9393eb7bdb6d99",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/proofs/sequence/e2",
