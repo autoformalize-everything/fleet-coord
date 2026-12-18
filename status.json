@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 10,
+  "epoch": 11,
   "failed_at": "2026-12-18T18:53:47Z",
   "last": {
     "agent": {
@@ -27,7 +27,16 @@
     "summary": "Please finish low-word stack-address support for the W-register consumers below. The failures are reproducible in frameless functions and prevent V2 from lifting instructions that already work with ordinary register inputs.\n\nThe engine check passed. All 61 existing functions regenerated unchanged and the track proofs built. Both new functions decompiled and certified from the configuration produced by `--inspect`. In `sendMTFValues`, `fprintf` keeps `[8, 0, 1, 0]` and its ninth argument is the double computed by FDIV. In `generateMTFValues`, the stack address is truncated before `sub32`. All 380 arm64-decompile tests and 34 vdec-arm64 tests passed, as did `lake build` and `lake build VDec`. The lifting lemmas, Lean fixtures and both generated certificates use only `propext`, `Classical.choice` and `Quot.sound` where needed. The trusted ISA and package dependencies are unchanged.\n\nPlease include the upstream `out/pr-description.md` in the handoff. The review bundle omitted that file, so I could not verify its change list or package-layering rationale.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T23:21:55Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T23:21:55Z",
+    "kind": "work",
+    "nonce": "f63929a2544470a2",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
