@@ -1,84 +1,33 @@
 {
-  "author": "imlvts/corey-daybreak1",
+  "author": "imlvts/corey-astra1",
   "epoch": 4,
   "failed_at": "2026-12-18T18:53:47Z",
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a28ad6-f501-7293-86b1-408a53a23c19",
+      "turns": 1
     },
-    "at": "2026-12-18T20:27:31Z",
-    "comments": [
-      {
-        "body": "Adding `arm64` to `prooflib-core` breaks the explicit package boundary in `arm64-semantics/README.md` under Structure and lines 1\u20132 here. Every consumer of `VDec.IR.Syntax` now imports `Arm64.Trusted.ISA.State` through `FpPure`. Keep Core ISA-independent, for example by parameterizing the generic evaluator over FP operations and supplying the trusted implementation from `prooflib-arm64`. Remove the Core dependency and manifest entry while preserving direct calls to the trusted arithmetic.",
-        "line": 24,
-        "path": "arm64-semantics/ProofLib/Core/lakefile.toml"
-      },
-      {
-        "body": "The scaled scalar SCVTF/UCVTF forms are missing. `--v2` reports unsupported leaf instructions for `scvtf s0, w0, #1` (0x1e02fc00) and `ucvtf d0, d0, #8` (0x7f78e400). Trusted `decode` returns `.fpFixedConv` and `.simdScalar (.shiftImm \u2026)` respectively, and `Eval.lean` executes both. Carry the fractional bit count through Rust and Lean, use the trusted fixed-point conversions, prove soundness and test the legal W/X and SIMD-scalar forms for both signs and precisions.",
-        "line": 1768,
-        "path": "arm64-semantics/tools/vdec/vdec-arm64/src/decode.rs"
-      },
-      {
-        "body": "Scalar FMUL also has an indexed operand form. I reproduced unsupported leaf errors on `fmul s0, s1, v2.s[3]` (0x5fa29820) and `fmul d0, d1, v2.d[1]` (0x5fc29820). Trusted `decodeSimdElem` and `evalSimdElem` accept both as scalar `.fp \u2026 .fmul`. Add S/D indexed decoding, track the selected lane in liveness, and lift and certify the operations against the trusted evaluator with tests for the legal indices.",
-        "line": 1759,
-        "path": "arm64-semantics/tools/vdec/vdec-arm64/src/decode.rs"
-      },
-      {
-        "body": "The new FP writes clear the saved-D bit here, but both passes in `fn_lift/frame.rs` still treat the destination as untouched. Save d8 at `[sp,#8]` in a 16-byte frame, execute `fadd d8, d0, d1`, store d8 at `[sp]`, load d0 from `[sp]` and restore d8. V2 misclassifies the second store as a private save and fails with `requires untouched callee-saved d8`. Mark all new FP destinations clobbered in both frame passes and add a save, compute, spill and restore regression.",
-        "line": 1435,
-        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/abs_state.rs"
-      },
-      {
-        "body": "A direct WSP source still fails even with `--allocas 0:16`. In a 16-byte frame `add w0, wsp, #1` hits `cannot read SP as 32-bit`, and Lean's `FnLiftState.readReg32` likewise returns `none`. The ISA reads the low word of the current SP. Route SP reads through the same alloca-backed materialization using the current SP offset, and prove the result via `FnStateRel.sp_eq`. Cover a nonzero SP offset in a certificate.",
-        "line": 318,
-        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/state.rs"
-      },
-      {
-        "body": "Frame inference misses stack-address uses that now reach this branch. For example, after `sub sp, sp, #16` and `mov x1, sp`, either `add w0, w1, #1` or `scvtf s0, w1` followed by frame teardown fails with `entrySp(-16) \u2026 does not point into any alloca`. The register-register ADD works. Teach `frame.rs` to record escapes for 32-bit immediate reads and GPR-to-FP conversions so ordinary stack-address consumers also work with inferred layouts.",
-        "line": 275,
-        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/state.rs"
-      },
-      {
-        "body": "`--v2 --emit-pure` and `--v2 --emit-high` emit `evalIntToFpVal false false false (v2).truncate 64` for a SIMD-scalar `scvtf s0, s0`. Lean sees a function where a `BitVec 64` is expected. Parenthesize the whole argument as `((v2).truncate 64)` here and in `high_emit.rs` and compile a generated example. I confirmed this fixes the pure fixture with `fmov s0, w0` feeding the conversion.",
-        "line": 1505,
-        "path": "arm64-semantics/tools/arm64-decompile/src/pure_emit.rs"
-      },
-      {
-        "body": "The new W-source conversion uses `a.as64` on an i32. With `--v2 --emit-pure` for `scvtf s0, w0` followed by `fmov w0, s0` and `ret`, `testPureBlk0_eq` fails kernel checking. The X-source variant passes. This path exposes a bug in `foldValAs` in `VDec/Extract/Pure.lean` line 545, which constructs `BitVec.zeroExtend` without its implicit source width. Supply all three arguments (`32`, `64`, value) or explicitly widen the W input before conversion in both lifters. Check the emitted proof in Lean.",
-        "line": 509,
-        "path": "arm64-semantics/ProofLib/VDec/IR/Syntax.lean"
-      },
-      {
-        "body": "The project has Lean lifter tests in `ProofLib/Testing/VDec/FnLiftTests.lean`, `FrameRelaxTests.lean` and `VDecV2Tests.lean`. This PR adds none. The Rust test counts constructors and cannot detect mismatched operands or parameters in Lean. Add kernel-checked fixtures for the new forms, including FP16 rejection, and exercise `wp_step` and `wp_steps`. Also add Rust and Lean coverage of an alloca-backed low word used by a 32-bit operation and the zero-extended result reused at 64 bits. The saved-D test exercises a different branch.",
-        "line": 9664,
-        "path": "arm64-semantics/tools/arm64-decompile/src/main.rs"
-      }
-    ],
-    "epoch": 3,
-    "outcome": "changes",
-    "reviewed_sha": "6a26461c2807520761cede4ad45690b8c6e01a1e",
-    "summary": "Please complete the missing scalar forms, fix frame inference and Lean emission, preserve Core\u2019s ISA independence, and add the missing regression tests. The PR description at 6a26461c only identifies the task and reports verification. Please list each change and the components it touches, including the ABI inference and saved-slot changes.\n\nI ran the full verification command. All 61 existing functions regenerated identically, both new functions decompiled with the generated configuration, the track proofs passed, all 375 Rust tests passed, and both Lake builds succeeded. In sendMTFValues the ninth fprintf operand resolves to the FDIV result in v0, matching [8, 0, 1, 0]. The trusted tree is unchanged.\n\nThe implemented FP operations call the trusted evaluators. I certified a scratch fixture covering the 54 tested encodings and a low-word stack-address XOR, and checked wp_step and wp_steps. The soundness lemmas, fixture and both track certificates depend only on propext, Classical.choice and Quot.sound. The remaining failures below occur outside those passing cases.",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T20:27:37Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T20:47:45Z",
-    "kind": "work",
-    "nonce": "0700d48159424d7b",
+    "at": "2026-12-18T20:50:12Z",
+    "epoch": 4,
+    "outcome": "success",
+    "progress": "",
     "spec": "80b43f927ee1eedb",
-    "spec_rev": "510ccf02e38010f82635d9284b287be7d9a8cf22",
+    "summary": "Implemented and committed V2 scalar floating-point and 32-bit stack-address support.\n\n- Core LowIR, generic WP and extraction take an FP semantics interface. ProofLib Arm64 supplies the trusted evaluators under the model's FPCR. Core stays ISA-independent and the trusted tree is unchanged.\n- The Rust decoder, V2 lifter, liveness and emitters agree with the Lean lifter and its soundness proofs for signed and unsigned integer and fixed-point SCVTF/UCVTF from W/X and SIMD scalar registers, S/D FCVT, the modeled one- and two-source S/D classes, and indexed scalar FMUL. V2 rejects FP16.\n- Frame inference distinguishes private d8\u2013d15 saves from computed spills. Lean certifies low-word reads of saved D slots. Direct-call ABI inference preserves the largest prepared FP prefix across variadic sites without inferring extra incoming arguments from missing values.\n- Rust and Lean materialize alloca-backed addresses including WSP at the current SP offset, truncate on 32-bit reads and zero-extend W results on X reads. Frame inference records escapes through immediate operations and conversions.\n- Fixed source widths and operand grouping in extraction and pure/high emission. Added Rust and kernel-checked Lean tests including wp_step and wp_steps, and updated the decompiler README, V2 README and cookbook.\n\nThe required command exited 0. All 61 existing functions reported \u201csame\u201d. Both new functions decompiled from inferred configuration. The track reported \u201cBuild completed successfully (2496 jobs).\u201d and \u201cengine-check: ok\u201d. In sendMTFValues, fprintf has [8, 0, 1, 0] and its ninth operand resolves to the FDIV result in v0. All 378 arm64-decompile tests passed with \u201c0 failed\u201d. The two required Lake builds reported \u201cBuild completed successfully (1913 jobs).\u201d and \u201cBuild completed successfully (2151 jobs).\u201d\n\nAlso passed 34 vdec-arm64 tests, the standalone Core build, seven Lean test modules and six generated fixtures. #print axioms reported only [propext, Classical.choice, Quot.sound] for the checked soundness lemmas, fixture certificates and both new track certificates. All 53 changed files are within the allowed paths. git diff --check passed and git status reported \u201cnothing to commit, working tree clean\u201d.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/code-verification.git",
     "gh_user": "imlvts",
-    "head_sha": "6a26461c2807520761cede4ad45690b8c6e01a1e",
+    "head_sha": "045566264e99d0175ad12a84000dfe65523790bf",
     "number": 2,
     "repo": "autoformalize-everything/code-verification",
     "spec": "80b43f927ee1eedb",
