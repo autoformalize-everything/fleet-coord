@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "max",
@@ -18,7 +18,16 @@
     "summary": "Added Png.Proofs.Decode (proofs/Png/Proofs/Decode.lean) with the two theorems of checks/proofs/decode.lean under exactly those statements, plus two helper modules (proofs/Png/Proofs/Decode/Chunks.lean, proofs/Png/Proofs/Decode/Image.lean). decoder_decode_with_eq_spec: (decodeWith <2147483647,2147483647> i q x).map toSpec = Spec.Decode.decode .libpng (Zlib.toSpec i) q x, for every Quirks, Inflate and input; decoder_encode_decode_with_eq_spec (the checked statement) follows through decoder_encode_eq_spec (the two encode functions agree through the new Image map toSpec). The proof walks down the Option binds stage by stage, composing Proofs.Chunk.decoder_parse_eq_spec, Proofs.Sequence.decoder_effective_eq_spec, Proofs.Header (parse/plte/trns/rowBytes/channels), Proofs.Zlib.decoder_decompress_eq_spec, Proofs.Filter.decoder_unfilter_eq_spec and Proofs.Adam7 (pass sizes, unpackRow, deinterlace) with new per-stage lemmas: readHeader, colours (coloursToSpec), payloads, rowSizes, pixels (reversed accumulator), passRows, readPasses (induction on the passes), imageSamples vs imageRows. The header facts used (width/height in 1..2^31-1, interlace method 0 or 1) come from Decoder.Header.parse (Chunks.Bounds). Limits: decode_with_eq_filter shows decodeWith l = (decodeWith l0).filter (image within l) for l <= l0; decode_eq_decode_with_of_small (hypothesis: every image of the 2^31-1 decode is <= 1000000 x 1000000) follows, and decoder_encode_decode_eq_spec_of_small states the main theorem for Decoder.Decode.decode. Module docs cite png-3.md sections (7.1, 7.2, 8.1, 9.1, 9.2, 10.2, 11.2.1, 11.2.2, 11.3.1.1) and the C lines of libpng's user limits (png.c:276-277, png.c:2012-2019, png.c:2034-2041, png.c:2121, pngrutil.c:975-976, pngset.c:453-455), each read before citing. Checked: `sh -c 'projects/libpng/tools/verify.sh && projects/libpng/tools/check-task.sh proofs/decode'` printed: verify: packages: ok / verify: sources: ok / verify: build: ok / verify: style: ok / verify: axioms: ok / verify: lint: ok / verify: test: ok (libpng_tests: ok: 271 vectors, 271 passed, 0 failed) / verify: ok / check-task: proofs/decode: ok. #print axioms of both theorems: propext, Classical.choice, Quot.sound only; no sorry, no native_decide, no new axiom. git status clean; git diff --stat origin/master...HEAD lists only the three files above (777 insertions).",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T07:34:52Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T07:34:52Z",
+    "kind": "review",
+    "nonce": "c63d0582cc1dd974",
+    "spec": "a573c38e3b9f4191",
+    "spec_rev": "594566c49bfb906147f892c80831488b79442c85",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/proofs/decode/e1",
