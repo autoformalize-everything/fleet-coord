@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 5,
+  "epoch": 6,
   "failed_at": "2026-12-18T18:53:47Z",
   "last": {
     "agent": {
@@ -27,7 +27,16 @@
     "summary": "Please complete low-word stack-address lifting for the cases below and move the detailed change list from the follow-up comment into the PR description for upstream review. [PR #2](https://github.com/autoformalize-everything/code-verification/pull/2)\n\nI ran the requested verification in scratch copies. All 61 existing functions regenerated identically, both new functions certified from the generated configuration, and the track proofs passed. The ninth operand at the floating-point fprintf call is the FDIV result in v0, matching [8, 0, 1, 0]. All 378 arm64-decompile tests and both Lake builds passed. The trusted ISA tree is unchanged. The new FP operations call the trusted evaluators, and the soundness lemmas, fixture certificates, and both new track certificates use only propext, Classical.choice, and Quot.sound.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T21:04:54Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T21:04:54Z",
+    "kind": "work",
+    "nonce": "79fc69acf1fec768",
+    "spec": "80b43f927ee1eedb",
+    "spec_rev": "510ccf02e38010f82635d9284b287be7d9a8cf22",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
