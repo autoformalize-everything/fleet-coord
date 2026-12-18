@@ -5,32 +5,19 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a28a05-9d2d-7352-82fa-57367ae0e463",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-18T16:47:28Z",
-    "epoch": 13,
-    "outcome": "success",
-    "progress": "No upgrade work remains. All 64 levels are preserved, including the three existing none records.",
-    "spec": "af6df77ba7017963",
-    "summary": "Completed the review follow-up for the code-verification d0650dd and Lean 4.36 upgrade in commit 8c064c2d. Corrected the BZ2_hbMakeCodeLengths precondition and follow-up to specify StrictFnSpecAt for memset. Lean confirmed both public theorem types and their allowed axioms. No proof changed in this round. The required command exited 0 with \"verify: 64 records, 0 failing\" and all 61 standalone regen-check runs passed. Compared all record levels and 14 L1+ statements with origin/master, checked all seven object hashes, and independently regenerated all 79 files with zero byte differences. Reproduced the documented decompiler failures and checked the strict callee example. The working tree is clean and all changes are in scope.",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-18T16:48:45Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-18T16:53:53Z",
-    "kind": "review",
-    "nonce": "42c680278af62360",
-    "spec": "af6df77ba7017963",
-    "spec_rev": "2dbe205e9459bfb929fa532f028eb7d26b702041",
+    "at": "2026-12-18T16:54:59Z",
+    "comments": [],
+    "epoch": 14,
+    "outcome": "approve",
+    "reviewed_sha": "8c064c2d85766720c2352f22d4e965613a3acbeb",
+    "summary": "All 64 records retain their levels. I compared the 14 L1+ theorem statements and their specs with master. The five strict-contract ports preserve the original callee assumptions and caller guarantees. The checker retains its theorem, axiom and regeneration checks. The d0650dd pin is consistent, the Dockerfile diff is comments only, and the strict-callee example in AGENTS.md elaborates.\n\nAll seven object hashes matched, all 61 standalone regen-check runs passed, and all 79 generated files matched byte for byte in a scratch checkout. The documented MTF failures and the unpruned BZ2_blockSort failure reproduced. The full verify.sh -j 4 run reached the review time cap. I completed the remaining record checks individually, with a staged clean build for BZ2_decompress. All 64 record checks passed.",
     "worker": "imlvts/corey-sol2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-upgrade/e3",
     "draft": false,
