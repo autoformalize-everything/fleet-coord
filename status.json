@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "failed_at": "2026-12-18T01:38:44Z",
   "last": {
     "agent": {
@@ -29,7 +29,16 @@
     "summary": "No file of the repository was changed (git status clean, `git diff --stat origin/master...HEAD` empty): the theorem of checks/proofs/sequence.lean is FALSE for the current Png.Spec.Sequence.effective and Png.Decoder.Sequence.effective, so there is nothing to prove. The two definitions disagree on four classes of input (F1-F4, in `debug`); each needs a Quirks that sets some fields and not others (Quirks.strict plus one or two fields is enough).\n\nWhat I checked, and the results:\n1. Refuted in the kernel. For q = { Quirks.strict with ignoreAncillaryCrc := true } and [IHDR (1x1, 8-bit grey), IDAT, sRGB with a wrong CRC, IEND], `decide +kernel` gives Decoder.Sequence.effective = none and Spec.Sequence.effective = some [IHDR, IDAT, IEND]. `\u00ac \u2200 q cs, <the check's statement>` compiles as a theorem, and `#print axioms` gives [propext, Classical.choice, Quot.sound]. Source: spec_issue.evidence. The witnesses of F1-F4 (listed in `debug`) hold under `decide +kernel` as well.\n2. The two placement tables agree. Row by row, the 18 ancillary rows of Spec.Sequence.placements and Decoder.Sequence.placement agree on multiplicity and position (hIST's need for a PLTE included); the decoder's acTL/fcTL/fdAT rows are never read (`isApng`, decoder/Png/Decoder/Sequence.lean:329) and the spec has no such rows. With every CRC right and no PLTE chunk: 67,608 random chunk lists (18,873 accepted by the spec), 0 mismatches.\n3. Quirks.strict and Quirks.libpng agree: 300,000 random lists each (19,830 and 90,046 accepted by the spec), 0 mismatches. The disagreement is only for in-between Quirks.\n4. Random differential testing (scratch Lean programs under /tmp, outside the repository; lists of up to ~10 chunks over 38 chunk types, valid and invalid IHDR, PLTE, tRNS and bKGD payloads, wrong CRCs, the 14 Quirks fields that either `effective` or the Palette functions read set at random; mismatches shrunk to minimal ones): 114 mismatches in 30,000 lists, all in the territory of F1-F4: the two repairs below change only the code paths of F1-F4 and with them the two sides agree on every sample.\n5. Two repairs, each tried against the other side unchanged. (A) spec in libpng's order of checks for F1-F3 and the decoder's F4 fix: 0 mismatches in 792,228 random lists (126,802 accepted). (B) decoder only, reordered to the spec's order (F1-F4), spec unchanged: 0 mismatches in 750,000 lists (117,456 accepted). The existing guards still hold on the side that was changed: the 47 `#guard` lines of checks/spec/sequence.lean and the 105 of tests/Png/Test/SpecSequence.lean on the repaired spec (A); the 47 of checks/decoder/sequence.lean and the 107 of tests/Png/Test/DecoderSequence.lean on the repaired decoder, both (A) and (B). A deliberately false guard is reported by the same harness.\n6. `projects/libpng/tools/verify.sh` on the unchanged tree: `verify: packages: ok`, `verify: sources: ok`, `verify: build: ok`, `verify: style: ok`, `verify: axioms: ok`, `verify: lint: ok`, `verify: test: ok`, `verify: ok`. `projects/libpng/tools/check-task.sh proofs/sequence`: `check-task: proofs/sequence: FAILED` (`object file .../Png/Proofs/Sequence.olean of module Png.Proofs.Sequence does not exist`). That is expected: the module cannot be written.\n7. origin/master is two commits ahead of this branch (bf50437, f572a86: tests/Png/Tests.lean with test vectors, and the decoder_diff fuzz harness). Neither touches the spec, decoder, palette, proofs, checks or oracle modules, so the findings hold on it.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-18T06:24:21Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-18T06:24:21Z",
+    "kind": "work",
+    "nonce": "a2c0364196cdd60b",
+    "spec": "dd6f069a6ec80017",
+    "spec_rev": "ce47978e68edf8836b19d6e5de70d31fbd56c303",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "work",
   "pr": null,
   "rounds": 0,
