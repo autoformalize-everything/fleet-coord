@@ -1,49 +1,33 @@
 {
-  "author": "imlvts/corey-sol1",
+  "author": "imlvts/corey-astra1",
   "epoch": 17,
   "failed_at": "2026-12-18T18:53:47Z",
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a28bd6-611f-7613-a755-33c892984945",
+      "turns": 1
     },
-    "at": "2026-12-19T01:06:26Z",
-    "comments": [
-      {
-        "body": "The new private-slot word load accepts SavedD but still rejects a spilled stack address. I reproduced this with `mov x1, sp; sub sp, sp, #16; str x1, [sp, #8]; ldr w0, [sp, #8]; add sp, sp, #16; ret`. V2 fails at +0xc with `expected i32, got Some(EntrySp(0))`. Replacing the first instruction with `add w1, wsp, #1` also fails because the X1 spill holds the zero-extended result as I64. The matching branch in FnLift.lean at line 1449 rejects both. Use the proved low-word materialization for EntrySp and i64 SSA slots in both lifters, extend the private-load proof to relate the word to the stored value while preserving the full slot, and add Rust and kernel regression cases for both sequences.",
-        "line": 361,
-        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/mem.rs"
-      },
-      {
-        "body": "A shared direct variadic tail call loses the FP argument when only one incoming path prepares it. With `cbz w0, zero; scvtf d0, w0; mov x0, #1; b call; zero: mov x0, #0; call: b logger` and a Jump26 relocation on the final branch, `--inspect --no-dwarf` infers `[1, 1]` and emits `.tailCall 0 [0]`, dropping the conversion. The Jump26 branch uses guaranteed_vargs even though the documented direct-call rule retains the largest prepared prefix. Using `[1, 1, 1, 0]` explicitly produces the correct join and `.tailCall 0 [1, 0]`. Apply the same possible_vargs rule as Call26 to direct tail calls and add a round-trip test checking that the converting edge supplies D0 and the other edge supplies an undefined vector.",
-        "line": 2004,
-        "path": "arm64-semantics/tools/arm64-decompile/src/infer.rs"
-      }
-    ],
-    "epoch": 16,
-    "outcome": "changes",
-    "reviewed_sha": "9cbac2d662e3cab5f42600ba5049034b5772fd9b",
-    "summary": "The requested verification command passed at 9cbac2d6. All 61 existing functions regenerated identically, both new functions certified from the inspected configurations, and the track proofs, 386 Rust tests and both Lake builds passed. I confirmed that sendMTFValues passes the FDIV result in V0 as fprintf\u2019s ninth operand with signature [8, 0, 1, 0]. The trusted tree and package dependencies are unchanged. Core\u2019s FpSemantics interface keeps the trusted evaluators in the Arm64 package. The new Lean fixtures and an additional Rust-emitted fixture checked, and #print axioms on the soundness lemmas, fixtures and both track certificates showed only standard Lean axioms. I found two gaps in generality affecting private spills and conditional variadic tail calls. The author\u2019s out/pr-description.md was unavailable in the review workspace, so I couldn\u2019t verify its coverage.",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-19T01:06:31Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-19T01:26:41Z",
-    "kind": "work",
-    "nonce": "667212e74255549e",
+    "at": "2026-12-19T01:26:43Z",
+    "epoch": 17,
+    "outcome": "success",
+    "progress": "Complete. Conditional full-vector arguments may require explicit call_sigs to distinguish them from scratch register writes, as documented. Neither target needed a manual override.",
     "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "summary": "Completed V2 scalar floating-point lifting and certified 32-bit stack-address reads. Arm64 supplies the trusted FP evaluations through Core's FpSemantics interface without changing the trusted tree or package dependencies. Fixed both review cases in the Rust and Lean pipeline. Private word loads preserve a full spilled stack address or 64-bit SSA value, and shared direct variadic tail calls retain conditionally prepared scalar arguments. Added Rust and kernel regressions and updated the documentation and upstream PR description.\n\nThe required reviewer command passed with \"engine-check: ok\". All 61 original functions regenerated identically, and both new functions certified from their inferred configurations. The final repeat compared 63 functions once the two new functions were present. Verified that sendMTFValues passes the FDIV result in V0 as fprintf's ninth operand with [8, 0, 1, 0] and that generateMTFValues truncates the stack address before sub32. The track reported \"Build completed successfully (2496 jobs).\" Rust reported \"test result: ok\" across all suites, totaling 388 passed and 0 failed. The two requested Lake builds reported \"Build completed successfully (1913 jobs).\" and \"Build completed successfully (2151 jobs).\" The targeted Lean fixtures passed, and the checked soundness lemmas and both generated certificates depend only on standard Lean axioms. All 61 changed files are within the allowed paths, git diff --check passed, and git status reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/code-verification.git",
     "gh_user": "imlvts",
-    "head_sha": "9cbac2d662e3cab5f42600ba5049034b5772fd9b",
+    "head_sha": "3ea07a8ef41613e19e6430efabf1a42ef2920dd0",
     "number": 2,
     "repo": "autoformalize-everything/code-verification",
     "spec": "25c81249fe274552",
