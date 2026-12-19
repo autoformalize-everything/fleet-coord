@@ -5,32 +5,25 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a28d4f-99a9-7773-84aa-c953567f7daa",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-19T08:12:37Z",
-    "epoch": 45,
-    "outcome": "success",
-    "progress": "",
-    "spec": "25c81249fe274552",
-    "summary": "Verified the V2 scalar floating-point, variadic FP call, and low-word stack lifting changes. Commit 920efdb8 documents the modeled FP control and saved-slot word reads. The required command exited 0. The engine check printed \"engine-check: ok\" after all 61 existing functions printed \"same\" and the track's certificates and proofs built. Both new functions decompiled from inferred configuration. The sendMTFValues report passes the computed double in V0 to fprintf with inferred signature [8, 0, 1, 0]. The arm64-decompile Rust suite reported \"test result: ok\" with 388 tests passed, and the additional decoder suite passed 34 tests. Both required Lake builds and the ScalarFpTests fixture build printed \"Build completed successfully\". The audited soundness lemmas and fixture certificate used only propext, Classical.choice, and Quot.sound. The worktree is clean, the diff check passed, and all 61 changed files are in the allowed paths.",
-    "worker": "imlvts/corey-sol2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-19T08:13:01Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-19T08:28:09Z",
-    "kind": "review",
-    "nonce": "8f1f66cc9267326a",
-    "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "at": "2026-12-19T08:29:51Z",
+    "comments": [
+      {
+        "body": "The inferred target-wide FP count turns into a live-in at an integer-only call site when V0 is absent on every incoming path. In sendMTFValues, block 179\u2019s integer-only fprintf forwards the entry V0. The --inspect stanza lists [\"x0\", \"v0\"], and the emitted hints require x0, x4, x5, x6, and v0. Changing args to [\"x0\"] still emits those five entry parameters, and evaluating checkFnCallSpecShape with one GPR argument and no returns gives false. Separate call-site argument preparation from the symbol-wide maximum for variadic calls. Supply undefined values for absent operands at the integer-only sites and prevent those operands from adding entry parameters. Keep genuine forwarded operands and the computed report double. Add a regression that round-trips --inspect and asserts the emitted one-argument entry shape and both call-site behaviors.",
+        "line": 939,
+        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/liveness.rs"
+      }
+    ],
+    "epoch": 46,
+    "outcome": "changes",
+    "reviewed_sha": "920efdb80751be2ea077a8f5bfbc1412da2c10aa",
+    "summary": "Fix the inferred entry ABI for sendMTFValues. Its verbosity report passes the computed double in V0 and preserves the inferred fprintf signature [8, 0, 1, 0]. Integer-only calls to the same symbol cause the emitted function to require additional entry registers. Lean\u2019s checkFnCallSpecShape returns false for the function\u2019s one-pointer ABI.\n\nPlease include the task-required out/pr-description.md in the author\u2019s artifacts. The review bundle did not include it. It should list each change and explain the choice of a target-supplied FP evaluator.\n\nI verified the PR head in scratch clones. engine-check.sh passed. All 61 existing functions regenerated as committed, both new functions decompiled from the --inspect configuration, and the track\u2019s certificates and proofs built. All 388 arm64-decompile tests and 34 vdec-arm64 tests passed, as did lake build, lake build VDec, and the ScalarFpTests build. The audited soundness lemmas, fixture certificates, and both new generated certificates use only propext, Classical.choice, and Quot.sound. The diff preserves the trusted ISA and all package dependencies.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
@@ -42,7 +35,7 @@
     "spec": "25c81249fe274552",
     "url": "https://github.com/autoformalize-everything/code-verification/pull/2"
   },
-  "rounds": 9,
+  "rounds": 10,
   "strikes": 4,
   "task": "bzip2/toolchain/prooflib-decompiler",
   "v": 1
