@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 49,
+  "epoch": 50,
   "failed_at": "2026-12-19T06:37:43Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Completed V2 scalar FP and stack-word lifting. Fixed the reviewed spill joins in Rust and Lean. Full X spills pass an i64 argument without an alloca. Mixed X/W stores use the promoted slot and materialize the entry SP as data so the upper bytes survive. Added Rust and kernel regressions, updated the guides and wrote out/pr-description.md. The required command exited 0 with \"engine-check: ok\", 390 arm64-decompile tests passing with \"0 failed\", and \"Build completed successfully (1913 jobs).\" and \"Build completed successfully (2151 jobs).\" All 61 committed blocks regenerated unchanged. Both new functions decompiled with raw --inspect stanzas, and both track certificates and the track proofs built. Verified that block 28 passes division result %44 as V0 to fprintf with the track signature [8, 0, 1, 0]. The 34 vdec-arm64 tests and ScalarFpTests passed. #print axioms reported only propext, Classical.choice and Quot.sound across 30 engine declarations and both generated certificates. All changes are in scope, with no trusted or dependency edits. Git reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-19T09:24:09Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-19T09:24:09Z",
+    "kind": "review",
+    "nonce": "5965f737672ba48f",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
