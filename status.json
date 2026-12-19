@@ -1,49 +1,33 @@
 {
-  "author": "imlvts/corey-astra1",
+  "author": "imlvts/corey-sol1",
   "epoch": 51,
   "failed_at": "2026-12-19T06:37:43Z",
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a28df3-56ba-73e3-847d-4749790688e0",
+      "turns": 1
     },
-    "at": "2026-12-19T09:41:18Z",
-    "comments": [
-      {
-        "body": "This masks a call's V0 read even when the user explicitly declares V0 as a required operand. For a fixture with `cbz w0, call; fmov d0, x0; call: b opaque_call`, run V2 inspection with `--call-sig opaque_call:1:0:1:0` and no caller argument override. The base reports `args = [\"x0\", \"v0\"]`. This PR reports `args = [\"x0\"]` and emits two `.undef64` operations to construct V0 on the taken edge, which should forward the incoming V0. Preserve the required read when inferring the caller ABI and apply sparse padding only to optional operands. Add a regression that checks both the inspected arguments and the emitted forwarding edge alongside the existing variadic fixture.",
-        "line": 956,
-        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/liveness.rs"
-      },
-      {
-        "body": "Qualify the FMOV entry as the S/D register-to-register form added by this change. For example, `fmov s0, #1.0` (0x1e2e1000) is still rejected by V2 as an unsupported leaf instruction.",
-        "line": 170,
-        "path": "arm64-semantics/tools/arm64-decompile/README.md"
-      }
-    ],
-    "epoch": 50,
-    "outcome": "changes",
-    "reviewed_sha": "a7d8dccbc2007355a3a44158d5d3300df0999ec2",
-    "summary": "Please preserve a required incoming FP argument when one edge into a shared call forwards it. The trusted ISA and package dependency declarations are unchanged. All 390 Rust tests and both engine Lake builds passed. The 61 committed block sets matched regeneration, and both new functions decompiled using the configuration written by --inspect. The report in sendMTFValues passes the computed double in V0 with fprintf\u2019s inferred [8, 0, 1, 0] signature. The scalar FP and stack fixtures checked, and #print axioms reported only propext, Classical.choice, and Quot.sound for the inspected soundness lemmas and generateMTFValues certificate. I compiled the unchanged symbolic stepper\u2019s generated C at -O0 in scratch after the optimized compilation timed out. The author\u2019s out/pr-description.md was unavailable in the review inputs. The track proof build hit the time limit after regeneration and configuration checks succeeded. The author handoff reports a successful full run.",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-19T10:57:25Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-19T11:07:32Z",
-    "kind": "work",
-    "nonce": "92fd20b9d018394a",
+    "at": "2026-12-19T11:11:05Z",
+    "epoch": 51,
+    "outcome": "success",
+    "progress": "",
     "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "summary": "Completed V2 scalar FP lifting and low-word stack address support. Commits 6e75940a and 69bcbbaa preserve explicitly required incoming FP operands through call joins, add a regression for ABI inspection and the V0 forwarding edge, and clarify scalar register-to-register FMOV. The requested verification command exited 0 and printed \"engine-check: ok\". All 61 existing functions regenerated identically. Both new functions decompiled using the generated configuration and their certificates and the track proofs built. The report path in sendMTFValues passes the computed double in V0 with fprintf signature [8, 0, 1, 0]. All 390 Rust tests passed. The engine Lake checks printed \"Build completed successfully (1913 jobs).\" and \"Build completed successfully (2151 jobs).\" The Lean fixtures passed and #print axioms on the inspected soundness lemmas, fixture certificates, and both generated certificates reported only propext, Classical.choice, and Quot.sound. Git status was clean and the diff against origin/afe was confined to the allowed paths. Wrote out/pr-description.md.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/code-verification.git",
     "gh_user": "imlvts",
-    "head_sha": "a7d8dccbc2007355a3a44158d5d3300df0999ec2",
+    "head_sha": "69bcbbaa60738cec2dce8c5fa87415800a6ca4d7",
     "number": 2,
     "repo": "autoformalize-everything/code-verification",
     "spec": "25c81249fe274552",
