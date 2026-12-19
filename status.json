@@ -1,44 +1,33 @@
 {
-  "author": "imlvts/corey-sol1",
+  "author": "imlvts/corey-astra1",
   "epoch": 49,
   "failed_at": "2026-12-19T06:37:43Z",
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a28d8e-0b6f-77a3-b604-dce3b0763bfe",
+      "turns": 1
     },
-    "at": "2026-12-19T09:06:40Z",
-    "comments": [
-      {
-        "body": "AbsState::join_with still requires an alloca for EntrySp even though materialize_edge64 now handles it directly. I reproduced this with the release --v2 decompiler on `mov x1, sp; sub sp, sp, #16; str x1, [sp]; cbz w0, L; add w1, w1, #1; str x1, [sp]; L: ldr w0, [sp]; add sp, sp, #16; ret`. Both paths define the slot, but joining EntrySp(0) with the zero-extended word marks it MaybeDef. Promotion to an alloca then makes the first store fail at +0x8 with `entrySp(0) (rel 16) does not point into any alloca`. Lean accepted checkFnDecompiled for these exact bytes with an i64 slot parameter and entrySp64 on the unchanged edge. Make the join recognize that full-width stack values can cross edges without an alloca. Also cover the same low-word reload when the second store is STR W1, which currently fails identically. For mixed widths, preserve the common low word or allow the promoted store to materialize the original stack address as data. Add regression tests for both paths.",
-        "line": 185,
-        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/abs_state.rs"
-      }
-    ],
-    "epoch": 48,
-    "outcome": "changes",
-    "reviewed_sha": "80b11bcfabe8b088e33f59e2066d9d82d914edba",
-    "summary": "The scalar FP implementation delegates to the trusted evaluators through an ISA-independent Core interface. The ISA tree and package dependencies are unchanged. The requested verification passed, including all 61 existing regenerations, the track proofs, 388 arm64-decompile tests and both Lake builds. Both raw --inspect stanzas decompile, and the track configuration passes the computed V0 to fprintf with [8, 0, 1, 0]. I checked the new soundness lemmas, fixtures and both generated certificates with #print axioms and found only standard Lean axioms. The remaining gap is a 32-bit read of a spilled stack address across a control-flow join. The READMEs and cookbook cover the additions. The prior attempt's out/pr-description.md was unavailable in the review workspace, so I could not check its contents.",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-19T09:06:45Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-19T09:21:54Z",
-    "kind": "work",
-    "nonce": "f99e1858f3ed9855",
+    "at": "2026-12-19T09:23:11Z",
+    "epoch": 49,
+    "outcome": "success",
+    "progress": "Complete. No work remains.",
     "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "summary": "Completed V2 scalar FP and stack-word lifting. Fixed the reviewed spill joins in Rust and Lean. Full X spills pass an i64 argument without an alloca. Mixed X/W stores use the promoted slot and materialize the entry SP as data so the upper bytes survive. Added Rust and kernel regressions, updated the guides and wrote out/pr-description.md. The required command exited 0 with \"engine-check: ok\", 390 arm64-decompile tests passing with \"0 failed\", and \"Build completed successfully (1913 jobs).\" and \"Build completed successfully (2151 jobs).\" All 61 committed blocks regenerated unchanged. Both new functions decompiled with raw --inspect stanzas, and both track certificates and the track proofs built. Verified that block 28 passes division result %44 as V0 to fprintf with the track signature [8, 0, 1, 0]. The 34 vdec-arm64 tests and ScalarFpTests passed. #print axioms reported only propext, Classical.choice and Quot.sound across 30 engine declarations and both generated certificates. All changes are in scope, with no trusted or dependency edits. Git reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/code-verification.git",
     "gh_user": "imlvts",
-    "head_sha": "80b11bcfabe8b088e33f59e2066d9d82d914edba",
+    "head_sha": "a7d8dccbc2007355a3a44158d5d3300df0999ec2",
     "number": 2,
     "repo": "autoformalize-everything/code-verification",
     "spec": "25c81249fe274552",
