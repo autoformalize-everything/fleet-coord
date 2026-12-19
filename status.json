@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 42,
+  "epoch": 43,
   "failed_at": "2026-12-19T04:29:42Z",
   "last": {
     "agent": {
@@ -25,7 +25,16 @@
     "summary": "",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-19T05:24:10Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-19T05:24:10Z",
+    "kind": "work",
+    "nonce": "014e9977a65af98f",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
