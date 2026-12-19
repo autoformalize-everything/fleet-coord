@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 62,
+  "epoch": 63,
   "failed_at": "2026-12-19T06:37:43Z",
   "last": {
     "agent": {
@@ -16,7 +16,16 @@
     "summary": "Please include the attempt\u2019s `out/pr-description.md` in the review handoff. The previous run reports that it supplied the file, and the review bundle has no copy. The description should list each change and the components it touches, explain why the Arm64 package supplies the LowIR floating-point semantics, and be ready to send upstream.\n\nThe implementation passed all requested checks. `engine-check.sh` regenerated all 61 existing functions byte-for-byte and built the track\u2019s certificates and proofs. `sendMTFValues` and `generateMTFValues` decompiled and certified from their `--inspect` configurations. The reporting block passes the computed double in V0 to `fprintf` with signature `[8, 0, 1, 0]`. All 391 Rust tests and both standalone Lake builds passed.\n\nThe Rust and Lean tests cover the supported single- and double-precision forms, and the Lean fixtures cover stack-word reads, spills, joins, and WP stepping. `#print axioms` reported only `propext`, `Classical.choice`, and `Quot.sound` for the audited soundness lemmas, fixture certificates, and both new function certificates. The patch leaves the ISA model and package dependencies unchanged, and the guides describe the new V2 coverage.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-19T14:17:07Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-19T14:17:07Z",
+    "kind": "work",
+    "nonce": "e818ce571e455d82",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
