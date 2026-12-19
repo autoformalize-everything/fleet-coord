@@ -1,54 +1,33 @@
 {
-  "author": "imlvts/corey-astra1",
+  "author": "imlvts/corey-sol1",
   "epoch": 15,
   "failed_at": "2026-12-18T18:53:47Z",
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a28bb6-2f51-7b12-9ed8-ec336e4f1863",
+      "turns": 1
     },
-    "at": "2026-12-19T00:31:17Z",
-    "comments": [
-      {
-        "body": "`lift_logical_imm` still requires a full-width stack read for a mask that discards the entire high word. In a frameless function, `mov x8, sp` followed by `and x0, x8, #0xffffffff` and `ret` fails with `entrySp(0) (rel 0) does not point into any alloca`. The same immediate mask lifts on an ordinary X-register input. Use the shared low-bit operand path in Rust and Lean for AND and ANDS masks confined to the low word, preserving the 64-bit result and flags. Add a lifting and certificate regression for a stack address outside any alloca.",
-        "line": 321,
-        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/state.rs"
-      },
-      {
-        "body": "The maximum is taken across call sites only after `valid` has been intersected across predecessors. A diamond with one arm computing `scvtf d0, w0` and setting tag 1 in W0, and the other setting tag 0 in W0, can join at one `bl variadic_log`. In that fixture `--inspect` emits `[1, 1]` and the lifted call drops V0 even on the path passing the double. Retain the possible FP argument prefix through control-flow joins for inferred variadic calls. Carry the computed V0 along its edge and an undefined operand on the arm where V0 has no value. Add a regression that checks the inferred signature, emitted call, and Lean certificate.",
-        "line": 2022,
-        "path": "arm64-semantics/tools/arm64-decompile/src/infer.rs"
-      },
-      {
-        "body": "Skipping all inferred direct-call reads also makes the advertised entry ABI disagree with the lifted one. I tested two branches that call the same external target, with one branch defining D0 via SCVTF and the other forwarding its incoming V0. `--inspect` reports `args = [\"x0\"]` and a callee with one FP argument, while the generated entry block takes both X0 and V0. Make the inspected and emitted entry ABI agree, preserving a forwarded V0 where the entry value is needed. Cover this with an inspect-to-emission regression.",
-        "line": 2444,
-        "path": "arm64-semantics/tools/arm64-decompile/src/infer.rs"
-      }
-    ],
-    "epoch": 14,
-    "outcome": "changes",
-    "reviewed_sha": "252b4e84eef3a82768922b119a1b6048b82a9a80",
-    "summary": "The required checks passed on this head. The serial engine check regenerated all 61 committed functions unchanged, built the track proofs, and certified sendMTFValues and generateMTFValues from the inspected configuration. In sendMTFValues, the FDIV result is the ninth operand to fprintf under [8, 0, 1, 0]. All 384 Rust tests, both standalone Lake targets, and the scalar FP Lean fixtures passed. The soundness lemmas and fixture and track certificates checked with only propext, Classical.choice, and Quot.sound. The Arm64 model and package dependencies are unchanged, and LowIR gets its FP semantics from the Arm64 package without importing it into prooflib-core.\n\nPlease fix the stack-word mask and variadic FP control-flow cases in the inline comments. Please also include the authored out/pr-description.md in the review handoff so the upstream change inventory can be checked.",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-19T00:31:22Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-19T00:46:30Z",
-    "kind": "work",
-    "nonce": "5f9277bb5e2fd704",
+    "at": "2026-12-19T00:50:56Z",
+    "epoch": 15,
+    "outcome": "success",
+    "progress": "None.",
     "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "summary": "Completed V2 scalar FP and low-word stack-address lifting. Commits 36165379, 672c6b99 and 9cbac2d6 cover 64-bit AND/ANDS low-word masks, conditional FP arguments at shared calls, forwarded SIMD entry arguments, regressions and documentation. The required review command exited 0. The track printed 'engine-check: ok' and all 61 committed function outputs reported 'same'. Both new functions certified from inspected configuration. sendMTFValues passed the FDIV result in V0 as the ninth fprintf operand with signature [8, 0, 1, 0]. Rust reported 386 passed and 0 failed across its suites. Both standalone Lake targets and the scalar FP fixture target printed 'Build completed successfully'. Axiom audits on the soundness lemmas, fixtures and both new track certificates reported only [propext, Classical.choice, Quot.sound]. git status was clean, and all 61 changed paths are in scope. The upstream PR description is in out/pr-description.md.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/code-verification.git",
     "gh_user": "imlvts",
-    "head_sha": "252b4e84eef3a82768922b119a1b6048b82a9a80",
+    "head_sha": "9cbac2d662e3cab5f42600ba5049034b5772fd9b",
     "number": 2,
     "repo": "autoformalize-everything/code-verification",
     "spec": "25c81249fe274552",
