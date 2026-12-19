@@ -5,40 +5,29 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a28e4e-4f95-7c33-bf10-badd9724f1f8",
+      "turns": 1
     },
-    "at": "2026-12-19T11:29:24Z",
-    "comments": [
-      {
-        "body": "This suppresses a conditionally prepared FP argument even when the resolved sibling signature requires it. A caller with words `34000040 9e670000 14000000` branches over `fmov d0, x0` to a tail call. The same-file callee has `fmov x0, d0` followed by `ret`, so both engines infer callee signature `[0, 1, 1, 0]`. The base infers caller args `[x0, v0]`. This head infers `[x0]` and emits an undefined vector on the edge that skips the move. This reproduces with both atom and symbol relocations resolved to the same-file callee. Keep required FP operands live for resolved fixed-signature callees, and reserve optional operands for deliberately sparse call signatures. Add a regression for the inferred caller ABI and the emitted edge.",
-        "line": 944,
-        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/liveness.rs"
-      }
-    ],
-    "epoch": 54,
-    "outcome": "changes",
-    "reviewed_sha": "69bcbbaa60738cec2dce8c5fa87415800a6ca4d7",
-    "summary": "The variadic FP liveness changes drop a real incoming operand at a fixed-signature sibling tail call. Preserve that operand and add a regression for the inspected ABI and emitted edge.\n\nPlease include the required `out/pr-description.md` in the attempt\u2019s deliverables. Describe the scalar FP lifting, tests, the choice of ISA-supplied FP semantics, and the stack-address, spill, and call-inference changes. Keep the description suitable for upstream. The review bundle did not include this file.\n\nThe trusted ISA tree and package dependencies are unchanged. All 61 existing track functions regenerated identically. Both new functions emitted blocks from the inspection-generated configuration. The generated report in `sendMTFValues` passes the division result in `v0` to `fprintf` with signature `[8, 0, 1, 0]`. Rust unit and integration tests passed. Both requested engine Lake builds passed. The scalar FP, stack-read, and fixture axioms inspected were limited to `propext`, `Classical.choice`, and `Quot.sound`. The existing track proofs and both new certificates checked. The single-file certificate for `sendMTFValues` reached the review timeout. Its eight-shard build checked successfully in scratch, and all 184 LowIR block bodies matched the inspection-generated output exactly.",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-19T12:36:47Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-19T12:51:54Z",
-    "kind": "work",
-    "nonce": "47f8a38a144295df",
+    "at": "2026-12-19T12:52:14Z",
+    "epoch": 55,
+    "outcome": "success",
+    "progress": "Complete.",
     "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "summary": "Completed VDec V2 scalar FP and low-word stack-address lifting with ISA-supplied FP semantics, spill handling, variadic FP calls, and Lean and Rust coverage. Commit 2b0373e7 preserves incoming FP arguments at fixed-signature sibling calls and tests the inspected ABI and emitted edge for atom and symbol relocations. The required verification command exited 0. It printed \"engine-check: ok\", regenerated all 61 tracked functions identically, and built both new certificates and the existing track proofs. sendMTFValues passes its FP division result in v0 to fprintf with signature [8, 0, 1, 0]. Cargo reported \"test result: ok\" across its suites (391 passed, 0 failed). The two engine Lake builds reported \"Build completed successfully (1913 jobs).\" and \"Build completed successfully (2151 jobs).\" The scalar FP fixture target reported \"Build completed successfully (2155 jobs).\" The sampled soundness lemmas and fixture certificate reported \"[propext, Classical.choice, Quot.sound]\". git status reported \"nothing to commit, working tree clean\" and the branch diff contains only the allowed directories. Wrote out/pr-description.md for upstream.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/code-verification.git",
     "gh_user": "imlvts",
-    "head_sha": "69bcbbaa60738cec2dce8c5fa87415800a6ca4d7",
+    "head_sha": "2b0373e797b277a0a17605a46de6b91b974d68fb",
     "number": 2,
     "repo": "autoformalize-everything/code-verification",
     "spec": "25c81249fe274552",
