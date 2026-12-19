@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 48,
+  "epoch": 49,
   "failed_at": "2026-12-19T06:37:43Z",
   "last": {
     "agent": {
@@ -22,7 +22,16 @@
     "summary": "The scalar FP implementation delegates to the trusted evaluators through an ISA-independent Core interface. The ISA tree and package dependencies are unchanged. The requested verification passed, including all 61 existing regenerations, the track proofs, 388 arm64-decompile tests and both Lake builds. Both raw --inspect stanzas decompile, and the track configuration passes the computed V0 to fprintf with [8, 0, 1, 0]. I checked the new soundness lemmas, fixtures and both generated certificates with #print axioms and found only standard Lean axioms. The remaining gap is a 32-bit read of a spilled stack address across a control-flow join. The READMEs and cookbook cover the additions. The prior attempt's out/pr-description.md was unavailable in the review workspace, so I could not check its contents.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-19T09:06:45Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-19T09:06:45Z",
+    "kind": "work",
+    "nonce": "f99e1858f3ed9855",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
