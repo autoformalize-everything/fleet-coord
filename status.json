@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 16,
+  "epoch": 17,
   "failed_at": "2026-12-18T18:53:47Z",
   "last": {
     "agent": {
@@ -27,7 +27,16 @@
     "summary": "The requested verification command passed at 9cbac2d6. All 61 existing functions regenerated identically, both new functions certified from the inspected configurations, and the track proofs, 386 Rust tests and both Lake builds passed. I confirmed that sendMTFValues passes the FDIV result in V0 as fprintf\u2019s ninth operand with signature [8, 0, 1, 0]. The trusted tree and package dependencies are unchanged. Core\u2019s FpSemantics interface keeps the trusted evaluators in the Arm64 package. The new Lean fixtures and an additional Rust-emitted fixture checked, and #print axioms on the soundness lemmas, fixtures and both track certificates showed only standard Lean axioms. I found two gaps in generality affecting private spills and conditional variadic tail calls. The author\u2019s out/pr-description.md was unavailable in the review workspace, so I couldn\u2019t verify its coverage.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-19T01:06:31Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-19T01:06:31Z",
+    "kind": "work",
+    "nonce": "667212e74255549e",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
