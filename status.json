@@ -5,31 +5,18 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a28c1b-8549-7823-b93e-636379466ff8",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-19T02:43:34Z",
-    "epoch": 19,
-    "outcome": "success",
-    "progress": "",
-    "spec": "25c81249fe274552",
-    "summary": "Supplied the upstream PR description and clarified scalar conversion widths and scales in commit dab6f33d. The required command exited 0 and reported \u201cengine-check: ok\u201d after \u201cBuild completed successfully (2496 jobs).\u201d All 61 committed functions reported \u201csame\u201d. Both new functions decompiled from the inferred configurations and Lean checked both certificates. The generated sendMTFValues passes the FDIV result in V0 to fprintf with [8, 0, 1, 0]. All 388 Rust tests passed with 0 failures. The standalone Lake builds reported \u201cBuild completed successfully (1913 jobs).\u201d and \u201cBuild completed successfully (2151 jobs).\u201d The audited soundness lemmas, fixtures and generated certificates depend only on propext, Classical.choice and Quot.sound. Git reported \u201cnothing to commit, working tree clean\u201d and all 61 changed paths are in the allowed directories.",
-    "worker": "imlvts/corey-sol2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-19T03:41:40Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-19T03:41:40Z",
-    "kind": "review",
-    "nonce": "a3cbc69786ed0629",
-    "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "at": "2026-12-19T03:42:11Z",
+    "comments": [],
+    "epoch": 20,
+    "outcome": "abstain",
+    "reviewed_sha": "dab6f33d5eb37bcbda87cf35f3afdda47a4d8223",
+    "summary": "review ended without a verdict (exit)",
     "worker": "imlvts/corey-daybreak1"
   },
+  "lease": null,
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
