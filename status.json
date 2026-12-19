@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 13,
+  "epoch": 14,
   "failed_at": "2026-12-18T18:53:47Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Completed the V2 scalar FP and low-word stack work in Rust and Lean. The Arm64 FpSemantics instance uses the trusted FP definitions and keeps prooflib-core ISA-independent. Fixed both review cases by proving which source bits 64-bit bitfields use and passing the full entry-SP value through i64 block joins before truncation. Added Rust and Lean regressions and updated the documentation and out/pr-description.md. The required command exited 0 with \"engine-check: ok\", \"Build completed successfully (2496 jobs).\", 384 Rust tests passed with 0 failures, and both engine builds reported \"Build completed successfully (1913 jobs).\" and \"Build completed successfully (2151 jobs).\" All 61 committed functions regenerated unchanged. Both new functions certified with inferred configuration. Verified that sendMTFValues passes the FDIV result in V0 as fprintf\u2019s ninth operand under [8, 0, 1, 0]. The separate Lean fixture build reported \"Build completed successfully (2155 jobs).\" All five review examples certified. #print axioms found only propext, Classical.choice and Quot.sound across 39 lifting lemmas and fixture theorems, the five examples and both new track certificates. git diff --check passed. All 59 changed files are within the permitted paths, and git status reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-19T00:16:28Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-19T00:16:28Z",
+    "kind": "review",
+    "nonce": "1f035d7402341280",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
