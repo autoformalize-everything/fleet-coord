@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 14,
+  "epoch": 15,
   "failed_at": "2026-12-18T18:53:47Z",
   "last": {
     "agent": {
@@ -32,7 +32,16 @@
     "summary": "The required checks passed on this head. The serial engine check regenerated all 61 committed functions unchanged, built the track proofs, and certified sendMTFValues and generateMTFValues from the inspected configuration. In sendMTFValues, the FDIV result is the ninth operand to fprintf under [8, 0, 1, 0]. All 384 Rust tests, both standalone Lake targets, and the scalar FP Lean fixtures passed. The soundness lemmas and fixture and track certificates checked with only propext, Classical.choice, and Quot.sound. The Arm64 model and package dependencies are unchanged, and LowIR gets its FP semantics from the Arm64 package without importing it into prooflib-core.\n\nPlease fix the stack-word mask and variadic FP control-flow cases in the inline comments. Please also include the authored out/pr-description.md in the review handoff so the upstream change inventory can be checked.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-19T00:31:22Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-19T00:31:22Z",
+    "kind": "work",
+    "nonce": "5f9277bb5e2fd704",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
