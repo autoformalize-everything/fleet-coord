@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 70,
+  "epoch": 71,
   "failed_at": "2026-12-19T14:30:32Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Completed the V2 scalar FP and 32-bit stack-address task. Commit 3c003d6c allows immediate ADD and SUB to form GPR addresses outside the frame in Rust and Lean, and adds positive and negative offset fixtures. The required verification command exited 0 and printed 'engine-check: ok'. All 61 existing block sets regenerated as committed, both new functions decompiled and certified from inspected configs, and the track proofs built. The sendMTFValues report passes the double result in v0 with fprintf signature [8, 0, 1, 0]. All 392 Rust tests passed with 0 failures. The default and VDec Lake builds printed 'Build completed successfully (1913 jobs).' and 'Build completed successfully (2151 jobs).' The Lean fixtures also built successfully. #print axioms reported only propext, Classical.choice, and Quot.sound for the audited soundness lemmas, fixtures, and both new certificates. Git reported 'nothing to commit, working tree clean' and all 61 changed paths are in scope. The upstream PR description is in out/pr-description.md.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-19T18:57:21Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-19T18:57:21Z",
+    "kind": "review",
+    "nonce": "a235068078ff9428",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
