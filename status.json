@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 68,
+  "epoch": 69,
   "failed_at": "2026-12-19T14:30:32Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Wrote out/pr-description.md for the committed V2 scalar FP, variadic call and low-word stack address changes at 27a70dc2. The required verification printed \"engine-check: ok\". All 61 existing block sets matched, the track proofs built, and both new functions decompiled and certified from inspected configurations. The sendMTFValues IR passes the FDIV result as V0 to fprintf with signature [8, 0, 1, 0]. Cargo reported \"0 failed\" in every suite with 391 tests passed in total. Lake reported \"Build completed successfully (1913 jobs).\" and \"Build completed successfully (2151 jobs).\" The audited soundness lemmas, fixtures and both generated certificates use only propext, Classical.choice and Quot.sound. Git reported \"nothing to commit, working tree clean\". All 61 changed files are in scope and the package dependencies match the base.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-19T18:25:57Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-19T18:25:57Z",
+    "kind": "review",
+    "nonce": "d68c29792c88f799",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
