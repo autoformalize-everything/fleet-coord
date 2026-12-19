@@ -5,32 +5,25 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a28d6e-f1c2-7ff3-861e-f38b3b5a566f",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-19T08:49:37Z",
-    "epoch": 47,
-    "outcome": "success",
-    "progress": "",
-    "spec": "25c81249fe274552",
-    "summary": "Completed scalar S/D floating-point and low-word stack-address lifting in VDec V2. Commit 80b11bcf fixes sparse variadic operands and adds a regression for inspect-to-config round trips. sendMTFValues has one GPR argument and no returns, and its report passes the computed V0 to fprintf with signature [8, 0, 1, 0]. The separate integer-only call uses undefined operands for absent arguments. Lean proved checkFnCallSpecShape = true for the one-pointer entry ABI. The required verification command exited 0 and printed \"engine-check: ok\". All 61 existing outputs reported \"same\", both new functions decompiled, and the track build printed \"Build completed successfully (2496 jobs).\" All 388 arm64-decompile and 34 vdec-arm64 tests passed with 0 failures. Both required Lake builds and the ScalarFpTests build printed \"Build completed successfully\". The audited lemmas, fixtures, and both new certificates depend only on propext, Classical.choice, and Quot.sound. The working tree is clean, all 61 changed files are within scope, and pr-description.md is in the out directory.",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-19T08:51:28Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-19T09:06:35Z",
-    "kind": "review",
-    "nonce": "893191952fd4d563",
-    "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "at": "2026-12-19T09:06:40Z",
+    "comments": [
+      {
+        "body": "AbsState::join_with still requires an alloca for EntrySp even though materialize_edge64 now handles it directly. I reproduced this with the release --v2 decompiler on `mov x1, sp; sub sp, sp, #16; str x1, [sp]; cbz w0, L; add w1, w1, #1; str x1, [sp]; L: ldr w0, [sp]; add sp, sp, #16; ret`. Both paths define the slot, but joining EntrySp(0) with the zero-extended word marks it MaybeDef. Promotion to an alloca then makes the first store fail at +0x8 with `entrySp(0) (rel 16) does not point into any alloca`. Lean accepted checkFnDecompiled for these exact bytes with an i64 slot parameter and entrySp64 on the unchanged edge. Make the join recognize that full-width stack values can cross edges without an alloca. Also cover the same low-word reload when the second store is STR W1, which currently fails identically. For mixed widths, preserve the common low word or allow the promoted store to materialize the original stack address as data. Add regression tests for both paths.",
+        "line": 185,
+        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/abs_state.rs"
+      }
+    ],
+    "epoch": 48,
+    "outcome": "changes",
+    "reviewed_sha": "80b11bcfabe8b088e33f59e2066d9d82d914edba",
+    "summary": "The scalar FP implementation delegates to the trusted evaluators through an ISA-independent Core interface. The ISA tree and package dependencies are unchanged. The requested verification passed, including all 61 existing regenerations, the track proofs, 388 arm64-decompile tests and both Lake builds. Both raw --inspect stanzas decompile, and the track configuration passes the computed V0 to fprintf with [8, 0, 1, 0]. I checked the new soundness lemmas, fixtures and both generated certificates with #print axioms and found only standard Lean axioms. The remaining gap is a 32-bit read of a spilled stack address across a control-flow join. The READMEs and cookbook cover the additions. The prior attempt's out/pr-description.md was unavailable in the review workspace, so I could not check its contents.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
@@ -42,7 +35,7 @@
     "spec": "25c81249fe274552",
     "url": "https://github.com/autoformalize-everything/code-verification/pull/2"
   },
-  "rounds": 10,
+  "rounds": 11,
   "strikes": 4,
   "task": "bzip2/toolchain/prooflib-decompiler",
   "v": 1
