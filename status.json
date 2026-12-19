@@ -5,31 +5,18 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a28df3-56ba-73e3-847d-4749790688e0",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-19T11:11:05Z",
-    "epoch": 51,
-    "outcome": "success",
-    "progress": "",
-    "spec": "25c81249fe274552",
-    "summary": "Completed V2 scalar FP lifting and low-word stack address support. Commits 6e75940a and 69bcbbaa preserve explicitly required incoming FP operands through call joins, add a regression for ABI inspection and the V0 forwarding edge, and clarify scalar register-to-register FMOV. The requested verification command exited 0 and printed \"engine-check: ok\". All 61 existing functions regenerated identically. Both new functions decompiled using the generated configuration and their certificates and the track proofs built. The report path in sendMTFValues passes the computed double in V0 with fprintf signature [8, 0, 1, 0]. All 390 Rust tests passed. The engine Lake checks printed \"Build completed successfully (1913 jobs).\" and \"Build completed successfully (2151 jobs).\" The Lean fixtures passed and #print axioms on the inspected soundness lemmas, fixture certificates, and both generated certificates reported only propext, Classical.choice, and Quot.sound. Git status was clean and the diff against origin/afe was confined to the allowed paths. Wrote out/pr-description.md.",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-19T11:11:08Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-19T11:11:08Z",
-    "kind": "review",
-    "nonce": "5374c66ef7c8ebca",
-    "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "at": "2026-12-19T11:11:35Z",
+    "comments": [],
+    "epoch": 52,
+    "outcome": "abstain",
+    "reviewed_sha": "69bcbbaa60738cec2dce8c5fa87415800a6ca4d7",
+    "summary": "review ended without a verdict (exit)",
     "worker": "imlvts/corey-daybreak1"
   },
+  "lease": null,
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
