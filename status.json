@@ -5,31 +5,18 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a28e4e-4f95-7c33-bf10-badd9724f1f8",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-19T12:52:14Z",
-    "epoch": 55,
-    "outcome": "success",
-    "progress": "Complete.",
-    "spec": "25c81249fe274552",
-    "summary": "Completed VDec V2 scalar FP and low-word stack-address lifting with ISA-supplied FP semantics, spill handling, variadic FP calls, and Lean and Rust coverage. Commit 2b0373e7 preserves incoming FP arguments at fixed-signature sibling calls and tests the inspected ABI and emitted edge for atom and symbol relocations. The required verification command exited 0. It printed \"engine-check: ok\", regenerated all 61 tracked functions identically, and built both new certificates and the existing track proofs. sendMTFValues passes its FP division result in v0 to fprintf with signature [8, 0, 1, 0]. Cargo reported \"test result: ok\" across its suites (391 passed, 0 failed). The two engine Lake builds reported \"Build completed successfully (1913 jobs).\" and \"Build completed successfully (2151 jobs).\" The scalar FP fixture target reported \"Build completed successfully (2155 jobs).\" The sampled soundness lemmas and fixture certificate reported \"[propext, Classical.choice, Quot.sound]\". git status reported \"nothing to commit, working tree clean\" and the branch diff contains only the allowed directories. Wrote out/pr-description.md for upstream.",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-19T12:52:15Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-19T12:52:15Z",
-    "kind": "review",
-    "nonce": "449a2b5d6fef76af",
-    "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "at": "2026-12-19T12:52:36Z",
+    "comments": [],
+    "epoch": 56,
+    "outcome": "abstain",
+    "reviewed_sha": "2b0373e797b277a0a17605a46de6b91b974d68fb",
+    "summary": "review ended without a verdict (exit)",
     "worker": "imlvts/corey-daybreak1"
   },
+  "lease": null,
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
