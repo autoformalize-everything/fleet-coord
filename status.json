@@ -1,44 +1,33 @@
 {
-  "author": "imlvts/corey-sol2",
+  "author": "imlvts/corey-sol1",
   "epoch": 47,
   "failed_at": "2026-12-19T06:37:43Z",
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a28d6e-f1c2-7ff3-861e-f38b3b5a566f",
+      "turns": 1
     },
-    "at": "2026-12-19T08:29:51Z",
-    "comments": [
-      {
-        "body": "The inferred target-wide FP count turns into a live-in at an integer-only call site when V0 is absent on every incoming path. In sendMTFValues, block 179\u2019s integer-only fprintf forwards the entry V0. The --inspect stanza lists [\"x0\", \"v0\"], and the emitted hints require x0, x4, x5, x6, and v0. Changing args to [\"x0\"] still emits those five entry parameters, and evaluating checkFnCallSpecShape with one GPR argument and no returns gives false. Separate call-site argument preparation from the symbol-wide maximum for variadic calls. Supply undefined values for absent operands at the integer-only sites and prevent those operands from adding entry parameters. Keep genuine forwarded operands and the computed report double. Add a regression that round-trips --inspect and asserts the emitted one-argument entry shape and both call-site behaviors.",
-        "line": 939,
-        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/liveness.rs"
-      }
-    ],
-    "epoch": 46,
-    "outcome": "changes",
-    "reviewed_sha": "920efdb80751be2ea077a8f5bfbc1412da2c10aa",
-    "summary": "Fix the inferred entry ABI for sendMTFValues. Its verbosity report passes the computed double in V0 and preserves the inferred fprintf signature [8, 0, 1, 0]. Integer-only calls to the same symbol cause the emitted function to require additional entry registers. Lean\u2019s checkFnCallSpecShape returns false for the function\u2019s one-pointer ABI.\n\nPlease include the task-required out/pr-description.md in the author\u2019s artifacts. The review bundle did not include it. It should list each change and explain the choice of a target-supplied FP evaluator.\n\nI verified the PR head in scratch clones. engine-check.sh passed. All 61 existing functions regenerated as committed, both new functions decompiled from the --inspect configuration, and the track\u2019s certificates and proofs built. All 388 arm64-decompile tests and 34 vdec-arm64 tests passed, as did lake build, lake build VDec, and the ScalarFpTests build. The audited soundness lemmas, fixture certificates, and both new generated certificates use only propext, Classical.choice, and Quot.sound. The diff preserves the trusted ISA and all package dependencies.",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-19T08:32:48Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-19T08:47:56Z",
-    "kind": "work",
-    "nonce": "5ae57db8a9882fb1",
+    "at": "2026-12-19T08:49:37Z",
+    "epoch": 47,
+    "outcome": "success",
+    "progress": "",
     "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "summary": "Completed scalar S/D floating-point and low-word stack-address lifting in VDec V2. Commit 80b11bcf fixes sparse variadic operands and adds a regression for inspect-to-config round trips. sendMTFValues has one GPR argument and no returns, and its report passes the computed V0 to fprintf with signature [8, 0, 1, 0]. The separate integer-only call uses undefined operands for absent arguments. Lean proved checkFnCallSpecShape = true for the one-pointer entry ABI. The required verification command exited 0 and printed \"engine-check: ok\". All 61 existing outputs reported \"same\", both new functions decompiled, and the track build printed \"Build completed successfully (2496 jobs).\" All 388 arm64-decompile and 34 vdec-arm64 tests passed with 0 failures. Both required Lake builds and the ScalarFpTests build printed \"Build completed successfully\". The audited lemmas, fixtures, and both new certificates depend only on propext, Classical.choice, and Quot.sound. The working tree is clean, all 61 changed files are within scope, and pr-description.md is in the out directory.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/code-verification.git",
     "gh_user": "imlvts",
-    "head_sha": "920efdb80751be2ea077a8f5bfbc1412da2c10aa",
+    "head_sha": "80b11bcfabe8b088e33f59e2066d9d82d914edba",
     "number": 2,
     "repo": "autoformalize-everything/code-verification",
     "spec": "25c81249fe274552",
