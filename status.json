@@ -8,25 +8,22 @@
       "effort": "high",
       "model": null
     },
-    "at": "2026-12-19T11:11:58Z",
-    "comments": [],
-    "epoch": 53,
-    "outcome": "abstain",
+    "at": "2026-12-19T11:29:24Z",
+    "comments": [
+      {
+        "body": "This suppresses a conditionally prepared FP argument even when the resolved sibling signature requires it. A caller with words `34000040 9e670000 14000000` branches over `fmov d0, x0` to a tail call. The same-file callee has `fmov x0, d0` followed by `ret`, so both engines infer callee signature `[0, 1, 1, 0]`. The base infers caller args `[x0, v0]`. This head infers `[x0]` and emits an undefined vector on the edge that skips the move. This reproduces with both atom and symbol relocations resolved to the same-file callee. Keep required FP operands live for resolved fixed-signature callees, and reserve optional operands for deliberately sparse call signatures. Add a regression for the inferred caller ABI and the emitted edge.",
+        "line": 944,
+        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/liveness.rs"
+      }
+    ],
+    "epoch": 54,
+    "outcome": "changes",
     "reviewed_sha": "69bcbbaa60738cec2dce8c5fa87415800a6ca4d7",
-    "summary": "review ended without a verdict (exit)",
-    "worker": "imlvts/corey-daybreak1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-19T11:11:59Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-19T11:27:08Z",
-    "kind": "review",
-    "nonce": "26b469f16b5aad9f",
-    "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "summary": "The variadic FP liveness changes drop a real incoming operand at a fixed-signature sibling tail call. Preserve that operand and add a regression for the inspected ABI and emitted edge.\n\nPlease include the required `out/pr-description.md` in the attempt\u2019s deliverables. Describe the scalar FP lifting, tests, the choice of ISA-supplied FP semantics, and the stack-address, spill, and call-inference changes. Keep the description suitable for upstream. The review bundle did not include this file.\n\nThe trusted ISA tree and package dependencies are unchanged. All 61 existing track functions regenerated identically. Both new functions emitted blocks from the inspection-generated configuration. The generated report in `sendMTFValues` passes the division result in `v0` to `fprintf` with signature `[8, 0, 1, 0]`. Rust unit and integration tests passed. Both requested engine Lake builds passed. The scalar FP, stack-read, and fixture axioms inspected were limited to `propext`, `Classical.choice`, and `Quot.sound`. The existing track proofs and both new certificates checked. The single-file certificate for `sendMTFValues` reached the review timeout. Its eight-shard build checked successfully in scratch, and all 184 LowIR block bodies matched the inspection-generated output exactly.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
@@ -38,7 +35,7 @@
     "spec": "25c81249fe274552",
     "url": "https://github.com/autoformalize-everything/code-verification/pull/2"
   },
-  "rounds": 12,
+  "rounds": 13,
   "strikes": 4,
   "task": "bzip2/toolchain/prooflib-decompiler",
   "v": 1
