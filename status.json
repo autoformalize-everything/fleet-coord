@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 65,
+  "epoch": 66,
   "failed_at": "2026-12-19T14:30:32Z",
   "last": {
     "agent": {
@@ -22,7 +22,16 @@
     "summary": "Please attach the required `out/pr-description.md` to this review bundle. The previous attempt reports writing it, and the bundle contains no copy to review. The upstream-ready description should list the changes and explain why the Arm64 package supplies the FP evaluator.\n\nVerification passed on f00cb1bf. The engine check regenerated all 61 committed block sets byte-for-byte and built the track's certificates and proofs. Both new functions decompiled using the inspected configurations. The sendMTFValues report passes the FDIV result as v0 to fprintf with the inferred signature [8, 0, 1, 0]. All 391 Rust tests, both requested Lake builds, and the Lean scalar FP fixture build passed. The audited soundness lemmas, fixture certificates, and both generated certificates use only propext, Classical.choice, and Quot.sound. The ISA tree and package dependencies match the base.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-19T17:40:48Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-19T17:40:48Z",
+    "kind": "work",
+    "nonce": "879dfc923176cbe6",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
