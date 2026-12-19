@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 64,
+  "epoch": 65,
   "failed_at": "2026-12-19T14:30:32Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Completed and verified VDec V2 scalar S/D floating-point lifting, saved D-register spills, variadic FP arguments, and general low-word stack-address materialization. Committed the entry-SP documentation clarification as f00cb1bf and wrote out/pr-description.md. The required command exited 0 and reported \"engine-check: ok\". All 61 committed block sets reported \"same\", both new functions decompiled from the inspected configurations, and the track build reported \"Build completed successfully (2496 jobs).\" The generated sendMTFValues call passes the FDIV result as the v0 operand of fprintf with inferred signature [8, 0, 1, 0]. Rust reported \"test result: ok\" for every suite (391 tests passed). The requested Lake builds reported \"Build completed successfully\" for 1913 and 2151 jobs, and the Lean scalar FP fixture target built successfully (2155 jobs). The audited soundness lemmas and certificates, including both generated certificates, reported only propext, Classical.choice, and Quot.sound. Git reported \"nothing to commit, working tree clean\", and all 61 changed files are in scope.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-19T17:25:10Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-19T17:25:10Z",
+    "kind": "review",
+    "nonce": "4f18d0e7fade8ef6",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
