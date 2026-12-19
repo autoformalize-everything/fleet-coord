@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 59,
+  "epoch": 60,
   "failed_at": "2026-12-19T06:37:43Z",
   "last": {
     "agent": {
@@ -16,7 +16,16 @@
     "summary": "review ended without a verdict (exit)",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-19T12:53:47Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-19T12:53:47Z",
+    "kind": "review",
+    "nonce": "78a59ae610f3bb86",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
