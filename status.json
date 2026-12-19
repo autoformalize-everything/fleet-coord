@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 45,
+  "epoch": 46,
   "failed_at": "2026-12-19T06:37:43Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Verified the V2 scalar floating-point, variadic FP call, and low-word stack lifting changes. Commit 920efdb8 documents the modeled FP control and saved-slot word reads. The required command exited 0. The engine check printed \"engine-check: ok\" after all 61 existing functions printed \"same\" and the track's certificates and proofs built. Both new functions decompiled from inferred configuration. The sendMTFValues report passes the computed double in V0 to fprintf with inferred signature [8, 0, 1, 0]. The arm64-decompile Rust suite reported \"test result: ok\" with 388 tests passed, and the additional decoder suite passed 34 tests. Both required Lake builds and the ScalarFpTests fixture build printed \"Build completed successfully\". The audited soundness lemmas and fixture certificate used only propext, Classical.choice, and Quot.sound. The worktree is clean, the diff check passed, and all 61 changed files are in the allowed paths.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-19T08:13:01Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-19T08:13:01Z",
+    "kind": "review",
+    "nonce": "8f1f66cc9267326a",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
