@@ -1,44 +1,33 @@
 {
-  "author": "imlvts/corey-sol3",
+  "author": "imlvts/corey-sol1",
   "epoch": 66,
   "failed_at": "2026-12-19T14:30:32Z",
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a28f64-9db4-72f2-930b-f94ed248bf9f",
+      "turns": 1
     },
-    "at": "2026-12-19T17:40:44Z",
-    "comments": [
-      {
-        "body": "Clarify when a forwarding-only variadic call also needs `call_sigs`. For a function whose body is just `b fprintf`, `--inspect --args x0,x1,v0 --ret x0` reports `vargs=0`, and `--inspect --ir` shows `tailcall fprintf()`. Declaring `call_sigs = { fprintf = [2, 1, 1, 0] }` gives `tailcall fprintf(x0, x1, v0)`. Explain in this README and both V2 guides that `args` supplies the incoming value for a slot in the callee signature, and that `call_sigs` must declare the slot when inference cannot see it.",
-        "line": 196,
-        "path": "arm64-semantics/tools/arm64-decompile/README.md"
-      }
-    ],
-    "epoch": 65,
-    "outcome": "changes",
-    "reviewed_sha": "f00cb1bf5695b23dd6f6c72277b3e1679fada9f4",
-    "summary": "Please attach the required `out/pr-description.md` to this review bundle. The previous attempt reports writing it, and the bundle contains no copy to review. The upstream-ready description should list the changes and explain why the Arm64 package supplies the FP evaluator.\n\nVerification passed on f00cb1bf. The engine check regenerated all 61 committed block sets byte-for-byte and built the track's certificates and proofs. Both new functions decompiled using the inspected configurations. The sendMTFValues report passes the FDIV result as v0 to fprintf with the inferred signature [8, 0, 1, 0]. All 391 Rust tests, both requested Lake builds, and the Lean scalar FP fixture build passed. The audited soundness lemmas, fixture certificates, and both generated certificates use only propext, Classical.choice, and Quot.sound. The ISA tree and package dependencies match the base.",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-19T17:40:48Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-19T17:50:56Z",
-    "kind": "work",
-    "nonce": "879dfc923176cbe6",
+    "at": "2026-12-19T17:54:57Z",
+    "epoch": 66,
+    "outcome": "success",
+    "progress": "None.",
     "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "summary": "Commit 27a70dc2 documents how args supplies incoming values and call_sigs declares missing callee slots for forwarding-only variadic calls in all three guides. The forwarding fixture emitted 'tailcall fprintf(x0, x1, v0)' with the documented configuration. The upstream PR description is in out/pr-description.md. The required verification command exited 0 with 'engine-check: ok'. All 61 committed block sets reported 'same' and the track built its certificates and proofs. Both new functions decompiled from their inspected configurations. sendMTFValues passed its FDIV result in V0 to fprintf with signature [8, 0, 1, 0]. The Rust suites reported 'test result: ok' with 391 tests passed in total. Both required Lake builds and the scalar FP fixture build reported 'Build completed successfully'. The audited soundness lemmas, fixture certificates and both generated certificates depend only on propext, Classical.choice and Quot.sound. The git diff stays within ProofLib and tools and git status reported 'nothing to commit, working tree clean'.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/code-verification.git",
     "gh_user": "imlvts",
-    "head_sha": "f00cb1bf5695b23dd6f6c72277b3e1679fada9f4",
+    "head_sha": "27a70dc2e2226a53ec4022a73f0097797444e123",
     "number": 2,
     "repo": "autoformalize-everything/code-verification",
     "spec": "25c81249fe274552",
