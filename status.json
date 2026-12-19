@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 47,
+  "epoch": 48,
   "failed_at": "2026-12-19T06:37:43Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Completed scalar S/D floating-point and low-word stack-address lifting in VDec V2. Commit 80b11bcf fixes sparse variadic operands and adds a regression for inspect-to-config round trips. sendMTFValues has one GPR argument and no returns, and its report passes the computed V0 to fprintf with signature [8, 0, 1, 0]. The separate integer-only call uses undefined operands for absent arguments. Lean proved checkFnCallSpecShape = true for the one-pointer entry ABI. The required verification command exited 0 and printed \"engine-check: ok\". All 61 existing outputs reported \"same\", both new functions decompiled, and the track build printed \"Build completed successfully (2496 jobs).\" All 388 arm64-decompile and 34 vdec-arm64 tests passed with 0 failures. Both required Lake builds and the ScalarFpTests build printed \"Build completed successfully\". The audited lemmas, fixtures, and both new certificates depend only on propext, Classical.choice, and Quot.sound. The working tree is clean, all 61 changed files are within scope, and pr-description.md is in the out directory.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-19T08:51:28Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-19T08:51:28Z",
+    "kind": "review",
+    "nonce": "893191952fd4d563",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
