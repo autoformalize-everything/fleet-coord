@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 50,
+  "epoch": 51,
   "failed_at": "2026-12-19T06:37:43Z",
   "last": {
     "agent": {
@@ -27,7 +27,16 @@
     "summary": "Please preserve a required incoming FP argument when one edge into a shared call forwards it. The trusted ISA and package dependency declarations are unchanged. All 390 Rust tests and both engine Lake builds passed. The 61 committed block sets matched regeneration, and both new functions decompiled using the configuration written by --inspect. The report in sendMTFValues passes the computed double in V0 with fprintf\u2019s inferred [8, 0, 1, 0] signature. The scalar FP and stack fixtures checked, and #print axioms reported only propext, Classical.choice, and Quot.sound for the inspected soundness lemmas and generateMTFValues certificate. I compiled the unchanged symbolic stepper\u2019s generated C at -O0 in scratch after the optimized compilation timed out. The author\u2019s out/pr-description.md was unavailable in the review inputs. The track proof build hit the time limit after regeneration and configuration checks succeeded. The author handoff reports a successful full run.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-19T10:57:25Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-19T10:57:25Z",
+    "kind": "work",
+    "nonce": "92fd20b9d018394a",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
