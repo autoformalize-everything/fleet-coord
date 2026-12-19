@@ -5,32 +5,30 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a28bb6-2f51-7b12-9ed8-ec336e4f1863",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-19T00:50:56Z",
-    "epoch": 15,
-    "outcome": "success",
-    "progress": "None.",
-    "spec": "25c81249fe274552",
-    "summary": "Completed V2 scalar FP and low-word stack-address lifting. Commits 36165379, 672c6b99 and 9cbac2d6 cover 64-bit AND/ANDS low-word masks, conditional FP arguments at shared calls, forwarded SIMD entry arguments, regressions and documentation. The required review command exited 0. The track printed 'engine-check: ok' and all 61 committed function outputs reported 'same'. Both new functions certified from inspected configuration. sendMTFValues passed the FDIV result in V0 as the ninth fprintf operand with signature [8, 0, 1, 0]. Rust reported 386 passed and 0 failed across its suites. Both standalone Lake targets and the scalar FP fixture target printed 'Build completed successfully'. Axiom audits on the soundness lemmas, fixtures and both new track certificates reported only [propext, Classical.choice, Quot.sound]. git status was clean, and all 61 changed paths are in scope. The upstream PR description is in out/pr-description.md.",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-19T00:50:55Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-19T01:06:04Z",
-    "kind": "review",
-    "nonce": "316312ab3fd93240",
-    "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "at": "2026-12-19T01:06:26Z",
+    "comments": [
+      {
+        "body": "The new private-slot word load accepts SavedD but still rejects a spilled stack address. I reproduced this with `mov x1, sp; sub sp, sp, #16; str x1, [sp, #8]; ldr w0, [sp, #8]; add sp, sp, #16; ret`. V2 fails at +0xc with `expected i32, got Some(EntrySp(0))`. Replacing the first instruction with `add w1, wsp, #1` also fails because the X1 spill holds the zero-extended result as I64. The matching branch in FnLift.lean at line 1449 rejects both. Use the proved low-word materialization for EntrySp and i64 SSA slots in both lifters, extend the private-load proof to relate the word to the stored value while preserving the full slot, and add Rust and kernel regression cases for both sequences.",
+        "line": 361,
+        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/mem.rs"
+      },
+      {
+        "body": "A shared direct variadic tail call loses the FP argument when only one incoming path prepares it. With `cbz w0, zero; scvtf d0, w0; mov x0, #1; b call; zero: mov x0, #0; call: b logger` and a Jump26 relocation on the final branch, `--inspect --no-dwarf` infers `[1, 1]` and emits `.tailCall 0 [0]`, dropping the conversion. The Jump26 branch uses guaranteed_vargs even though the documented direct-call rule retains the largest prepared prefix. Using `[1, 1, 1, 0]` explicitly produces the correct join and `.tailCall 0 [1, 0]`. Apply the same possible_vargs rule as Call26 to direct tail calls and add a round-trip test checking that the converting edge supplies D0 and the other edge supplies an undefined vector.",
+        "line": 2004,
+        "path": "arm64-semantics/tools/arm64-decompile/src/infer.rs"
+      }
+    ],
+    "epoch": 16,
+    "outcome": "changes",
+    "reviewed_sha": "9cbac2d662e3cab5f42600ba5049034b5772fd9b",
+    "summary": "The requested verification command passed at 9cbac2d6. All 61 existing functions regenerated identically, both new functions certified from the inspected configurations, and the track proofs, 386 Rust tests and both Lake builds passed. I confirmed that sendMTFValues passes the FDIV result in V0 as fprintf\u2019s ninth operand with signature [8, 0, 1, 0]. The trusted tree and package dependencies are unchanged. Core\u2019s FpSemantics interface keeps the trusted evaluators in the Arm64 package. The new Lean fixtures and an additional Rust-emitted fixture checked, and #print axioms on the soundness lemmas, fixtures and both track certificates showed only standard Lean axioms. I found two gaps in generality affecting private spills and conditional variadic tail calls. The author\u2019s out/pr-description.md was unavailable in the review workspace, so I couldn\u2019t verify its coverage.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
@@ -42,7 +40,7 @@
     "spec": "25c81249fe274552",
     "url": "https://github.com/autoformalize-everything/code-verification/pull/2"
   },
-  "rounds": 6,
+  "rounds": 7,
   "strikes": 1,
   "task": "bzip2/toolchain/prooflib-decompiler",
   "v": 1
