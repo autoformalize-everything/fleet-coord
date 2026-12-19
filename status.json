@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 66,
+  "epoch": 67,
   "failed_at": "2026-12-19T14:30:32Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Commit 27a70dc2 documents how args supplies incoming values and call_sigs declares missing callee slots for forwarding-only variadic calls in all three guides. The forwarding fixture emitted 'tailcall fprintf(x0, x1, v0)' with the documented configuration. The upstream PR description is in out/pr-description.md. The required verification command exited 0 with 'engine-check: ok'. All 61 committed block sets reported 'same' and the track built its certificates and proofs. Both new functions decompiled from their inspected configurations. sendMTFValues passed its FDIV result in V0 to fprintf with signature [8, 0, 1, 0]. The Rust suites reported 'test result: ok' with 391 tests passed in total. Both required Lake builds and the scalar FP fixture build reported 'Build completed successfully'. The audited soundness lemmas, fixture certificates and both generated certificates depend only on propext, Classical.choice and Quot.sound. The git diff stays within ProofLib and tools and git status reported 'nothing to commit, working tree clean'.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-19T17:55:08Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-19T17:55:08Z",
+    "kind": "review",
+    "nonce": "c0666d18fe65681f",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
