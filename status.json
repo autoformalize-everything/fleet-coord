@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 67,
+  "epoch": 68,
   "failed_at": "2026-12-19T14:30:32Z",
   "last": {
     "agent": {
@@ -16,7 +16,16 @@
     "summary": "Please supply the required out/pr-description.md. The file was absent from the review handoff. List each change and the components it touches, explain why the Arm64-supplied FpSemantics instance fits the package layering, and keep the description ready for upstream use by omitting references to bzip2 and the trial.\n\nThe implementation passed engine-check.sh, all 391 arm64-decompile tests, lake build, and lake build VDec. All 61 committed block sets regenerated identically, the track's existing proofs checked, and both new functions decompiled and certified from their inspected configurations. The generated sendMTFValues call passes the FDIV result in V0 to fprintf with signature [8, 0, 1, 0]. The audited lifter soundness lemmas, fixtures, and both generated certificates use only propext, Classical.choice, and Quot.sound. The trusted ISA tree and package dependencies are unchanged.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-19T18:10:22Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-19T18:10:22Z",
+    "kind": "work",
+    "nonce": "2125c6b25fce9ed8",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
