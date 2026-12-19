@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 15,
+  "epoch": 16,
   "failed_at": "2026-12-18T18:53:47Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Completed V2 scalar FP and low-word stack-address lifting. Commits 36165379, 672c6b99 and 9cbac2d6 cover 64-bit AND/ANDS low-word masks, conditional FP arguments at shared calls, forwarded SIMD entry arguments, regressions and documentation. The required review command exited 0. The track printed 'engine-check: ok' and all 61 committed function outputs reported 'same'. Both new functions certified from inspected configuration. sendMTFValues passed the FDIV result in V0 as the ninth fprintf operand with signature [8, 0, 1, 0]. Rust reported 386 passed and 0 failed across its suites. Both standalone Lake targets and the scalar FP fixture target printed 'Build completed successfully'. Axiom audits on the soundness lemmas, fixtures and both new track certificates reported only [propext, Classical.choice, Quot.sound]. git status was clean, and all 61 changed paths are in scope. The upstream PR description is in out/pr-description.md.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-19T00:50:55Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-19T00:50:55Z",
+    "kind": "review",
+    "nonce": "316312ab3fd93240",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
