@@ -5,32 +5,19 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a28f64-9db4-72f2-930b-f94ed248bf9f",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-19T17:54:57Z",
-    "epoch": 66,
-    "outcome": "success",
-    "progress": "None.",
-    "spec": "25c81249fe274552",
-    "summary": "Commit 27a70dc2 documents how args supplies incoming values and call_sigs declares missing callee slots for forwarding-only variadic calls in all three guides. The forwarding fixture emitted 'tailcall fprintf(x0, x1, v0)' with the documented configuration. The upstream PR description is in out/pr-description.md. The required verification command exited 0 with 'engine-check: ok'. All 61 committed block sets reported 'same' and the track built its certificates and proofs. Both new functions decompiled from their inspected configurations. sendMTFValues passed its FDIV result in V0 to fprintf with signature [8, 0, 1, 0]. The Rust suites reported 'test result: ok' with 391 tests passed in total. Both required Lake builds and the scalar FP fixture build reported 'Build completed successfully'. The audited soundness lemmas, fixture certificates and both generated certificates depend only on propext, Classical.choice and Quot.sound. The git diff stays within ProofLib and tools and git status reported 'nothing to commit, working tree clean'.",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-19T17:55:08Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-19T18:10:16Z",
-    "kind": "review",
-    "nonce": "c0666d18fe65681f",
-    "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "at": "2026-12-19T18:10:18Z",
+    "comments": [],
+    "epoch": 67,
+    "outcome": "changes",
+    "reviewed_sha": "27a70dc2e2226a53ec4022a73f0097797444e123",
+    "summary": "Please supply the required out/pr-description.md. The file was absent from the review handoff. List each change and the components it touches, explain why the Arm64-supplied FpSemantics instance fits the package layering, and keep the description ready for upstream use by omitting references to bzip2 and the trial.\n\nThe implementation passed engine-check.sh, all 391 arm64-decompile tests, lake build, and lake build VDec. All 61 committed block sets regenerated identically, the track's existing proofs checked, and both new functions decompiled and certified from their inspected configurations. The generated sendMTFValues call passes the FDIV result in V0 to fprintf with signature [8, 0, 1, 0]. The audited lifter soundness lemmas, fixtures, and both generated certificates use only propext, Classical.choice, and Quot.sound. The trusted ISA tree and package dependencies are unchanged.",
     "worker": "imlvts/corey-sol2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
@@ -42,7 +29,7 @@
     "spec": "25c81249fe274552",
     "url": "https://github.com/autoformalize-everything/code-verification/pull/2"
   },
-  "rounds": 16,
+  "rounds": 17,
   "strikes": 5,
   "task": "bzip2/toolchain/prooflib-decompiler",
   "v": 1
