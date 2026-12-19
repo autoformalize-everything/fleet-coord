@@ -5,32 +5,25 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a28f48-f904-76a0-bbfb-dd4833892188",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-19T17:24:47Z",
-    "epoch": 64,
-    "outcome": "success",
-    "progress": "",
-    "spec": "25c81249fe274552",
-    "summary": "Completed and verified VDec V2 scalar S/D floating-point lifting, saved D-register spills, variadic FP arguments, and general low-word stack-address materialization. Committed the entry-SP documentation clarification as f00cb1bf and wrote out/pr-description.md. The required command exited 0 and reported \"engine-check: ok\". All 61 committed block sets reported \"same\", both new functions decompiled from the inspected configurations, and the track build reported \"Build completed successfully (2496 jobs).\" The generated sendMTFValues call passes the FDIV result as the v0 operand of fprintf with inferred signature [8, 0, 1, 0]. Rust reported \"test result: ok\" for every suite (391 tests passed). The requested Lake builds reported \"Build completed successfully\" for 1913 and 2151 jobs, and the Lean scalar FP fixture target built successfully (2155 jobs). The audited soundness lemmas and certificates, including both generated certificates, reported only propext, Classical.choice, and Quot.sound. Git reported \"nothing to commit, working tree clean\", and all 61 changed files are in scope.",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-19T17:25:10Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-19T17:40:18Z",
-    "kind": "review",
-    "nonce": "4f18d0e7fade8ef6",
-    "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "at": "2026-12-19T17:40:44Z",
+    "comments": [
+      {
+        "body": "Clarify when a forwarding-only variadic call also needs `call_sigs`. For a function whose body is just `b fprintf`, `--inspect --args x0,x1,v0 --ret x0` reports `vargs=0`, and `--inspect --ir` shows `tailcall fprintf()`. Declaring `call_sigs = { fprintf = [2, 1, 1, 0] }` gives `tailcall fprintf(x0, x1, v0)`. Explain in this README and both V2 guides that `args` supplies the incoming value for a slot in the callee signature, and that `call_sigs` must declare the slot when inference cannot see it.",
+        "line": 196,
+        "path": "arm64-semantics/tools/arm64-decompile/README.md"
+      }
+    ],
+    "epoch": 65,
+    "outcome": "changes",
+    "reviewed_sha": "f00cb1bf5695b23dd6f6c72277b3e1679fada9f4",
+    "summary": "Please attach the required `out/pr-description.md` to this review bundle. The previous attempt reports writing it, and the bundle contains no copy to review. The upstream-ready description should list the changes and explain why the Arm64 package supplies the FP evaluator.\n\nVerification passed on f00cb1bf. The engine check regenerated all 61 committed block sets byte-for-byte and built the track's certificates and proofs. Both new functions decompiled using the inspected configurations. The sendMTFValues report passes the FDIV result as v0 to fprintf with the inferred signature [8, 0, 1, 0]. All 391 Rust tests, both requested Lake builds, and the Lean scalar FP fixture build passed. The audited soundness lemmas, fixture certificates, and both generated certificates use only propext, Classical.choice, and Quot.sound. The ISA tree and package dependencies match the base.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
@@ -42,7 +35,7 @@
     "spec": "25c81249fe274552",
     "url": "https://github.com/autoformalize-everything/code-verification/pull/2"
   },
-  "rounds": 15,
+  "rounds": 16,
   "strikes": 5,
   "task": "bzip2/toolchain/prooflib-decompiler",
   "v": 1
