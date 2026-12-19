@@ -5,32 +5,30 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a28d8e-0b6f-77a3-b604-dce3b0763bfe",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-19T09:23:11Z",
-    "epoch": 49,
-    "outcome": "success",
-    "progress": "Complete. No work remains.",
-    "spec": "25c81249fe274552",
-    "summary": "Completed V2 scalar FP and stack-word lifting. Fixed the reviewed spill joins in Rust and Lean. Full X spills pass an i64 argument without an alloca. Mixed X/W stores use the promoted slot and materialize the entry SP as data so the upper bytes survive. Added Rust and kernel regressions, updated the guides and wrote out/pr-description.md. The required command exited 0 with \"engine-check: ok\", 390 arm64-decompile tests passing with \"0 failed\", and \"Build completed successfully (1913 jobs).\" and \"Build completed successfully (2151 jobs).\" All 61 committed blocks regenerated unchanged. Both new functions decompiled with raw --inspect stanzas, and both track certificates and the track proofs built. Verified that block 28 passes division result %44 as V0 to fprintf with the track signature [8, 0, 1, 0]. The 34 vdec-arm64 tests and ScalarFpTests passed. #print axioms reported only propext, Classical.choice and Quot.sound across 30 engine declarations and both generated certificates. All changes are in scope, with no trusted or dependency edits. Git reported \"nothing to commit, working tree clean\".",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-19T09:24:09Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-19T09:39:18Z",
-    "kind": "review",
-    "nonce": "5965f737672ba48f",
-    "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "at": "2026-12-19T09:41:18Z",
+    "comments": [
+      {
+        "body": "This masks a call's V0 read even when the user explicitly declares V0 as a required operand. For a fixture with `cbz w0, call; fmov d0, x0; call: b opaque_call`, run V2 inspection with `--call-sig opaque_call:1:0:1:0` and no caller argument override. The base reports `args = [\"x0\", \"v0\"]`. This PR reports `args = [\"x0\"]` and emits two `.undef64` operations to construct V0 on the taken edge, which should forward the incoming V0. Preserve the required read when inferring the caller ABI and apply sparse padding only to optional operands. Add a regression that checks both the inspected arguments and the emitted forwarding edge alongside the existing variadic fixture.",
+        "line": 956,
+        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/liveness.rs"
+      },
+      {
+        "body": "Qualify the FMOV entry as the S/D register-to-register form added by this change. For example, `fmov s0, #1.0` (0x1e2e1000) is still rejected by V2 as an unsupported leaf instruction.",
+        "line": 170,
+        "path": "arm64-semantics/tools/arm64-decompile/README.md"
+      }
+    ],
+    "epoch": 50,
+    "outcome": "changes",
+    "reviewed_sha": "a7d8dccbc2007355a3a44158d5d3300df0999ec2",
+    "summary": "Please preserve a required incoming FP argument when one edge into a shared call forwards it. The trusted ISA and package dependency declarations are unchanged. All 390 Rust tests and both engine Lake builds passed. The 61 committed block sets matched regeneration, and both new functions decompiled using the configuration written by --inspect. The report in sendMTFValues passes the computed double in V0 with fprintf\u2019s inferred [8, 0, 1, 0] signature. The scalar FP and stack fixtures checked, and #print axioms reported only propext, Classical.choice, and Quot.sound for the inspected soundness lemmas and generateMTFValues certificate. I compiled the unchanged symbolic stepper\u2019s generated C at -O0 in scratch after the optimized compilation timed out. The author\u2019s out/pr-description.md was unavailable in the review inputs. The track proof build hit the time limit after regeneration and configuration checks succeeded. The author handoff reports a successful full run.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
@@ -42,7 +40,7 @@
     "spec": "25c81249fe274552",
     "url": "https://github.com/autoformalize-everything/code-verification/pull/2"
   },
-  "rounds": 11,
+  "rounds": 12,
   "strikes": 4,
   "task": "bzip2/toolchain/prooflib-decompiler",
   "v": 1
