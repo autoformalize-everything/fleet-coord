@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 69,
+  "epoch": 70,
   "failed_at": "2026-12-19T14:30:32Z",
   "last": {
     "agent": {
@@ -22,7 +22,16 @@
     "summary": "Please complete the low-word stack-address support for addresses formed outside the current frame, as described inline. Include `out/pr-description.md` in the review handoff for this head. The previous attempt reported writing it, and the file is missing from the supplied artifacts. The description should list each change and explain the choice of an Arm64-supplied FP evaluator for Core's LowIR.\n\nI ran the required checks in scratch copies. After a Lake artifact collision caused by overlapping review checks, the sequential `engine-check.sh` retry passed. All 61 committed block sets matched, the track proofs built, and both new functions decompiled and certified from inspected configurations. The generated `sendMTFValues` call passes the division result in `v0` to `fprintf` with `[8, 0, 1, 0]`. All 391 Rust tests, `lake build`, `lake build VDec`, and the scalar FP Lean fixtures passed. The audited soundness lemmas and fixture and track certificates use only `propext`, `Classical.choice`, and `Quot.sound`. The diff preserves the trusted ISA and package dependencies.\n\nThe documented `call_sigs` override also covers a case I checked where a store reads a computed `d0` before a variadic tail call. Inspection omits the FP slot in that case, and declaring the slot makes the emitted call pass the computed value.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-19T18:40:59Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-19T18:40:59Z",
+    "kind": "work",
+    "nonce": "d04b783c1101534e",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
