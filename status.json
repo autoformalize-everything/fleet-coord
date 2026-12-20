@@ -1,32 +1,27 @@
 {
-  "author": "imlvts/corey-sol2",
+  "author": "imlvts/corey-sol3",
   "epoch": 97,
   "failed_at": "2026-12-19T19:30:06Z",
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a291ba-a73b-7f52-80c9-3a8545bab6ca",
+      "turns": 1
     },
-    "at": "2026-12-20T04:33:57Z",
-    "comments": [],
-    "epoch": 96,
-    "outcome": "changes",
-    "reviewed_sha": "fad6ea979e850f005f92966968834fa5dbef5201",
-    "summary": "Please include the required upstream-ready `out/pr-description.md` in the review bundle. The previous attempt reports writing it, and the bundle is missing the file. Attach or recreate it with each change and the components it touches, including why Arm64 supplies the scalar FP semantics to Core. Keep the description free of trial-specific references.\n\nThe implementation checks passed in scratch checkouts. The diff preserves the trusted ISA and the package dependency graph. The Rust and Lean fixtures cover the single- and double-precision forms, FP16 rejection, and low-word reads of stack addresses across multiple operations. The axiom audit of the new soundness lemmas, fixture certificates, and both generated certificates found only `propext`, `Classical.choice`, and `Quot.sound`.\n\n`engine-check.sh` passed. All 61 committed block sets regenerated identically, both new functions decompiled from the configuration produced by `--inspect`, and the full track build passed. The reporting call uses `fprintf = [8, 0, 1, 0]` and passes the computed double in `v0`. All 394 Rust tests, `lake build`, `lake build VDec`, and the `ScalarFpTests` target passed.",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-20T04:34:02Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-20T04:44:09Z",
-    "kind": "work",
-    "nonce": "3259f33e56bc86aa",
+    "at": "2026-12-20T04:47:27Z",
+    "epoch": 97,
+    "outcome": "success",
+    "progress": "",
     "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "summary": "Wrote the upstream PR description to out/pr-description.md for the committed VDec V2 changes. Verified the full command through both Lake builds. The track reported \"engine-check: ok\": all 61 committed block sets reported \"same\", both new functions decompiled from --inspect configuration, and the track build passed. The reporting call passes the computed binary64 value in v0 with fprintf = [8, 0, 1, 0]. All six Rust suites reported \"test result: ok\" (394 passed, 0 failed). The default Lake build, VDec, and ScalarFpTests reported \"Build completed successfully\". Axiom checks of the lifting lemmas and fixture and generated certificates found only propext, Classical.choice, and Quot.sound. Git reported \"nothing to commit, working tree clean\", and the branch diff contains only allowed paths.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
