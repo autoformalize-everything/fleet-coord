@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 97,
+  "epoch": 98,
   "failed_at": "2026-12-19T19:30:06Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Wrote the upstream PR description to out/pr-description.md for the committed VDec V2 changes. Verified the full command through both Lake builds. The track reported \"engine-check: ok\": all 61 committed block sets reported \"same\", both new functions decompiled from --inspect configuration, and the track build passed. The reporting call passes the computed binary64 value in v0 with fprintf = [8, 0, 1, 0]. All six Rust suites reported \"test result: ok\" (394 passed, 0 failed). The default Lake build, VDec, and ScalarFpTests reported \"Build completed successfully\". Axiom checks of the lifting lemmas and fixture and generated certificates found only propext, Classical.choice, and Quot.sound. Git reported \"nothing to commit, working tree clean\", and the branch diff contains only allowed paths.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-20T04:49:16Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-20T04:49:16Z",
+    "kind": "review",
+    "nonce": "d708b55cc1a8cac8",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
