@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 84,
+  "epoch": 85,
   "failed_at": "2026-12-19T19:30:06Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Completed and verified VDec V2 scalar FP, variadic FP calls and saved spills, and low-word stack addresses. Commit 6d0d723b restores the reducible four-argument Arm64 evalPureOp entry point and adds a raw Lean.mkApp4 regression fixture while Core keeps the parameterized evaluator. The full reviewer command exited 0. It printed \u201cengine-check: ok\u201d and \u201cBuild completed successfully (2496 jobs).\u201d All 61 committed block sets matched, and sendMTFValues and generateMTFValues decompiled and certified with their inferred configurations. In the generated sendMTFValues block, the computed double in V0 is passed to fprintf with signature [8, 0, 1, 0]. Cargo printed \u201ctest result: ok\u201d with 393 tests passed across its suites. The two requested Arm64 Lake builds printed \u201cBuild completed successfully (1913 jobs).\u201d and \u201cBuild completed successfully (2151 jobs).\u201d The standalone Lean fixture target printed \u201cBuild completed successfully (2155 jobs).\u201d Axiom checks on the scalar FP soundness lemmas, fixture certificates, and both generated certificates reported only propext, Classical.choice, and Quot.sound. Git status reported \u201cnothing to commit, working tree clean\u201d and the diff is confined to the allowed ProofLib and tools paths. The upstream PR description is in out/pr-description.md.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-20T01:37:48Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-20T01:37:48Z",
+    "kind": "review",
+    "nonce": "a466cd70de5f2053",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
