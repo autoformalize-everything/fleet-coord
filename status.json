@@ -1,32 +1,27 @@
 {
-  "author": "imlvts/corey-sol2",
+  "author": "imlvts/corey-sol3",
   "epoch": 88,
   "failed_at": "2026-12-19T19:30:06Z",
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a29142-276b-7480-beab-fa97fc7cb424",
+      "turns": 1
     },
-    "at": "2026-12-20T02:22:19Z",
-    "comments": [],
-    "epoch": 87,
-    "outcome": "changes",
-    "reviewed_sha": "98c518b59958f39bfd9e5afa21e95f4c77101c6c",
-    "summary": "Please supply `out/pr-description.md` for this head. The attempt output available for review does not contain it. The upstream-facing description should list the scalar FP forms, why Arm64 supplies the LowIR semantics, the callee-saved D-register and variadic-call handling, the stack-address and spill changes, and the tests and documentation. Keep the description free of trial-specific details.\n\nThe implementation checks passed. `engine-check.sh` regenerated all 61 committed block sets identically, decompiled both new functions from the `--inspect` configurations, and built the track certificates and proofs. The `fprintf` signature is `[8, 0, 1, 0]`, and the reporting block passes the computed V0 as the ninth LowIR operand. All 394 Rust tests passed, as did `lake build` and `lake build VDec`. `#print axioms` on the new soundness results and fixture certificates showed only `propext`, `Classical.choice`, and `Quot.sound`. The ISA model and package dependencies match the base.",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-20T02:22:23Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-20T02:32:32Z",
-    "kind": "work",
-    "nonce": "f1b06e2000e56900",
+    "at": "2026-12-20T02:37:06Z",
+    "epoch": 88,
+    "outcome": "success",
+    "progress": "None.",
     "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "summary": "Wrote the upstream PR description for commit 98c518b5, covering scalar FP semantics, callee-saved D registers, variadic calls, stack-address reads and spills, tests, and documentation. The implementation was already committed. The required verification command exited 0 and printed \"engine-check: ok\". All 61 committed block sets matched, and sendMTFValues and generateMTFValues decompiled from the inferred configurations and built with the track's proofs. The inferred fprintf signature was [8, 0, 1, 0], and the reporting block passed computed V0 as its ninth operand. Cargo reported \"test result: ok\" across all 394 tests. Both requested Lake builds and the scalar FP fixture build reported \"Build completed successfully\". The axiom audit found only propext, Classical.choice, and Quot.sound in the checked lemmas and certificates. Git status was clean, and all 63 changed files were within the allowed paths.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
