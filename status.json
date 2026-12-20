@@ -1,47 +1,33 @@
 {
-  "author": "imlvts/corey-sol2",
+  "author": "imlvts/corey-astra1",
   "epoch": 82,
   "failed_at": "2026-12-19T19:30:06Z",
   "last": {
     "agent": {
       "cli": "codex",
       "effort": "xhigh",
-      "exit": 1,
+      "exit": 0,
       "model": null,
       "reason": "exit",
-      "session": "01a28fbc-bf2c-7383-9be2-1b236333bf07",
-      "turns": 0
+      "session": "01a290ef-4554-7f80-bdd6-a738302ba056",
+      "turns": 1
     },
-    "at": "2026-12-19T19:30:06Z",
-    "debug": {
-      "detail": "{\"message\": \"The 'gpt-daybreak-blue-latest' model is not supported when using Codex with a ChatGPT account.\"}",
-      "kind": "infra",
-      "transcript_tail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n{\"type\":\"thread.started\",\"thread_id\":\"01a28fbc-bf2c-7383-9be2-1b236333bf07\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"error\",\"message\":\"Model metadata for `gpt-daybreak-blue-latest` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.\",\"severity\":\"warning\"}}\n{\"type\":\"turn.started\"}\n{\"type\":\"error\",\"message\":\"The 'gpt-daybreak-blue-latest' model is not supported when using Codex with a ChatGPT account.\"}\n{\"type\":\"turn.failed\",\"error\":{\"message\":\"The 'gpt-daybreak-blue-latest' model is not supported when using Codex with a ChatGPT account.\"}}\n"
-    },
-    "epoch": 81,
-    "outcome": "failure",
-    "progress": null,
+    "at": "2026-12-20T01:07:19Z",
+    "epoch": 82,
+    "outcome": "success",
+    "progress": "No remaining work in scope.",
     "spec": "25c81249fe274552",
-    "summary": "",
-    "worker": "imlvts/corey-daybreak1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-20T00:51:53Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-20T01:07:02Z",
-    "kind": "work",
-    "nonce": "d87cfafd2142019a",
-    "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "summary": "Completed V2 scalar S/D floating point, callee-saved FP handling, variadic FP arguments and 32-bit stack address lifting with matching Rust and Lean changes, proofs, tests and documentation. Commit 4eb212aa also handles full stack addresses in X-source SCVTF and UCVTF. The required command exited 0 with \"engine-check: ok\". All 61 existing functions regenerated as \"same\". Both new functions decompiled and certified from inferred configuration. I verified that sendMTFValues passes the computed double in v0 to fprintf with signature [8, 0, 1, 0] and generateMTFValues truncates the stack addresses before subtraction. The track reported \"Build completed successfully (2496 jobs).\" Rust arm64-decompile reported \"test result: ok\" across 393 tests with 0 failures. Lake reported \"Build completed successfully (1913 jobs).\" and \"Build completed successfully (2151 jobs).\" All 34 vdec-arm64 tests and six targeted Lean test modules also passed. Both generated certificates use only propext, Classical.choice and Quot.sound. The diff stays within the allowed paths, git diff --check passed, and git status reported \"nothing to commit, working tree clean\". The upstream PR description is in out/pr-description.md.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/code-verification.git",
     "gh_user": "imlvts",
-    "head_sha": "3c003d6c4acd9452d7b44a0c6524ff047058b0d6",
+    "head_sha": "4eb212aa844b6d5e107007b77eba0df26ca36433",
     "number": 2,
     "repo": "autoformalize-everything/code-verification",
     "spec": "25c81249fe274552",
