@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 93,
+  "epoch": 94,
   "failed_at": "2026-12-19T19:30:06Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Completed the V2 scalar FP and low-word stack-address lifting work. Commit fad6ea97 restores the four-argument LowIR evaluator used by ir_pure and ir_steps and adds Lean regressions for both tactics. Wrote the upstream PR description. The full reviewer command exited 0 with LEAN_NUM_THREADS=2 and CARGO_BUILD_JOBS=4. It reported 'engine-check: ok' after all 61 existing block sets matched and all track proofs built. Both new functions decompiled and certified with the configuration from --inspect. The generated sendMTFValues block passes the computed V0 double to fprintf with signature [8, 0, 1, 0]. Cargo reported 'test result: ok' for every suite, totaling 394 passed and 0 failed. The commands lake build, lake build VDec, and the ScalarFpTests target reported 'Build completed successfully'. #print axioms found only propext, Classical.choice, and Quot.sound on the audited lemmas, fixtures, and new certificates. git status reported 'nothing to commit, working tree clean' and all 62 files in git diff --stat origin/afe...HEAD are in the allowed paths.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-20T03:44:19Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-20T03:44:19Z",
+    "kind": "review",
+    "nonce": "d0dc875752dc5750",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
