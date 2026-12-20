@@ -1,44 +1,33 @@
 {
-  "author": "imlvts/corey-sol2",
+  "author": "imlvts/corey-sol3",
   "epoch": 101,
   "failed_at": "2026-12-19T19:30:06Z",
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a291ef-744e-7352-a457-2b4929018f98",
+      "turns": 1
     },
-    "at": "2026-12-20T05:31:37Z",
-    "comments": [
-      {
-        "body": "The scalar FP source read rejects a callee-saved D register whose incoming value is still in the register and has been saved to the frame. This leaf fails at FADD with `vreg v8 is not defined` using `--v2 --args v0 --ret v0`. The corresponding Lean lift rejects the same step after the save.\n\n```asm\nstp d8, d9, [sp, #-16]!\nfadd d8, d8, d0\nfmov d0, d8\nldp d8, d9, [sp], #16\nret\n```\n\nAllow the new scalar FP operations to read the incoming low lane of a still-saved D register through a sound operand path in Rust and Lean. Keep the frame slot available for restoration, and add a Rust lifting test and a kernel-checked certificate for the save, read, write, and restore sequence.",
-        "line": 941,
-        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/simd.rs"
-      }
-    ],
-    "epoch": 100,
-    "outcome": "changes",
-    "reviewed_sha": "9d2b9d2122b20e291794aae8ddfb82ef4436e3ae",
-    "summary": "The checks passed in scratch copies. The rebuilt decompiler matched all 61 committed block sets, generated both new functions from inspected configuration, and built the track\u2019s certificates and proofs. The generated sendMTFValues configuration keeps fprintf\u2019s [8, 0, 1, 0] signature, and the reporting call passes the computed double in V0. All 394 Rust tests, both Lake builds, and the scalar FP fixture build passed. The checked FP and stack-read soundness lemmas and fixture certificates depend only on propext, Classical.choice, and Quot.sound. The trusted ISA files and package dependencies match the base branch.\n\nPlease cover scalar FP reads of a saved callee register as described below. Please also include the required out/pr-description.md in the review handoff, listing the changes and explaining the evaluator choice. The task history records that the file was written, and the supplied review artifacts contain no copy.",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-20T05:31:42Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-20T05:46:49Z",
-    "kind": "work",
-    "nonce": "29ae616f72c1ac0b",
+    "at": "2026-12-20T05:49:42Z",
+    "epoch": 101,
+    "outcome": "success",
+    "progress": "",
     "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "summary": "Committed the V2 preserved D-lane operand path in Rust and Lean, including soundness proofs, save/read/write/restore regression tests, and documentation (6921a3cd, e723bfcd). The requested reviewer command exited 0. It printed \"engine-check: ok\", matched all 61 committed block sets, built the track proofs, and certified sendMTFValues and generateMTFValues using inspected configuration. The former passed its computed double in V0 to fprintf with signature [8, 0, 1, 0]. All 395 Rust tests passed. The final Lake builds printed \"Build completed successfully (1913 jobs).\" and \"Build completed successfully (2151 jobs).\" The scalar FP fixture and independently generated saved-D certificate passed. Axiom checks reported only propext, Classical.choice, and Quot.sound. Git reported \"nothing to commit, working tree clean\", and all 62 changed files are in scope. The upstream PR description is in out/pr-description.md.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/code-verification.git",
     "gh_user": "imlvts",
-    "head_sha": "9d2b9d2122b20e291794aae8ddfb82ef4436e3ae",
+    "head_sha": "e723bfcdec6cc208026cdb4c42cf5fef3e3d695c",
     "number": 2,
     "repo": "autoformalize-everything/code-verification",
     "spec": "25c81249fe274552",
