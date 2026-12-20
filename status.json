@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 98,
+  "epoch": 99,
   "failed_at": "2026-12-19T19:30:06Z",
   "last": {
     "agent": {
@@ -16,7 +16,16 @@
     "summary": "The review handoff lacks the required `out/pr-description.md` that the run summary records as written. Please attach the upstream-ready description listing each change and explaining why the Arm64 package supplies the LowIR floating-point evaluator.\n\nThe diff preserves the trusted ISA and package dependencies. All 394 Rust tests passed, and engine-check regenerated all 61 committed block sets identically. Both new functions decompiled using the raw --inspect stanzas and the track's init output. The reporting call in sendMTFValues passes the computed binary64 result in V0 under the track's fprintf signature [8, 0, 1, 0].\n\nIn targeted Lean checks with native precompilation disabled in the scratch copy, #print axioms on the scalar lifting lemmas, entry-SP lemma, and scalar FP, stack-address, and variadic-call fixtures reported only propext, Classical.choice, and Quot.sound. The generateMTFValues certificate and the existing BZ2_hbAssignCodes proof built in the targeted track check. The full track proof build, the isolated sendMTFValues certificate build, `lake build`, and `lake build VDec` reached the review time limits.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-20T05:01:49Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-20T05:01:49Z",
+    "kind": "work",
+    "nonce": "74c36ca0d9b49b7a",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
