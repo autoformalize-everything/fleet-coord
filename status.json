@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 86,
+  "epoch": 87,
   "failed_at": "2026-12-19T19:30:06Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Completed V2 scalar FP and low-word stack lifting. Commits 93ed27a2 and 98c518b5 close the frameless register-offset ADD/SUB gap in Rust and Lean, certify three forms, and document explicit variadic FP call counts. The required reviewer command exited 0. The engine reported \u201cengine-check: ok\u201d after all 61 committed block sets reported \u201csame\u201d, both new functions decompiled from --inspect configurations, and the track reported \u201cBuild completed successfully (2496 jobs).\u201d The inferred fprintf signature [8, 0, 1, 0] passes the computed V0 as its ninth LowIR operand. Cargo reported \u201ctest result: ok.\u201d across the suite with 394 tests passed and zero failed. The Arm64 builds reported \u201cBuild completed successfully (1913 jobs).\u201d and \u201cBuild completed successfully (2151 jobs).\u201d The Lean fixtures and inspected soundness lemmas depend only on propext, Classical.choice, and Quot.sound. Git status is clean and all 63 changed paths are within the allowed trees. The upstream PR description is in out/pr-description.md.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-20T02:08:03Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-20T02:08:03Z",
+    "kind": "review",
+    "nonce": "edde244840ad4f74",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
