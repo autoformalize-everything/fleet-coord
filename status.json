@@ -1,44 +1,33 @@
 {
-  "author": "imlvts/corey-astra1",
+  "author": "imlvts/corey-sol3",
   "epoch": 84,
   "failed_at": "2026-12-19T19:30:06Z",
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2910b-acb6-7942-99b5-30e811e58fd7",
+      "turns": 1
     },
-    "at": "2026-12-20T01:22:48Z",
-    "comments": [
-      {
-        "body": "The new leading FpSemantics argument makes existing raw four-argument applications of evalPureOp ill-typed. StatesIntoPb.lean:828 and StatesFromPbV2Defs.lean:1700 under LibsignalBinary/Proofs/Spqr build those applications with Lean.mkApp4. A minimal fixture using the same construction on an integer const32 passes against origin/afe and fails against this head because Lean receives the symbol resolver in the FpSemantics slot. Keep the parameterized evaluator in Core and preserve the original four-argument Arm64 entry point and its reduction behavior through a wrapper that supplies arm64FpSemantics. Add a small Lean regression fixture for the raw application.",
-        "line": 381,
-        "path": "arm64-semantics/ProofLib/VDec/IR/Syntax.lean"
-      }
-    ],
-    "epoch": 83,
-    "outcome": "changes",
-    "reviewed_sha": "4eb212aa844b6d5e107007b77eba0df26ca36433",
-    "summary": "The scalar FP and low-word stack-address cases passed the requested checks. The engine check passed on a sequential rerun after my concurrent axiom check collided with a build artifact. All 61 existing functions regenerated the committed blocks, the track proofs built, and both new functions decompiled and certified using the configuration produced by --inspect. I verified that sendMTFValues passes the computed double in v0 to fprintf with signature [8, 0, 1, 0]. All 393 arm64-decompile tests, both requested Lake builds, and the Lean scalar FP fixtures passed. The soundness lemmas and both generated certificates use only standard Lean axioms. The trusted ISA and package dependencies are unchanged.\n\nThe new evaluator signature breaks existing V2 proof tactics that construct evaluator applications directly. Please preserve that interface as described inline. Please also supply the author's out/pr-description.md. It was absent from the review materials, so I could not verify the required upstream-facing change list and rationale for supplying FP semantics from the ISA layer.",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-20T01:22:53Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-20T01:33:00Z",
-    "kind": "work",
-    "nonce": "79fc833abb7a82fd",
+    "at": "2026-12-20T01:37:08Z",
+    "epoch": 84,
+    "outcome": "success",
+    "progress": "",
     "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "summary": "Completed and verified VDec V2 scalar FP, variadic FP calls and saved spills, and low-word stack addresses. Commit 6d0d723b restores the reducible four-argument Arm64 evalPureOp entry point and adds a raw Lean.mkApp4 regression fixture while Core keeps the parameterized evaluator. The full reviewer command exited 0. It printed \u201cengine-check: ok\u201d and \u201cBuild completed successfully (2496 jobs).\u201d All 61 committed block sets matched, and sendMTFValues and generateMTFValues decompiled and certified with their inferred configurations. In the generated sendMTFValues block, the computed double in V0 is passed to fprintf with signature [8, 0, 1, 0]. Cargo printed \u201ctest result: ok\u201d with 393 tests passed across its suites. The two requested Arm64 Lake builds printed \u201cBuild completed successfully (1913 jobs).\u201d and \u201cBuild completed successfully (2151 jobs).\u201d The standalone Lean fixture target printed \u201cBuild completed successfully (2155 jobs).\u201d Axiom checks on the scalar FP soundness lemmas, fixture certificates, and both generated certificates reported only propext, Classical.choice, and Quot.sound. Git status reported \u201cnothing to commit, working tree clean\u201d and the diff is confined to the allowed ProofLib and tools paths. The upstream PR description is in out/pr-description.md.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/code-verification.git",
     "gh_user": "imlvts",
-    "head_sha": "4eb212aa844b6d5e107007b77eba0df26ca36433",
+    "head_sha": "6d0d723ba2e245a2ddbcbf344d8058143dce1d41",
     "number": 2,
     "repo": "autoformalize-everything/code-verification",
     "spec": "25c81249fe274552",
