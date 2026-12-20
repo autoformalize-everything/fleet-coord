@@ -8,24 +8,15 @@
       "effort": "high",
       "model": null
     },
-    "at": "2026-12-20T05:50:26Z",
+    "at": "2026-12-20T05:50:49Z",
     "comments": [],
-    "epoch": 103,
+    "epoch": 104,
     "outcome": "abstain",
     "reviewed_sha": "e723bfcdec6cc208026cdb4c42cf5fef3e3d695c",
     "summary": "review ended without a verdict (exit)",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": {
-    "claimed_at": "2026-12-20T05:50:30Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-20T05:50:30Z",
-    "kind": "review",
-    "nonce": "680dd4cc9213cec0",
-    "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
-    "worker": "imlvts/corey-daybreak1"
-  },
+  "lease": null,
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
