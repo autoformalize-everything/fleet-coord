@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 88,
+  "epoch": 89,
   "failed_at": "2026-12-19T19:30:06Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Wrote the upstream PR description for commit 98c518b5, covering scalar FP semantics, callee-saved D registers, variadic calls, stack-address reads and spills, tests, and documentation. The implementation was already committed. The required verification command exited 0 and printed \"engine-check: ok\". All 61 committed block sets matched, and sendMTFValues and generateMTFValues decompiled from the inferred configurations and built with the track's proofs. The inferred fprintf signature was [8, 0, 1, 0], and the reporting block passed computed V0 as its ninth operand. Cargo reported \"test result: ok\" across all 394 tests. Both requested Lake builds and the scalar FP fixture build reported \"Build completed successfully\". The axiom audit found only propext, Classical.choice, and Quot.sound in the checked lemmas and certificates. Git status was clean, and all 63 changed files were within the allowed paths.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-20T02:38:22Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-20T02:38:22Z",
+    "kind": "review",
+    "nonce": "c973d9c0fcc3693a",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
