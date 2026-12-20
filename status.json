@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 87,
+  "epoch": 88,
   "failed_at": "2026-12-19T19:30:06Z",
   "last": {
     "agent": {
@@ -16,7 +16,16 @@
     "summary": "Please supply `out/pr-description.md` for this head. The attempt output available for review does not contain it. The upstream-facing description should list the scalar FP forms, why Arm64 supplies the LowIR semantics, the callee-saved D-register and variadic-call handling, the stack-address and spill changes, and the tests and documentation. Keep the description free of trial-specific details.\n\nThe implementation checks passed. `engine-check.sh` regenerated all 61 committed block sets identically, decompiled both new functions from the `--inspect` configurations, and built the track certificates and proofs. The `fprintf` signature is `[8, 0, 1, 0]`, and the reporting block passes the computed V0 as the ninth LowIR operand. All 394 Rust tests passed, as did `lake build` and `lake build VDec`. `#print axioms` on the new soundness results and fixture certificates showed only `propext`, `Classical.choice`, and `Quot.sound`. The ISA model and package dependencies match the base.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-20T02:22:23Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-20T02:22:23Z",
+    "kind": "work",
+    "nonce": "f1b06e2000e56900",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
