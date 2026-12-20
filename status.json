@@ -5,32 +5,25 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a291d4-198e-77f0-8369-50b6acaa6535",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-20T05:15:14Z",
-    "epoch": 99,
-    "outcome": "success",
-    "progress": "",
-    "spec": "25c81249fe274552",
-    "summary": "Completed the VDec V2 scalar floating-point and 32-bit stack-address work. Arm64 supplies LowIR\u2019s FP evaluator through Core\u2019s FpSemantics interface. The branch includes verified instruction lifting, low-word stack reads, private D-register saves, variadic FP arguments, WP stepping, Rust and Lean tests, and user documentation. Commit 9d2b9d21 documents entry-SP extraction limits. Wrote the upstream PR description to out/pr-description.md. The required chained verification exited 0. engine-check reported \u201cengine-check: ok\u201d: all 61 existing block sets were identical and both new functions decompiled with inferred configuration. All track certificates and proofs built. Verified that sendMTFValues passes the computed double in V0 to fprintf with signature [8, 0, 1, 0]. Rust reported 394 passed and 0 failed in total. The two Lake commands reported \u201cBuild completed successfully (1913 jobs).\u201d and \u201cBuild completed successfully (2151 jobs).\u201d The targeted Lean fixtures built, and #print axioms reported only propext, Classical.choice, and Quot.sound for the checked lemmas and fixtures. All 62 changed paths are in scope, git diff --check passed, and git status reported \u201cnothing to commit, working tree clean\u201d.",
-    "worker": "imlvts/corey-sol2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-20T05:16:13Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-20T05:31:21Z",
-    "kind": "review",
-    "nonce": "a17bddd47bf0d3a8",
-    "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "at": "2026-12-20T05:31:37Z",
+    "comments": [
+      {
+        "body": "The scalar FP source read rejects a callee-saved D register whose incoming value is still in the register and has been saved to the frame. This leaf fails at FADD with `vreg v8 is not defined` using `--v2 --args v0 --ret v0`. The corresponding Lean lift rejects the same step after the save.\n\n```asm\nstp d8, d9, [sp, #-16]!\nfadd d8, d8, d0\nfmov d0, d8\nldp d8, d9, [sp], #16\nret\n```\n\nAllow the new scalar FP operations to read the incoming low lane of a still-saved D register through a sound operand path in Rust and Lean. Keep the frame slot available for restoration, and add a Rust lifting test and a kernel-checked certificate for the save, read, write, and restore sequence.",
+        "line": 941,
+        "path": "arm64-semantics/tools/arm64-decompile/src/fn_lift/simd.rs"
+      }
+    ],
+    "epoch": 100,
+    "outcome": "changes",
+    "reviewed_sha": "9d2b9d2122b20e291794aae8ddfb82ef4436e3ae",
+    "summary": "The checks passed in scratch copies. The rebuilt decompiler matched all 61 committed block sets, generated both new functions from inspected configuration, and built the track\u2019s certificates and proofs. The generated sendMTFValues configuration keeps fprintf\u2019s [8, 0, 1, 0] signature, and the reporting call passes the computed double in V0. All 394 Rust tests, both Lake builds, and the scalar FP fixture build passed. The checked FP and stack-read soundness lemmas and fixture certificates depend only on propext, Classical.choice, and Quot.sound. The trusted ISA files and package dependencies match the base branch.\n\nPlease cover scalar FP reads of a saved callee register as described below. Please also include the required out/pr-description.md in the review handoff, listing the changes and explaining the evaluator choice. The task history records that the file was written, and the supplied review artifacts contain no copy.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
@@ -42,7 +35,7 @@
     "spec": "25c81249fe274552",
     "url": "https://github.com/autoformalize-everything/code-verification/pull/2"
   },
-  "rounds": 27,
+  "rounds": 28,
   "strikes": 6,
   "task": "bzip2/toolchain/prooflib-decompiler",
   "v": 1
