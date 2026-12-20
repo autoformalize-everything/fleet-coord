@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 96,
+  "epoch": 97,
   "failed_at": "2026-12-19T19:30:06Z",
   "last": {
     "agent": {
@@ -16,7 +16,16 @@
     "summary": "Please include the required upstream-ready `out/pr-description.md` in the review bundle. The previous attempt reports writing it, and the bundle is missing the file. Attach or recreate it with each change and the components it touches, including why Arm64 supplies the scalar FP semantics to Core. Keep the description free of trial-specific references.\n\nThe implementation checks passed in scratch checkouts. The diff preserves the trusted ISA and the package dependency graph. The Rust and Lean fixtures cover the single- and double-precision forms, FP16 rejection, and low-word reads of stack addresses across multiple operations. The axiom audit of the new soundness lemmas, fixture certificates, and both generated certificates found only `propext`, `Classical.choice`, and `Quot.sound`.\n\n`engine-check.sh` passed. All 61 committed block sets regenerated identically, both new functions decompiled from the configuration produced by `--inspect`, and the full track build passed. The reporting call uses `fprintf = [8, 0, 1, 0]` and passes the computed double in `v0`. All 394 Rust tests, `lake build`, `lake build VDec`, and the `ScalarFpTests` target passed.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-20T04:34:02Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-20T04:34:02Z",
+    "kind": "work",
+    "nonce": "3259f33e56bc86aa",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
