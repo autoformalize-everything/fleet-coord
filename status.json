@@ -8,25 +8,22 @@
       "effort": "high",
       "model": null
     },
-    "at": "2026-12-20T03:10:04Z",
-    "comments": [],
-    "epoch": 91,
-    "outcome": "abstain",
+    "at": "2026-12-20T03:23:47Z",
+    "comments": [
+      {
+        "body": "This constructs a five-argument application of the four-argument Arm64 `evalPureOp`. I reproduced `function expected` with `ir_pure` on a `wpOps` goal containing only `.pure (.const32 7#32) []`. The shared helper also serves `ir_steps`. Restore the four-argument `mkApp4` call with `symAddr`, `ab`, `pureOp`, and `argValsExpr`, and add a regression test that exercises the actual tactic.",
+        "line": 2432,
+        "path": "arm64-semantics/ProofLib/VDec/IR/Tactics.lean"
+      }
+    ],
+    "epoch": 92,
+    "outcome": "changes",
     "reviewed_sha": "98c518b59958f39bfd9e5afa21e95f4c77101c6c",
-    "summary": "review ended without a verdict (exit)",
-    "worker": "imlvts/corey-daybreak1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-20T03:10:03Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-20T03:20:10Z",
-    "kind": "review",
-    "nonce": "c6ca108366ede4ea",
-    "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "summary": "Fix the shared LowIR pure-step tactic regression at the inline comment. The required author-side `out/pr-description.md` is missing from the review bundle. Include an upstream-ready description that lists each change and what it touches and explains why Arm64 supplies the scalar FP evaluator.\n\nI ran `engine-check.sh`, `cargo test --offline --locked -p arm64-decompile`, `lake build`, and `lake build VDec` in scratch clones. All passed after running the Lean builds serially. All 61 committed block sets regenerated unchanged, the track proofs built, and both new functions decompiled and certified using the configuration from `--inspect`. `sendMTFValues` passes the computed V0 double to `fprintf` with signature `[8, 0, 1, 0]`. The trusted ISA and package dependencies are unchanged. `#print axioms` reported only standard Lean axioms on the audited soundness lemmas, kernel fixtures, and both generated certificates.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
@@ -38,7 +35,7 @@
     "spec": "25c81249fe274552",
     "url": "https://github.com/autoformalize-everything/code-verification/pull/2"
   },
-  "rounds": 23,
+  "rounds": 24,
   "strikes": 6,
   "task": "bzip2/toolchain/prooflib-decompiler",
   "v": 1
