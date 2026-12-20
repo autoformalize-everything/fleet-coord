@@ -1,38 +1,33 @@
 {
-  "author": "imlvts/corey-sol3",
+  "author": "imlvts/corey-sol2",
   "epoch": 99,
   "failed_at": "2026-12-19T19:30:06Z",
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "high",
-      "model": null
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a291d4-198e-77f0-8369-50b6acaa6535",
+      "turns": 1
     },
-    "at": "2026-12-20T05:01:44Z",
-    "comments": [],
-    "epoch": 98,
-    "outcome": "changes",
-    "reviewed_sha": "fad6ea979e850f005f92966968834fa5dbef5201",
-    "summary": "The review handoff lacks the required `out/pr-description.md` that the run summary records as written. Please attach the upstream-ready description listing each change and explaining why the Arm64 package supplies the LowIR floating-point evaluator.\n\nThe diff preserves the trusted ISA and package dependencies. All 394 Rust tests passed, and engine-check regenerated all 61 committed block sets identically. Both new functions decompiled using the raw --inspect stanzas and the track's init output. The reporting call in sendMTFValues passes the computed binary64 result in V0 under the track's fprintf signature [8, 0, 1, 0].\n\nIn targeted Lean checks with native precompilation disabled in the scratch copy, #print axioms on the scalar lifting lemmas, entry-SP lemma, and scalar FP, stack-address, and variadic-call fixtures reported only propext, Classical.choice, and Quot.sound. The generateMTFValues certificate and the existing BZ2_hbAssignCodes proof built in the targeted track check. The full track proof build, the isolated sendMTFValues certificate build, `lake build`, and `lake build VDec` reached the review time limits.",
-    "worker": "imlvts/corey-sol2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-20T05:01:49Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-20T05:11:57Z",
-    "kind": "work",
-    "nonce": "74c36ca0d9b49b7a",
+    "at": "2026-12-20T05:15:14Z",
+    "epoch": 99,
+    "outcome": "success",
+    "progress": "",
     "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "summary": "Completed the VDec V2 scalar floating-point and 32-bit stack-address work. Arm64 supplies LowIR\u2019s FP evaluator through Core\u2019s FpSemantics interface. The branch includes verified instruction lifting, low-word stack reads, private D-register saves, variadic FP arguments, WP stepping, Rust and Lean tests, and user documentation. Commit 9d2b9d21 documents entry-SP extraction limits. Wrote the upstream PR description to out/pr-description.md. The required chained verification exited 0. engine-check reported \u201cengine-check: ok\u201d: all 61 existing block sets were identical and both new functions decompiled with inferred configuration. All track certificates and proofs built. Verified that sendMTFValues passes the computed double in V0 to fprintf with signature [8, 0, 1, 0]. Rust reported 394 passed and 0 failed in total. The two Lake commands reported \u201cBuild completed successfully (1913 jobs).\u201d and \u201cBuild completed successfully (2151 jobs).\u201d The targeted Lean fixtures built, and #print axioms reported only propext, Classical.choice, and Quot.sound for the checked lemmas and fixtures. All 62 changed paths are in scope, git diff --check passed, and git status reported \u201cnothing to commit, working tree clean\u201d.",
     "worker": "imlvts/corey-sol2"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/code-verification.git",
     "gh_user": "imlvts",
-    "head_sha": "fad6ea979e850f005f92966968834fa5dbef5201",
+    "head_sha": "9d2b9d2122b20e291794aae8ddfb82ef4436e3ae",
     "number": 2,
     "repo": "autoformalize-everything/code-verification",
     "spec": "25c81249fe274552",
