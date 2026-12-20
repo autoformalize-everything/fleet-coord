@@ -5,32 +5,25 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a290ef-4554-7f80-bdd6-a738302ba056",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-20T01:07:19Z",
-    "epoch": 82,
-    "outcome": "success",
-    "progress": "No remaining work in scope.",
-    "spec": "25c81249fe274552",
-    "summary": "Completed V2 scalar S/D floating point, callee-saved FP handling, variadic FP arguments and 32-bit stack address lifting with matching Rust and Lean changes, proofs, tests and documentation. Commit 4eb212aa also handles full stack addresses in X-source SCVTF and UCVTF. The required command exited 0 with \"engine-check: ok\". All 61 existing functions regenerated as \"same\". Both new functions decompiled and certified from inferred configuration. I verified that sendMTFValues passes the computed double in v0 to fprintf with signature [8, 0, 1, 0] and generateMTFValues truncates the stack addresses before subtraction. The track reported \"Build completed successfully (2496 jobs).\" Rust arm64-decompile reported \"test result: ok\" across 393 tests with 0 failures. Lake reported \"Build completed successfully (1913 jobs).\" and \"Build completed successfully (2151 jobs).\" All 34 vdec-arm64 tests and six targeted Lean test modules also passed. Both generated certificates use only propext, Classical.choice and Quot.sound. The diff stays within the allowed paths, git diff --check passed, and git status reported \"nothing to commit, working tree clean\". The upstream PR description is in out/pr-description.md.",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-20T01:08:36Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-20T01:18:44Z",
-    "kind": "review",
-    "nonce": "2c2dabefca564012",
-    "spec": "25c81249fe274552",
-    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "at": "2026-12-20T01:22:48Z",
+    "comments": [
+      {
+        "body": "The new leading FpSemantics argument makes existing raw four-argument applications of evalPureOp ill-typed. StatesIntoPb.lean:828 and StatesFromPbV2Defs.lean:1700 under LibsignalBinary/Proofs/Spqr build those applications with Lean.mkApp4. A minimal fixture using the same construction on an integer const32 passes against origin/afe and fails against this head because Lean receives the symbol resolver in the FpSemantics slot. Keep the parameterized evaluator in Core and preserve the original four-argument Arm64 entry point and its reduction behavior through a wrapper that supplies arm64FpSemantics. Add a small Lean regression fixture for the raw application.",
+        "line": 381,
+        "path": "arm64-semantics/ProofLib/VDec/IR/Syntax.lean"
+      }
+    ],
+    "epoch": 83,
+    "outcome": "changes",
+    "reviewed_sha": "4eb212aa844b6d5e107007b77eba0df26ca36433",
+    "summary": "The scalar FP and low-word stack-address cases passed the requested checks. The engine check passed on a sequential rerun after my concurrent axiom check collided with a build artifact. All 61 existing functions regenerated the committed blocks, the track proofs built, and both new functions decompiled and certified using the configuration produced by --inspect. I verified that sendMTFValues passes the computed double in v0 to fprintf with signature [8, 0, 1, 0]. All 393 arm64-decompile tests, both requested Lake builds, and the Lean scalar FP fixtures passed. The soundness lemmas and both generated certificates use only standard Lean axioms. The trusted ISA and package dependencies are unchanged.\n\nThe new evaluator signature breaks existing V2 proof tactics that construct evaluator applications directly. Please preserve that interface as described inline. Please also supply the author's out/pr-description.md. It was absent from the review materials, so I could not verify the required upstream-facing change list and rationale for supplying FP semantics from the ISA layer.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
@@ -42,7 +35,7 @@
     "spec": "25c81249fe274552",
     "url": "https://github.com/autoformalize-everything/code-verification/pull/2"
   },
-  "rounds": 19,
+  "rounds": 20,
   "strikes": 6,
   "task": "bzip2/toolchain/prooflib-decompiler",
   "v": 1
