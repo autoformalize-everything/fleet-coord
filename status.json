@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 83,
+  "epoch": 84,
   "failed_at": "2026-12-19T19:30:06Z",
   "last": {
     "agent": {
@@ -22,7 +22,16 @@
     "summary": "The scalar FP and low-word stack-address cases passed the requested checks. The engine check passed on a sequential rerun after my concurrent axiom check collided with a build artifact. All 61 existing functions regenerated the committed blocks, the track proofs built, and both new functions decompiled and certified using the configuration produced by --inspect. I verified that sendMTFValues passes the computed double in v0 to fprintf with signature [8, 0, 1, 0]. All 393 arm64-decompile tests, both requested Lake builds, and the Lean scalar FP fixtures passed. The soundness lemmas and both generated certificates use only standard Lean axioms. The trusted ISA and package dependencies are unchanged.\n\nThe new evaluator signature breaks existing V2 proof tactics that construct evaluator applications directly. Please preserve that interface as described inline. Please also supply the author's out/pr-description.md. It was absent from the review materials, so I could not verify the required upstream-facing change list and rationale for supplying FP semantics from the ISA layer.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-20T01:22:53Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-20T01:22:53Z",
+    "kind": "work",
+    "nonce": "79fc833abb7a82fd",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
