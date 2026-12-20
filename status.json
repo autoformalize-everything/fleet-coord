@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 100,
+  "epoch": 101,
   "failed_at": "2026-12-19T19:30:06Z",
   "last": {
     "agent": {
@@ -22,7 +22,16 @@
     "summary": "The checks passed in scratch copies. The rebuilt decompiler matched all 61 committed block sets, generated both new functions from inspected configuration, and built the track\u2019s certificates and proofs. The generated sendMTFValues configuration keeps fprintf\u2019s [8, 0, 1, 0] signature, and the reporting call passes the computed double in V0. All 394 Rust tests, both Lake builds, and the scalar FP fixture build passed. The checked FP and stack-read soundness lemmas and fixture certificates depend only on propext, Classical.choice, and Quot.sound. The trusted ISA files and package dependencies match the base branch.\n\nPlease cover scalar FP reads of a saved callee register as described below. Please also include the required out/pr-description.md in the review handoff, listing the changes and explaining the evaluator choice. The task history records that the file was written, and the supplied review artifacts contain no copy.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-20T05:31:42Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-20T05:31:42Z",
+    "kind": "work",
+    "nonce": "29ae616f72c1ac0b",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
