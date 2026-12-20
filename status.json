@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 90,
+  "epoch": 91,
   "failed_at": "2026-12-19T19:30:06Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Verified the committed VDec V2 implementation at 98c518b5 and supplied the upstream PR description in out/pr-description.md. The required command exited 0. The track reported \"engine-check: ok\" after all 61 existing block sets matched, both new functions certified from inferred configuration, and the existing proofs built. The generated sendMTFValues call used signature [8, 0, 1, 0] and passed the computed double in V0 as operand nine. All six Rust suites reported \"test result: ok\" with 394 total passes and zero failures. The default Lake build, VDec build, and scalar FP fixture build reported \"Build completed successfully\" with 1913, 2151, and 2155 jobs, respectively. The audited lifting proofs, fixture certificates, and new track certificates depend only on propext, Classical.choice, and Quot.sound. Git reported \"nothing to commit, working tree clean\" and all 63 changed files are in the allowed paths.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-20T03:09:44Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-20T03:09:44Z",
+    "kind": "review",
+    "nonce": "c6618134b7321bce",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
