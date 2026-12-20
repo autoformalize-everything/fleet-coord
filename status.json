@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 85,
+  "epoch": 86,
   "failed_at": "2026-12-19T19:30:06Z",
   "last": {
     "agent": {
@@ -27,7 +27,16 @@
     "summary": "The engine check passed. All 61 committed block sets regenerated exactly, the track proofs checked, and both new functions decompiled from the configurations written by --inspect. The computed double in V0 is passed to fprintf with the inferred signature [8, 0, 1, 0]. All 393 Rust tests, both Arm64 Lake builds, and the Lean fixtures passed. The inspected soundness lemmas and certificates depend only on standard Lean axioms. The trusted ISA and package dependencies are untouched.\n\nPlease close the frameless stack-address gap and clarify when a locally read scalar FP argument needs an explicit call signature. The review bundle did not contain the required out/pr-description.md. Please include the upstream-ready description listing the changes and explaining the choice of the Arm64-supplied evaluator.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-20T01:52:09Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-20T01:52:09Z",
+    "kind": "work",
+    "nonce": "077b65433605e10e",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
