@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 82,
+  "epoch": 83,
   "failed_at": "2026-12-19T19:30:06Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Completed V2 scalar S/D floating point, callee-saved FP handling, variadic FP arguments and 32-bit stack address lifting with matching Rust and Lean changes, proofs, tests and documentation. Commit 4eb212aa also handles full stack addresses in X-source SCVTF and UCVTF. The required command exited 0 with \"engine-check: ok\". All 61 existing functions regenerated as \"same\". Both new functions decompiled and certified from inferred configuration. I verified that sendMTFValues passes the computed double in v0 to fprintf with signature [8, 0, 1, 0] and generateMTFValues truncates the stack addresses before subtraction. The track reported \"Build completed successfully (2496 jobs).\" Rust arm64-decompile reported \"test result: ok\" across 393 tests with 0 failures. Lake reported \"Build completed successfully (1913 jobs).\" and \"Build completed successfully (2151 jobs).\" All 34 vdec-arm64 tests and six targeted Lean test modules also passed. Both generated certificates use only propext, Classical.choice and Quot.sound. The diff stays within the allowed paths, git diff --check passed, and git status reported \"nothing to commit, working tree clean\". The upstream PR description is in out/pr-description.md.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-20T01:08:36Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-20T01:08:36Z",
+    "kind": "review",
+    "nonce": "2c2dabefca564012",
+    "spec": "25c81249fe274552",
+    "spec_rev": "4cfeac573035ab22b8fb95590b5f189cdd0664ce",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
