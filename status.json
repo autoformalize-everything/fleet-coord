@@ -6,45 +6,31 @@
     "agent": {
       "cli": "codex",
       "effort": "xhigh",
-      "exit": 1,
+      "exit": 0,
       "model": null,
       "reason": "exit",
-      "session": "01a29210-8318-7ab2-99e0-5ca8bc44e4d0",
-      "turns": 0
+      "session": "01a29b76-3994-7312-b3f0-dddf4863c7b0",
+      "turns": 1
     },
-    "at": "2026-12-20T06:22:39Z",
-    "debug": {
-      "detail": "{\"message\": \"The 'gpt-daybreak-blue-latest' model is not supported when using Codex with a ChatGPT account.\"}",
-      "kind": "infra",
-      "transcript_tail": "WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.\n- To review requests yourself, run this turn from the TUI.\n- To change the thread's saved reviewer, pass `--config 'approvals_reviewer=\"auto_review\"'` to `codex exec resume`.\n- To disable approval prompts for this and future turns, pass `--config 'approval_policy=\"never\"'` to `codex exec resume`.\n{\"type\":\"thread.started\",\"thread_id\":\"01a29210-8318-7ab2-99e0-5ca8bc44e4d0\"}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_0\",\"type\":\"error\",\"message\":\"Model metadata for `gpt-daybreak-blue-latest` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.\",\"severity\":\"warning\"}}\n{\"type\":\"turn.started\"}\n{\"type\":\"error\",\"message\":\"The 'gpt-daybreak-blue-latest' model is not supported when using Codex with a ChatGPT account.\"}\n{\"type\":\"turn.failed\",\"error\":{\"message\":\"The 'gpt-daybreak-blue-latest' model is not supported when using Codex with a ChatGPT account.\"}}\n"
-    },
-    "epoch": 108,
-    "outcome": "failure",
-    "progress": null,
-    "spec": "25c81249fe274552",
-    "summary": "",
-    "worker": "imlvts/corey-daybreak1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-22T01:55:28Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-22T02:10:36Z",
-    "kind": "work",
-    "nonce": "c7f1ac9f72724d51",
+    "at": "2026-12-22T02:10:53Z",
+    "epoch": 109,
+    "outcome": "success",
+    "progress": "No acceptance work remains. The V2 README documents the remaining 64-bit variable shift-count limitation.",
     "spec": "009ba6cdf223baeb",
-    "spec_rev": "06f06beec9f5dd98db41de29f503fd67f4030171",
+    "summary": "Completed the V2 scalar FP and low-word stack address changes. Restricted optional FP operands to known variadic externals and callees declared variadic, with regression tests for fixed direct, tail, sibling, and indirect calls. The required reviewer command exited 0. It printed \"engine-check: ok\", reported \"same\" for all 61 tracked functions and for both new functions on the repeat run, regenerated both new functions from inspection, and built the track with both new certificates. sendMTFValues passes the computed double as V0 with fprintf configured as [8, 0, 1, 0]. Rust reported 397 passed and 0 failed. The final Lake builds printed \"Build completed successfully (1913 jobs).\" and \"Build completed successfully (2151 jobs).\". The axiom audit reported only [propext, Classical.choice, Quot.sound] for six instruction soundness lemmas and two fixture certificates. git status was clean and all 65 changed files were within the allowed ProofLib and tools paths.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/code-verification.git",
     "gh_user": "imlvts",
-    "head_sha": "e723bfcdec6cc208026cdb4c42cf5fef3e3d695c",
+    "head_sha": "7e0586e3b750c9aa4a59674383ef820a83515512",
     "number": 2,
     "repo": "autoformalize-everything/code-verification",
-    "spec": "25c81249fe274552",
+    "spec": "009ba6cdf223baeb",
     "url": "https://github.com/autoformalize-everything/code-verification/pull/2"
   },
   "rounds": 29,
