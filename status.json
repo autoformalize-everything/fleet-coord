@@ -3,21 +3,14 @@
   "epoch": 110,
   "failed_at": "2026-12-20T06:22:39Z",
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-22T02:25:52Z",
-    "comments": [],
+    "at": "2026-12-22T02:26:04Z",
+    "by": "admin",
     "epoch": 110,
-    "outcome": "approve",
-    "reviewed_sha": "7e0586e3b750c9aa4a59674383ef820a83515512",
-    "summary": "The change meets the task. I ran engine-check.sh: all 61 existing functions regenerated identically, both new functions decompiled from inspected configuration, and the track proofs and certificates built. Rust passed 397 tests; lake build and lake build VDec passed. sendMTFValues keeps fprintf at [8, 0, 1, 0] and passes the computed FDIV value as its FP operand. The trusted ISA and package dependencies are unchanged; Core remains ISA-independent. #print axioms on the new scalar FP soundness lemmas and both generated certificates reports only propext, Classical.choice, and Quot.sound. The PR description and READMEs cover the additions. The documented 64-bit variable-shift stack-address reader gap is a follow-up under the task's rule.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "7e0586e3b750c9aa4a59674383ef820a83515512",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
