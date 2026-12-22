@@ -5,32 +5,19 @@
   "last": {
     "agent": {
       "cli": "codex",
-      "effort": "xhigh",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a29b76-3994-7312-b3f0-dddf4863c7b0",
-      "turns": 1
+      "effort": "high",
+      "model": null
     },
-    "at": "2026-12-22T02:10:53Z",
-    "epoch": 109,
-    "outcome": "success",
-    "progress": "No acceptance work remains. The V2 README documents the remaining 64-bit variable shift-count limitation.",
-    "spec": "009ba6cdf223baeb",
-    "summary": "Completed the V2 scalar FP and low-word stack address changes. Restricted optional FP operands to known variadic externals and callees declared variadic, with regression tests for fixed direct, tail, sibling, and indirect calls. The required reviewer command exited 0. It printed \"engine-check: ok\", reported \"same\" for all 61 tracked functions and for both new functions on the repeat run, regenerated both new functions from inspection, and built the track with both new certificates. sendMTFValues passes the computed double as V0 with fprintf configured as [8, 0, 1, 0]. Rust reported 397 passed and 0 failed. The final Lake builds printed \"Build completed successfully (1913 jobs).\" and \"Build completed successfully (2151 jobs).\". The axiom audit reported only [propext, Classical.choice, Quot.sound] for six instruction soundness lemmas and two fixture certificates. git status was clean and all 65 changed files were within the allowed ProofLib and tools paths.",
-    "worker": "imlvts/corey-sol3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-22T02:12:19Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-22T02:22:26Z",
-    "kind": "review",
-    "nonce": "698e2165675c0bed",
-    "spec": "009ba6cdf223baeb",
-    "spec_rev": "06f06beec9f5dd98db41de29f503fd67f4030171",
+    "at": "2026-12-22T02:25:52Z",
+    "comments": [],
+    "epoch": 110,
+    "outcome": "approve",
+    "reviewed_sha": "7e0586e3b750c9aa4a59674383ef820a83515512",
+    "summary": "The change meets the task. I ran engine-check.sh: all 61 existing functions regenerated identically, both new functions decompiled from inspected configuration, and the track proofs and certificates built. Rust passed 397 tests; lake build and lake build VDec passed. sendMTFValues keeps fprintf at [8, 0, 1, 0] and passes the computed FDIV value as its FP operand. The trusted ISA and package dependencies are unchanged; Core remains ISA-independent. #print axioms on the new scalar FP soundness lemmas and both generated certificates reports only propext, Classical.choice, and Quot.sound. The PR description and READMEs cover the additions. The documented 64-bit variable-shift stack-address reader gap is a follow-up under the task's rule.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
     "draft": false,
