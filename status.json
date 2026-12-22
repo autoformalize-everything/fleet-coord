@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 109,
+  "epoch": 110,
   "failed_at": "2026-12-20T06:22:39Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Completed the V2 scalar FP and low-word stack address changes. Restricted optional FP operands to known variadic externals and callees declared variadic, with regression tests for fixed direct, tail, sibling, and indirect calls. The required reviewer command exited 0. It printed \"engine-check: ok\", reported \"same\" for all 61 tracked functions and for both new functions on the repeat run, regenerated both new functions from inspection, and built the track with both new certificates. sendMTFValues passes the computed double as V0 with fprintf configured as [8, 0, 1, 0]. Rust reported 397 passed and 0 failed. The final Lake builds printed \"Build completed successfully (1913 jobs).\" and \"Build completed successfully (2151 jobs).\". The axiom audit reported only [propext, Classical.choice, Quot.sound] for six instruction soundness lemmas and two fixture certificates. git status was clean and all 65 changed files were within the allowed ProofLib and tools paths.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-22T02:12:19Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-22T02:12:19Z",
+    "kind": "review",
+    "nonce": "698e2165675c0bed",
+    "spec": "009ba6cdf223baeb",
+    "spec_rev": "06f06beec9f5dd98db41de29f503fd67f4030171",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-decompiler/e2",
