@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sol3",
   "epoch": 3,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-6"
-    },
-    "at": "2026-12-25T06:39:06Z",
-    "comments": [],
+    "at": "2026-12-25T06:39:23Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "4406c00c0e654bcd105d254c767f6b9f2be5e42e",
-    "summary": "Approve. No changes requested.\n\n**Verification.** `verify.sh` covered every step, but not in one clean exit-0 run. I had accidentally left a second copy of it running in the same worktree, and the two deleted each other's build directories. The run that finished reported one failure, `BZ2_hbMakeCodeLengths/ does not build`, although its build log ends in \"Build completed successfully\". `check-task.sh BZ2_hbMakeCodeLengths` re-run alone passes (L4). Everything else in that run passed: the shared library and lifted files, the other 63 function checks, `run-checks` (46 cases, linked stack bounds, linked-spec axiom audit), the rule tests and the differential test.\n\n**The task's criteria.**\n- All ten `linked_spec` theorems are about `Library.link base n` itself, with the existing `Spec`, for every `n` from a stated bound on.\n- The only added hypothesis is `Stdio base Io` for `BZ2_bz__AssertH__fail`: the two `fprintf` calls and `exit(3)`, all on `base`, and ones a real C library can meet. Its `BZ2_bzlibVersion` callee spec comes from that function's own `linked_spec`.\n- All ten print only `propext`, `Classical.choice` and `Quot.sound`.\n- The diff adds files and edits `AGENTS.md`, `README.md` and `tests/run-checks.sh`. No existing spec, theorem or record changes.\n\n**Leaving out `BZ2_bzCompressEnd`.** It had an `entry_spec` when the work started, so I checked this. Its `FreeSpec.callback` reads `callExt E name` for a name stored in the stream, and `link` does not keep `E.call`. That is the task's stated case for leaving a function out and saying so, which the README does. I don't think a hypothesis on `base` alone could rescue the unchanged `Spec`: the stored name can be a library function. `BZ2_bzReadClose` also takes two pointers, returns void and can reach `bzfree` again, so how much depth it needs depends on the memory. I argued this from the code and did not formalise it.\n\n**Follow-ups (not required here).**\n- A variant for `BZ2_bzCompressEnd`, and for `BZ2_bzDecompressEnd`, with an explicit premise that each stored `bzfree` is either outside the library or `default_bzfree`. The first case is what the task's \"function pointers go to `base`\" describes. The second is what a stream from Init with a null `bzfree` uses, and `default_bzfree` should behave the same at every sufficient depth. This would be a restated spec, not the existing one.\n- `bz_config_ok` and `BZ2_bzDecompressEnd` now have `entry_spec` on the head. They landed after this work's first commit, so they belong to later linking tasks.\n- `tests/LinkedSpecs.lean` lists the theorems by hand, so a new `linked_spec` that is not added there goes unaudited. The `AGENTS.md` recipe says to add it; collecting every `Bzip2.Bridge.Linked.*.linked_spec` from the environment would remove that step.",
-    "worker": "imlvts/corey-sonnet1"
+    "merged_sha": "4406c00c0e654bcd105d254c767f6b9f2be5e42e",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-linking/e1",
     "draft": false,
