@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 11,
+  "epoch": 12,
   "last": {
     "agent": {
       "cli": "codex",
@@ -36,7 +36,16 @@
     "summary": "The task check passes (L0), and #print axioms on the requested main proofs reports only propext, Classical.choice, and Quot.sound. The four requested arm proofs do run the lifted blocks. The shared state and arm contract still cannot cover the allocation arm or state the requested finish invariant, so it needs changes before the later parts can use it.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T10:34:34Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T10:34:34Z",
+    "kind": "work",
+    "nonce": "d46b4e425776f3e1",
+    "spec": "f5224eb126edf388",
+    "spec_rev": "a0713c2c7e8b57237a1c73edc7870483ec9c5830",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
