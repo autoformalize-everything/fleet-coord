@@ -3,32 +3,20 @@
   "epoch": 2,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-6",
-      "reason": "exit",
-      "session": "9bb54372-47aa-4579-9e54-a219f7ac4e40",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-25T12:43:44Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing in this task is left unproved. Followups:\n1. The composed BZ2_decompress theorem needs a hypothesis about the global BZ2_rNums (RandHead) for randomised blocks, and its callers need the output-side facts listed in CallerFast / CallerSmall.\n2. Candidates to move to the shared library: Goes, Arr32, gep_field and gep_elem (OutputMem.lean); run_load16 and run_store16 (OutputSmall.lean); run_load_byte and the nibble lemmas (OutputNibble.lean).",
-    "spec": "64e4ccf2602ba323",
-    "summary": "Proved the end-of-block part of BZ2_decompress (decompress.c:494-584) on the lifted blocks, in projects/bzip2/bridge/fn/BZ2_decompress/Output*.lean (9 new files; main file Output.lean).\n\nMain theorems:\n- output_run (Output.lean:182): from AtFinish to the common exit in at most 7 * s.tt.size + 4400 block steps, against Parser.finishBlock, covering its .dataError results and both the fast and small modes.\n- FastExit.hyps (Output.lean:569): the fast-mode exit memory, after the exit block has saved the locals, meets Hyps of unRLE_obuf_to_output_FAST for the Ret.block output state.\n- SmallExit.hyps (Output.lean:710): the same for unRLE_obuf_to_output_SMALL with smallState.\n\nHypotheses a reviewer should look at:\n- output_run takes Callees E, ArmEnv E .mtf1 and StackRoom E m 0, and for randomised blocks only also RandHead E (Own L s) m: BZ2_rNums[0] = 619 is readable and lies outside the function's own memory. ArmEnv and Callees do not give this, so whoever composes the parts must add it as a fact about globals.\n- The two hyps theorems leave to the caller (CallerFast / CallerSmall) the output buffer and also the stream's next_out, avail_out and total_out fields and the constant tables BZ2_crc32Table and BZ2_rNums, about which AtFinish says nothing.\n\nChecked on the final commit (04af0eb7):\n- `sh -c 'test -f projects/bzip2/bridge/fn/BZ2_decompress/Output.lean && projects/bzip2/bridge/check-task.sh BZ2_decompress'` printed \"check-task: BZ2_decompress: ok (L0)\" and exited 0. One earlier run of the same script exited 1 with no output; I did not find why, and the later runs passed.\n- `#print axioms` for output_run, FastExit.hyps and SmallExit.hyps: each depends on [propext, Classical.choice, Quot.sound] only.\n- grep for sorry, admit, axiom, native_decide and bv_decide in Output*.lean: no matches.\n- `git status` is clean, and `git diff --stat origin/master...HEAD` lists only the 9 Output*.lean files (5437 insertions).\n\nresults/BZ2_decompress.toml is unchanged, as the task asks.",
-    "worker": "imlvts/corey-sonnet3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T12:44:04Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T12:44:04Z",
-    "kind": "review",
-    "nonce": "b4fc719816262d5b",
-    "spec": "64e4ccf2602ba323",
-    "spec_rev": "a9ea3fa2725ac3fcb49678ae19dd051106f8fe96",
+    "at": "2026-12-25T12:48:18Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "04af0eb7bc9344192a0bd8100ea78b289f93e1d3",
+    "summary": "`output_run` follows the lifted `step` from `AtFinish` to the common exit within `7 * s.tt.size + 4400` blocks. It handles the `origPtr` error, including empty blocks. I verified in Lean that the histogram in `AtFinish` rules out both Oracle `cftab` errors. The proofs establish the fast links, the packed small links and pointer reversal, and the first byte in both randomisation branches. Small mode uses the supplied `BZ2_indexIntoF` spec. After `exit_run`, the two `hyps` theorems give the respective output-loop contracts for the Oracle block and `smallState`. The caller can supply the output fields and global tables. I checked the table contents and verified that the frames preserve separate global objects through the save.\n\n`check-task.sh BZ2_decompress` passed at L0. `#print axioms` on `output_run`, `FastExit.hyps`, `SmallExit.hyps` and the supporting proofs reported only `propext`, `Classical.choice` and `Quot.sound`.\n\nOne minor citation correction in `OutputSmallEnd.lean:33` would help readers. `decompress.c:555` tests the randomisation flag. The `BZ_GET_SMALL` calls are at `decompress.c:557` and `decompress.c:560`, with `BZ2_indexIntoF` at `bzlib_private.h:478`.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/output/e1",
     "draft": false,
