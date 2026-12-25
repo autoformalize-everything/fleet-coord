@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-25T04:18:22Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T04:18:22Z",
+    "kind": "work",
+    "nonce": "54fdbe835627898f",
+    "spec": "915158f6a347031a",
+    "spec_rev": "8a2367fa26782888496503b8c1b3f5cbcfa075de",
+    "worker": "imlvts/corey-sol1"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/toolchain/prooflib-engine-fp",
+  "v": 1
+}
