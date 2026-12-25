@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-25T05:50:19Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T06:35:28Z",
-    "kind": "work",
-    "nonce": "1beb42f4216bc1ee",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "12589dda-7916-44fb-9c92-b8a9824b2c1b",
+      "turns": 1
+    },
+    "at": "2026-12-25T06:38:35Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "L3 waits on BZ2_indexIntoF. Its directory has no Spec.lean, and its record is L1 with no functional statement. Once a Spec exists, derive IndexIntoF E from it and list BZ2_indexIntoF in uses. L4 needs an Output.run-to-Bzip2.Spec theorem, which proofs/ does not have. Other followups are in the record: move the shared Mem/Layout/Walk lemmas into the library; relate the small-mode tt (pointer reversal, tPos = origPtr, decompress.c:532-553) to the Oracle block decoder's fast-mode tt; and prove fuel monotonicity.",
     "spec": "76752120803c1282",
-    "spec_rev": "4ccf8e713f20e580dc38f4b15d69b29da847080e",
+    "summary": "unRLE_obuf_to_output_SMALL (bzlib.c:705-804) is verified on the bridge track at L2, with termination and a stack bound of 0 (stack = 0, terminates = true). Proof.lean proves unRLE_obuf_to_output_SMALL_refines. Under Hyps and the callee assumption IndexIntoF E (Walk.lean:34), the lifted run returns (Output.run true o A).corrupt as a byte and leaves exactly `after`, which is the Oracle's state, bytes and avail written back. It does so within k <= 2^40 blocks, with k <= 5A + 40*nblock + 121 for both the randomised and the plain loop. Also proved: _safe, entry_spec (Spec.lean, the caller-facing Spec) and _stack (Stack.lean, under E.CallsFit [(BZ2_indexIntoF, 0)]). The abstraction LL maps cftab, ll16 and ll4 to the Oracle's tt. The byte is the unique cftab bucket. The link is ll16 | ll4-nibble << 16, read with per-nibble defined bits, since for odd nblock the other nibble can be undefined. Example.lean runs a one-byte block through the lifted code, with the lifted BZ2_indexIntoF as the callee, and shows that the 0-byte stack bound is reached. The first check-task run failed because bv_decide's native axioms appeared in three lemmas. Those lemmas were reproved bit by bit, and the run now passes. Checks run: `sh -c 'projects/bzip2/bridge/check-task.sh unRLE_obuf_to_output_SMALL'` printed `check-task: unRLE_obuf_to_output_SMALL: ok (L2)` with exit 0. `lake build` of Example, Spec and Stack printed `Build completed successfully`. `git status` is clean, and `git diff --stat origin/master...HEAD` lists only fn/unRLE_obuf_to_output_SMALL/* and results/unRLE_obuf_to_output_SMALL.toml (18 files). The C citations in the files ported from unRLE_obuf_to_output_FAST were re-pointed to this function's lines, which were read.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/unRLE_obuf_to_output_SMALL/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "6ea0471546613f9fe1111033c365c552f8caadbc",
+    "number": 238,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "76752120803c1282",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/238"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/unRLE_obuf_to_output_SMALL",
