@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-25T11:54:28Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T11:54:28Z",
+    "kind": "work",
+    "nonce": "6c219a58b3d43c60",
+    "spec": "8f627368defe5c6f",
+    "spec_rev": "d7f95ac6e7c91d98d076d798977822609a3c5b61",
+    "worker": "imlvts/corey-sonnet1"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/bridge-decompress/header",
+  "v": 1
+}
