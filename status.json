@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 3925baf2: proved selector3_take and mapping2_take for the lifted bit-taking blocks, including reader/core preservation and the next branch (decompress.c:294-297, decompress.c:279-280). Checked lake build: \"Build completed successfully (6449 jobs).\" Checked #print axioms for both: only propext, Classical.choice, Quot.sound. Required checker: \"check-task: BZ2_decompress: ok (L0)\". Git status is clean; origin/master...HEAD changes only Tables.lean and git diff --check is clean.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T12:17:01Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T12:17:01Z",
+    "kind": "work",
+    "nonce": "8be45d5f33ddef1b",
+    "spec": "41e2894f38dd5b5a",
+    "spec_rev": "d7f95ac6e7c91d98d076d798977822609a3c5b61",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
