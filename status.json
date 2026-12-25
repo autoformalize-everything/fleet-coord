@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 6,
+  "epoch": 7,
   "failed_at": "2026-12-25T12:14:45Z",
   "last": {
     "agent": {
@@ -26,7 +26,16 @@
     "summary": "Committed fc0a85c5. Proved endhdr6_take for both lifted final-marker outcomes and endhdr6_badMarker for the Oracle-linked BZ_DATA_ERROR path (decompress.c:598-601). Built fn.BZ2_decompress.HeaderEndhdr6; #print axioms on both new theorems reported only propext, Classical.choice, Quot.sound. Required check: \"check-task: BZ2_decompress: ok (L0)\". Git status clean; diff from origin/master changes only allowed Header*.lean files.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T13:31:02Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T13:31:02Z",
+    "kind": "work",
+    "nonce": "e3f35d3277d300fa",
+    "spec": "8f627368defe5c6f",
+    "spec_rev": "f8953ba2b5bf0dbfaab78fb8812b5a3a458cfcf8",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/header/e2",
