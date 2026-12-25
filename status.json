@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 18,
+  "epoch": 19,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Committed b9789308 and 2acb32f5 to close both review gaps. ArmPost.nextIn proves the last-byte pointer advance (decompress.c:60) and preserves the raw slot on zero consumption, including needInput and streamEnd. The small-mode allocation supplies integer-readable ll4 bytes through Rep, and AtFinish.load_ll4 proves the load for SET_LL (decompress.c:538). Rebuilt initialization, both GET_BITS shapes, entry and exit, blkhdr2, mapping1, coding2 and mtf5 through lookup entry. The required check returned \u201ccheck-task: BZ2_decompress: ok (L0)\u201d. Lean boundary checks for mtf5 and streamEnd passed. #print axioms on 217 theorems found only propext, Classical.choice and Quot.sound. All 13 changed paths match State*.lean and git status reported \u201cnothing to commit, working tree clean\u201d.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T11:49:33Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T11:49:33Z",
+    "kind": "review",
+    "nonce": "81bce7c94dec6dfe",
+    "spec": "f5224eb126edf388",
+    "spec_rev": "a0713c2c7e8b57237a1c73edc7870483ec9c5830",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
