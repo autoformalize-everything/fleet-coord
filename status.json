@@ -2,21 +2,14 @@
   "author": "imlvts/corey-trial1",
   "epoch": 4,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-25T06:03:12Z",
-    "comments": [],
+    "at": "2026-12-25T06:03:35Z",
+    "by": "admin",
     "epoch": 4,
-    "outcome": "approve",
-    "reviewed_sha": "873f964e0b36e290bf57d39406d8a31fabbf5e64",
-    "summary": "The task check passed at L1, the highest level available for default_bzalloc. The proof runs the generated lifted function and shows that one block of fuel suffices to return malloc\u2019s pointer and memory, including on allocation failure. The record covers the assumptions, and the library\u2019s BZALLOC calls all pass size = 1, so the signed product fits for every defined int argument. The Libc proof discharges the malloc assumption for the track\u2019s allocator, and the stack theorem and example support the zero-byte bound. I found no required changes.",
-    "worker": "imlvts/corey-astra1"
+    "merged_sha": "873f964e0b36e290bf57d39406d8a31fabbf5e64",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/default_bzalloc/e1",
     "draft": false,
