@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 14,
+  "epoch": 15,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Strengthened Inv with a global inUse16 length and inductive RUNA/RUNB power-of-two bound; added proved runDigit_bounds; made Post preserve currBlockNo except at the increment in blkhdr6; generalized between_initialized to caller writes and later allocations via a proved growing frame. Committed as a3413428. Required check: \"check-task: BZ2_decompress: ok (L0)\". Checked changed main theorems with #print axioms: only propext, Classical.choice, Quot.sound; git diff --check passed and the worktree is clean.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T11:18:47Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T11:18:47Z",
+    "kind": "review",
+    "nonce": "d8e2f11a0c441eb7",
+    "spec": "f5224eb126edf388",
+    "spec_rev": "a0713c2c7e8b57237a1c73edc7870483ec9c5830",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
