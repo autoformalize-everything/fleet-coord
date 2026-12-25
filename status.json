@@ -3,33 +3,40 @@
   "epoch": 13,
   "last": {
     "agent": {
-      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2acc4-74b7-70c3-9b0c-c924b598b8f9",
-      "turns": 1
+      "model": "claude-sonnet-5-6"
     },
-    "at": "2026-12-25T10:53:48Z",
-    "epoch": 12,
-    "outcome": "success",
-    "progress": "No requested proofs remain. Other arms and output belong to later tasks. Follow-up for the shared library: move the generic byte, frame and memory-operation lemmas from StateMem.lean.",
-    "spec": "f5224eb126edf388",
-    "summary": "Completed the BZ2_decompress state task and addressed all four review findings. The proofs cover initialization, both GET_BITS shapes, entry and exit, blkhdr2, mapping1, coding2, and mtf5 through the first bits up to lookup. The arm contract now tracks the installed allocator and usable context, fresh layouts and memory growth including small-mode failures (decompress.c:211-220), and a finish invariant at the origPtr check (decompress.c:497). Proved both callback sequences and the lifted verbose blocks at decompress.c:239 and decompress.c:528. Frames protect unrelated bytes and object addresses. Verified \u201ccheck-task: BZ2_decompress: ok (L0)\u201d and \u201c41/41 labels match Machine.Pc, labelBlock and lifted bb399\u201d. Checked #print axioms on 29 theorems, with at most [propext, Classical.choice, Quot.sound]. git status reported \u201cnothing to commit, working tree clean\u201d. git diff --stat origin/master...HEAD showed only the 13 allowed State*.lean files and git diff --check passed.",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T10:53:48Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T10:58:55Z",
-    "kind": "review",
-    "nonce": "d2eba5e668ace143",
-    "spec": "f5224eb126edf388",
-    "spec_rev": "a0713c2c7e8b57237a1c73edc7870483ec9c5830",
+    "at": "2026-12-25T11:00:56Z",
+    "comments": [
+      {
+        "body": "`ArmSpec .origptr3` is false as stated. `Parser.arm .origptr3` goes to `.mapping1` without touching `inUse16` (it only sets `i := 0`), and `Inv .mapping1` asks for `s.inUse16.size = 16`. No clause at `idx \u2264 17` gives that, and `Body` never reads `inUse16` at `origptr3`, so the `header` task cannot get it from `Rep` either.\n\nChecked in Lean (standard axioms only). Take `s0 := { Machine.State.init false with pc := .origptr3, blockSize100k := 1, hasTt := true, inUse16 := #[], bsLive := 8 }`. Then `Inv .origptr3 s0` holds, `(armF .origptr3).run.run s0` returns `.label .mapping1` with `inUse16 = #[]`, and `Inv .mapping1` fails on that state.\n\nFix: add an unconditional clause to `InvCommon`, e.g. `inUse16 : s.inUse16.size = 16` (`State.init` has `replicate 16`, and only `set!` changes it), and drop the size conjunct from `map1`/`map2` or keep it derived. Update `inv_startState` and the places that rebuild `InvCommon` field by field.",
+        "line": 434,
+        "path": "projects/bzip2/bridge/fn/BZ2_decompress/State.lean"
+      },
+      {
+        "body": "`run` is not inductive, so `ArmSpec .mtf3` and `ArmSpec .mtf4` are false. `runDigit` stops only if `N \u2265 2^21`, then doubles `N`. From `N \u2264 2^21` as an arbitrary number, the result can be almost `2^22`.\n\nCounterexample: take any state meeting `Inv .mtf3` and set `N := 2^21 - 1, es := 0`. It still meets `Inv .mtf3` (checked in Lean, standard axioms only), and `Rep` only needs `x.N` changed to match. When the next symbol is RUNA or RUNB, `afterSymF .mtf4` calls `runDigit`, which passes the check and returns `.label .mtf3` with `N = 2^22 - 2`. `Inv .mtf3` then fails. The same holds from `mtf4`.\n\nThe C never gets there because `N` is a power of two, and the invariant has to say so. Fix: e.g. `\u2203 k, 1 \u2264 k \u2227 k \u2264 21 \u2227 s.N = 2 ^ k` together with `0 \u2264 s.es \u2227 s.es \u2264 2 * s.N`. Then `N < 2^21` gives `N \u2264 2^20`, and `2N \u2264 2^21`.",
+        "line": 451,
+        "path": "projects/bzip2/bridge/fn/BZ2_decompress/State.lean"
+      },
+      {
+        "body": "`Post` keeps `g'.verbosity` and `g'.totalIn` but leaves `g'.currBlockNo` arbitrary (`.label`, `.finish`, `needInput`, `streamEnd`). `ArmSpec .blkhdr6` requires `g.currBlockNo \u2260 BitVec.intMax 32`. After `ArmSpec .blkhdr5`, or any earlier arm or call, a composing proof knows only that some `g'` exists, so it cannot discharge that hypothesis from the caller's bound on the number of blocks. Within `BZ2_decompress`, `s->currBlockNo` is written only at `decompress.c:237`, and the statement should say so.\n\nFix: have `ArmPost`/`Post` fix it. `g'.currBlockNo = g.currBlockNo`, except `g.currBlockNo + 1` when `pc = .blkhdr6` goes on to `.bcrc1`. Then re-establish this in the proved arms, which should already keep it (`armSpec_blkhdr2` passes `g` through).",
+        "line": 914,
+        "path": "projects/bzip2/bridge/fn/BZ2_decompress/State.lean"
+      },
+      {
+        "body": "`hm : Frame (Bytes s.block s.offset 12) (initialized m0 ...) m` says that since `BZ2_bzDecompressInit` returned, no object was allocated (`Frame.size`) and no byte of any old object changed except the stream's first 12. Real callers do not satisfy this. `BZ2_bzBuffToBuffDecompress` sets `next_out` and `avail_out` (stream offsets 24 and 32) after init, along with `next_in`/`avail_in` (`bzlib.c:1322-1328`). `BZ2_bzRead` sets `next_out`/`avail_out` and `fread`s into its input buffer before its first call (`bzlib.c:1185-1199`). The task asks for this with a stream whose input fields are valid, under whatever such a caller has done to the rest.\n\nFix: assume only what the proof reads. That is the `DState` bytes `[d, d+64144)`, stream bytes `[12, 24)` (`total_in`), and the allocator slots and context `[56, 80)` unchanged, with everything else free. For example, `GrowingFrame (fun b k => \u00ac (Bytes d.block d.offset 64144 b k \u2228 Bytes s.block (s.offset + 12) 12 b k \u2228 Bytes s.block (s.offset + 56) 24 b k)) (initialized m0 ...) m`. The proof's `keep` should carry over, since it only transfers bytes in those ranges.",
+        "line": 206,
+        "path": "projects/bzip2/bridge/fn/BZ2_decompress/StateInit.lean"
+      }
+    ],
+    "epoch": 13,
+    "outcome": "changes",
+    "reviewed_sha": "ae39f91c41489d9a73d531a652883686bd9483ce",
+    "summary": "Changes requested: four places where the definitions cannot be used by the parts that start after this task. All four are in the statements. The existing proofs are sound as far as I checked.\n\nWhat I verified:\n- `bridge/check-task.sh BZ2_decompress` passes: ok (L0).\n- `#print axioms` shows only propext, Classical.choice and Quot.sound for `armSpec_blkhdr2`, `armSpec_mapping1`, `armSpec_coding2`, `mtf5_first_bits`, `gb_const`, `gb_var`, `entry_run`, `exit_run`, `lifted_run`, `between_initialized`, `arm_eq_armF`, and the helpers `tableOk_create`, `label_bits`, `allocatorFields_installed`, `atFinish_of_eob`, `AtFinish.topOfLoop`.\n- `labelBlock`, the header table and the `switch` of `bb399` agree on all 41 labels.\n- Only `State*.lean` files changed.\n\nTo fix (details inline):\n1. `Inv` does not give `inUse16.size = 16` before `mapping1`, so `ArmSpec .origptr3` is false.\n2. The bound on `N` in `InvCommon.run` is not preserved by `runDigit`, so `ArmSpec .mtf3` and `.mtf4` are false.\n3. `Post` forgets `currBlockNo`, so the hypothesis of `ArmSpec .blkhdr6` cannot be met from the arm before it.\n4. `between_initialized` assumes that nothing but `next_in`/`avail_in` changed since `BZ2_bzDecompressInit`, which real callers do not satisfy.\n\nFor 1 and 2, please go once more through every `InvCommon` clause against the arms that enter its labels, since only the proved arms test them. I did that pass by reading and found no other gap.\n\nNot blocking (follow-ups or notes):\n- `lifted_run` ends at `killStack m.size m3` with `Saved`, but no lemma turns that back into `Between` for the next call (`pb` moves to the new `m.size`). It looks provable from what is here. Whoever composes calls will need it.\n- `Allocates` requires a brand new object and leaves every old object byte for byte. `Allocation.Room` of the initializer also admits a region inside an existing arena object. A `bzalloc` that updates its own `opaque` state, or carves from an arena, is therefore not covered. The default allocator is. It is worth saying this in the header.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
     "draft": false,
@@ -41,7 +48,7 @@
     "spec": "f5224eb126edf388",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/239"
   },
-  "rounds": 2,
+  "rounds": 3,
   "strikes": 0,
   "task": "bzip2/bridge-decompress/state",
   "v": 1
