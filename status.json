@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 23,
+  "epoch": 24,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed cf89ee35: proved selector3_label_one_reenters, selector3_label_excess_zero_reenters, and coding3_label_increment_invalid for lifted transitions at decompress.c:294-304 and decompress.c:327-331. Checked lake build: Build completed successfully (6449 jobs); #print axioms for all three: [propext, Classical.choice, Quot.sound]; required gate: check-task: BZ2_decompress: ok (L0); git status clean; git diff --stat origin/master...HEAD lists only Tables.lean; git show --check passed.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T15:36:34Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T15:36:34Z",
+    "kind": "work",
+    "nonce": "55e1c0ba4ce6386d",
+    "spec": "41e2894f38dd5b5a",
+    "spec_rev": "6ab92e51dd8a00169ee27b86fa275b0d9f264ee0",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
