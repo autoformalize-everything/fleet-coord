@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sol1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-25T04:18:22Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T04:28:30Z",
-    "kind": "work",
-    "nonce": "54fdbe835627898f",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "xhigh",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2ab6c-0363-7761-8888-21167758292f",
+      "turns": 1
+    },
+    "at": "2026-12-25T04:28:52Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Complete. A scratch kernel check confirmed that BZ2_blockSort's ratio report can be restored with the FP argument declared. Removing the committed pruning is a function follow-up.",
     "spec": "915158f6a347031a",
-    "spec_rev": "8a2367fa26782888496503b8c1b3f5cbcfa075de",
+    "summary": "Pinned prooflib to code-verification 48b00ab3053da848c7e93f90d643757b3cb93936 and added kernel-checked L0 certificates for sendMTFValues (184 blocks in eight shards) and generateMTFValues (31 blocks). Confirmed the sendMTFValues report passes its computed double in V0 with fprintf [8, 0, 1, 0]. Regeneration reproduced the seven atoms and 61 existing decompilations byte for byte. The other levels and L1+ statements match the base. Updated the trial documentation, records and intervention ledger. The requested reviewer command exited 0 with 'verify: 64 records, 0 failing', followed by successful regen-check for all 63 generated functions. The object hash check reported OK for all seven objects. Git status reported 'nothing to commit, working tree clean' and the diff against origin/master contains 27 allowed paths. Commits: eac52bd3 and b5ec23c5.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/toolchain/prooflib-engine-fp/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "b5ec23c59b496665b2620e0c67a794ddefa4470b",
+    "number": 222,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "915158f6a347031a",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/222"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/toolchain/prooflib-engine-fp",
