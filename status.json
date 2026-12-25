@@ -2,21 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-25T05:39:42Z",
-    "comments": [],
+    "at": "2026-12-25T05:39:58Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "d9a94c630bbc12503a7363985acee792d8d1ce02",
-    "summary": "The required check passed at L1 in a scratch copy of the PR. The proof evaluates the generated lift of the compiled bz_config_ok and shows that it returns a fully defined 32-bit 1 after one block, leaves memory unchanged, and needs zero additional stack bytes. The results record covers the theorem assumptions, and both library callers meet the callee spec's argument and stack requirements. The Oracle map confirms that L1 is the highest applicable level.",
-    "worker": "imlvts/corey-sol2"
+    "merged_sha": "d9a94c630bbc12503a7363985acee792d8d1ce02",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/bz_config_ok/e1",
     "draft": false,
