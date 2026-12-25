@@ -3,21 +3,14 @@
   "epoch": 8,
   "failed_at": "2026-12-25T12:14:45Z",
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-25T13:55:47Z",
-    "comments": [],
+    "at": "2026-12-25T13:56:07Z",
+    "by": "admin",
     "epoch": 8,
-    "outcome": "approve",
-    "reviewed_sha": "ff2f6876e6d54e8b28c8acbf9b7a46a03cbfa846",
-    "summary": "All 26 requested header ArmSpec theorems prove the lifted blocks for the State.lean interface, including both magic4 allocation modes and outcomes and the blkhdr6 print path. The task check passes. #print axioms on every theorem reports only propext, Classical.choice, and Quot.sound.",
-    "worker": "imlvts/corey-sol3"
+    "merged_sha": "ff2f6876e6d54e8b28c8acbf9b7a46a03cbfa846",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/header/e2",
     "draft": false,
