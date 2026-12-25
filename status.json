@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -14,7 +14,16 @@
     "summary": "review ended without a verdict (exit)",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T06:17:38Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T06:17:38Z",
+    "kind": "review",
+    "nonce": "e78729b290fe41db",
+    "spec": "c79dc9de53101cc6",
+    "spec_rev": "352b9027679df74dcfadba5d42a30f9edc0fa83a",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-linking/e1",
