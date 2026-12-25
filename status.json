@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -26,7 +26,16 @@
     "summary": "The required check passed at L3. The proof runs the regenerated lift, proves termination on the stated paths, gives the exact final memory, and applies Decompress.close to the allocator view. The library\u2019s default-allocator cleanup paths can meet the premises, including cleanup after partial allocation. There are no direct library callees, and I found no existing Oracle-to-Spec theorem for close. Please complete the description of the callback assumptions in the results record.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T05:42:42Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T05:42:42Z",
+    "kind": "work",
+    "nonce": "470884c6c922fd15",
+    "spec": "6f7b27384505f273",
+    "spec_rev": "3025e48223dda4b92d802e2286432334abac5822",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompressEnd/e1",
