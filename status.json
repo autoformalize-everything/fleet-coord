@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 25,
+  "epoch": 26,
   "failed_at": "2026-12-25T16:11:08Z",
   "last": {
     "at": "2026-12-25T16:11:08Z",
@@ -10,7 +10,16 @@
     "reason": "no heartbeat",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T16:21:10Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T16:21:10Z",
+    "kind": "work",
+    "nonce": "dd4fc38e014250f6",
+    "spec": "41e2894f38dd5b5a",
+    "spec_rev": "6ab92e51dd8a00169ee27b86fa275b0d9f264ee0",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
