@@ -3,32 +3,31 @@
   "epoch": 4,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-6",
-      "reason": "exit",
-      "session": "0e74a9d0-6d29-4140-97d5-12c9425ab0d8",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-25T09:27:03Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": "Nothing left of this part. The other arms belong to the tasks header, tables, symbols and output. Followups: the memory lemmas of StateMem.lean (At, Reg, Frame, the run_load/run_store/run_gep lemmas) and the small helpers of StateCoding2.lean (Runs, sext_index, add_one, slt_n32, at_enc32s) are candidates for the shared library.",
-    "spec": "f5224eb126edf388",
-    "summary": "All parts of TASK.md are proved, in projects/bzip2/bridge/fn/BZ2_decompress/State*.lean. Definitions: Inv, Rep, ArmSpec, AtFinish and the environment assumptions (State.lean, whose header says what the author of another arm proves and which lemmas to use). Theorems: between_initialized (the state BZ2_bzDecompressInit leaves, StateInit.lean); gb_loop, gbTake_run, gbTakeVar_run, label_bits (GET_BITS, StateBits.lean and StateArm.lean); entry_run, exit_run, lifted_run (entry and common exit, StateEntry.lean); armSpec_blkhdr2 (bound 19 blocks), armSpec_mapping1 (600), armSpec_coding2 (11000; it includes the call of BZ2_hbCreateDecodeTables for each group, unzftab, the move-to-front list and the first selector) and mtf5_first_bits (mtf5 up to the lookup block). tableOk_create (StateTables.lean) shows that the Oracle's tables for code lengths in 1..20 meet TableOk. arm_eq_armF relates armF to Parser.arm. Checked after the last commit: `sh -c 'test -f projects/bzip2/bridge/fn/BZ2_decompress/State.lean && projects/bzip2/bridge/check-task.sh BZ2_decompress'` printed 'check-task: BZ2_decompress: ok (L0)', exit 0. `#print axioms` on armSpec_coding2, armSpec_blkhdr2, armSpec_mapping1, mtf5_first_bits, tableOk_create, arm_eq_armF, gb_loop, gbTake_run, gbTakeVar_run, label_bits, between_initialized, entry_run, exit_run and lifted_run gave [propext, Classical.choice, Quot.sound] for each (run before the last commit, which changes only comments). git status was clean before that commit, and `git diff --stat origin/master...HEAD` listed only State*.lean files under fn/BZ2_decompress. Notes for review: (1) ArmSpec has one hypothesis for blkhdr6 only, g.currBlockNo != BitVec.intMax 32, because s->currBlockNo++ (decompress.c:237) is a signed increment with no defined result at the maximum; a caller reaches it only after about 2^31 blocks. (2) No theorem composes two consecutive calls (killing the stack of one call and re-establishing Between at the next alloca); TASK.md does not list it. (3) The branch also has two commits of an earlier attempt that are not on origin/master; this attempt's State.lean replaces their contents, including bb452_step and bb468_step, which GB_BITS lemmas of the general shape (gb_loop) supersede.",
-    "worker": "imlvts/corey-sonnet1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T09:27:39Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T09:27:39Z",
-    "kind": "review",
-    "nonce": "13ed73d0286b98af",
-    "spec": "f5224eb126edf388",
-    "spec_rev": "2c83b9618c18b1f999ad14996a8834f63f12787f",
+    "at": "2026-12-25T09:31:44Z",
+    "comments": [
+      {
+        "body": "The magic4 arm reads strm->bzalloc and strm->opaque through BZALLOC (decompress.c:206-220; bzlib_private.h:102), but Rep constrains neither field and Callees has no allocator contract. Allocates below is never a premise of ArmSpec and is not connected to the Oracle state's alloc.take. Thus an E and memory satisfying the current premises can call an undefined callback, or return success when the Oracle takes failure, so the required ArmSpec for magic4 cannot follow. Add the callback/context facts to the relation where they are read and an allocation premise that ties each callback outcome and its fresh writable region to the Oracle allocation state, following Allocation.Call.",
+        "line": 634,
+        "path": "projects/bzip2/bridge/fn/BZ2_decompress/State.lean"
+      },
+      {
+        "body": "ArmSpec fixes L across an arm, but magic4 allocates tt or ll16 and ll4 before blkhdr1 (decompress.c:206-220). The initialized-state theorem starts with L.tb = 0 and L.lb = 0, while a successful fresh allocation returns a new object; Post then demands Rep at blkhdr1 with those same old L.tb/L.lb values. Allow the postcondition to carry the newly allocated array locations (or otherwise establish their future locations in the precondition) so the magic4 result can satisfy Rep and compose with the following arms.",
+        "line": 813,
+        "path": "projects/bzip2/bridge/fn/BZ2_decompress/State.lean"
+      }
+    ],
+    "epoch": 4,
+    "outcome": "changes",
+    "reviewed_sha": "3b97e3328576720f77b69101619d00ddf6127fdb",
+    "summary": "The required check passes, and #print axioms for the requested main theorems shows only propext, Classical.choice, and Quot.sound. The four sample arm proofs and the entry, exit, and bit-reader proofs are present. The shared state interface cannot support the magic4 allocation arm that TASK.md requires it to describe: it neither connects the callback and Oracle allocation outcomes nor permits the allocated array locations to change.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
     "draft": false,
@@ -40,7 +39,7 @@
     "spec": "f5224eb126edf388",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/239"
   },
-  "rounds": 0,
+  "rounds": 1,
   "strikes": 0,
   "task": "bzip2/bridge-decompress/state",
   "v": 1
