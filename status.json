@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed the checked direct-return path, a reusable saved-stack call-frame lemma, and updated pilot measurements (6b853690). Required checks passed: check-task: BZ2_hbAssignCodes: ok (L0); check-task: mmed3: ok (L2). Worktree clean; only allowed paths differ from origin/master.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T06:49:06Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T06:49:06Z",
+    "kind": "work",
+    "nonce": "ca58c15f9589aa66",
+    "spec": "3141997e6c74b74f",
+    "spec_rev": "cf23652aedab4bff2a95fb275e5506ca69099b39",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/amd64-assigncodes/e1",
