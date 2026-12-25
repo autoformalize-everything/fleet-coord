@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 8,
+  "epoch": 9,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 485f53b1. Proved magic4_take_high: after the lifted taking block accepts a byte, the next lifted block branches on the upper range check and preserves the stated memory update (decompress.c:207-209). Checked: 'Build completed successfully (6447 jobs)'; #print axioms reported '[propext, Classical.choice, Quot.sound]'; required check reported 'check-task: BZ2_decompress: ok (L0)'. Git status is clean, and git diff --stat origin/master...HEAD lists only allowed State*.lean files.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T10:10:49Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T10:10:49Z",
+    "kind": "work",
+    "nonce": "001606e901bb0056",
+    "spec": "f5224eb126edf388",
+    "spec_rev": "69803f7997783826c3db7ba7b0f47a72a64697ca",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
