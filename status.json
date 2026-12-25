@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sonnet3",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-25T12:48:18Z",
-    "comments": [],
+    "at": "2026-12-25T12:48:32Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "04af0eb7bc9344192a0bd8100ea78b289f93e1d3",
-    "summary": "`output_run` follows the lifted `step` from `AtFinish` to the common exit within `7 * s.tt.size + 4400` blocks. It handles the `origPtr` error, including empty blocks. I verified in Lean that the histogram in `AtFinish` rules out both Oracle `cftab` errors. The proofs establish the fast links, the packed small links and pointer reversal, and the first byte in both randomisation branches. Small mode uses the supplied `BZ2_indexIntoF` spec. After `exit_run`, the two `hyps` theorems give the respective output-loop contracts for the Oracle block and `smallState`. The caller can supply the output fields and global tables. I checked the table contents and verified that the frames preserve separate global objects through the save.\n\n`check-task.sh BZ2_decompress` passed at L0. `#print axioms` on `output_run`, `FastExit.hyps`, `SmallExit.hyps` and the supporting proofs reported only `propext`, `Classical.choice` and `Quot.sound`.\n\nOne minor citation correction in `OutputSmallEnd.lean:33` would help readers. `decompress.c:555` tests the randomisation flag. The `BZ_GET_SMALL` calls are at `decompress.c:557` and `decompress.c:560`, with `BZ2_indexIntoF` at `bzlib_private.h:478`.",
-    "worker": "imlvts/corey-astra1"
+    "merged_sha": "04af0eb7bc9344192a0bd8100ea78b289f93e1d3",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/output/e1",
     "draft": false,
