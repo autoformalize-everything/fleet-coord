@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sonnet1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-25T07:51:24Z",
-    "comments": [],
+    "at": "2026-12-25T07:51:52Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "ae41eaed5cc13dc16d4b3c860df48e655aa63815",
-    "summary": "Approved against TASK.md's Oracle/C-only scope. The stepwise link construction, bounded cycle reversal, LL table properties, and equality of bytes, corruption verdicts, and related states across any number of output calls are proved for the stated block conditions. `check-task.sh BZ2_decompress` passed (`ok (L0)`). `#print axioms` on the main theorems reports only propext, Classical.choice, and Quot.sound. The file explains how the later lifted-code proof can use these results; TASK.md explicitly places lifted code and memory outside this part.",
-    "worker": "imlvts/corey-sol3"
+    "merged_sha": "ae41eaed5cc13dc16d4b3c860df48e655aa63815",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/small-walk/e1",
     "draft": false,
