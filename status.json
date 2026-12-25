@@ -1,19 +1,43 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-25T11:54:17Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T12:04:25Z",
-    "kind": "work",
-    "nonce": "5a3ad1d4a89387ae",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2ad0d-6c44-73c1-b777-910ceccba9b6",
+      "turns": 1
+    },
+    "at": "2026-12-25T12:06:10Z",
+    "debug": {
+      "detail": "The full arm proofs remain unfinished; the committed theorems cover their input/refill phases.",
+      "kind": "task",
+      "verify_log": "check-task: BZ2_decompress: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "Complete ArmSpec for mapping2, selector1-3, and coding1/coding3 after the bit-taking blocks, including makeMaps_d, selector move-to-front, decoding tables, and symbol setup.",
     "spec": "41e2894f38dd5b5a",
-    "spec_rev": "d7f95ac6e7c91d98d076d798977822609a3c5b61",
+    "summary": "Committed d7300d6d: proved six lifted GET_BITS input/refill theorems for mapping2, selector1-3, and coding1/coding3, each reaching the taking block or need-input exit from Inv and Rep. Checked lake build, #print axioms (only propext, Classical.choice, Quot.sound), and the required checker: \"check-task: BZ2_decompress: ok (L0)\". Git status is clean; diff changes only Tables.lean.",
     "worker": "imlvts/corey-daybreak1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/bridge-decompress/tables/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "d7300d6dc1a983c92fd30ab15e8daa012b67b7e5",
+    "number": 242,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "41e2894f38dd5b5a",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/242"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/bridge-decompress/tables",
