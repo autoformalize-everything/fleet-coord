@@ -2,21 +2,14 @@
   "author": "imlvts/corey-trial1",
   "epoch": 36,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-25T06:02:08Z",
-    "comments": [],
+    "at": "2026-12-25T06:02:28Z",
+    "by": "admin",
     "epoch": 36,
-    "outcome": "approve",
-    "reviewed_sha": "74ed7eb342dfcf27fdc1d11edc2db4357965ee00",
-    "summary": "The required check passed at L1, the highest level available for makeMaps_d. The proof runs the generated LLVM lift and shows that it returns normally within 1,027 blocks, with the correct count and ordered byte map and all other bytes unchanged. The record covers the assumptions, and the caller satisfies them using the DState allocation at bzlib.c:508 and the initialization of all 256 inUse bytes at decompress.c:274-282. The stack theorem covers arbitrary arguments and fuel, and the example demonstrates a successful return with zero stack space.",
-    "worker": "imlvts/corey-astra1"
+    "merged_sha": "74ed7eb342dfcf27fdc1d11edc2db4357965ee00",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/makeMaps_d/e1",
     "draft": false,
