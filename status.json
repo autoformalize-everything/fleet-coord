@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 14,
+  "epoch": 15,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 5255f3c2: proved codingLength_valid and codingLength_invalid for the lifted bb2403 code-length check (decompress.c:327-328). Checked: lake build +fn.BZ2_decompress.Tables built successfully; #print axioms for both reports [propext, Classical.choice, Quot.sound]; required gate reports \"check-task: BZ2_decompress: ok (L0)\". git status is clean, git diff --stat origin/master...HEAD lists only Tables.lean, and git show --check passed.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T14:13:00Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T14:13:00Z",
+    "kind": "work",
+    "nonce": "3c7b2ffa42226d59",
+    "spec": "41e2894f38dd5b5a",
+    "spec_rev": "6ab92e51dd8a00169ee27b86fa275b0d9f264ee0",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
