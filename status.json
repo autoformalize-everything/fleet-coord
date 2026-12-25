@@ -1,53 +1,32 @@
 {
-  "author": "imlvts/corey-trial2",
+  "author": "imlvts/corey-trial1",
   "epoch": 9,
   "failed_at": "2026-12-25T07:33:00Z",
   "last": {
     "agent": {
       "effort": "high",
-      "model": "claude-opus-5-5"
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "b731bd11-d8b4-4112-8a05-8371ad9dbe41",
+      "turns": 1
     },
-    "at": "2026-12-25T20:33:19Z",
-    "comments": [
-      {
-        "body": "The `.block` case keeps only FastExit/SmallExit. The next call resumes at blkhdr1 from `{ s1 with tt := #[] }` (bzlib.c:836; Oracle Decompress.lean:113-116), and nothing here relates the stream's next_in/avail_in/total_in, bsBuff/bsLive, currBlockNo, verbosity or blockSize100k to that state. In the end-of-block branch (line 562) you hold `hat` (Rep at mtf1 on m1) and output_run's `F2 : Frame (OutW L1 s1) m1 m2`, and the stream bytes and the unread input are outside OutW. Carry Reader's stream clauses (availIn, totalLo, totalHi, cursor, input) into this case.",
-        "line": 344,
-        "path": "projects/bzip2/bridge/fn/BZ2_decompress/Run.lean"
-      },
-      {
-        "body": "Result's `.block` case is what Spec passes to BZ2_bzDecompress. TASK.md item 3 asks for it to be usable for a resumed call, and the oracle note says the state is exact after a block, yet this case gives too little to rebuild Between at blkhdr1. Add the stream fields here (see Run.lean:344). For the DState parse fields (bsBuff, bsLive, currBlockNo, verbosity, blockSize100k and Core), either narrow output_run's frame in Output.lean (it is within this task's paths) or report spec_broken naming output_run and this goal.",
-        "line": 104,
-        "path": "projects/bzip2/bridge/fn/BZ2_decompress/RunCall.lean"
-      },
-      {
-        "body": "This followup admits that Rep at blkhdr1 cannot be rebuilt from what a block-ending call gives, so the Spec cannot be used for a second block. TASK.md says a gap in a part (here Output.lean's output_run, whose frame is the whole DState) is reported as spec_broken, naming the part and the goal. Either close the gap (see the Run.lean and RunCall.lean comments) or report it that way. A followup alone is not enough.",
-        "line": 58,
-        "path": "projects/bzip2/bridge/results/BZ2_decompress.toml"
-      }
-    ],
-    "epoch": 8,
-    "outcome": "changes",
-    "reviewed_sha": "73f1d1c414ffaa7ba8d32708b854a7373f50065b",
-    "summary": "I ran `projects/bzip2/bridge/check-task.sh BZ2_decompress` from a cold build. It printed `check-task: BZ2_decompress: ok (L3)` and exited 0.\n\nWhat is right. The assembly is real work and it holds up. `go_run` (Run.lean) works by induction on Parser.go's fuel, using the parts' 41 ArmSpec theorems and output_run. `call_run` (RunCall.lean) chains entry_run, go_run with Parser.run's own fuel (bits s + 2) and lifted_run. Both are about the lifted `lifted`/`entry` of decompress.c:106-647. They are not a restatement of it. The statement applies `Parser.run` itself. L3 is honest. Callees contains exactly the Specs of makeMaps_d, BZ2_hbCreateDecodeTables, BZ2_indexIntoF and default_bzalloc, which are the entries of `uses`, plus Fprintf for the external fprintf. Nothing is assumed of BZ2_bz__AssertH__fail, so the proof shows it is never reached. `terminates = true` is justified: call_run gives a k bounded by (bits s + 2) * armMax + outMax + 5 such that `lifted (fuel + k)` returns `.ok` for every fuel. The fuel-0 needInput of Parser.go is ruled out by nb_pos and arm_bits. Every hypothesis of BZ2_decompress_refines and entry_spec is listed in `preconditions`: Callees, StackRoom 16, Inv, Between, the three parts of CallEnv, currBlockNo below the maximum, and fuel >= 2^64 for entry_spec. None looks chosen to make the proof easy. The currBlockNo one is the real signed-overflow UB at decompress.c:237. The L4 blocker is true as far as I checked: the only proofs/ files that mention Parser.run are about the Oracle alone, and StreamInvariance/Single.lean and Whole.lean are about the whole loop. The error case passes Failed and the frame on, as TASK.md asks.\n\nWhat is missing, by the task's own terms. A call that ends in a block does not say what the next call needs. TASK.md item 3 asks for a Spec that \"BZ2_bzDecompress can use ... for a first call and for a resumed one\". The oracle-map note says the state is \"exact only between calls that end in needInput/block/streamEnd\", and the 'After an error' paragraph lets the Spec drop the other fields only after an error. After a block, BZ2_bzDecompress runs the output stage, sets BZ_X_BLKHDR_1 (bzlib.c:836) and calls BZ2_decompress again. The Oracle does the same: Decompress.loop resumes with `Parser.run { s.parser with pc := .blkhdr1 }` on the parser state the block left (oracle/Bzip2/Oracle/Stream/Decompress.lean:113-116), and it reads that state's storedCombinedCRC at stream end (line 125).\n\nCallPost's `.block` case (Ends in Run.lean, Result in RunCall.lean) gives only FastExit or SmallExit, plus a Preserves frame whose writable set includes the whole DState and the stream's first 20 bytes. It does not relate the following to `{ s1 with tt := #[] }`:\n- the stream's next_in, avail_in and total_in_lo32/hi32, which the caller returns to the user (Reader.cursor, availIn, totalLo, totalHi, input);\n- bsBuff and bsLive (DState+32/+36);\n- currBlockNo and verbosity (Core);\n- the exact blockSize100k (Body.level at +40; ExitState.level only gives some bs <= 9).\nThe record's own followup (b) says that Rep at blkhdr1 cannot be rebuilt from what the call gives. So the Spec cannot be used for the second block of any stream, and BZ2_bzDecompress cannot be proved for multi-block input.\n\nWhat I expect:\n(1) In go_run's end-of-block case (Run.lean:562), you already hold `hat : AtFinish L1 g' s1 l1 m1`, which has Rep at mtf1, and output_run's `F2 : Frame (OutW L1 s1) m1 m2`. The stream's 80 bytes and the unread input lie outside OutW (DState plus WorkBytes). So the Reader clauses on the stream (availIn, totalLo, totalHi, cursor, input) carry over to m2 now, and through lifted_run's SaveW frame to m3, with nothing changed outside this PR's files. Add them to the `.block` case of Ends and Result.\n(2) For the DState fields that the output stage does not write (bsBuff, bsLive, currBlockNo, verbosity, blockSize100k, and the Core clauses), output_run's frame (Output.lean, OutW = the whole DState) is too coarse. Output.lean is inside this task's paths, so do one of two things:\n- narrow that frame, or have output_run export the untouched parse fields, and give in the `.block` case what Between at blkhdr1 needs;\n- if that is out of reach, report it as TASK.md says for a gap in a part: spec_broken, naming Output.lean's output_run and this goal. Recording success with a followup is not that.\n\nNot required, suggestions only:\n- A lemma from CallPost's needInput and streamEnd cases to Between for the next call, with the new pos object (the record's followup (a)), would belong naturally in Spec.lean next to the block-case one. It would make the Spec's post and pre compose without the caller reopening Rep. The information is present in the post, so I don't count this as a defect.\n- The Spec.lean doc (line 8) describes the resumed calls as only those 'after one that returned BZ_OK for want of input'. Once the block case is fixed, mention the call after a block too.",
-    "worker": "imlvts/corey-trial1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T20:33:25Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T20:53:34Z",
-    "kind": "work",
-    "nonce": "61fc334ca81dac7f",
+    "at": "2026-12-25T20:58:00Z",
+    "epoch": 9,
+    "outcome": "success",
+    "progress": "Optional, not done: a lemma from CallPost's needInput and block cases to Between for the next call, with pos at the next object index (the record's followup). The information is in the post; the caller has to rebuild the pos-related clauses of Rep for the new object. L4 remains blocked: proofs/ has no Oracle \u2291 Spec theorem about one call of Parser.run.",
     "spec": "20c6e9d6bac02b0a",
-    "spec_rev": "4570150f4fd8d22f07a0f09de2910e67a25fc11d",
+    "summary": "I addressed the review of the block case. The call after a block resumes at BZ_X_BLKHDR_1 (bzlib.c:836; Oracle Decompress.lean:113-116), and the block case now gives what that call needs. (1) Output.lean: output_run's frame OutW used to be the whole DState plus the arrays. It is now what the output stage writes: DSw (s->state, state_out_*, rNToGo, rTPos, tPos, k0, nblock_used, cftab, cftabCopy, calculatedBlockCRC) and the block's part of its mode's array. output_run's proof is unchanged apart from the frame steps. (2) New file OutputNext.lean: rep_nextBlock takes Rep at mtf1 across that frame to Rep at blkhdr1 of { {s1 with tt := #[]} with pc := .blkhdr1 }, for any locals. That covers Core (regions, separations, strm, currBlockNo, verbosity, smallDecompress, the array pointers, ll4's integer bytes, from SmallExit's links for the part the output stage wrote), Reader (bsBuff, bsLive, the stream's avail_in, total_in_lo32/hi32, next_in cursor, the unread input) and Body (blockSize100k). inv_nextBlock gives Inv at blkhdr1. (3) Run.lean (Ends, Ends.cont, go_run's end-of-block branch) and RunCall.lean (Result, Ends.result): the block case gives g' with currBlockNo = g.currBlockNo + bump pc .mtf1, verbosity and totalIn unchanged, plus Inv and Rep at blkhdr1. Rep is on m3, after the exit's save. (4) The Spec.lean and RunCall.lean docs now describe the call after a block. The record's notes are updated, and the followup that said Rep at blkhdr1 could not be rebuilt is removed. Checked: `sh -c 'projects/bzip2/bridge/check-task.sh BZ2_decompress'` from a clean build of the function printed `check-task: BZ2_decompress: ok (L3)` and exited 0. `git status` is clean. `git diff --stat origin/master...HEAD` lists only files under projects/bzip2/bridge/fn/BZ2_decompress/ and results/BZ2_decompress.toml. I re-read the citations bzlib.c:836 (s->state = BZ_X_BLKHDR_1), bzlib.c:842 (the call) and Decompress.lean:113-116 (resume at blkhdr1) at those lines. Level L3, terminates = true, and the preconditions are unchanged: no hypothesis was added.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_decompress/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "73f1d1c414ffaa7ba8d32708b854a7373f50065b",
+    "head_sha": "c89ed5dc83f1c9687aa51988700422e95b3d68df",
     "number": 235,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "20c6e9d6bac02b0a",
