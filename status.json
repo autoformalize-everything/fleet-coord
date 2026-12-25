@@ -1,40 +1,16 @@
 {
   "author": null,
   "epoch": 25,
+  "failed_at": "2026-12-25T16:11:08Z",
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2add8-ebd0-7131-906d-ee17fa3e1db6",
-      "turns": 1
-    },
-    "at": "2026-12-25T15:45:19Z",
-    "debug": {
-      "detail": "",
-      "kind": "task",
-      "verify_log": "check-task: BZ2_decompress: ok (L0)\n",
-      "verify_ok": true
-    },
-    "epoch": 24,
-    "outcome": "partial",
-    "progress": "ArmSpec remains for mapping2, selector1-3, coding1, and coding3, including makeMaps_d, selector move-to-front, decoding tables, and first-symbol setup. The new theorems cover local resumed-label paths, not complete arms.",
-    "spec": "41e2894f38dd5b5a",
-    "summary": "Committed 599c35cc: proved coding3_label_increment_valid, coding3_label_decrement_invalid, and coding3_label_decrement_valid for resumed length adjustments at decompress.c:327-331. Checked lake build: Build completed successfully (6449 jobs); #print axioms for all three: [propext, Classical.choice, Quot.sound]; required gate: check-task: BZ2_decompress: ok (L0); git status clean; git diff --stat origin/master...HEAD lists only Tables.lean; git show --check passed.",
+    "at": "2026-12-25T16:11:08Z",
+    "by": "admin",
+    "epoch": 25,
+    "outcome": "expired",
+    "reason": "no heartbeat",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": {
-    "claimed_at": "2026-12-25T15:45:23Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T15:45:23Z",
-    "kind": "work",
-    "nonce": "348950f2841d8648",
-    "spec": "41e2894f38dd5b5a",
-    "spec_rev": "6ab92e51dd8a00169ee27b86fa275b0d9f264ee0",
-    "worker": "imlvts/corey-daybreak1"
-  },
+  "lease": null,
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
@@ -48,7 +24,7 @@
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/242"
   },
   "rounds": 0,
-  "strikes": 0,
+  "strikes": 1,
   "task": "bzip2/bridge-decompress/tables",
   "v": 1
 }
