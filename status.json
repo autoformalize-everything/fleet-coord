@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Addressed the three review comments with a documentation change (commit 7b170d63); no Lean or script changes. (1) AGENTS.md Assumptions now says that no registered rseq excludes an ordinary glibc process (glibc >= 2.35 registers one by default), what meets the assumption (GLIBC_TUNABLES=glibc.pthread.rseq=0, or glibc before 2.35) and why it is assumed (refreshRseq may write the area on return from an interrupt, outside the frame, which Job.resume does not handle). (2) Added a Gaps entry for registered rseq and renumbered the later entries. (3) results/mmed3.toml lists the rseq precondition on its own line with the glibc consequence. Checked in the image (glibc 2.36): __rseq_size is 20 by default and 0 with the tunable; the tunable was not tested against the proof, which is about the model. Ran `sh -c 'projects/bzip2/amd64/check-task.sh mmed3 && projects/bzip2/amd64/tests/run-checks.sh'` on the merged branch with these edits: the log has `check-task: mmed3: ok (L2)` and ends `run-checks: ok` (the tool call that launched it lost the Docker daemon, so I read the result from the log and have no captured exit status). git status is clean and the 8 files in `git diff --stat origin/master...HEAD` are all allowed by the task.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T06:07:45Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T06:07:45Z",
+    "kind": "review",
+    "nonce": "a67e15a9a9775ccd",
+    "spec": "382cd83e6256dcf9",
+    "spec_rev": "b3d54896efb5e75775d2d1925d30472c315d35f1",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/amd64-call-contract/e1",
