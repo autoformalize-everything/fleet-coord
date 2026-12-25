@@ -1,48 +1,32 @@
 {
-  "author": "imlvts/corey-opus",
+  "author": "imlvts/corey-astra1",
   "epoch": 18,
   "last": {
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "model": null
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2acff-43c3-7ea2-8588-b994fd84fa50",
+      "turns": 1
     },
-    "at": "2026-12-25T11:38:46Z",
-    "comments": [
-      {
-        "body": "Reader.nextIn becomes vacuous exactly when pos = inEnd, and Own permits changes to the pointer slot. I proved in Lean that at this boundary, overwriting next_in with any pointer preserves ArmPost .mtf5 for needInput. For example, with zn = 9, no live bits and one byte available, GET_BITS consumes that byte before stopping. The postcondition loses the one-past pointer written at decompress.c:60. The same gap applies to streamEnd on the last byte, where bzlib.c:1239-1240 exposes next_in even with zero unused bytes. Carry the pointer advance through GET_BITS and the non-error arm results, including when the last byte is consumed. Preserve the original slot when no byte is consumed so an initially empty input still needs no readable buffer.",
-        "line": 581,
-        "path": "projects/bzip2/bridge/fn/BZ2_decompress/State.lean"
-      },
-      {
-        "body": "Core.ll4Reg establishes size and separation but permits Byte.frag anywhere in ll4. An arena can supply such a region under Allocates, and nothing in Rep or AtFinish excludes it. For a nonempty small block with origPtr in range, SET_LL at decompress.c:538 reads ll4[0] before writing it. I ran lifted bb3714 (Lifted.lean:16999) with an undefined byte and with a pointer fragment. The former succeeded and the latter stopped with UB on the integer load. Require the small-mode ll4 allocation to supply bytes with Byte.bits.isSome and carry that fact through Rep to AtFinish. This still allows undefined and partially defined bytes and requires no proof of the output arm here.",
-        "line": 528,
-        "path": "projects/bzip2/bridge/fn/BZ2_decompress/State.lean"
-      }
-    ],
-    "epoch": 17,
-    "outcome": "changes",
-    "reviewed_sha": "c3b17927c8789cef27306a0a2fd328bfea27304e",
-    "summary": "The project check passed at L0. I ran #print axioms on 49 theorems, including all the requested main results, and found only propext, Classical.choice and Quot.sound. The entry and exit proofs and the four requested arm paths use the lifted blocks, and arm_eq_armF connects the finish cut to Parser.arm. Two gaps in the shared relation remain. It loses the final next_in value when input runs out, and it allows ll4 bytes that make the first small-mode read fail.",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T11:38:50Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T11:48:58Z",
-    "kind": "work",
-    "nonce": "4ac30ecc9bdbe18c",
+    "at": "2026-12-25T11:49:19Z",
+    "epoch": 18,
+    "outcome": "success",
+    "progress": "No requested proofs remain. Followup for shared-library maintainers: move the generic memory lemmas in StateMem.lean, including IntBytes and slotBytes, to the bridge proof library.",
     "spec": "f5224eb126edf388",
-    "spec_rev": "a0713c2c7e8b57237a1c73edc7870483ec9c5830",
+    "summary": "Committed b9789308 and 2acb32f5 to close both review gaps. ArmPost.nextIn proves the last-byte pointer advance (decompress.c:60) and preserves the raw slot on zero consumption, including needInput and streamEnd. The small-mode allocation supplies integer-readable ll4 bytes through Rep, and AtFinish.load_ll4 proves the load for SET_LL (decompress.c:538). Rebuilt initialization, both GET_BITS shapes, entry and exit, blkhdr2, mapping1, coding2 and mtf5 through lookup entry. The required check returned \u201ccheck-task: BZ2_decompress: ok (L0)\u201d. Lean boundary checks for mtf5 and streamEnd passed. #print axioms on 217 theorems found only propext, Classical.choice and Quot.sound. All 13 changed paths match State*.lean and git status reported \u201cnothing to commit, working tree clean\u201d.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "c3b17927c8789cef27306a0a2fd328bfea27304e",
+    "head_sha": "2acb32f575e315cad89995521ef7a41e1a2b9152",
     "number": 239,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "f5224eb126edf388",
