@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol3",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Committed ten linked_spec proofs with explicit fuel bounds. The assertion handler uses the linked BZ2_bzlibVersion proof with only stdio hypotheses on base. Documented the follow-up recipe and the BZ2_bzCompressEnd exception, whose callback contract can dispatch to internal functions such as default_bzfree. Ran sh projects/bzip2/bridge/verify.sh, which printed 'bridge: check-task: 64 functions', 'run-checks: ok (46 cases)' and 'bridge: ok'. The semantics and differential logs reported 'run-rules: ok (448 cases, 31 on the owner check)' and 'run-library: ok'. All ten axiom audit lines printed '[propext, Classical.choice, Quot.sound]'. The four upstream records updated during verification passed targeted checks. git status reported 'nothing to commit, working tree clean', and git diff --stat origin/master...HEAD showed 15 files, all in scope.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T06:07:40Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T06:07:40Z",
+    "kind": "review",
+    "nonce": "c88494c994fcc254",
+    "spec": "c79dc9de53101cc6",
+    "spec_rev": "b3d54896efb5e75775d2d1925d30472c315d35f1",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-linking/e1",
