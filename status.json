@@ -3,32 +3,45 @@
   "epoch": 6,
   "failed_at": "2026-12-25T07:33:00Z",
   "last": {
-    "at": "2026-12-25T07:33:00Z",
-    "by": "admin",
-    "epoch": 5,
-    "outcome": "expired",
-    "reason": "spec-changed"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T16:56:30Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T17:01:37Z",
-    "kind": "work",
-    "nonce": "65b2fcad7f2b916e",
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2ae22-1b25-74b0-82e0-100edbc83a5d",
+      "turns": 1
+    },
+    "at": "2026-12-25T17:06:30Z",
+    "debug": {
+      "detail": "State.lean:1082 gives data-error arms only an exit label, while State.lean:1102 frames only bytes outside Own; State.lean:573-574 puts all DState bytes in Own. Thus the arm result does not relate the final DState bytes to the Oracle's error state. HeaderChecks.lean:24-31 shows origptr3 returns dataError with an updated s1.origPtr; decompress.c:258-264 writes origPtr before that error return. This is a gap in a supplied part, which TASK.md:29 explicitly directs this task to report as spec_broken.",
+      "kind": "spec_broken",
+      "spec_issue": {
+        "evidence": "projects/bzip2/bridge/fn/BZ2_decompress/State.lean:1082,1102 and HeaderChecks.lean:24-31: the dataError postcondition says only `\u2203 x', l = exitBlock ...`; upstream/decompress.c:258-264 updates `s->origPtr` before returning BZ_DATA_ERROR.",
+        "kind": "spec_mismatch",
+        "suggested_fix": "Revise the bridge-decompress state and affected arm part tasks to prove an error postcondition relating every Oracle error state to the final DState and stream bytes, including `origPtr` at DState offset 56 for origptr3 dataError; rerun those part tasks before assigning this integration task. Update TASK.md to name that strengthened Post/ArmSpec interface as a prerequisite."
+      },
+      "verify_log": "check-task: FAIL checking the theorems failed: /home/null/.local/share/afe-fleet/fleets/afe/attempts/bzip2_verify_bridge_BZ2_decompress-e6/work/projects/bzip2/bridge/build/check/BZ2_decompress/Theorems.lean:1:0: error: import fn.BZ2_decompress.State failed, environment already contains 'Bzip2.Bridge.Fn.BZ2_decompress.Next' from fn.BZ2_decompress.Stack\ncheck-task: BZ2_decompress: FAILED (1 failure(s))\n",
+      "verify_ok": false
+    },
+    "epoch": 6,
+    "outcome": "partial",
+    "progress": "The integration proof, Spec.lean, and a completed task check remain. The predecessor State/Header arm contracts need strengthening before this assembly task can establish L2.",
     "spec": "6fb536e3946e2483",
-    "spec_rev": "b69d8421e192bd64d870236b32d1268e095472c4",
+    "summary": "Read the trial and bridge contracts and the existing proof parts. Ran `sh -c 'projects/bzip2/bridge/check-task.sh BZ2_decompress'`; its cold Lean build reached `Built fn.BZ2_decompress.StateTables (30s)` with no verdict after over two minutes, so it was interrupted (`KeyboardInterrupt`). `git status --porcelain=v1` was empty; `git diff --name-only origin/master...HEAD` listed only the allowed Example.lean, Stack.lean, and results record. No files changed or committed in this attempt.",
     "worker": "imlvts/corey-daybreak1"
   },
+  "lease": null,
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_decompress/e1",
     "draft": true,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "6218da77a914776c2e50021336da27145caf659c",
+    "head_sha": "90998ead4e38afe225689fadf40bffda0507d372",
     "number": 235,
     "repo": "autoformalize-everything/afe-oss",
-    "spec": "bb06398d3732d6b1",
+    "spec": "6fb536e3946e2483",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/235"
   },
   "rounds": 0,
