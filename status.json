@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sol1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-5"
-    },
-    "at": "2026-12-25T04:38:11Z",
-    "comments": [],
+    "at": "2026-12-25T04:38:37Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "b5ec23c59b496665b2620e0c67a794ddefa4470b",
-    "summary": "Approve. I found nothing that needs changing.\n\nPin and scope:\n- 48b00ab3053da848c7e93f90d643757b3cb93936 is in scripts/use-image-packages.sh, scripts/rebuild.sh, the lakefile.lean doc, README.md, AGENTS.md and the Dockerfile's ARG COMMIT. The Dockerfile change is the pin and comments only.\n- The remaining d0650dd mentions in README.md and AGENTS.md are the historical 'Moving to d0650dd' sections.\n- No engine files changed. objects/, the Atoms, check-task.sh and lake-manifest.json are untouched.\n- No existing results record changed level, theorems or statements, and no existing Decomp file changed. The diff of fn/ and results/ shows only the two new functions, decompile.toml comment edits and note text.\n\nChecks I ran:\n- `./verify.sh -j 4` in the image: 64 records, 0 failing (52 L0, 4 L1, 1 L3, 6 L4, 1 none). An earlier run of mine overlapped with a second one and reported 2 failures (BZ2_decompress, BZ2_hbMakeCodeLengths). check-task deletes a function's build outputs, so concurrent runs break each other. The non-overlapping run was clean, and `check-task.sh BZ2_hbMakeCodeLengths` alone passes at L4.\n- `regen-check` passes for generateMTFValues, sendMTFValues, BZ2_blockSort and BZ2_decompress.\n\nThe two new L0 functions:\n- Both records have level L0, the theorem Bzip2ProofLib.Decomp.<f>.<f>_decompiled, blocked = \"\" and notes in the other L0 records' form (blocks, instructions, relocations, calls, data).\n- generateMTFValues is the unmodified `init` configuration (31 blocks).\n- sendMTFValues is `init`'s config plus shards = 8, which the note explains. fprintf = [8, 0, 1, 0], and the Decomp carries the V0 argument on the report's call (block 28).\n\nDocs and limitation text:\n- BZ2_blockSort's decompile.toml comment and record notes, and the BZ2_bz__AssertH__fail note, now say what 48b00ab3 does. The old 'stops at fdiv' and 'scvtf s1, s1' claims are gone from the records, AGENTS.md and toolchains.md.\n- README.md, AGENTS.md, setup/prooflib.md, toolchains.md and interventions.toml all describe the change. The interventions entry names the prooflib track, by fleet, and this task and the decompiler task.\n\nFollow-ups, not requested:\n- Remove the block-11 pruning from BZ2_blockSort's certificate in a function task. The notes already say so.\n- The interventions entry has hours = 0.1, which looks like a placeholder.\n- setup/prooflib.md says the standalone regen-check loop passed for 63 functions. Without a full loop of my own, I checked only four.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "b5ec23c59b496665b2620e0c67a794ddefa4470b",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/toolchain/prooflib-engine-fp/e1",
     "draft": false,
