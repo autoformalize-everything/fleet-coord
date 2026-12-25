@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 21,
+  "epoch": 22,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed cc5f1cd4: proved selector3_continue_reenters, selector3_one_reenters, selector3_next_reenters, and selector3_excess_zero_reenters for the lifted selector loops (decompress.c:291-304). Checked: lake build reported Build completed successfully (6449 jobs); #print axioms for all four reported [propext, Classical.choice, Quot.sound]; required gate reported check-task: BZ2_decompress: ok (L0); git status was clean, git diff --stat origin/master...HEAD listed only Tables.lean, and git show --check passed.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T15:18:22Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T15:18:22Z",
+    "kind": "work",
+    "nonce": "c31529e7544154a7",
+    "spec": "41e2894f38dd5b5a",
+    "spec_rev": "6ab92e51dd8a00169ee27b86fa275b0d9f264ee0",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
