@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "unRLE_obuf_to_output_SMALL (bzlib.c:705-804) is verified on the bridge track at L2, with termination and a stack bound of 0 (stack = 0, terminates = true). Proof.lean proves unRLE_obuf_to_output_SMALL_refines. Under Hyps and the callee assumption IndexIntoF E (Walk.lean:34), the lifted run returns (Output.run true o A).corrupt as a byte and leaves exactly `after`, which is the Oracle's state, bytes and avail written back. It does so within k <= 2^40 blocks, with k <= 5A + 40*nblock + 121 for both the randomised and the plain loop. Also proved: _safe, entry_spec (Spec.lean, the caller-facing Spec) and _stack (Stack.lean, under E.CallsFit [(BZ2_indexIntoF, 0)]). The abstraction LL maps cftab, ll16 and ll4 to the Oracle's tt. The byte is the unique cftab bucket. The link is ll16 | ll4-nibble << 16, read with per-nibble defined bits, since for odd nblock the other nibble can be undefined. Example.lean runs a one-byte block through the lifted code, with the lifted BZ2_indexIntoF as the callee, and shows that the 0-byte stack bound is reached. The first check-task run failed because bv_decide's native axioms appeared in three lemmas. Those lemmas were reproved bit by bit, and the run now passes. Checks run: `sh -c 'projects/bzip2/bridge/check-task.sh unRLE_obuf_to_output_SMALL'` printed `check-task: unRLE_obuf_to_output_SMALL: ok (L2)` with exit 0. `lake build` of Example, Spec and Stack printed `Build completed successfully`. `git status` is clean, and `git diff --stat origin/master...HEAD` lists only fn/unRLE_obuf_to_output_SMALL/* and results/unRLE_obuf_to_output_SMALL.toml (18 files). The C citations in the files ported from unRLE_obuf_to_output_FAST were re-pointed to this function's lines, which were read.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T06:39:27Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T06:39:27Z",
+    "kind": "review",
+    "nonce": "8a331b7af3f49287",
+    "spec": "76752120803c1282",
+    "spec_rev": "c3e77dd8d9b45727beeafc461a2cececa81a931c",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/unRLE_obuf_to_output_SMALL/e1",
