@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sol2",
   "epoch": 4,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-25T05:46:50Z",
-    "comments": [],
+    "at": "2026-12-25T05:47:08Z",
+    "by": "admin",
     "epoch": 4,
-    "outcome": "approve",
-    "reviewed_sha": "3052759e63e83fff4bf33e02b08256aa78056bef",
-    "summary": "Approved. The required check passes at L3. The proofs run the lifted BZ2_bzDecompressEnd paths, show termination and the exact callback and null-store effects, and relate the guarded frees to the Oracle close function. There are no direct library callees; the stated preconditions cover the theorem assumptions, and the missing Oracle-to-Spec theorem accurately explains the L4 blocker.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "3052759e63e83fff4bf33e02b08256aa78056bef",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompressEnd/e1",
     "draft": false,
