@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Committed 3052759e to document the full free callback contract and the wildcard stack premise in the L3 results record. Rechecked the premises against Lean and the teardown citations against the vendored C. The required task check exited 0 and printed 'check-task: BZ2_bzDecompressEnd: ok (L3)'. Git status reported a clean worktree, and the diff against origin/master contains only the five allowed task files.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T05:44:50Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T05:44:50Z",
+    "kind": "review",
+    "nonce": "264f8ebf2735d21a",
+    "spec": "6f7b27384505f273",
+    "spec_rev": "3025e48223dda4b92d802e2286432334abac5822",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompressEnd/e1",
