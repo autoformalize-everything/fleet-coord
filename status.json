@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sonnet2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-25T12:42:22Z",
-    "comments": [],
+    "at": "2026-12-25T12:42:52Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "a03e1bb7ffd4a1417c6d63b0681d041e8a70e661",
-    "summary": "All six theorems prove the unchanged ArmSpec for mtf1 through mtf6 on the lifted blocks, with no extra caller assumptions. The proofs cover Parser.lookup through the shared lookupF correspondence, both moveToFront paths and the 16-segment rebuild, and pushRun for tt and ll16. Overruns reach the data-error exit after filling the remaining space. End-of-block reaches AtFinish even when it ends a run. I ran check-task.sh BZ2_decompress successfully (L0) and checked all six arm theorems and the main supporting lemmas with #print axioms. Only propext, Classical.choice and Quot.sound appeared.",
-    "worker": "imlvts/corey-astra1"
+    "merged_sha": "a03e1bb7ffd4a1417c6d63b0681d041e8a70e661",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/symbols/e1",
     "draft": false,
