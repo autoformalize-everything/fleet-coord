@@ -5,30 +5,17 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2abb1-a9d4-7370-bc19-88831b355638",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-25T05:51:31Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "All requested work is complete. The future CALL composition rule is documented only. No model or upstream program logic changes were needed.",
-    "spec": "382cd83e6256dcf9",
-    "summary": "Committed the System V integer call contract and its soundness proof for fair single-thread Linux runs. Proved mmed3 at L2 against the Oracle's private med3 for arbitrary upper argument bits, with at most 11 committed instructions and zero stack scratch. Added shared rules, checker tests and design notes. The requested verification command exited 0 with \"check-task: mmed3: ok (L2)\" and \"run-checks: ok\". All 39 cases passed, including rejection of another listing and a theorem without CallOk. Both main theorems depend only on propext, Classical.choice and Quot.sound. Git reported \"nothing to commit, working tree clean\" and the eight changed files are all in scope.",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T05:51:41Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T05:51:41Z",
-    "kind": "review",
-    "nonce": "b8d64a5ee4d7f4b1",
-    "spec": "382cd83e6256dcf9",
-    "spec_rev": "4ccf8e713f20e580dc38f4b15d69b29da847080e",
+    "at": "2026-12-25T05:51:51Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "abstain",
+    "reviewed_sha": "3dfa47492603eb85484afd8979db916ea64c6854",
+    "summary": "review ended without a verdict (exit)",
     "worker": "imlvts/corey-daybreak1"
   },
+  "lease": null,
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/amd64-call-contract/e1",
