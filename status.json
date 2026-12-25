@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 7,
+  "epoch": 8,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 771be8b4: proved selector3_take_zero and selector3_take_one for the unary selector digit (decompress.c:294-297), including reader state and memory frame. lake build completed successfully (6449 jobs). Both new theorems use only [propext, Classical.choice, Quot.sound]. Required check: check-task: BZ2_decompress: ok (L0). git diff --check passed; git status clean; origin/master...HEAD changes only Tables.lean.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T13:00:32Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T13:00:32Z",
+    "kind": "work",
+    "nonce": "a7ce50e01fc7c59c",
+    "spec": "41e2894f38dd5b5a",
+    "spec_rev": "f8953ba2b5bf0dbfaab78fb8812b5a3a458cfcf8",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
