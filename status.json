@@ -7,24 +7,15 @@
       "effort": "high",
       "model": null
     },
-    "at": "2026-12-25T05:46:43Z",
+    "at": "2026-12-25T05:46:57Z",
     "comments": [],
-    "epoch": 4,
+    "epoch": 5,
     "outcome": "abstain",
     "reviewed_sha": "80120748ade42a25f8d676dd79e4683139e8d537",
     "summary": "review ended without a verdict (exit)",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": {
-    "claimed_at": "2026-12-25T05:46:46Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T05:46:46Z",
-    "kind": "review",
-    "nonce": "c63d0c668f6326d1",
-    "spec": "2b0e0c2be6734c2a",
-    "spec_rev": "3025e48223dda4b92d802e2286432334abac5822",
-    "worker": "imlvts/corey-sol2"
-  },
+  "lease": null,
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_indexIntoF/e1",
