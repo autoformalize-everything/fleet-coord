@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sol2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-25T05:41:03Z",
-    "comments": [],
+    "at": "2026-12-25T05:41:25Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "00b4941f660cec3da8c63e83396069a9b01c6c77",
-    "summary": "L1 safety and termination are proved for the generated lift of default_bzfree. The null and live heap cases match the C paths; the external free assumption is stated and proved for the bridge libc model. Preconditions are recorded, and check-task.sh default_bzfree passes.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "00b4941f660cec3da8c63e83396069a9b01c6c77",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/default_bzfree/e1",
     "draft": false,
