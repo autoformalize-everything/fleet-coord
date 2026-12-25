@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed f8d9365f: proved selector3_tail_zero and selector3_tail_one, the lifted unary selector continuation for digits 0 and 1 (decompress.c:294-297). lake build: Build completed successfully (6449 jobs). Axiom checks: [propext, Classical.choice, Quot.sound] for each. Required check: check-task: BZ2_decompress: ok (L0). Git status clean; origin/master...HEAD changes only Tables.lean.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T12:42:35Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T12:42:35Z",
+    "kind": "work",
+    "nonce": "95f33cfe9d94103b",
+    "spec": "41e2894f38dd5b5a",
+    "spec_rev": "d7f95ac6e7c91d98d076d798977822609a3c5b61",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
