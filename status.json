@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 15,
+  "epoch": 16,
   "last": {
     "agent": {
       "effort": "high",
@@ -35,7 +35,16 @@
     "summary": "One change is needed: the allocator contract at `magic4` excludes allocators that the task's reference contract, and the rest of this track, allow. Everything else the task lists is there and proved.\n\nWhat I checked\n- `check-task.sh BZ2_decompress`: \"check-task: BZ2_decompress: ok (L0)\", about 2 minutes.\n- `#print axioms` on arm_eq_armF, between_initialized, allocatorFields_installed, gb_const, gb_var, entry_run, restore_run, exit_run, lifted_run, armSpec_blkhdr2, armSpec_mapping1, armSpec_coding2, mtf5_first_bits, tableOk_create, runDigit_bounds, atFinish_of_eob, AtFinish.topOfLoop, fastAlloc, smallAlloc and print_header_run: only propext, Classical.choice and Quot.sound.\n- The theorems run `step E` / `lifted E` of Lifted.lean from the labels' real blocks. `restore_run` proves the label table against the `switch` for all 41 labels. A textual comparison of the lifted blocks shows that all 41 GET_BITS uses have the shapes of `gb_const` (38) or `gb_var` (3).\n- By reading, the clauses of `Inv`, `Rep` and `AtFinish` agree with decompress.c and Parser.lean, including the run bounds, `zn` = 21 at a further bit, and the mtfa/mtfbase segments.\n\nWhat has to change: `Allocates` (State.lean:736)\nThe task says to follow `Allocation.Call` of the initializer's Spec for `bzalloc`: null, or a fresh writable *region*. That contract leaves the callback's memory effect open, and `Allocation.Room` says the region \"may be elsewhere in the same arena object\". `Allocates` instead requires a new *object* (`m.size <= d.block`) and that no existing object changes at all (`keep`). So an arena allocator cannot meet it, and neither can one that updates a counter or free list behind `opaque`. I confirmed both in Lean against this head: each case implies `not (Allocates ..)`. These are legitimate callers of the public API. BZ2_bzDecompressInit and BZ2_bzDecompressEnd are proved for arenas, and the unRLE_obuf_to_output_FAST record relies on `tt` being an arena slice. As it stands, a stream that `between_initialized` accepts can fail `ArmEnv` at `magic4`. StateInit.lean:12-14 calls this a later extension, but `ArmSpec .magic4` is the interface that `header` proves and the later parts build on, so it belongs in this task. The inline comments give the expected fix.\n\nNot requested (followups)\n- `blkhdr6`'s premise `currBlockNo != intMax` is needed, because the signed increment at decompress.c:237 is UB there. It may deserve an entry in trial/bugs.toml.\n- The `At`/`Reg`/`Frame` library could move to the shared proofs, as the files already say.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T11:22:11Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T11:22:11Z",
+    "kind": "work",
+    "nonce": "9b65909f74b7317f",
+    "spec": "f5224eb126edf388",
+    "spec_rev": "a0713c2c7e8b57237a1c73edc7870483ec9c5830",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
