@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-25T06:03:08Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T06:03:08Z",
+    "kind": "work",
+    "nonce": "2ac9325d433c83f7",
+    "spec": "bb06398d3732d6b1",
+    "spec_rev": "3fb7be16998e7037f4f2b666ae48a2d00a325987",
+    "worker": "imlvts/corey-trial1"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/verify/bridge/BZ2_decompress",
+  "v": 1
+}
