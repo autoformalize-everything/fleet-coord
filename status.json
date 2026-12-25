@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed d3f560c8: proved bb468_step, the lifted GET_BITS avail_in branch, building on the existing bb452_step. Checked lake build +fn.BZ2_decompress.State: Build completed successfully; required checker: check-task: BZ2_decompress: ok (L0); both theorem axiom lists: [propext, Classical.choice, Quot.sound]. Git status is clean and origin/master...HEAD changes only State.lean.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T07:48:09Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T07:48:09Z",
+    "kind": "work",
+    "nonce": "41aa2707e6419abf",
+    "spec": "f5224eb126edf388",
+    "spec_rev": "a9a13d0fba493eb7a8a680a4c4a8cef99e5f2def",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
