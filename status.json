@@ -1,19 +1,43 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-25T06:11:59Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T06:32:08Z",
-    "kind": "work",
-    "nonce": "156558446bfac0bf",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2abd4-0a45-7540-99e9-c258bd06763d",
+      "turns": 1
+    },
+    "at": "2026-12-25T06:32:18Z",
+    "debug": {
+      "detail": "The two nested loop invariants, RBX stack save and restore, and byte frame across code stores have not been connected to the amd64 CallOk path proof.",
+      "kind": "task",
+      "verify_log": "check-task: BZ2_hbAssignCodes: ok (L0)\ncheck-task: mmed3: ok (L2)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "Prove a CallOk theorem for valid nonempty arrays at L1, then the Oracle result at L2; update the record's level and function-proof measurements.",
     "spec": "3141997e6c74b74f",
-    "spec_rev": "352b9027679df74dcfadba5d42a30f9edc0fa83a",
+    "summary": "Committed reusable amd64 rules for the AssignCodes instruction shapes, including generic scaled byte loads and aligned four-byte stores, and recorded pilot measurements. Required check: 'check-task: BZ2_hbAssignCodes: ok (L0)' and 'check-task: mmed3: ok (L2)'. Working tree clean; only allowed paths changed.",
     "worker": "imlvts/corey-daybreak1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/toolchain/amd64-assigncodes/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "584e7907f0ab01e31533e08230b35fde5c915732",
+    "number": 236,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "3141997e6c74b74f",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/236"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/toolchain/amd64-assigncodes",
