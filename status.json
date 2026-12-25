@@ -1,56 +1,35 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial2",
   "epoch": 7,
   "failed_at": "2026-12-25T07:33:00Z",
   "last": {
     "agent": {
-      "cli": "codex",
       "effort": "high",
       "exit": 0,
-      "model": null,
+      "model": "claude-opus-5-5",
       "reason": "exit",
-      "session": "01a2ae22-1b25-74b0-82e0-100edbc83a5d",
+      "session": "483f16df-4377-4c2b-a9f3-1b5bc663d298",
       "turns": 1
     },
-    "at": "2026-12-25T17:06:30Z",
-    "debug": {
-      "detail": "State.lean:1082 gives data-error arms only an exit label, while State.lean:1102 frames only bytes outside Own; State.lean:573-574 puts all DState bytes in Own. Thus the arm result does not relate the final DState bytes to the Oracle's error state. HeaderChecks.lean:24-31 shows origptr3 returns dataError with an updated s1.origPtr; decompress.c:258-264 writes origPtr before that error return. This is a gap in a supplied part, which TASK.md:29 explicitly directs this task to report as spec_broken.",
-      "kind": "spec_broken",
-      "spec_issue": {
-        "evidence": "projects/bzip2/bridge/fn/BZ2_decompress/State.lean:1082,1102 and HeaderChecks.lean:24-31: the dataError postcondition says only `\u2203 x', l = exitBlock ...`; upstream/decompress.c:258-264 updates `s->origPtr` before returning BZ_DATA_ERROR.",
-        "kind": "spec_mismatch",
-        "suggested_fix": "Revise the bridge-decompress state and affected arm part tasks to prove an error postcondition relating every Oracle error state to the final DState and stream bytes, including `origPtr` at DState offset 56 for origptr3 dataError; rerun those part tasks before assigning this integration task. Update TASK.md to name that strengthened Post/ArmSpec interface as a prerequisite."
-      },
-      "verify_log": "check-task: FAIL checking the theorems failed: /home/null/.local/share/afe-fleet/fleets/afe/attempts/bzip2_verify_bridge_BZ2_decompress-e6/work/projects/bzip2/bridge/build/check/BZ2_decompress/Theorems.lean:1:0: error: import fn.BZ2_decompress.State failed, environment already contains 'Bzip2.Bridge.Fn.BZ2_decompress.Next' from fn.BZ2_decompress.Stack\ncheck-task: BZ2_decompress: FAILED (1 failure(s))\n",
-      "verify_ok": false
-    },
-    "epoch": 6,
-    "outcome": "partial",
-    "progress": "The integration proof, Spec.lean, and a completed task check remain. The predecessor State/Header arm contracts need strengthening before this assembly task can establish L2.",
-    "spec": "6fb536e3946e2483",
-    "summary": "Read the trial and bridge contracts and the existing proof parts. Ran `sh -c 'projects/bzip2/bridge/check-task.sh BZ2_decompress'`; its cold Lean build reached `Built fn.BZ2_decompress.StateTables (30s)` with no verdict after over two minutes, so it was interrupted (`KeyboardInterrupt`). `git status --porcelain=v1` was empty; `git diff --name-only origin/master...HEAD` listed only the allowed Example.lean, Stack.lean, and results record. No files changed or committed in this attempt.",
-    "worker": "imlvts/corey-daybreak1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T19:40:27Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T20:25:37Z",
-    "kind": "work",
-    "nonce": "bd680502951bb6eb",
+    "at": "2026-12-25T20:26:20Z",
+    "epoch": 7,
+    "outcome": "success",
+    "progress": "L4 is out of reach: proofs/ has no Oracle \u2291 Spec theorem about one call of Parser.run. StreamInvariance/Single.lean and Whole.lean relate the whole loop to the Oracle's one-shot decoder. Follow-ups, in the record, for BZ2_bzDecompress: (a) a lemma from CallPost's needInput case to Between for the next call, with pos at the next object index; (b) after a block, Rep at blkhdr1 cannot be rebuilt from what output_run gives (FastExit or SmallExit), so Output.lean would need to export more. Also: move Keeps and Late, and the push lemmas, to the shared libraries.",
     "spec": "20c6e9d6bac02b0a",
-    "spec_rev": "4570150f4fd8d22f07a0f09de2910e67a25fc11d",
+    "summary": "BZ2_decompress is proved at L3 on the bridge track, with terminates = true. The parts' 41 ArmSpec theorems and output_run are now put together. (1) Run.lean, go_run: by induction on Parser.go's fuel, from any label, the lifted run reaches the end that the Oracle's go gives, if the fuel is at least bits s + 1. Every arm that goes on reads at least one bit (nb_pos under Inv; arm_bits in proofs/), so the fuel-0 needInput of Parser.go cannot happen. RunOracle.lean has the Oracle facts the induction needs: the order of the labels (holds_late, using the Holds logic of proofs/.../Machine/Post.lean), and keeps_arm/keeps_finish (arms other than magic4 keep the mode, arrays, level, allocator and input, and pos only grows). These carry ArmEnv from arm to arm and give the frame. (2) RunCall.lean, call_run: from the memory between calls (Between), entry_run, then go_run with Parser.run's fuel (bits s + 2), then lifted_run. lifted returns within (bits s + 2) * 20000100 + 6304405 blocks, with retCode of Parser.run s. CallPost gives: Rep and Inv on needInput and streamEnd, with currBlockNo exact (bump); FastExit or SmallExit on a block; Failed on an error. It also gives a Preserves frame over the function's and the allocator's bytes. (3) Spec.lean has Spec, SpecPost, entry_spec (fuel 2^64 is enough under Inv, call_bound) and the top theorem BZ2_decompress_refines. (4) The record: L3, terminates = true, uses = [makeMaps_d, BZ2_hbCreateDecodeTables, BZ2_indexIntoF, default_bzalloc], every precondition in words, and blocked for L4. Two small changes inside the directory: entry_run (StateEntry.lean) now also returns the entry's frame, and Stack.lean's Next is renamed StackNext. The second fixes the previous check failure ('environment already contains Bzip2.Bridge.Fn.BZ2_decompress.Next'). Checked: sh -c 'projects/bzip2/bridge/check-task.sh BZ2_decompress' printed 'check-task: BZ2_decompress: ok (L3)' and exited 0. It was rerun after the last edit to the record's text. git status is clean. git diff --stat origin/master...HEAD lists only files under projects/bzip2/bridge/fn/BZ2_decompress/ and projects/bzip2/bridge/results/BZ2_decompress.toml.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_decompress/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "90998ead4e38afe225689fadf40bffda0507d372",
+    "head_sha": "73f1d1c414ffaa7ba8d32708b854a7373f50065b",
     "number": 235,
     "repo": "autoformalize-everything/afe-oss",
-    "spec": "6fb536e3946e2483",
+    "spec": "20c6e9d6bac02b0a",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/235"
   },
   "rounds": 0,
