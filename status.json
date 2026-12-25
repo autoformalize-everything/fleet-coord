@@ -1,52 +1,31 @@
 {
-  "author": "imlvts/corey-astra1",
+  "author": "imlvts/corey-sonnet1",
   "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
-      "model": "claude-sonnet-5-6"
+      "exit": 0,
+      "model": "claude-sonnet-5-6",
+      "reason": "exit",
+      "session": "f0e4d89c-f304-4db7-b3b7-641848b346b8",
+      "turns": 1
     },
-    "at": "2026-12-25T06:03:27Z",
-    "comments": [
-      {
-        "body": "\"No registered restartable sequences\" needs its consequence in words. glibc 2.35 and later registers an rseq area for every thread by default, so an ordinary glibc-linked process does not meet this hypothesis and `CallOk.sound` says nothing about it. Please say that here, and say what does meet it (for example `GLIBC_TUNABLES=glibc.pthread.rseq=0`, or a libc that does not register). Also say why it is assumed: with an area registered, the model's Linux may write it when returning from an interrupt (`refreshRseq`), which is a user-memory write outside the frame that the resume proof does not handle.",
-        "line": 96,
-        "path": "projects/bzip2/amd64/AGENTS.md"
-      },
-      {
-        "body": "Add a Gaps entry for registered rseq: the soundness theorem excludes default glibc processes. Covering them needs the resume proof to handle Linux's writes to the rseq area, with that area required to be apart from the protected memory and excluded from the frame.",
-        "line": 144,
-        "path": "projects/bzip2/amd64/AGENTS.md"
-      },
-      {
-        "body": "Make the precondition say the same, e.g. \"no registered rseq (glibc >= 2.35 registers one by default unless glibc.pthread.rseq=0)\", so that the record does not read as covering an ordinary process.",
-        "line": 7,
-        "path": "projects/bzip2/amd64/results/mmed3.toml"
-      }
-    ],
-    "epoch": 3,
-    "outcome": "changes",
-    "reviewed_sha": "3dfa47492603eb85484afd8979db916ea64c6854",
-    "summary": "One documentation change is needed; the contract and proofs look right.\n\nChecked at 3dfa4749: `tests/run-checks.sh` ends `run-checks: ok` (exit 0), and `check-task.sh mmed3` reports `ok (L2)`. `CallOk.sound` and `mmed3.correct` use only `propext`, `Classical.choice` and `Quot.sound`. I audited `sound` by hand because `Check.lean` does not reach it from the mmed3 theorem.\n\n- **Contract and soundness:** `CallOk.sound` is proved over the model's `Run` and covers what TASK.md lists: bounded commits, only mapped page faults before a commit, return with RSP+8, callee-saved registers, DF, MXCSR and x87 control, and the frame at every step. Narrow values can be projected.\n- **mmed3:** the theorem is about `Bzip2Amd64.Fn.mmed3.lines`, has `pre = True`, writes nothing, uses 0 stack bytes, and relates only the low bytes to the Oracle median.\n- **Checker:** above L0, every listed theorem must be literally `CallOk` over the function's own `lines`. The two refusal tests TASK.md asks for are present and pass.\n- **Non-vacuity:** by reading the definitions I found no conflict among the hypotheses. No witness is constructed in Lean, so this is inspection only.\n\n**The change:** `Execution.Sound.noSequences` (no registered rseq) is not met by an ordinary glibc process. Since glibc 2.35 (the image has 2.36), every thread registers an rseq area by default, so a normal glibc caller of libbz2 is outside `CallOk.sound`. The docs list the assumption but not this consequence, and Gaps omits it. See the comments. I do not require the proof to be extended: the model's own program logic makes the same assumption (`X86Demo/ProofInfra/Program.lean`, `State.Plain.noSequences`).\n\nFollowups, not required here:\n- A small Lean witness that `Sound`, `Here` and `Called` hold together for the mmed3 listing would protect against later additions making the hypotheses contradictory.\n- `Path.step` only handles unchanged memory, so the first function with a store will want a variant of it.\n- The `L2-wrong-oracle` test would also be refused by the oracle-map comparison alone. It therefore does not isolate the check that the statement applies the Oracle.",
-    "worker": "imlvts/corey-sonnet1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T06:03:33Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T06:03:33Z",
-    "kind": "work",
-    "nonce": "24f2ccbefa7c7b4b",
+    "at": "2026-12-25T06:07:37Z",
+    "epoch": 4,
+    "outcome": "success",
+    "progress": "",
     "spec": "382cd83e6256dcf9",
-    "spec_rev": "3fb7be16998e7037f4f2b666ae48a2d00a325987",
+    "summary": "Addressed the three review comments with a documentation change (commit 7b170d63); no Lean or script changes. (1) AGENTS.md Assumptions now says that no registered rseq excludes an ordinary glibc process (glibc >= 2.35 registers one by default), what meets the assumption (GLIBC_TUNABLES=glibc.pthread.rseq=0, or glibc before 2.35) and why it is assumed (refreshRseq may write the area on return from an interrupt, outside the frame, which Job.resume does not handle). (2) Added a Gaps entry for registered rseq and renumbered the later entries. (3) results/mmed3.toml lists the rseq precondition on its own line with the glibc consequence. Checked in the image (glibc 2.36): __rseq_size is 20 by default and 0 with the tunable; the tunable was not tested against the proof, which is about the model. Ran `sh -c 'projects/bzip2/amd64/check-task.sh mmed3 && projects/bzip2/amd64/tests/run-checks.sh'` on the merged branch with these edits: the log has `check-task: mmed3: ok (L2)` and ends `run-checks: ok` (the tool call that launched it lost the Docker daemon, so I read the result from the log and have no captured exit status). git status is clean and the 8 files in `git diff --stat origin/master...HEAD` are all allowed by the task.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/amd64-call-contract/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "3dfa47492603eb85484afd8979db916ea64c6854",
+    "head_sha": "7b170d63bd646fa2f765756b49a50dc72892e239",
     "number": 232,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "382cd83e6256dcf9",
