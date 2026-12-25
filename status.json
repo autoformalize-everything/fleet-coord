@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Proved items 1-4 in projects/bzip2/bridge/fn/BZ2_decompress/SmallWalk.lean, SmallWalkLinks.lean and SmallWalkSim.lean (commit ae41eaed); no lifted code, no memory, results/BZ2_decompress.toml unchanged. (1) The C's loops on numbers: tPass/tPasses/tVector (decompress.c:533-540), revStart/revPass/revLoop (543-551), smallLinks, indexIntoF (bzlib.c:687-698), and smallState (decompress.c:553-561). (2) reversal_ends: the do-while stops after k <= nblock passes; smallLinks_get (cycle of origPtr reversed, other cycles keep T), smallLinks_injective, smallLinks_lt, walk_returns. No single-cycle assumption. (3) smallTT_links and smallTT_bucket, plus smallState_LL, which builds unRLE_obuf_to_output_SMALL's LL from what ll16, ll4 and cftab hold. (4) related_start, Related.run (one call: same bytes, room, corruption verdict, states stay related; either value of small), Related.fields, Related.runCalls and runCalls_small_eq_fast (any number of calls, randomised or not); finishBlock_run shows Parser.finishBlock returns fastState. No spec problem: malformed multi-cycle blocks agree too. Hypotheses: origPtr < nblock, nblock < 2^24, and unzftab is the byte counts of the block (unzOf L), which cftab accepts (cftab_blockOf); counts that cftab accepts but that are not the block's counts are not covered. The file header says how a caller uses the theorems. Checked: `sh -c 'test -f projects/bzip2/bridge/fn/BZ2_decompress/SmallWalk.lean && projects/bzip2/bridge/check-task.sh BZ2_decompress'`, run from the repository root on the committed tree, exited 0 and printed `check-task: BZ2_decompress: ok (L0)`. #print axioms on the main theorems shows at most [propext, Classical.choice, Quot.sound]. A scratch #eval on the block [1,2,3,4,1,2], all six origPtr values, rooms 3 then 100, gave identical small and fast results. git diff --stat origin/master...HEAD lists only the three SmallWalk*.lean files.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T07:48:12Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T07:48:12Z",
+    "kind": "review",
+    "nonce": "44ae69a7cc246d8f",
+    "spec": "27dab92a4cbbf027",
+    "spec_rev": "a9a13d0fba493eb7a8a680a4c4a8cef99e5f2def",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/small-walk/e1",
