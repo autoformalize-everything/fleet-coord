@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "cli": "codex",
@@ -26,7 +26,16 @@
     "summary": "The required check passes, and #print axioms for the requested main theorems shows only propext, Classical.choice, and Quot.sound. The four sample arm proofs and the entry, exit, and bit-reader proofs are present. The shared state interface cannot support the magic4 allocation arm that TASK.md requires it to describe: it neither connects the callback and Oracle allocation outcomes nor permits the allocated array locations to change.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T09:31:47Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T09:31:47Z",
+    "kind": "work",
+    "nonce": "8e598cbd501e18d1",
+    "spec": "f5224eb126edf388",
+    "spec_rev": "2c83b9618c18b1f999ad14996a8834f63f12787f",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
