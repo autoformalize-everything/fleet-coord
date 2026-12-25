@@ -1,21 +1,35 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-25T05:34:20Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T05:34:20Z",
-    "kind": "work",
-    "nonce": "caadb9eb51c1139d",
+  "failed_at": "2026-12-25T05:34:57Z",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 1,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2abb1-950d-7b03-ac96-7f1a17989b81",
+      "turns": 0
+    },
+    "at": "2026-12-25T05:34:57Z",
+    "debug": {
+      "detail": "{\"message\": \"You\\u2019re approved for Daybreak Blue, but this response cannot be shown as this session was not authenticated with one of your authorized hardware keys. Please re-authenticate with your hardware key and try your request again.\"}",
+      "kind": "infra",
+      "transcript_tail": "ee(a)` all four calls on the \\\\\\ncopy return BZ_PARAM_ERROR (-2), and BZ2_bzCompressEnd returns at bzlib.c:474, before the frees, so the \\\\\\nstate and its workspaces leak. ASan and UBSan report nothing. With `bz_stream make(void) { bz_stream s \\\\\\n= {0}; BZ2_bzCompressInit(&s, 1, 0, 0); return s; }` and `bz_stream b = make();`, \\\\\\nBZ2_bzCompressEnd(&b) returns -2 with gcc and 0 (BZ_OK) with clang: its local `s` is the caller's `b` (the \\\\\\ntwo addresses printed equal), so the check holds by accident.\\n\\nContract: the manual does not say that a `bz_stream` must stay where it is. Its fields are \\\"the entirety \\\\\\nof the user-visible data\\\" (upstream/manual.xml:1080-1082), and BZ_PARAM_ERROR is listed only for a null \\\\\\nstream or state (manual.xml:1417, 1436, 1575, 1618). The library needs it to stay: it reads and writes \\\\\\nthe caller's fields through `s->strm` (bzlib.c:300-352).\\n\\nOther new stops: none comes from a rule that is stricter than C. The three records whose preconditions \\\\\\ngrew did so for pointers to objects whose lifetime ended, C11 6.2.4p2 again (7.21.3p4 for a FILE that \\\\\\nwas closed): BZ2_bzCompressEnd's workspace (compared with NULL at bzlib.c:476) and `opaque` (an argument \\\\\\nof `bzfree`, bzlib_private.h:103), BZ2_bz__AssertH__fail's `stderr` and myfeof's stream. Each is the \\\\\\ncaller's to meet (memory freed behind the library's back, a closed stream), not a defect in libbz2, so \\\\\\nnone has an entry. The five differential inputs run with no stop.\\\"\\\"\\\"\\nlink = \\\"https://github.com/autoformalize-everything/afe-oss/pull/209\\\"\\nstatus = \\\"open: no upstream report recorded\\\"\\nrediscovered_by = [\\n  \\\"vst: BZ2_bzCompressEnd at L3: the mismatched-owner case assumes `valid_pointer owner` (vst/fn/BZ2_bzCompressEnd/Spec.v:92), which Clight's pointer comparison needs (`denote_tc_test_eq_split`, Verif.v:16) and a dead owner does not meet\\\",\\n  \\\"refinedc: BZ2_bzCompressEnd at L1: the back-pointer error theorems assume that the caller owns nonempty storage at the back pointer, `so the comparison has a live in-bounds pointer` (refinedc/results/BZ2_bzCompressEnd.toml, last precondition)\\\",\\n]\\n#!/bin/sh\\n# In the project image: point this checkout's Lake packages at the image's prebuilt, read-only\\n# copy (/opt/bzip2-lake/.lake/packages) instead of cloning and unpacking Mathlib (about 7 GB)\\n# here. The fleet runs it at the start of every attempt (project.toml `prepare`). Outside the\\n# image it does nothing, and Lake fetches packages as usual. Works from any directory.\\nset -eu\\ncd \\\"$(dirname \\\"$0\\\")/..\\\"\\nimage_packages=/opt/bzip2-lake/.lake/packages\\n[ -d \\\"$image_packages\\\" ] || exit 0\\nif ! cmp -s lake-manifest.json /opt/bzip2-lake/lake-manifest.json; then\\n  echo \\\"use-image-packages: lake-manifest.json differs from the image's; rebuild the image\\\" >&2\\n  exit 1\\nfi\\nmkdir -p .lake\\nif [ -L .lake/packages ] || [ ! -e .lake/packages ]; then\\n  ln -sfn \\\"$image_packages\\\" .lake/packages\\nfi\\ntotal 8\\ndrwxr-xr-x  2 1000 1000 4096 Dec 25 05:34 .\\ndrwxrwxr-x 21 1000 1000 4096 Dec 25 05:34 ..\\nlrwxrwxrwx  1 1000 1000   30 Dec 25 05:34 packages -> /opt/bzip2-lake/.lake/packages\\nLean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)\\nDebian clang version 14.0.6\\nTarget: x86_64-pc-linux-gnu\\nThread model: posix\\nInstalledDir: /usr/bin\\n\",\"exit_code\":0,\"status\":\"completed\"}}\n{\"type\":\"item.completed\",\"item\":{\"id\":\"item_9\",\"type\":\"tool_call\",\"tool\":\"exec\"}}\n{\"type\":\"error\",\"message\":\"You\u2019re approved for Daybreak Blue, but this response cannot be shown as this session was not authenticated with one of your authorized hardware keys. Please re-authenticate with your hardware key and try your request again.\"}\n{\"type\":\"turn.failed\",\"error\":{\"message\":\"You\u2019re approved for Daybreak Blue, but this response cannot be shown as this session was not authenticated with one of your authorized hardware keys. Please re-authenticate with your hardware key and try your request again.\"}}\n"
+    },
+    "epoch": 1,
+    "outcome": "failure",
+    "progress": null,
     "spec": "a5a1652324bd9046",
-    "spec_rev": "80d61a92c0c1a3d4904f4f47225718aa56b836dd",
+    "summary": "",
     "worker": "imlvts/corey-sol2"
   },
+  "lease": null,
   "need": "work",
   "pr": null,
   "rounds": 0,
-  "strikes": 0,
+  "strikes": 1,
   "task": "bzip2/toolchain/bridge-fuzz",
   "v": 1
 }
