@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-25T05:38:02Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T05:48:11Z",
-    "kind": "work",
-    "nonce": "9993093692ac6f05",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "fed57d6b-abe4-420b-a023-a9f8aad137fc",
+      "turns": 1
+    },
+    "at": "2026-12-25T05:48:31Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing is left: L1 is the highest level for a function with no Oracle function.",
     "spec": "3f305d985a226e1d",
-    "spec_rev": "80d61a92c0c1a3d4904f4f47225718aa56b836dd",
+    "summary": "default_bzalloc (bzlib.c:101-106) is at L1 on the bridge track, with terminates = true and stack = 0. That is its highest level, since trial/oracle-map.tsv:35 gives it no Oracle function. New files are under projects/bzip2/bridge/fn/default_bzalloc/. Proof.lean has default_bzalloc_safe (the L1 statement) and default_bzalloc_returns: after 1 unit of fuel, plus any extra, the run returns exactly malloc's pointer and memory. It also has entry_spec (entry meets Spec) and default_bzalloc_libc (with the track's Libc.extAt malloc, under any placement, the malloc condition holds in every memory and the result is Libc.mallocAt's). Spec.lean defines NoOverflow, bytes, Malloc and the Spec that the L3 proofs of BZ2_bzCompressInit and BZ2_bzDecompressInit will use. Stack.lean has default_bzalloc_stack with CallsFit [(\"malloc\", 0)]. Example.lean has #guard runs showing UB when any precondition fails: an undefined bit in items or size, a mul nsw overflow at 2^31 and at 65536*65536, and a malloc that returns no pointer. The runs also show that opaque is never used, and the stack bound is tight with E.stack = 0. Preconditions: items and size are fully defined (any tag); -2^31 <= items*size < 2^31 (C11 6.5p5, the IR's mul nsw); malloc of the product, converted to size_t, returns a pointer; nothing is assumed of opaque. I ran `sh -c 'projects/bzip2/bridge/check-task.sh default_bzalloc'` and it printed `check-task: default_bzalloc: ok (L1)` (exit 0, no FAIL lines). git status is clean. `git diff --stat origin/master...HEAD` lists only the four new files in fn/default_bzalloc/ and results/default_bzalloc.toml.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/default_bzalloc/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "b8807632074898c021de6f8ab4b993089f9c1d5c",
+    "number": 231,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "3f305d985a226e1d",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/231"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/default_bzalloc",
