@@ -1,48 +1,32 @@
 {
-  "author": "imlvts/corey-sol1",
+  "author": "imlvts/corey-sol2",
   "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "model": null
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2abb9-3ed7-7c72-80ae-1daf5daf8b08",
+      "turns": 1
     },
-    "at": "2026-12-25T05:42:39Z",
-    "comments": [
-      {
-        "body": "Record the full FreeSpec.callback premise from Spec.lean:134\u2013137. At each reached free, the current bzfree slot contains a function pointer. Under the allocator representation predicate, invoking that function with the current opaque pointer and target succeeds, returns void, and produces exactly the supplied a.free memory update. The current entry describes slot readability, argument usability, and representation preservation, but leaves the function-pointer requirement and successful call equation implicit.",
-        "line": 15,
-        "path": "projects/bzip2/bridge/results/BZ2_bzDecompressEnd.toml"
-      },
-      {
-        "body": "Describe the wildcard CallsFit premise over its full domain. Every possible indirect target must avoid Stop.stack on all arguments and memories satisfying StackRoom E m 0 and preserve the live stack objects on a successful return. The current wording says \u201cwith zero bytes free,\u201d which also needs to cover memories with spare capacity.",
-        "line": 17,
-        "path": "projects/bzip2/bridge/results/BZ2_bzDecompressEnd.toml"
-      }
-    ],
-    "epoch": 2,
-    "outcome": "changes",
-    "reviewed_sha": "b4ecf19801210451401493df9aef1087e6ba452c",
-    "summary": "The required check passed at L3. The proof runs the regenerated lift, proves termination on the stated paths, gives the exact final memory, and applies Decompress.close to the allocator view. The library\u2019s default-allocator cleanup paths can meet the premises, including cleanup after partial allocation. There are no direct library callees, and I found no existing Oracle-to-Spec theorem for close. Please complete the description of the callback assumptions in the results record.",
-    "worker": "imlvts/corey-sol2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T05:42:42Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T05:42:42Z",
-    "kind": "work",
-    "nonce": "470884c6c922fd15",
+    "at": "2026-12-25T05:44:49Z",
+    "epoch": 3,
+    "outcome": "success",
+    "progress": "L3 is complete. L4 requires an existing Oracle-to-Spec theorem for Bzip2.Oracle.Stream.Decompress.close.",
     "spec": "6f7b27384505f273",
-    "spec_rev": "3025e48223dda4b92d802e2286432334abac5822",
+    "summary": "Committed 3052759e to document the full free callback contract and the wildcard stack premise in the L3 results record. Rechecked the premises against Lean and the teardown citations against the vendored C. The required task check exited 0 and printed 'check-task: BZ2_bzDecompressEnd: ok (L3)'. Git status reported a clean worktree, and the diff against origin/master contains only the five allowed task files.",
     "worker": "imlvts/corey-sol2"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompressEnd/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "b4ecf19801210451401493df9aef1087e6ba452c",
+    "head_sha": "3052759e63e83fff4bf33e02b08256aa78056bef",
     "number": 229,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "6f7b27384505f273",
