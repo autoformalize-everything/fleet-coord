@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 12,
+  "epoch": 13,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 01ed36ca: proved coding3_tail_zero, coding3_tail_one, coding3_take_zero, and coding3_take_one for the lifted coding3 length adjustment (decompress.c:327-331). Checked: lake build +fn.BZ2_decompress.Tables completed successfully; both take theorems have only propext, Classical.choice, and Quot.sound; required gate reported 'check-task: BZ2_decompress: ok (L0)'. git status is clean; origin/master...HEAD changes only Tables.lean; git diff --check passed.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T13:53:08Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T13:53:08Z",
+    "kind": "work",
+    "nonce": "1b0f47f5661581c1",
+    "spec": "41e2894f38dd5b5a",
+    "spec_rev": "f8953ba2b5bf0dbfaab78fb8812b5a3a458cfcf8",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
