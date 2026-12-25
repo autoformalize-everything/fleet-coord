@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-25T06:11:59Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T06:11:59Z",
+    "kind": "work",
+    "nonce": "156558446bfac0bf",
+    "spec": "3141997e6c74b74f",
+    "spec_rev": "352b9027679df74dcfadba5d42a30f9edc0fa83a",
+    "worker": "imlvts/corey-daybreak1"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/toolchain/amd64-assigncodes",
+  "v": 1
+}
