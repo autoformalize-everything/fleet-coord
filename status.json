@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 808ca170: proved mapping2_tail_zero, mapping2_tail_one, mapping2_take_zero, and mapping2_take_one for the lifted mapping bit branch (decompress.c:279-280). lake build: Build completed successfully (6449 jobs). Axiom checks for all four: [propext, Classical.choice, Quot.sound]. Required check: check-task: BZ2_decompress: ok (L0). git diff --check passed; git status clean; origin/master...HEAD changes only Tables.lean.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T12:50:24Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T12:50:24Z",
+    "kind": "work",
+    "nonce": "6205e25d80186538",
+    "spec": "41e2894f38dd5b5a",
+    "spec_rev": "f8953ba2b5bf0dbfaab78fb8812b5a3a458cfcf8",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
