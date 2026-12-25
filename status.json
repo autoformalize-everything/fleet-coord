@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -15,7 +15,16 @@
     "summary": "review ended without a verdict (exit)",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T05:47:28Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T05:47:28Z",
+    "kind": "review",
+    "nonce": "a5f3bdd598333e77",
+    "spec": "4f829c0e2dd72f60",
+    "spec_rev": "3025e48223dda4b92d802e2286432334abac5822",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/makeMaps_d/e1",
