@@ -5,31 +5,18 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2acff-43c3-7ea2-8588-b994fd84fa50",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-25T11:49:19Z",
-    "epoch": 18,
-    "outcome": "success",
-    "progress": "No requested proofs remain. Followup for shared-library maintainers: move the generic memory lemmas in StateMem.lean, including IntBytes and slotBytes, to the bridge proof library.",
-    "spec": "f5224eb126edf388",
-    "summary": "Committed b9789308 and 2acb32f5 to close both review gaps. ArmPost.nextIn proves the last-byte pointer advance (decompress.c:60) and preserves the raw slot on zero consumption, including needInput and streamEnd. The small-mode allocation supplies integer-readable ll4 bytes through Rep, and AtFinish.load_ll4 proves the load for SET_LL (decompress.c:538). Rebuilt initialization, both GET_BITS shapes, entry and exit, blkhdr2, mapping1, coding2 and mtf5 through lookup entry. The required check returned \u201ccheck-task: BZ2_decompress: ok (L0)\u201d. Lean boundary checks for mtf5 and streamEnd passed. #print axioms on 217 theorems found only propext, Classical.choice and Quot.sound. All 13 changed paths match State*.lean and git status reported \u201cnothing to commit, working tree clean\u201d.",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T11:49:33Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T11:49:33Z",
-    "kind": "review",
-    "nonce": "81bce7c94dec6dfe",
-    "spec": "f5224eb126edf388",
-    "spec_rev": "a0713c2c7e8b57237a1c73edc7870483ec9c5830",
+    "at": "2026-12-25T11:52:52Z",
+    "comments": [],
+    "epoch": 19,
+    "outcome": "approve",
+    "reviewed_sha": "2acb32f575e315cad89995521ef7a41e1a2b9152",
+    "summary": "The change proves the requested state relation, initialization, both GET_BITS shapes, entry and common exit, and the blkhdr2, mapping1, coding2, and mtf5 prefix cases against lifted blocks. The task check passed (check-task: BZ2_decompress: ok (L0)). #print axioms on the main theorems and supporting environment/finish lemmas showed only propext, Classical.choice, and Quot.sound. I found no task-scoped correctness or completeness issue.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
     "draft": false,
