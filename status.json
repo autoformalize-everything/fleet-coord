@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "makeMaps_d (decompress.c:26-36) proved at L1, the highest level for it, since trial/oracle-map.tsv:11 gives it no Oracle function. terminates = true and stack = 0. Theorems: makeMaps_d_safe is the L1 statement: no UB and returns, within k <= 1027 blocks. makeMaps_d_returns gives the exact final memory: only the DState object changes. nInUse is set to the number of i < 256 with inUse[i] != 0, and seqToUnseq[0..n) holds those i in increasing order. entry_spec says entry meets Spec (fn/makeMaps_d/Spec.lean) for fuel >= 1027, which is what BZ2_decompress can assume at decompress.c:282. makeMaps_d_stack shows 0 bytes, with no CallsFit, because there is no alloca and no call. Preconditions (Hyps): s = .mem sb so, object live and writable, so % 8 = 0, size >= so + 3724, and the 256 inUse bytes fully defined. BZ2_decompress meets these: the DState comes from BZALLOC (bzlib.c:508), and every inUse[i] is set to False or True first (decompress.c:274-280). Example.lean runs the lifted code with no stack (E.stack = 0) on a DState whose other bytes are undef. It checks the memory against `after`, checks that exactly 775 blocks are needed (774 runs out of fuel), and checks that nothing else changes. Checked: `sh -c 'projects/bzip2/bridge/check-task.sh makeMaps_d'` from the worktree root printed `check-task: makeMaps_d: ok (L1)` and exited 0. `git status` is clean after the commit. `git diff --stat origin/master...HEAD` lists only fn/makeMaps_d/{Example,Mem,Proof,Spec,Stack}.lean and results/makeMaps_d.toml.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T05:47:01Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T05:47:01Z",
+    "kind": "review",
+    "nonce": "611edab0028b6227",
+    "spec": "4f829c0e2dd72f60",
+    "spec_rev": "3025e48223dda4b92d802e2286432334abac5822",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/makeMaps_d/e1",
