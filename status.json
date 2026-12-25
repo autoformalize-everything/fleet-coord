@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Proved the zero-byte stack bound for every entry run and built a zero-stack returning example. The bridge check reported: check-task: BZ2_indexIntoF: ok (L0). Reviewed git status (clean) and git diff --stat origin/master...HEAD (three allowed files only). Committed as 595763b1.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T05:37:19Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T05:37:19Z",
+    "kind": "work",
+    "nonce": "8ed5f75e3eaf9264",
+    "spec": "2b0e0c2be6734c2a",
+    "spec_rev": "80d61a92c0c1a3d4904f4f47225718aa56b836dd",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_indexIntoF/e1",
