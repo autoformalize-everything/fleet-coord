@@ -5,44 +5,34 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "model": null
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2ac8a-f735-71a1-849c-09da6082b47b",
+      "turns": 1
     },
-    "at": "2026-12-25T09:31:44Z",
-    "comments": [
-      {
-        "body": "The magic4 arm reads strm->bzalloc and strm->opaque through BZALLOC (decompress.c:206-220; bzlib_private.h:102), but Rep constrains neither field and Callees has no allocator contract. Allocates below is never a premise of ArmSpec and is not connected to the Oracle state's alloc.take. Thus an E and memory satisfying the current premises can call an undefined callback, or return success when the Oracle takes failure, so the required ArmSpec for magic4 cannot follow. Add the callback/context facts to the relation where they are read and an allocation premise that ties each callback outcome and its fresh writable region to the Oracle allocation state, following Allocation.Call.",
-        "line": 634,
-        "path": "projects/bzip2/bridge/fn/BZ2_decompress/State.lean"
-      },
-      {
-        "body": "ArmSpec fixes L across an arm, but magic4 allocates tt or ll16 and ll4 before blkhdr1 (decompress.c:206-220). The initialized-state theorem starts with L.tb = 0 and L.lb = 0, while a successful fresh allocation returns a new object; Post then demands Rep at blkhdr1 with those same old L.tb/L.lb values. Allow the postcondition to carry the newly allocated array locations (or otherwise establish their future locations in the precondition) so the magic4 result can satisfy Rep and compose with the following arms.",
-        "line": 813,
-        "path": "projects/bzip2/bridge/fn/BZ2_decompress/State.lean"
-      }
-    ],
-    "epoch": 4,
-    "outcome": "changes",
-    "reviewed_sha": "3b97e3328576720f77b69101619d00ddf6127fdb",
-    "summary": "The required check passes, and #print axioms for the requested main theorems shows only propext, Classical.choice, and Quot.sound. The four sample arm proofs and the entry, exit, and bit-reader proofs are present. The shared state interface cannot support the magic4 allocation arm that TASK.md requires it to describe: it neither connects the callback and Oracle allocation outcomes nor permits the allocated array locations to change.",
-    "worker": "imlvts/corey-daybreak1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T09:31:47Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T09:36:55Z",
-    "kind": "work",
-    "nonce": "8e598cbd501e18d1",
+    "at": "2026-12-25T09:40:13Z",
+    "debug": {
+      "detail": "The current ArmSpec uses a fixed Layout and Frame; Frame requires equal memory sizes (StateMem.lean:33). But magic4 allocates new block arrays (decompress.c:211-220), so its successful path cannot satisfy that postcondition as written. The current Rep and Allocates do not connect the callback or Oracle allocator state.",
+      "kind": "task",
+      "verify_log": "check-task: BZ2_decompress: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 5,
+    "outcome": "partial",
+    "progress": "Prove the magic4 byte and allocation path and repair the shared arm interface: relate strm->bzalloc and opaque to Oracle allocation outcomes, permit fresh tt/ll16/ll4 locations in the postcondition, and account for heap growth. Then complete the remaining stated relation and GET_BITS coverage.",
     "spec": "f5224eb126edf388",
-    "spec_rev": "2c83b9618c18b1f999ad14996a8834f63f12787f",
+    "summary": "Committed fd2c25a5 with proved magic4_loop, magic4_bits, and magic4_needInput for the lifted GET_BITS path at decompress.c:206. Existing branch proofs for initialization, entry/exit, and the four requested sample arms remain. Required check: 'check-task: BZ2_decompress: ok (L0)'. #print axioms for the three new theorems showed only propext, Classical.choice, and Quot.sound. Git status was clean; git diff --stat origin/master...HEAD listed only allowed State*.lean files.",
     "worker": "imlvts/corey-daybreak1"
   },
+  "lease": null,
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
-    "draft": false,
+    "draft": true,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "3b97e3328576720f77b69101619d00ddf6127fdb",
+    "head_sha": "fd2c25a50ec85ddb8ed161ece7d8eb79c7948f47",
     "number": 239,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "f5224eb126edf388",
