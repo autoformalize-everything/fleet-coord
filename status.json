@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -55,7 +55,16 @@
     "summary": "The proof is right and the level is right. I ran `projects/bzip2/bridge/check-task.sh default_bzalloc` and it printed `check-task: default_bzalloc: ok (L1)` (exit 0). The theorems are about the generated `lifted`/`entry` of the IR (`mul nsw`, `sext`, `callExt \"malloc\"`, `ret`), not a restatement. L1 is the highest level, since oracle-map gives no Oracle function. `terminates = true` is backed by `default_bzalloc_safe`, which proves `\u2203 k, \u2200 fuel, ... = .ok`, and `default_bzalloc_returns` gives the exact result. Every hypothesis of the top theorem is in `preconditions`: StackRoom 0, fully defined items/size, NoOverflow, and malloc returning a pointer. `NoOverflow` is exactly the negation of `BitVec.smulOverflow`. None of the preconditions shuts out real callers. Every BZALLOC passes size = 1 (bzlib_private.h:102), so the product is items and cannot overflow. callExt/callInd already rejects undefined bits. `default_bzalloc_libc` discharges the malloc condition for the track's Libc under any placement. Stack.lean and the tightness example are fine, and `blocked = \"\"` is correct at the top level.\n\nThe one thing to fix is the C citations. The task prompt says to cite the C as file.c:LINE after reading the lines, and several citations are off by one. In upstream/bzlib.c, line 101 is `static`, line 102 the signature, line 103 `{`, line 104 `void* v = malloc ( items * size );` and line 105 `return v;`. So:\n- The multiplication is at bzlib.c:104, not 103. This affects results/default_bzalloc.toml:19, Proof.lean:28 and Spec.lean:33.\n- The one block is bzlib.c:104-105, not 103-104 (Proof.lean:9).\n- BZ2_bzCompressInit installs default_bzalloc at bzlib.c:165, not 164 (results toml:45, Spec.lean:22).\n- `BZALLOC( sizeof(EState) )` is at bzlib.c:168, not 167 (results toml:22, Spec.lean:22, Example.lean:54).\n\nAlso, the list of library callers in the NoOverflow precondition (and in Spec.lean's docstring) leaves out the BZALLOC calls in BZ2_decompress at decompress.c:212, 213-214 and 218. Those also pass size = 1 through strm->bzalloc, which can be default_bzalloc. Add them, so the claim that callers meet the precondition covers every caller. This changes no theorem: it only corrects what the record says.\n\nNot required: the note about Libc.mallocAt accepting a 2^64 - 2^31 byte object is a useful observation about the shared Libc model. It could go under followups for the setup owners.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T05:50:55Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T05:50:55Z",
+    "kind": "work",
+    "nonce": "bc27376b38daae75",
+    "spec": "3f305d985a226e1d",
+    "spec_rev": "4ccf8e713f20e580dc38f4b15d69b29da847080e",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/default_bzalloc/e1",
