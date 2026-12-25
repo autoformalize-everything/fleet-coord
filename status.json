@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 7284d148: proved coding3_take, the lifted one-bit code-length adjustment taking step (decompress.c:329-330). Existing refill and taking theorems remain proved. Checked lake build: \"Build completed successfully (6449 jobs).\" #print axioms coding3_take: [propext, Classical.choice, Quot.sound]. Required checker: \"check-task: BZ2_decompress: ok (L0)\". Git status is clean; origin/master...HEAD changes only Tables.lean.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T12:32:20Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T12:32:20Z",
+    "kind": "work",
+    "nonce": "0d00c7ebc99073a0",
+    "spec": "41e2894f38dd5b5a",
+    "spec_rev": "d7f95ac6e7c91d98d076d798977822609a3c5b61",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
