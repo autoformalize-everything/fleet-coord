@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 12,
+  "epoch": 13,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Completed the BZ2_decompress state task and addressed all four review findings. The proofs cover initialization, both GET_BITS shapes, entry and exit, blkhdr2, mapping1, coding2, and mtf5 through the first bits up to lookup. The arm contract now tracks the installed allocator and usable context, fresh layouts and memory growth including small-mode failures (decompress.c:211-220), and a finish invariant at the origPtr check (decompress.c:497). Proved both callback sequences and the lifted verbose blocks at decompress.c:239 and decompress.c:528. Frames protect unrelated bytes and object addresses. Verified \u201ccheck-task: BZ2_decompress: ok (L0)\u201d and \u201c41/41 labels match Machine.Pc, labelBlock and lifted bb399\u201d. Checked #print axioms on 29 theorems, with at most [propext, Classical.choice, Quot.sound]. git status reported \u201cnothing to commit, working tree clean\u201d. git diff --stat origin/master...HEAD showed only the 13 allowed State*.lean files and git diff --check passed.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T10:53:48Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T10:53:48Z",
+    "kind": "review",
+    "nonce": "d2eba5e668ace143",
+    "spec": "f5224eb126edf388",
+    "spec_rev": "a0713c2c7e8b57237a1c73edc7870483ec9c5830",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
