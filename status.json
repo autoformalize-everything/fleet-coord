@@ -5,31 +5,18 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2abcd-4819-7060-8c94-a9e01869cc47",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-25T06:19:47Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "L4 requires an Oracle-to-Spec theorem for Stream.Decompress.init.",
-    "spec": "93a330af93a86c5d",
-    "summary": "Proved L3 modular Oracle refinement for BZ2_bzDecompressInit, covering allocation success and failure, parameter errors, exact memory updates, termination within 11 lifted blocks, and a zero-byte Bridge stack bound. Committed the stack proof and examples in 4283d606 and the refinement and results record in 32c6d5f1. The required checker returned \"check-task: BZ2_bzDecompressInit: ok (L3)\". Verified the clean git status and that all six files in git diff --stat origin/master...HEAD are allowed.",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T06:20:28Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T06:20:28Z",
-    "kind": "review",
-    "nonce": "edf669159befd48f",
-    "spec": "93a330af93a86c5d",
-    "spec_rev": "352b9027679df74dcfadba5d42a30f9edc0fa83a",
+    "at": "2026-12-25T06:22:11Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "b75546d4d829ff818a9b81a5232a9958a92a579e",
+    "summary": "The required check passes at L3. The refinement theorem executes the generated lift of BZ2_bzDecompressInit, applies Bzip2.Oracle.Stream.Decompress.init, and proves the return code and exact memory for allocation success and failure within eleven blocks. The proof uses the recorded bz_config_ok and default_bzalloc specs; the listed preconditions cover its assumptions and are compatible with the library callers. No Oracle-to-Spec theorem for this initializer exists in the proofs tree, so the recorded L4 blocker is accurate.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompressInit/e1",
     "draft": false,
