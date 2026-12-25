@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed reusable amd64 rules for the AssignCodes instruction shapes, including generic scaled byte loads and aligned four-byte stores, and recorded pilot measurements. Required check: 'check-task: BZ2_hbAssignCodes: ok (L0)' and 'check-task: mmed3: ok (L2)'. Working tree clean; only allowed paths changed.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T06:32:22Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T06:32:22Z",
+    "kind": "work",
+    "nonce": "8047faec5569ced0",
+    "spec": "3141997e6c74b74f",
+    "spec_rev": "c3e77dd8d9b45727beeafc461a2cececa81a931c",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/toolchain/amd64-assigncodes/e1",
