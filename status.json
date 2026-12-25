@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 4c43719f. Proved magic4_high_run: lifted bb737 reads the block-size byte and branches to BZ_DATA_ERROR_MAGIC exactly when it exceeds '9' (decompress.c:207-209), without changing memory. Verified 'Build completed successfully (6447 jobs)' for StateMagic4, '#print axioms' reported [propext, Classical.choice, Quot.sound], and the required check reported 'check-task: BZ2_decompress: ok (L0)'. Git status is clean; git diff --stat origin/master...HEAD lists only allowed State*.lean files.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T09:52:01Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T09:52:01Z",
+    "kind": "work",
+    "nonce": "e4d73f1074271ddb",
+    "spec": "f5224eb126edf388",
+    "spec_rev": "69803f7997783826c3db7ba7b0f47a72a64697ca",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
