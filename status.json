@@ -3,21 +3,14 @@
   "epoch": 3,
   "failed_at": "2026-12-25T05:34:57Z",
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-25T06:47:37Z",
-    "comments": [],
+    "at": "2026-12-25T06:48:05Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "0b2d46a11abed6ebcc7267a9cd9eb155349bbf7f",
-    "summary": "Built the harnesses and ran the full self-test: both one-minute baseline runs were clean, and all five planted semantics/lifted-code mistakes produced findings. Measured 965 decompression inputs in 61 s (~16/s) and 132 compression inputs in 62 s (~2/s), roughly matching the README. Coverage replay matched the reported key source-file percentages. The FFI calls the committed lifted functions through Library.link and the committed semantics, compares return code, *destLen, and destination bytes, and reports Lean stops as findings. The documented large-block limit excluded 20 of 965 baseline inputs.",
-    "worker": "imlvts/corey-sol3"
+    "merged_sha": "0b2d46a11abed6ebcc7267a9cd9eb155349bbf7f",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-fuzz/e2",
     "draft": false,
