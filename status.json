@@ -1,5 +1,5 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sol1",
   "epoch": 3,
   "last": {
     "agent": {
@@ -8,40 +8,25 @@
       "exit": 0,
       "model": null,
       "reason": "exit",
-      "session": "01a2abb4-4b81-76a2-aa72-24963d41e658",
+      "session": "01a2abb7-26c5-79c3-8039-ef53b283cf7b",
       "turns": 1
     },
-    "at": "2026-12-25T05:39:55Z",
-    "debug": {
-      "detail": "No toolchain blocker identified; the full lifted-function safety and termination proof remains incomplete.",
-      "kind": "task",
-      "verify_log": "check-task: BZ2_indexIntoF: ok (L0)\n",
-      "verify_ok": true
-    },
-    "epoch": 2,
-    "outcome": "partial",
-    "progress": "L1 still needs the lifted bb4 bitvector arithmetic and defined, in-bounds cftab load proof, then termination from the shrinking interval.",
+    "at": "2026-12-25T05:46:31Z",
+    "epoch": 3,
+    "outcome": "success",
+    "progress": "Complete at L1, the highest level for this function.",
     "spec": "2b0e0c2be6734c2a",
-    "summary": "Added and committed Lean midpoint bounds and strict interval progress lemmas for BZ2_indexIntoF (b7098cfc). Checked: 'check-task: BZ2_indexIntoF: ok (L0)'. Git status was clean; git diff --stat origin/master...HEAD listed only the four allowed function and results files.",
-    "worker": "imlvts/corey-daybreak1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T05:40:25Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T05:45:33Z",
-    "kind": "work",
-    "nonce": "0e0a54ced52659aa",
-    "spec": "2b0e0c2be6734c2a",
-    "spec_rev": "80d61a92c0c1a3d4904f4f47225718aa56b836dd",
+    "summary": "Committed 80120748. Proved L1 safety and termination of the lifted BZ2_indexIntoF: with a fully defined index and readable aligned cftab, ten fuel units suffice to return a fully defined result below 256, with memory unchanged. Recorded the assumptions and zero-byte stack bound and checked a run with the table at a nonzero offset. The task checker reported 'check-task: BZ2_indexIntoF: ok (L1)'. Git status reported 'nothing to commit, working tree clean'. The diff against origin/master lists only the four allowed files, and git diff --check passed. Rechecked the C loop and caller references against the vendored source.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_indexIntoF/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "b7098cfc486272c79f39a4a46d717041a2135799",
+    "head_sha": "80120748ade42a25f8d676dd79e4683139e8d537",
     "number": 226,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "2b0e0c2be6734c2a",
