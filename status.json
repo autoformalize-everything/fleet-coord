@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed d7300d6d: proved six lifted GET_BITS input/refill theorems for mapping2, selector1-3, and coding1/coding3, each reaching the taking block or need-input exit from Inv and Rep. Checked lake build, #print axioms (only propext, Classical.choice, Quot.sound), and the required checker: \"check-task: BZ2_decompress: ok (L0)\". Git status is clean; diff changes only Tables.lean.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T12:06:14Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T12:06:14Z",
+    "kind": "work",
+    "nonce": "00144cd1b0220962",
+    "spec": "41e2894f38dd5b5a",
+    "spec_rev": "d7f95ac6e7c91d98d076d798977822609a3c5b61",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
