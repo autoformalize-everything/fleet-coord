@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Committed 80120748. Proved L1 safety and termination of the lifted BZ2_indexIntoF: with a fully defined index and readable aligned cftab, ten fuel units suffice to return a fully defined result below 256, with memory unchanged. Recorded the assumptions and zero-byte stack bound and checked a run with the table at a nonzero offset. The task checker reported 'check-task: BZ2_indexIntoF: ok (L1)'. Git status reported 'nothing to commit, working tree clean'. The diff against origin/master lists only the four allowed files, and git diff --check passed. Rechecked the C loop and caller references against the vendored source.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T05:46:32Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T05:46:32Z",
+    "kind": "review",
+    "nonce": "282c1f3c9b8e3e1a",
+    "spec": "2b0e0c2be6734c2a",
+    "spec_rev": "3025e48223dda4b92d802e2286432334abac5822",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_indexIntoF/e1",
