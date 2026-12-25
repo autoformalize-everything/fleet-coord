@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 10,
+  "epoch": 11,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed d0125640: proved selector3_increment_valid and selector3_increment_invalid for the lifted unary selector index check at decompress.c:294-297. lake build +fn.BZ2_decompress.Tables succeeded. Both new theorems have only [propext, Classical.choice, Quot.sound] as axioms. Required gate: check-task: BZ2_decompress: ok (L0). git status is clean; origin/master...HEAD changes only Tables.lean; git diff --check passed.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T13:31:41Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T13:31:41Z",
+    "kind": "work",
+    "nonce": "4c957c22eb5b3c50",
+    "spec": "41e2894f38dd5b5a",
+    "spec_rev": "f8953ba2b5bf0dbfaab78fb8812b5a3a458cfcf8",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
