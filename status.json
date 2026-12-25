@@ -3,21 +3,14 @@
   "epoch": 10,
   "failed_at": "2026-12-25T07:33:00Z",
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-25T21:05:10Z",
-    "comments": [],
+    "at": "2026-12-25T21:05:23Z",
+    "by": "admin",
     "epoch": 10,
-    "outcome": "approve",
-    "reviewed_sha": "c89ed5dc83f1c9687aa51988700422e95b3d68df",
-    "summary": "Approved. The required check passes at L3. The lifted function is related directly to Parser.run, the proof uses the listed callee specs, proves return within a bound, and records its assumptions and the missing one-call L4 theorem accurately.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "c89ed5dc83f1c9687aa51988700422e95b3d68df",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_decompress/e1",
     "draft": false,
