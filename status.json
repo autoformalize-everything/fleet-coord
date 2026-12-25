@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 17,
+  "epoch": 18,
   "last": {
     "agent": {
       "cli": "codex",
@@ -26,7 +26,16 @@
     "summary": "The project check passed at L0. I ran #print axioms on 49 theorems, including all the requested main results, and found only propext, Classical.choice and Quot.sound. The entry and exit proofs and the four requested arm paths use the lifted blocks, and arm_eq_armF connects the finish cut to Parser.arm. Two gaps in the shared relation remain. It loses the final next_in value when input runs out, and it allows ll4 bytes that make the first small-mode read fail.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T11:38:50Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T11:38:50Z",
+    "kind": "work",
+    "nonce": "4ac30ecc9bdbe18c",
+    "spec": "f5224eb126edf388",
+    "spec_rev": "a0713c2c7e8b57237a1c73edc7870483ec9c5830",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
