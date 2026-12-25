@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 7,
+  "epoch": 8,
   "failed_at": "2026-12-25T07:33:00Z",
   "last": {
     "agent": {
@@ -19,7 +19,16 @@
     "summary": "BZ2_decompress is proved at L3 on the bridge track, with terminates = true. The parts' 41 ArmSpec theorems and output_run are now put together. (1) Run.lean, go_run: by induction on Parser.go's fuel, from any label, the lifted run reaches the end that the Oracle's go gives, if the fuel is at least bits s + 1. Every arm that goes on reads at least one bit (nb_pos under Inv; arm_bits in proofs/), so the fuel-0 needInput of Parser.go cannot happen. RunOracle.lean has the Oracle facts the induction needs: the order of the labels (holds_late, using the Holds logic of proofs/.../Machine/Post.lean), and keeps_arm/keeps_finish (arms other than magic4 keep the mode, arrays, level, allocator and input, and pos only grows). These carry ArmEnv from arm to arm and give the frame. (2) RunCall.lean, call_run: from the memory between calls (Between), entry_run, then go_run with Parser.run's fuel (bits s + 2), then lifted_run. lifted returns within (bits s + 2) * 20000100 + 6304405 blocks, with retCode of Parser.run s. CallPost gives: Rep and Inv on needInput and streamEnd, with currBlockNo exact (bump); FastExit or SmallExit on a block; Failed on an error. It also gives a Preserves frame over the function's and the allocator's bytes. (3) Spec.lean has Spec, SpecPost, entry_spec (fuel 2^64 is enough under Inv, call_bound) and the top theorem BZ2_decompress_refines. (4) The record: L3, terminates = true, uses = [makeMaps_d, BZ2_hbCreateDecodeTables, BZ2_indexIntoF, default_bzalloc], every precondition in words, and blocked for L4. Two small changes inside the directory: entry_run (StateEntry.lean) now also returns the entry's frame, and Stack.lean's Next is renamed StackNext. The second fixes the previous check failure ('environment already contains Bzip2.Bridge.Fn.BZ2_decompress.Next'). Checked: sh -c 'projects/bzip2/bridge/check-task.sh BZ2_decompress' printed 'check-task: BZ2_decompress: ok (L3)' and exited 0. It was rerun after the last edit to the record's text. git status is clean. git diff --stat origin/master...HEAD lists only files under projects/bzip2/bridge/fn/BZ2_decompress/ and projects/bzip2/bridge/results/BZ2_decompress.toml.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T20:26:31Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T20:26:31Z",
+    "kind": "review",
+    "nonce": "8344559fb01258db",
+    "spec": "20c6e9d6bac02b0a",
+    "spec_rev": "4570150f4fd8d22f07a0f09de2910e67a25fc11d",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_decompress/e1",
