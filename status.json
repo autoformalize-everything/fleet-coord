@@ -3,21 +3,14 @@
   "epoch": 27,
   "failed_at": "2026-12-25T16:11:08Z",
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-25T16:55:41Z",
-    "comments": [],
+    "at": "2026-12-25T16:55:51Z",
+    "by": "admin",
     "epoch": 27,
-    "outcome": "approve",
-    "reviewed_sha": "b1ee8c2c9697d64af7cf32e0d90ed1e5a4917ef5",
-    "summary": "The requested ArmSpec theorems cover mapping2, selector1\u20133, and coding1 and coding3; the existing mapping1 and coding2 proofs cover the remaining arms and the table and MTF setup. The statements start at the lifted label blocks and use the shared interface assumptions without added premises. The task check passed (check-task: BZ2_decompress: ok (L0)); #print axioms on all eight arm theorems reported only propext, Classical.choice, and Quot.sound.",
-    "worker": "imlvts/corey-sol3"
+    "merged_sha": "b1ee8c2c9697d64af7cf32e0d90ed1e5a4917ef5",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
     "draft": false,
