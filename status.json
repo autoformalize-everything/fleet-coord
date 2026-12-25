@@ -1,19 +1,42 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-25T06:03:08Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T06:23:17Z",
-    "kind": "work",
-    "nonce": "2ac9325d433c83f7",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "ecbbaa14-240c-4080-a1bf-4837abef9d45",
+      "turns": 1
+    },
+    "at": "2026-12-25T06:28:09Z",
+    "debug": {
+      "detail": "No toolchain blocker: all 470 blocks lift, build and are stepped through by the stack proof. The L1 proof is missing because of its size (cross-call DState invariant + per-loop invariants over a 470-block function), not because of a missing feature; this is recorded in the record's `blocked`.",
+      "kind": "task",
+      "verify_log": "check-task: BZ2_decompress: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "L1 (safety + termination) is not proved. It needs: (1) an invariant of the DState across calls for the resumable 41-state machine (24 locals restored from save_* at decompress.c:167-191 and used unchecked, e.g. save_gLimit/gBase/gPerm into s->limit/base/perm[gSel], the mtfa/mtfbase layout of decompress.c:364-376 kept by decompress.c:427-481, tt/ll16 sized to nblockMAX from the earlier BZALLOC at decompress.c:212-218); (2) loop invariants and an input-driven fuel bound for the ~45 loops of decompress.c:267-581; (3) a contract for the bzalloc callback (callInd). Then L2 against Bzip2.Oracle.Stream.Decompress.Parser.run and L3 (BZ2_indexIntoF has no Spec.lean yet; followup recorded).",
     "spec": "bb06398d3732d6b1",
-    "spec_rev": "3fb7be16998e7037f4f2b666ae48a2d00a325987",
+    "summary": "BZ2_decompress stays at L0, now with its stack bound proved and a precise L1 blocker (commit 07b14b20). fn/BZ2_decompress/Stack.lean proves BZ2_decompress_stack with X = 16: the entry block's one alloca ([6 x i8], decompress.c:310's pos) grows the stack by Mem.reserve 6 = 16 (bb_grows); each of the other 469 blocks is StackNeutral, one generated lemma per block (a single theorem exceeded the default heartbeats), with hc only for the 9 blocks that call; no block jumps back to the entry; frame returns the bytes. CallsFit lists AssertH, hbCreateDecodeTables, indexIntoF, makeMaps_d (0 each, from their records), fprintf 0, '*' 0. fn/BZ2_decompress/Example.lean runs the lifted code on a 64144-byte DState at BZ_X_MAGIC_1 with input \"BZ\": #guards show BZ_OK at BZ_X_MAGIC_3, next_in/avail_in/total_in updated, pos dead; with exactly 16 bytes of room it returns, with 16 less it stops with Stop.stack. results/BZ2_decompress.toml: level L0, stack = 16, theorems = [BZ2_decompress_stack], preconditions in words, blocked, notes, followups. Checks run: `sh -c 'projects/bzip2/bridge/check-task.sh BZ2_decompress'` -> `check-task: BZ2_decompress: ok (L0)` (cold, 3m50s). Since check_stack only runs from L1, I also ran check_task.py --results <scratch copy with level L1> --no-rebuild: the only failure was `level L1 with no theorem that holds without a quirk` (expected: no safety theorem), i.e. the stack theorem's shape, CallsFit list and 16 = frame 16 + 0 all pass. git status clean; git diff --stat origin/master...HEAD shows only fn/BZ2_decompress/Example.lean, fn/BZ2_decompress/Stack.lean, results/BZ2_decompress.toml.",
     "worker": "imlvts/corey-trial1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/BZ2_decompress/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "07b14b20d4b7db52cc5b906ff0414cf7ab04b331",
+    "number": 235,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "bb06398d3732d6b1",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/235"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_decompress",
