@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -29,7 +29,16 @@
     "summary": "All the task's theorems are proved and committed (e3f08354, b06d7450), but verify.sh fails on the committed tree because of one linter warning in fn/makeMaps_d/Proof.lean, a file this task may not change. Proved: Fn.BZ2_indexIntoF.entry_spec (Spec in Spec.lean: preconditions are CftabAt, moved there from Proof.lean; result fully defined and below 256, memory unchanged, cftab[r] <= indx unless r = 0, indx < cftab[r+1] unless r = 255); Fn.BZ2_indexIntoF.indexIntoF_of_spec (Implies.lean: Spec gives IndexIntoF); Linked.BZ2_indexIntoF.linked_spec and Linked.makeMaps_d.linked_spec, both added to tests/LinkedSpecs.lean and the README list. In Proof.lean, run_bb4 and run_loop now carry the search invariant; the statements of the theorems already in the record are unchanged; level stays L1. Checked: #print axioms gave [propext, Classical.choice, Quot.sound] for entry_spec and both linked_spec, [propext, Quot.sound] for indexIntoF_of_spec; an example composing linked_spec with indexIntoF_of_spec gave IndexIntoF (Library.link base n) for n >= 11. Committed tree, shared-library step of verify.sh: `lake exit 0` with one non-module-system warning, `warning: bridge/fn/makeMaps_d/Proof.lean:278:100: This line exceeds the 100 character limit, please shorten it!`, which verify.sh counts as `bridge: warnings in the shared library`. With that one line temporarily wrapped (then reverted, not committed), the whole verify.sh gave `run-checks: ok (46 cases)`, `bridge: ok`, `verify exit 0`.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T09:33:56Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T09:33:56Z",
+    "kind": "work",
+    "nonce": "29c4cd2e05c4409f",
+    "spec": "838987ad8ba951b5",
+    "spec_rev": "69803f7997783826c3db7ba7b0f47a72a64697ca",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/helpers/e1",
