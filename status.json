@@ -3,25 +3,42 @@
   "epoch": 2,
   "failed_at": "2026-12-25T12:14:45Z",
   "last": {
-    "at": "2026-12-25T12:14:45Z",
-    "by": "admin",
-    "epoch": 1,
-    "outcome": "expired",
-    "reason": "no heartbeat",
-    "worker": "imlvts/corey-sonnet1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T12:26:19Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T12:36:28Z",
-    "kind": "work",
-    "nonce": "5eca39334f052fa6",
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2ad2a-c538-7870-bb14-3907b1433245",
+      "turns": 1
+    },
+    "at": "2026-12-25T12:39:34Z",
+    "debug": {
+      "detail": "",
+      "kind": "task",
+      "verify_log": "check-task: BZ2_decompress: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 2,
+    "outcome": "partial",
+    "progress": "ArmSpec remains for magic4, blkhdr1, blkhdr6, bcrc1-4, randbit, origptr1-3, endhdr6, and ccrc1-4. blkhdr2 was already proved in StateBlkhdr2.lean.",
     "spec": "8f627368defe5c6f",
-    "spec_rev": "d7f95ac6e7c91d98d076d798977822609a3c5b61",
+    "summary": "Committed 006a79bd with ArmSpec proofs for magic1-3, blkhdr3-5, and endhdr2-5. Checked lake build and the required task check: \"check-task: BZ2_decompress: ok (L0)\". #print axioms on all ten ArmSpec theorems reported only propext, Classical.choice, Quot.sound. git diff --check passed; only Header.lean changed and git status was clean.",
     "worker": "imlvts/corey-sol2"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/bridge-decompress/header/e2",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "006a79bdeea26018c81cfa81d7061499b71cb5d5",
+    "number": 244,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "8f627368defe5c6f",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/244"
+  },
   "rounds": 0,
   "strikes": 1,
   "task": "bzip2/bridge-decompress/header",
