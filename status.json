@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -24,7 +24,16 @@
     "summary": "BZ2_decompress stays at L0. Its stack bound BZ2_decompress_stack (X = 16) was proved in an earlier attempt, and Example.lean shows 16 is tight. This round I rechecked the attempt after the master merge (82bce44d..3fd8faf9). The merge added bridge/Bzip2/Bridge/Linked/ (linked_spec for ten functions), tests/LinkedSpecs.lean, a run-checks.sh step and README/AGENTS docs on linking. It touched no lifter, semantics, callee Spec or this function's files. The callee levels are unchanged: hbCreateDecodeTables L4; makeMaps_d, indexIntoF and AssertH L1; BZ2_indexIntoF still has no Spec.lean. I added one line to `blocked` ('Beyond L1'): Linked/ proves linked_spec for BZ2_bz__AssertH__fail and BZ2_hbCreateDecodeTables (from 24000 + 1 <= n, Linked/BZ2_hbCreateDecodeTables.lean:11), but has none for makeMaps_d or BZ2_indexIntoF. Committed. Checks: `sh -c 'projects/bzip2/bridge/check-task.sh BZ2_decompress'` on the final tree printed `check-task: BZ2_decompress: ok (L0)`, exit 0. git status is clean. git diff --stat origin/master...HEAD lists only fn/BZ2_decompress/Example.lean, fn/BZ2_decompress/Stack.lean and results/BZ2_decompress.toml.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T06:56:13Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T06:56:13Z",
+    "kind": "work",
+    "nonce": "9a4db9d3a7097d95",
+    "spec": "bb06398d3732d6b1",
+    "spec_rev": "cf23652aedab4bff2a95fb275e5506ca69099b39",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_decompress/e1",
