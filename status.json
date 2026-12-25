@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "effort": "high",
@@ -24,7 +24,16 @@
     "summary": "BZ2_decompress stays at L0. The stack bound BZ2_decompress_stack (X = 16) was proved earlier, and Example.lean shows it is tight. This round I rechecked the attempt after the master merge (a995e789..c7dc3523). That merge added unRLE_obuf_to_output_SMALL (L2, not a callee) and the lifted-code fuzz harnesses in bridge/fuzz/ (#237). It changed nothing in the lifter, the semantics, this function's callees' Specs or this function's files. The callees stand as before: BZ2_hbCreateDecodeTables L4; makeMaps_d, BZ2_indexIntoF and AssertH L1. BZ2_indexIntoF still has no Spec.lean, and Linked/ still has no linked_spec for makeMaps_d or BZ2_indexIntoF. I made two changes to the record. (1) GET_BITS is now cited as decompress.c:43-65 (it said 43-66; line 66 is blank). (2) A note says that bridge/fuzz/decompress_lifted.c runs this function's Lifted.lean through BZ2_bzBuffToBuffDecompress against ASan/UBSan upstream. bridge/README.md reports 96.2% line coverage of decompress.c, nothing found, and at most 5.1M blocks of fuel needed. That is evidence, not a proof, so the level is unchanged. I compared the record's other C line citations (decompress.c:167-191, 212-219, 291-320, 310, 358, 364-376, 381-491, 502-581, 614; bzlib_private.h:102, 294, 334) with the source. Checks: `sh -c 'projects/bzip2/bridge/check-task.sh BZ2_decompress'` on the final record printed `check-task: BZ2_decompress: ok (L0)`. git status is clean. git diff --stat origin/master...HEAD lists only fn/BZ2_decompress/Example.lean, fn/BZ2_decompress/Stack.lean and results/BZ2_decompress.toml.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T07:08:00Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T07:08:00Z",
+    "kind": "work",
+    "nonce": "74110814c23749ce",
+    "spec": "bb06398d3732d6b1",
+    "spec_rev": "cf23652aedab4bff2a95fb275e5506ca69099b39",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_decompress/e1",
