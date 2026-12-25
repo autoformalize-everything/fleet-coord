@@ -3,29 +3,19 @@
   "epoch": 6,
   "last": {
     "agent": {
-      "cli": "codex",
       "effort": "high",
-      "model": null
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-25T05:46:57Z",
+    "at": "2026-12-25T05:48:41Z",
     "comments": [],
-    "epoch": 5,
-    "outcome": "abstain",
+    "epoch": 6,
+    "outcome": "approve",
     "reviewed_sha": "80120748ade42a25f8d676dd79e4683139e8d537",
-    "summary": "review ended without a verdict (exit)",
-    "worker": "imlvts/corey-sol2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T05:47:03Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T05:47:03Z",
-    "kind": "review",
-    "nonce": "033c9e6783c038fc",
-    "spec": "2b0e0c2be6734c2a",
-    "spec_rev": "3025e48223dda4b92d802e2286432334abac5822",
+    "summary": "I ran `projects/bzip2/bridge/check-task.sh BZ2_indexIntoF` and it passed (`ok (L1)`). L1 is the right ceiling: the task says no Oracle function corresponds to this helper, so `oracle = \"\"` is correct.\n\nThe theorems are about the lifted function itself. `BZ2_indexIntoF_returns` and `BZ2_indexIntoF_safe` run `lifted E (fuel+10)` through the generated `bb`/`bb4`/`bb16` blocks. The IR does an `add nsw`, an `ashr`, a `sext`, a gep and load with `align 4`, an `icmp sge` (as `Bits.sle i8 arg`), two selects, a `sub nsw` and a `ne 1` branch. `run_bb4` discharges each of these with the shared `run_*` lemmas: the nsw overflow side conditions, the alignment and inbounds checks, and the defined index. The loop invariant (`hi = lo + 2^(rounds+1)`, `hi <= 256`) handles both comparison outcomes for any table values, so nothing restricts the table's order. Stating safety on `lifted` matches the other L1 bridge records (myfeof, bz_config_ok, unRLE_obuf_to_output_FAST). `BZ2_indexIntoF_stack` covers `entry` for all arguments and all fuel via `StackNeutral`.\n\nThe proof shows the function returns for every fuel >= 10, with a fully defined result below 256 and memory unchanged. So `terminates = true` is justified.\n\nThe preconditions match the hypotheses: `StackRoom E m 0`, a fully defined `indx` (it enters as `Bits.ofBitVec`), and `CftabAt`. `CftabAt` requires a live object, an offset that is a multiple of 4, all 257 slots in bounds, and defined words in slots 1..255. The real callers meet all of these. The callers are BZ_GET_SMALL in bzlib.c:735-800 and decompress.c:557/560, which pass `s->cftab`, an `Int32[257]` field of the heap-allocated DState. decompress.c:507-509 sets every slot before any use. Requiring all 257 slots to fit is slightly more than the read pattern needs, since only slots 1..255 are read. Callers always have the full array, so this costs nothing.\n\nOptional notes, not required: the followup about moving `toInt_ofNat32` and `ashr_half` into `Proofs/Ops.lean` is reasonable. Example.lean usefully runs both comparison branches with a table at a nonzero offset and zero stack.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_indexIntoF/e1",
     "draft": false,
