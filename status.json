@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 20,
+  "epoch": 21,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 9fea7ded: proved coding3_increment_valid, coding3_increment_invalid, coding3_decrement_valid, and coding3_decrement_invalid. These run the lifted coding3 take and next length check for both adjustment bits, including the 20\u219221 and 1\u21920 data-error boundaries (decompress.c:327-331). Checked: lake build +fn.BZ2_decompress.Tables reported 'Build completed successfully (6449 jobs)'; #print axioms for all four reported [propext, Classical.choice, Quot.sound]; required gate reported 'check-task: BZ2_decompress: ok (L0)'; git status was clean, git diff --stat origin/master...HEAD listed only Tables.lean, and git show --check passed.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T15:08:37Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T15:08:37Z",
+    "kind": "work",
+    "nonce": "51b1ce7c34a85726",
+    "spec": "41e2894f38dd5b5a",
+    "spec_rev": "6ab92e51dd8a00169ee27b86fa275b0d9f264ee0",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
