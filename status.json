@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Added and committed Lean midpoint bounds and strict interval progress lemmas for BZ2_indexIntoF (b7098cfc). Checked: 'check-task: BZ2_indexIntoF: ok (L0)'. Git status was clean; git diff --stat origin/master...HEAD listed only the four allowed function and results files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T05:40:25Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T05:40:25Z",
+    "kind": "work",
+    "nonce": "0e0a54ced52659aa",
+    "spec": "2b0e0c2be6734c2a",
+    "spec_rev": "80d61a92c0c1a3d4904f4f47225718aa56b836dd",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_indexIntoF/e1",
