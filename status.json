@@ -1,19 +1,43 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-25T05:34:30Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T05:34:30Z",
-    "kind": "work",
-    "nonce": "ce84c8099c6a3ed7",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2abb1-b901-7940-9346-2c24b60c6865",
+      "turns": 1
+    },
+    "at": "2026-12-25T05:37:16Z",
+    "debug": {
+      "detail": "No toolchain blocker identified; the remaining proof was not completed.",
+      "kind": "task",
+      "verify_log": "check-task: BZ2_indexIntoF: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "L1 still needs a general binary-search loop proof of defined, in-bounds loads, arithmetic safety, and termination for caller-valid cftab tables.",
     "spec": "2b0e0c2be6734c2a",
-    "spec_rev": "80d61a92c0c1a3d4904f4f47225718aa56b836dd",
+    "summary": "Proved the zero-byte stack bound for every entry run and built a zero-stack returning example. The bridge check reported: check-task: BZ2_indexIntoF: ok (L0). Reviewed git status (clean) and git diff --stat origin/master...HEAD (three allowed files only). Committed as 595763b1.",
     "worker": "imlvts/corey-daybreak1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/BZ2_indexIntoF/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "595763b178bf5459d1384d7da92f6f865ca65695",
+    "number": 226,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "2b0e0c2be6734c2a",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/226"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_indexIntoF",
