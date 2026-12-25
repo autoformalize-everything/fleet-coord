@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 8,
+  "epoch": 9,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 27cb0a9b: proved selector1_take and selector2_take for the lifted 3-bit group count and 15-bit selector count checks (decompress.c:287-290), preserving the reader and memory frame. lake build +fn.BZ2_decompress.Tables succeeded; both theorem axiom checks returned [propext, Classical.choice, Quot.sound]. Required gate returned: check-task: BZ2_decompress: ok (L0). git status is clean; origin/master...HEAD changes only Tables.lean; git diff --check passed.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T13:09:30Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T13:09:30Z",
+    "kind": "work",
+    "nonce": "306eb97aae458838",
+    "spec": "41e2894f38dd5b5a",
+    "spec_rev": "f8953ba2b5bf0dbfaab78fb8812b5a3a458cfcf8",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
