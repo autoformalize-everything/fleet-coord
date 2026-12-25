@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed fd2c25a5 with proved magic4_loop, magic4_bits, and magic4_needInput for the lifted GET_BITS path at decompress.c:206. Existing branch proofs for initialization, entry/exit, and the four requested sample arms remain. Required check: 'check-task: BZ2_decompress: ok (L0)'. #print axioms for the three new theorems showed only propext, Classical.choice, and Quot.sound. Git status was clean; git diff --stat origin/master...HEAD listed only allowed State*.lean files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T09:40:14Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T09:40:14Z",
+    "kind": "work",
+    "nonce": "bc3966c6d19ffae7",
+    "spec": "f5224eb126edf388",
+    "spec_rev": "69803f7997783826c3db7ba7b0f47a72a64697ca",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
