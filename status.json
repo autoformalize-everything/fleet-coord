@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -15,7 +15,16 @@
     "summary": "review ended without a verdict (exit)",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T05:53:20Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T05:53:20Z",
+    "kind": "review",
+    "nonce": "73c6f9daaabcae96",
+    "spec": "382cd83e6256dcf9",
+    "spec_rev": "4ccf8e713f20e580dc38f4b15d69b29da847080e",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/toolchain/amd64-call-contract/e1",
