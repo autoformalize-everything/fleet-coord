@@ -4,32 +4,20 @@
   "failed_at": "2026-12-25T12:14:45Z",
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-6",
-      "reason": "exit",
-      "session": "bccbde75-2607-4ae0-b9fa-00ff3c9dbde8",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-25T13:51:28Z",
-    "epoch": 7,
-    "outcome": "success",
-    "progress": null,
-    "spec": "8f627368defe5c6f",
-    "summary": "",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T13:51:45Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T13:51:45Z",
-    "kind": "review",
-    "nonce": "ef2390416ae56d8b",
-    "spec": "8f627368defe5c6f",
-    "spec_rev": "f8953ba2b5bf0dbfaab78fb8812b5a3a458cfcf8",
+    "at": "2026-12-25T13:55:47Z",
+    "comments": [],
+    "epoch": 8,
+    "outcome": "approve",
+    "reviewed_sha": "ff2f6876e6d54e8b28c8acbf9b7a46a03cbfa846",
+    "summary": "All 26 requested header ArmSpec theorems prove the lifted blocks for the State.lean interface, including both magic4 allocation modes and outcomes and the blkhdr6 print path. The task check passes. #print axioms on every theorem reports only propext, Classical.choice, and Quot.sound.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/header/e2",
     "draft": false,
