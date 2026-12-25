@@ -7,25 +7,16 @@
       "effort": "high",
       "model": null
     },
-    "at": "2026-12-25T05:55:16Z",
+    "at": "2026-12-25T06:02:08Z",
     "comments": [],
-    "epoch": 35,
-    "outcome": "abstain",
+    "epoch": 36,
+    "outcome": "approve",
     "reviewed_sha": "74ed7eb342dfcf27fdc1d11edc2db4357965ee00",
-    "summary": "review ended without a verdict (exit)",
+    "summary": "The required check passed at L1, the highest level available for makeMaps_d. The proof runs the generated LLVM lift and shows that it returns normally within 1,027 blocks, with the correct count and ordered byte map and all other bytes unchanged. The record covers the assumptions, and the caller satisfies them using the DState allocation at bzlib.c:508 and the initialization of all 256 inUse bytes at decompress.c:274-282. The stack theorem covers arbitrary arguments and fuel, and the example demonstrates a successful return with zero stack space.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": {
-    "claimed_at": "2026-12-25T06:00:56Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T06:00:56Z",
-    "kind": "review",
-    "nonce": "6641189339155310",
-    "spec": "4f829c0e2dd72f60",
-    "spec_rev": "4ccf8e713f20e580dc38f4b15d69b29da847080e",
-    "worker": "imlvts/corey-astra1"
-  },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/makeMaps_d/e1",
     "draft": false,
