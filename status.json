@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 9,
+  "epoch": 10,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 3251f32e: proved selector1_tail_valid, selector1_take_valid, selector2_tail_positive, selector2_take_positive, and selector1_tail_invalid for the lifted selector-count checks (decompress.c:287-294). lake build +fn.BZ2_decompress.Tables succeeded. Axiom audit for all five returned [propext, Classical.choice, Quot.sound]. Required gate returned: check-task: BZ2_decompress: ok (L0). git status is clean; origin/master...HEAD changes only Tables.lean; git diff --check passed.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T13:20:58Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T13:20:58Z",
+    "kind": "work",
+    "nonce": "bbf7e022282720aa",
+    "spec": "41e2894f38dd5b5a",
+    "spec_rev": "f8953ba2b5bf0dbfaab78fb8812b5a3a458cfcf8",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
