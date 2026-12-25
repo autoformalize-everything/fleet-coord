@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 13,
+  "epoch": 14,
   "last": {
     "agent": {
       "effort": "high",
@@ -35,7 +35,16 @@
     "summary": "Changes requested: four places where the definitions cannot be used by the parts that start after this task. All four are in the statements. The existing proofs are sound as far as I checked.\n\nWhat I verified:\n- `bridge/check-task.sh BZ2_decompress` passes: ok (L0).\n- `#print axioms` shows only propext, Classical.choice and Quot.sound for `armSpec_blkhdr2`, `armSpec_mapping1`, `armSpec_coding2`, `mtf5_first_bits`, `gb_const`, `gb_var`, `entry_run`, `exit_run`, `lifted_run`, `between_initialized`, `arm_eq_armF`, and the helpers `tableOk_create`, `label_bits`, `allocatorFields_installed`, `atFinish_of_eob`, `AtFinish.topOfLoop`.\n- `labelBlock`, the header table and the `switch` of `bb399` agree on all 41 labels.\n- Only `State*.lean` files changed.\n\nTo fix (details inline):\n1. `Inv` does not give `inUse16.size = 16` before `mapping1`, so `ArmSpec .origptr3` is false.\n2. The bound on `N` in `InvCommon.run` is not preserved by `runDigit`, so `ArmSpec .mtf3` and `.mtf4` are false.\n3. `Post` forgets `currBlockNo`, so the hypothesis of `ArmSpec .blkhdr6` cannot be met from the arm before it.\n4. `between_initialized` assumes that nothing but `next_in`/`avail_in` changed since `BZ2_bzDecompressInit`, which real callers do not satisfy.\n\nFor 1 and 2, please go once more through every `InvCommon` clause against the arms that enter its labels, since only the proved arms test them. I did that pass by reading and found no other gap.\n\nNot blocking (follow-ups or notes):\n- `lifted_run` ends at `killStack m.size m3` with `Saved`, but no lemma turns that back into `Between` for the next call (`pb` moves to the new `m.size`). It looks provable from what is here. Whoever composes calls will need it.\n- `Allocates` requires a brand new object and leaves every old object byte for byte. `Allocation.Room` of the initializer also admits a region inside an existing arena object. A `bzalloc` that updates its own `opaque` state, or carves from an arena, is therefore not covered. The default allocator is. It is worth saying this in the header.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T11:00:58Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T11:00:58Z",
+    "kind": "work",
+    "nonce": "3695ed6439d3e366",
+    "spec": "f5224eb126edf388",
+    "spec_rev": "a0713c2c7e8b57237a1c73edc7870483ec9c5830",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
