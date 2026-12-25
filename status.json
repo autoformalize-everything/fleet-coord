@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "default_bzalloc stays at L1 with terminates = true. No theorem changed. This round fixes the C citations the review flagged, after rereading upstream: bzlib.c:104 is the multiplication (Proof.lean, Spec.lean, results toml), the block is bzlib.c:104-105 (Proof.lean), BZ2_bzCompressInit installs default_bzalloc at bzlib.c:165, and BZALLOC(sizeof(EState)) is at bzlib.c:168 (Spec.lean, Example.lean, toml). The NoOverflow precondition and Spec.lean's docstring now also name BZ2_decompress's BZALLOC calls (decompress.c:212, 213-215, 218, through strm = s->strm at decompress.c:111). They also pass size = 1 (bzlib_private.h:102). The Libc.mallocAt observation moved from notes to a followups entry for the owners of the shared Libc model. Checked: `sh -c 'projects/bzip2/bridge/check-task.sh default_bzalloc'` printed `check-task: default_bzalloc: ok (L1)` (exit 0). `git status` is clean after the commit. `git diff --stat origin/master...HEAD` touches only fn/default_bzalloc/{Example,Proof,Spec,Stack}.lean and results/default_bzalloc.toml.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T06:02:11Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T06:02:11Z",
+    "kind": "review",
+    "nonce": "67374dbf6d9f2772",
+    "spec": "3f305d985a226e1d",
+    "spec_rev": "4ccf8e713f20e580dc38f4b15d69b29da847080e",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/default_bzalloc/e1",
