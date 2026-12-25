@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 7,
+  "epoch": 8,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed a98d2929. Proved magic4_take_shape, magic4_low_run, and magic4_take_low: lifted bb672 consumes the block-size byte, stores it, and branches on the lower range check (decompress.c:206-208). Checked: 'Build completed successfully (6447 jobs)' for StateMagic4; #print axioms for all three new theorems reported [propext, Classical.choice, Quot.sound]; required check reported 'check-task: BZ2_decompress: ok (L0)'. Git status is clean and git diff --stat origin/master...HEAD lists only allowed State*.lean files.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T10:03:09Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T10:03:09Z",
+    "kind": "work",
+    "nonce": "5411249a090db451",
+    "spec": "f5224eb126edf388",
+    "spec_rev": "69803f7997783826c3db7ba7b0f47a72a64697ca",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
