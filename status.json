@@ -2,21 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-25T06:41:57Z",
-    "comments": [],
+    "at": "2026-12-25T06:42:23Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "6ea0471546613f9fe1111033c365c552f8caadbc",
-    "summary": "The required check passes at L2. The refinement theorem runs the lifted C function, applies Bzip2.Oracle.Stream.Decompress.Output.run true directly, specifies its result and final memory, and proves termination. The recorded preconditions cover the theorem's assumptions and are consistent with the small-mode decoder's setup. The L3 blocker is accurate: BZ2_indexIntoF has no caller-facing Spec.lean.",
-    "worker": "imlvts/corey-sol2"
+    "merged_sha": "6ea0471546613f9fe1111033c365c552f8caadbc",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/unRLE_obuf_to_output_SMALL/e1",
     "draft": false,
