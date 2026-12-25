@@ -4,32 +4,20 @@
   "failed_at": "2026-12-25T05:34:57Z",
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-6",
-      "reason": "exit",
-      "session": "88d806e8-900f-4fd8-a23f-5f95349d300d",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-25T06:36:21Z",
-    "epoch": 2,
-    "outcome": "success",
-    "progress": "Nothing left in this task. Followups: a person adds the campaign to the fleet's fuzz.toml, preferably with many jobs for compress_lifted (1.5 inputs/s per process); a faster representation of 64-bit Bits (most of the time goes to GMP integers) would raise the throughput, but changes Semantics.lean.",
-    "spec": "a5a1652324bd9046",
-    "summary": "Two libFuzzer harnesses in projects/bzip2/bridge/fuzz/ run BZ2_bzBuffToBuffDecompress and BZ2_bzBuffToBuffCompress twice: the committed lifted code, compiled by Lean's compiler and run through Library.link and Semantics.lean (new lake target Bzip2BridgeFfi; no existing target changed), and upstream/ under clang's ASan and UBSan. They compare the return value, *destLen and every byte of the destination, after an error too. Stop.ub, Stop.stack, Stop.fuel and Stop.exit abort with the stop's message.\n\nFindings: none, so trial/bugs.toml is unchanged and there is no findings/ directory.\n\nChecked: the verify command, from a cold build (.lake/build and bridge/fuzz/build removed), exits 0 in 8m48s in a container limited to 8 CPUs:\n  build: ok\n  self-test: decompress_lifted: one minute, no disagreement, 1175 inputs\n  self-test: compress_lifted: one minute, no disagreement, 87 inputs\n  self-test: semantics-signed-comparison: caught by compress_lifted: the lifted code stopped: Stop.ub: pointer arithmetic leaves its object (C11 6.5.6p8)\n  self-test: semantics-zero-extension: caught by decompress_lifted: return values differ: lifted -4, native 0\n  self-test: lifted-shift-width: caught by compress_lifted: output byte 0 of 601 differs: lifted 0x00, native 0x42 (both returned 0)\n  self-test: lifted-signed-comparison: caught by compress_lifted: the lifted code stopped: Stop.ub: pointer arithmetic leaves its object (C11 6.5.6p8)\n  self-test: lifted-field-offset: caught by decompress_lifted: return values differ: lifted -4, native 0\n  self-test: ok\n\nTen minutes, one process each: decompress_lifted 9843 inputs (16/s), 96.2% of decompress.c's lines; compress_lifted 890 inputs (1.5/s), 98.5% of blocksort.c and 96.6% of compress.c. The README has the full table. These runs were made just before two small changes to the harness (a counter of left-out streams, a comment); part of the self-test ran beside them.\n\nLimits to know about:\n- The lifted code is slow (microseconds per basic block), so inputs are bounded: stream 8192 bytes, destination 20000, data to compress 12000. A stream with a block over 100000 bytes is left out (1 to 2 in 100 inputs, counted and printed), because one 900000-byte block takes from 35 s to over 100 s.\n- Fuel is 20000000 blocks per call; the most any constructed worst case needed was 5.1 million. Stack is exactly the README table's bound, 112 and 5408 bytes.\n- A missing sign extension planted in Bits.signExtend was not found in about two minutes (242 inputs). In the lifted code sign-extended values are only indices and malloc sizes, never negative without UB, so the self-test plants a wrong zero extension instead. The README says so.\n- Lean's GMP numbers use a small free-list allocator in lifted.c, not ASan's malloc (about 12 times faster on the inputs timed); libbz2 does not use GMP.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T06:36:22Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T06:46:30Z",
-    "kind": "review",
-    "nonce": "76beb3945ba18f08",
-    "spec": "a5a1652324bd9046",
-    "spec_rev": "c3e77dd8d9b45727beeafc461a2cececa81a931c",
+    "at": "2026-12-25T06:47:37Z",
+    "comments": [],
+    "epoch": 3,
+    "outcome": "approve",
+    "reviewed_sha": "0b2d46a11abed6ebcc7267a9cd9eb155349bbf7f",
+    "summary": "Built the harnesses and ran the full self-test: both one-minute baseline runs were clean, and all five planted semantics/lifted-code mistakes produced findings. Measured 965 decompression inputs in 61 s (~16/s) and 132 compression inputs in 62 s (~2/s), roughly matching the README. Coverage replay matched the reported key source-file percentages. The FFI calls the committed lifted functions through Library.link and the committed semantics, compares return code, *destLen, and destination bytes, and reports Lean stops as findings. The documented large-block limit excluded 20 of 965 baseline inputs.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/toolchain/bridge-fuzz/e2",
     "draft": false,
