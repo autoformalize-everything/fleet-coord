@@ -3,32 +3,20 @@
   "epoch": 2,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-6",
-      "reason": "exit",
-      "session": "7a114459-7c95-4071-a047-2afa48587f9e",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-25T12:37:15Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing left in this part. Followups: general helpers that belong in the shared library and stay here: Steps and the int32 lemmas (SymbolsBase), the gep/load/store lemmas (SymbolsMem, st16 in SymbolsRun, ld8a in SymbolsAppend), run_om_bind (SymbolsHead). AtFinish is reached through State.lean's atFinish_of_eob (SymbolsTopEnd.top_end).",
-    "spec": "ba3776ff8d18cd64",
-    "summary": "Proved ArmSpec for all six labels mtf1 to mtf6, for all inputs, about the lifted blocks: armSpec_mtf1 .. armSpec_mtf6 : forall E, ArmSpec E .mtfN Sym.armBound (armBound = 20000100), in bridge/fn/BZ2_decompress/Symbols.lean. No hypotheses beyond ArmSpec's own; State.lean and results/BZ2_decompress.toml are unchanged. The three lemmas the task names: the lookup against Parser.lookup (SymbolsLookup, SymbolsLookEnd); the 16-segment move-to-front against moveToFront, fast case, general case and rebuild (SymbolsMtfSpec, SymbolsMtf, SymbolsMtfGen); a run's fill loop against pushRun for tt and ll16, including the overrun, where only the error return is matched (SymbolsRun). Checked on the final commit a03e1bb7: the task's verify command printed 'check-task: BZ2_decompress: ok (L0)' and exited 0 (159s). #print axioms on each of the six theorems gave [propext, Classical.choice, Quot.sound] (run on 96f65954; the only later change is a line range in a comment). git status is clean and git diff --name-only origin/master...HEAD lists only fn/BZ2_decompress/Symbols*.lean. The build reports lint warnings in the new files (deprecated if_pos/if_neg and similar, unused simp arguments, long lines); they are not fixed.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T12:38:51Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T12:38:51Z",
-    "kind": "review",
-    "nonce": "1e1a0e4fc0baefcc",
-    "spec": "ba3776ff8d18cd64",
-    "spec_rev": "d7f95ac6e7c91d98d076d798977822609a3c5b61",
+    "at": "2026-12-25T12:42:22Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "a03e1bb7ffd4a1417c6d63b0681d041e8a70e661",
+    "summary": "All six theorems prove the unchanged ArmSpec for mtf1 through mtf6 on the lifted blocks, with no extra caller assumptions. The proofs cover Parser.lookup through the shared lookupF correspondence, both moveToFront paths and the 16-segment rebuild, and pushRun for tt and ll16. Overruns reach the data-error exit after filling the remaining space. End-of-block reaches AtFinish even when it ends a run. I ran check-task.sh BZ2_decompress successfully (L0) and checked all six arm theorems and the main supporting lemmas with #print axioms. Only propext, Classical.choice and Quot.sound appeared.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/symbols/e1",
     "draft": false,
