@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-25T05:34:20Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T05:34:20Z",
+    "kind": "work",
+    "nonce": "caadb9eb51c1139d",
+    "spec": "a5a1652324bd9046",
+    "spec_rev": "80d61a92c0c1a3d4904f4f47225718aa56b836dd",
+    "worker": "imlvts/corey-sol2"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/toolchain/bridge-fuzz",
+  "v": 1
+}
