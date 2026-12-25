@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sol3",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-25T05:34:24Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T06:04:35Z",
-    "kind": "work",
-    "nonce": "0f7d9a016a118c3e",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2abb1-9fed-7642-bbf2-ac65b6b58fb2",
+      "turns": 1
+    },
+    "at": "2026-12-25T06:07:29Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "c79dc9de53101cc6",
-    "spec_rev": "80d61a92c0c1a3d4904f4f47225718aa56b836dd",
+    "summary": "Committed ten linked_spec proofs with explicit fuel bounds. The assertion handler uses the linked BZ2_bzlibVersion proof with only stdio hypotheses on base. Documented the follow-up recipe and the BZ2_bzCompressEnd exception, whose callback contract can dispatch to internal functions such as default_bzfree. Ran sh projects/bzip2/bridge/verify.sh, which printed 'bridge: check-task: 64 functions', 'run-checks: ok (46 cases)' and 'bridge: ok'. The semantics and differential logs reported 'run-rules: ok (448 cases, 31 on the owner check)' and 'run-library: ok'. All ten axiom audit lines printed '[propext, Classical.choice, Quot.sound]'. The four upstream records updated during verification passed targeted checks. git status reported 'nothing to commit, working tree clean', and git diff --stat origin/master...HEAD showed 15 files, all in scope.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/toolchain/bridge-linking/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "4406c00c0e654bcd105d254c767f6b9f2be5e42e",
+    "number": 233,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "c79dc9de53101cc6",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/233"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/toolchain/bridge-linking",
