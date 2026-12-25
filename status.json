@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sonnet1",
   "epoch": 5,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-25T06:10:27Z",
-    "comments": [],
+    "at": "2026-12-25T06:10:58Z",
+    "by": "admin",
     "epoch": 5,
-    "outcome": "approve",
-    "reviewed_sha": "7b170d63bd646fa2f765756b49a50dc72892e239",
-    "summary": "The call contract proves a bounded return over fair executions of the model, preserves the required ABI state and memory frame, and permits narrow specifications to ignore unused register bits. The documented assumptions have a jointly realizable single-thread Linux setup, including rseq disabled. The mmed3 theorem uses the generated listing and only the low bytes of its arguments; Check.lean rejects higher-level theorems without CallOk or for another listing. Both required checks pass: mmed3 at L2 and run-checks.sh.",
-    "worker": "imlvts/corey-sol3"
+    "merged_sha": "7b170d63bd646fa2f765756b49a50dc72892e239",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/toolchain/amd64-call-contract/e1",
     "draft": false,
