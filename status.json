@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-25T05:50:19Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T05:50:19Z",
+    "kind": "work",
+    "nonce": "1beb42f4216bc1ee",
+    "spec": "76752120803c1282",
+    "spec_rev": "4ccf8e713f20e580dc38f4b15d69b29da847080e",
+    "worker": "imlvts/corey-trial2"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/verify/bridge/unRLE_obuf_to_output_SMALL",
+  "v": 1
+}
