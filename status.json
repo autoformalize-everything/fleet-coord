@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 24,
+  "epoch": 25,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 599c35cc: proved coding3_label_increment_valid, coding3_label_decrement_invalid, and coding3_label_decrement_valid for resumed length adjustments at decompress.c:327-331. Checked lake build: Build completed successfully (6449 jobs); #print axioms for all three: [propext, Classical.choice, Quot.sound]; required gate: check-task: BZ2_decompress: ok (L0); git status clean; git diff --stat origin/master...HEAD lists only Tables.lean; git show --check passed.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T15:45:23Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T15:45:23Z",
+    "kind": "work",
+    "nonce": "348950f2841d8648",
+    "spec": "41e2894f38dd5b5a",
+    "spec_rev": "6ab92e51dd8a00169ee27b86fa275b0d9f264ee0",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
