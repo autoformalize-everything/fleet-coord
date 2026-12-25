@@ -4,32 +4,20 @@
   "failed_at": "2026-12-25T07:33:00Z",
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "b731bd11-d8b4-4112-8a05-8371ad9dbe41",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-25T20:58:00Z",
-    "epoch": 9,
-    "outcome": "success",
-    "progress": "Optional, not done: a lemma from CallPost's needInput and block cases to Between for the next call, with pos at the next object index (the record's followup). The information is in the post; the caller has to rebuild the pos-related clauses of Rep for the new object. L4 remains blocked: proofs/ has no Oracle \u2291 Spec theorem about one call of Parser.run.",
-    "spec": "20c6e9d6bac02b0a",
-    "summary": "I addressed the review of the block case. The call after a block resumes at BZ_X_BLKHDR_1 (bzlib.c:836; Oracle Decompress.lean:113-116), and the block case now gives what that call needs. (1) Output.lean: output_run's frame OutW used to be the whole DState plus the arrays. It is now what the output stage writes: DSw (s->state, state_out_*, rNToGo, rTPos, tPos, k0, nblock_used, cftab, cftabCopy, calculatedBlockCRC) and the block's part of its mode's array. output_run's proof is unchanged apart from the frame steps. (2) New file OutputNext.lean: rep_nextBlock takes Rep at mtf1 across that frame to Rep at blkhdr1 of { {s1 with tt := #[]} with pc := .blkhdr1 }, for any locals. That covers Core (regions, separations, strm, currBlockNo, verbosity, smallDecompress, the array pointers, ll4's integer bytes, from SmallExit's links for the part the output stage wrote), Reader (bsBuff, bsLive, the stream's avail_in, total_in_lo32/hi32, next_in cursor, the unread input) and Body (blockSize100k). inv_nextBlock gives Inv at blkhdr1. (3) Run.lean (Ends, Ends.cont, go_run's end-of-block branch) and RunCall.lean (Result, Ends.result): the block case gives g' with currBlockNo = g.currBlockNo + bump pc .mtf1, verbosity and totalIn unchanged, plus Inv and Rep at blkhdr1. Rep is on m3, after the exit's save. (4) The Spec.lean and RunCall.lean docs now describe the call after a block. The record's notes are updated, and the followup that said Rep at blkhdr1 could not be rebuilt is removed. Checked: `sh -c 'projects/bzip2/bridge/check-task.sh BZ2_decompress'` from a clean build of the function printed `check-task: BZ2_decompress: ok (L3)` and exited 0. `git status` is clean. `git diff --stat origin/master...HEAD` lists only files under projects/bzip2/bridge/fn/BZ2_decompress/ and results/BZ2_decompress.toml. I re-read the citations bzlib.c:836 (s->state = BZ_X_BLKHDR_1), bzlib.c:842 (the call) and Decompress.lean:113-116 (resume at blkhdr1) at those lines. Level L3, terminates = true, and the preconditions are unchanged: no hypothesis was added.",
-    "worker": "imlvts/corey-trial1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T20:58:46Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T21:03:53Z",
-    "kind": "review",
-    "nonce": "f994b035fefbbc4a",
-    "spec": "20c6e9d6bac02b0a",
-    "spec_rev": "4570150f4fd8d22f07a0f09de2910e67a25fc11d",
+    "at": "2026-12-25T21:05:10Z",
+    "comments": [],
+    "epoch": 10,
+    "outcome": "approve",
+    "reviewed_sha": "c89ed5dc83f1c9687aa51988700422e95b3d68df",
+    "summary": "Approved. The required check passes at L3. The lifted function is related directly to Parser.run, the proof uses the listed callee specs, proves return within a bound, and records its assumptions and the missing one-call L4 theorem accurately.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_decompress/e1",
     "draft": false,
