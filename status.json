@@ -1,58 +1,32 @@
 {
-  "author": "imlvts/corey-sonnet1",
+  "author": "imlvts/corey-astra1",
   "epoch": 12,
   "last": {
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "model": null
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2acc4-74b7-70c3-9b0c-c924b598b8f9",
+      "turns": 1
     },
-    "at": "2026-12-25T10:34:33Z",
-    "comments": [
-      {
-        "body": "This requires `Frame (Own L s) m m'`, whose definition fixes `m'.size = m.size`, and `Post` keeps the same `L`. On the successful `magic4` path (`decompress.c:211-220`), `bzalloc` adds fresh block objects and returns their locations; neither the object count nor the block-array fields of `L` can stay fixed for arbitrary input `L`. Thus this cannot be the promised `ArmSpec` for that arm, even under `Allocates`. Allow the post-state layout to record the returned regions and frame only pre-existing unrelated memory while permitting the fresh objects (including the first allocation when a later small-mode allocation fails).",
-        "line": 822,
-        "path": "projects/bzip2/bridge/fn/BZ2_decompress/State.lean"
-      },
-      {
-        "body": "`Rep` never records the stream's `bzalloc` pointer or `opaque` value, although `magic4` loads both and calls through the pointer. `Allocates` is separately quantified by a name and context and is absent from `Callees`/`ArmSpec`, so it cannot be applied to the actual lifted `callInd` from a represented state. Relate those fields to the callback contract in `Rep` (and the initialized-state bridge), including the usable context required by the call, and make the matching allocation assumption available to the arm theorem.",
-        "line": 474,
-        "path": "projects/bzip2/bridge/fn/BZ2_decompress/State.lean"
-      },
-      {
-        "body": "`AtFinish` carries only `InvCommon .mtf1`, whereas the task requires `Rep` and `Inv` at the point passed to `finishBlock`. The label-specific `Inv .mtf1` bit-reader clause need not hold after the final symbol, so define an appropriate finish-point case of `Inv` and prove that in `AtFinish` instead of dropping the invariant obligation.",
-        "line": 788,
-        "path": "projects/bzip2/bridge/fn/BZ2_decompress/State.lean"
-      },
-      {
-        "body": "`Fprintf` specifies `E.call \"fprintf\"`, but the lifted sites use `callExt`, which first checks its pointer arguments, and load the stderr pointer and format addresses from globals. `Callees E` and `Rep` provide no validity or contents for those globals, so the `verbosity >= 2` paths cannot meet this environment contract. Include the needed global-memory/argument conditions in the environment for `ArmSpec` so those real call sites can use the `fprintf` assumption.",
-        "line": 639,
-        "path": "projects/bzip2/bridge/fn/BZ2_decompress/State.lean"
-      }
-    ],
-    "epoch": 11,
-    "outcome": "changes",
-    "reviewed_sha": "6ec88f32ecb835648cc68adb246688b7ef88604c",
-    "summary": "The task check passes (L0), and #print axioms on the requested main proofs reports only propext, Classical.choice, and Quot.sound. The four requested arm proofs do run the lifted blocks. The shared state and arm contract still cannot cover the allocation arm or state the requested finish invariant, so it needs changes before the later parts can use it.",
-    "worker": "imlvts/corey-sol2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T10:34:34Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T10:49:43Z",
-    "kind": "work",
-    "nonce": "d46b4e425776f3e1",
+    "at": "2026-12-25T10:53:48Z",
+    "epoch": 12,
+    "outcome": "success",
+    "progress": "No requested proofs remain. Other arms and output belong to later tasks. Follow-up for the shared library: move the generic byte, frame and memory-operation lemmas from StateMem.lean.",
     "spec": "f5224eb126edf388",
-    "spec_rev": "a0713c2c7e8b57237a1c73edc7870483ec9c5830",
+    "summary": "Completed the BZ2_decompress state task and addressed all four review findings. The proofs cover initialization, both GET_BITS shapes, entry and exit, blkhdr2, mapping1, coding2, and mtf5 through the first bits up to lookup. The arm contract now tracks the installed allocator and usable context, fresh layouts and memory growth including small-mode failures (decompress.c:211-220), and a finish invariant at the origPtr check (decompress.c:497). Proved both callback sequences and the lifted verbose blocks at decompress.c:239 and decompress.c:528. Frames protect unrelated bytes and object addresses. Verified \u201ccheck-task: BZ2_decompress: ok (L0)\u201d and \u201c41/41 labels match Machine.Pc, labelBlock and lifted bb399\u201d. Checked #print axioms on 29 theorems, with at most [propext, Classical.choice, Quot.sound]. git status reported \u201cnothing to commit, working tree clean\u201d. git diff --stat origin/master...HEAD showed only the 13 allowed State*.lean files and git diff --check passed.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "6ec88f32ecb835648cc68adb246688b7ef88604c",
+    "head_sha": "ae39f91c41489d9a73d531a652883686bd9483ce",
     "number": 239,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "f5224eb126edf388",
