@@ -5,31 +5,18 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2abb2-2eed-76b1-9b89-3286736448b8",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-25T05:38:27Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "The task is complete at its highest level.",
-    "spec": "a505175a17813dff",
-    "summary": "Commit 00b4941f proves L1 safety and termination for default_bzfree. Null returns in two blocks with unchanged memory. A live heap base returns in three blocks when free meets the contract proved for the bridge libc model, marking only that object dead. Both paths run with zero stack room. The reviewer command printed 'check-task: default_bzfree: ok (L1)'. Git status reported 'nothing to commit, working tree clean'. The diff against origin/master contained only the four allowed proof and result files.",
-    "worker": "imlvts/corey-sol2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T05:39:59Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T05:39:59Z",
-    "kind": "review",
-    "nonce": "2e4d368c1c5fc679",
-    "spec": "a505175a17813dff",
-    "spec_rev": "80d61a92c0c1a3d4904f4f47225718aa56b836dd",
+    "at": "2026-12-25T05:41:03Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "00b4941f660cec3da8c63e83396069a9b01c6c77",
+    "summary": "L1 safety and termination are proved for the generated lift of default_bzfree. The null and live heap cases match the C paths; the external free assumption is stated and proved for the bridge libc model. Preconditions are recorded, and check-task.sh default_bzfree passes.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/default_bzfree/e1",
     "draft": false,
