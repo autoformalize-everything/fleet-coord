@@ -7,24 +7,15 @@
       "effort": "high",
       "model": null
     },
-    "at": "2026-12-25T05:48:20Z",
+    "at": "2026-12-25T05:48:34Z",
     "comments": [],
-    "epoch": 7,
+    "epoch": 8,
     "outcome": "abstain",
     "reviewed_sha": "74ed7eb342dfcf27fdc1d11edc2db4357965ee00",
     "summary": "review ended without a verdict (exit)",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": {
-    "claimed_at": "2026-12-25T05:48:23Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T05:48:23Z",
-    "kind": "review",
-    "nonce": "6991f2582719e6a6",
-    "spec": "4f829c0e2dd72f60",
-    "spec_rev": "0eb0df04885a2845c616311152d2ef7711a8a5f7",
-    "worker": "imlvts/corey-daybreak1"
-  },
+  "lease": null,
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/makeMaps_d/e1",
