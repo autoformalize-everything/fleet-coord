@@ -1,19 +1,47 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-25T07:32:56Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T08:18:06Z",
-    "kind": "work",
-    "nonce": "9c6ab54d1db5c9f3",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-6",
+      "reason": "exit",
+      "session": "cfb975e8-71ed-40d7-b0f8-9a2148f355ed",
+      "turns": 1
+    },
+    "at": "2026-12-25T08:18:42Z",
+    "debug": {
+      "detail": "verify.sh builds every module under bridge/Bzip2/Bridge except Lifted/ and fails on any warning from bridge/ other than the module-system one. The new Linked/makeMaps_d.lean must import fn.makeMaps_d.Proof (entry_spec is at Proof.lean:353), so that file's existing warning, unchanged from origin/master, now appears in this build. The deprecated if_pos/if_neg warnings that BZ2_indexIntoF/Proof.lean brought in the same way were in an allowed file and are fixed.",
+      "kind": "spec_broken",
+      "spec_issue": {
+        "evidence": "`sh projects/bzip2/bridge/verify.sh` prints `bridge: warnings in the shared library`; the log has `warning: bridge/fn/makeMaps_d/Proof.lean:278:100: This line exceeds the 100 character limit, please shorten it!` (line 278 is 103 characters, same as on origin/master). The task requires Bzip2/Bridge/Linked/makeMaps_d.lean, which imports that file, and its paths do not include fn/makeMaps_d/*.",
+        "kind": "paths_too_narrow",
+        "suggested_fix": "Add projects/bzip2/bridge/fn/makeMaps_d/Proof.lean to the task's paths and rewrap the `simp only` that starts at line 278, e.g.:\n      simp only [run_step_succ, step, bb1, bb3, bb20, c256, bits_simp, Bits.run_branch,\n        Bits.run_index, run_bind, run_pure, slt_ofNat32 j 256 (by omega) (by omega),\n        hj256, decide_true,\n        \u2193reduceIte, at_, g3196, gj, ld, hu, bne_self_eq_false, Bool.false_eq_true,\n        run_add_nsw a1, ofNat_add_one32]\nThe two commits on this branch then need no other change."
+      },
+      "verify_log": "\u26a0 [6513/6813] Ran Bzip2.Bridge.Proofs.Ops:irArts\n\u26a0 [6556/6813] Replayed Bzip2.Bridge.Proofs.Layout\n\u26a0 [6557/6813] Ran Bzip2.Bridge.Proofs.Layout:irArts\n\u26a0 [6566/6813] Replayed Bzip2.Proofs.Huffman.Loops\n\u26a0 [6567/6813] Ran Bzip2.Proofs.Huffman.Loops:irArts\n\u26a0 [6570/6813] Replayed Bzip2.Proofs.Huffman.Outer\n--\n\u26a0 [6739/6813] Ran fn.BZ2_hbCreateDecodeTables.Folds:irArts\n\u26a0 [6752/6813] Replayed fn.makeMaps_d.Proof\nwarning: bridge/fn/makeMaps_d/Proof.lean:278:100: This line exceeds the 100 character limit, please shorten it!\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\n\u26a0 [6764/6813] Replayed Bzip2.Spec.Crc\n\u26a0 [6765/6813] Ran Bzip2.Spec.Crc:irArts\nbridge: warnings in the shared library\nbridge: check-task: 64 functions\nbridge:      45 level = \"L0\"\nbridge:       8 level = \"L1\"\nbridge:       1 level = \"L2\"\nbridge:       4 level = \"L3\"\nbridge:       6 level = \"L4\"\nrun-checks: ok (46 cases)\nbridge: FAILED\n",
+      "verify_ok": false
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "Nothing left to prove. Only the line wrap in fn/makeMaps_d/Proof.lean is needed for verify.sh to pass. Followup: the docstring of fn/unRLE_obuf_to_output_SMALL/Walk.lean still says BZ2_indexIntoF has no Spec.lean (noted in the record).",
     "spec": "4fe04771d9fed4b9",
-    "spec_rev": "a9a13d0fba493eb7a8a680a4c4a8cef99e5f2def",
+    "summary": "All the task's theorems are proved and committed (e3f08354, b06d7450), but verify.sh fails on the committed tree because of one linter warning in fn/makeMaps_d/Proof.lean, a file this task may not change. Proved: Fn.BZ2_indexIntoF.entry_spec (Spec in Spec.lean: preconditions are CftabAt, moved there from Proof.lean; result fully defined and below 256, memory unchanged, cftab[r] <= indx unless r = 0, indx < cftab[r+1] unless r = 255); Fn.BZ2_indexIntoF.indexIntoF_of_spec (Implies.lean: Spec gives IndexIntoF); Linked.BZ2_indexIntoF.linked_spec and Linked.makeMaps_d.linked_spec, both added to tests/LinkedSpecs.lean and the README list. In Proof.lean, run_bb4 and run_loop now carry the search invariant; the statements of the theorems already in the record are unchanged; level stays L1. Checked: #print axioms gave [propext, Classical.choice, Quot.sound] for entry_spec and both linked_spec, [propext, Quot.sound] for indexIntoF_of_spec; an example composing linked_spec with indexIntoF_of_spec gave IndexIntoF (Library.link base n) for n >= 11. Committed tree, shared-library step of verify.sh: `lake exit 0` with one non-module-system warning, `warning: bridge/fn/makeMaps_d/Proof.lean:278:100: This line exceeds the 100 character limit, please shorten it!`, which verify.sh counts as `bridge: warnings in the shared library`. With that one line temporarily wrapped (then reverted, not committed), the whole verify.sh gave `run-checks: ok (46 cases)`, `bridge: ok`, `verify exit 0`.",
     "worker": "imlvts/corey-sonnet2"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/bridge-decompress/helpers/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "b06d745066af722999bc3850d4563b9005d3d082",
+    "number": 241,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "4fe04771d9fed4b9",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/241"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/bridge-decompress/helpers",
