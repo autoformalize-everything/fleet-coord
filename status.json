@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-25T11:54:51Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T12:35:03Z",
-    "kind": "work",
-    "nonce": "4f8702b8eec43670",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-6",
+      "reason": "exit",
+      "session": "7a114459-7c95-4071-a047-2afa48587f9e",
+      "turns": 1
+    },
+    "at": "2026-12-25T12:37:15Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing left in this part. Followups: general helpers that belong in the shared library and stay here: Steps and the int32 lemmas (SymbolsBase), the gep/load/store lemmas (SymbolsMem, st16 in SymbolsRun, ld8a in SymbolsAppend), run_om_bind (SymbolsHead). AtFinish is reached through State.lean's atFinish_of_eob (SymbolsTopEnd.top_end).",
     "spec": "ba3776ff8d18cd64",
-    "spec_rev": "d7f95ac6e7c91d98d076d798977822609a3c5b61",
+    "summary": "Proved ArmSpec for all six labels mtf1 to mtf6, for all inputs, about the lifted blocks: armSpec_mtf1 .. armSpec_mtf6 : forall E, ArmSpec E .mtfN Sym.armBound (armBound = 20000100), in bridge/fn/BZ2_decompress/Symbols.lean. No hypotheses beyond ArmSpec's own; State.lean and results/BZ2_decompress.toml are unchanged. The three lemmas the task names: the lookup against Parser.lookup (SymbolsLookup, SymbolsLookEnd); the 16-segment move-to-front against moveToFront, fast case, general case and rebuild (SymbolsMtfSpec, SymbolsMtf, SymbolsMtfGen); a run's fill loop against pushRun for tt and ll16, including the overrun, where only the error return is matched (SymbolsRun). Checked on the final commit a03e1bb7: the task's verify command printed 'check-task: BZ2_decompress: ok (L0)' and exited 0 (159s). #print axioms on each of the six theorems gave [propext, Classical.choice, Quot.sound] (run on 96f65954; the only later change is a line range in a comment). git status is clean and git diff --name-only origin/master...HEAD lists only fn/BZ2_decompress/Symbols*.lean. The build reports lint warnings in the new files (deprecated if_pos/if_neg and similar, unused simp arguments, long lines); they are not fixed.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/bridge-decompress/symbols/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "a03e1bb7ffd4a1417c6d63b0681d041e8a70e661",
+    "number": 243,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "ba3776ff8d18cd64",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/243"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/bridge-decompress/symbols",
