@@ -1,57 +1,31 @@
 {
-  "author": "imlvts/corey-sol1",
+  "author": "imlvts/corey-opus",
   "epoch": 16,
   "last": {
     "agent": {
       "effort": "high",
-      "model": "claude-opus-5-6"
+      "exit": 0,
+      "model": "claude-opus-5-6",
+      "reason": "exit",
+      "session": "d6d7876f-4999-48d0-ae81-1ce786cf6bcb",
+      "turns": 1
     },
-    "at": "2026-12-25T11:22:08Z",
-    "comments": [
-      {
-        "body": "`fresh` (`m.size \u2264 d.block`) and `keep` (every old object is identical) exclude an arena allocator and any allocator that updates its own state behind `opaque`. `Allocation.Call`/`Room` in the initializer's Spec, which the task says to follow, allow both.\n\nExpected: state the outcome by regions.\n- Let the contract name the bytes the allocator may change (its arena and bookkeeping), as a set `A`. Require `A` to be disjoint from the `DState`, the stream, `pos`, the unread input and the `stderr` slot of `PrintGlobals`.\n- Replace `keep` with a `GrowingFrame` over `A`: old objects keep their metadata and all bytes outside `A`.\n- Replace `m.size \u2264 d.block` with `Region r.memory d n` plus range disjointness of the new region from those same regions and, for the second small-mode call, from the region the first call returned. The region may lie in a new object or in an existing one.\n\nThe default allocator (malloc) should remain an instance, with `A` empty.",
-        "line": 744,
-        "path": "projects/bzip2/bridge/fn/BZ2_decompress/State.lean"
-      },
-      {
-        "body": "`Workspaces` has the same restriction: `m.size \u2264 L'.tb` and `m.size \u2264 L'.lb` put each array in a new object, so `ArmSpec .magic4` cannot be proved for an arena. Expected: say that the new arrays are either in fresh objects or within the allocator's bytes `A`, and disjoint from the function's other regions and the unread input. In `ArmPost`, the `magic4` frame should then be over `Own L s` together with `A`, so that memory outside both is still protected.",
-        "line": 964,
-        "path": "projects/bzip2/bridge/fn/BZ2_decompress/State.lean"
-      },
-      {
-        "body": "`Allocates.frame`, `Allocates.nextFields`, `ArmEnv.fastAlloc` and `ArmEnv.smallAlloc` should follow the weaker contract. `nextFields` needs only that the allocator leaves the stream's `bzalloc` and `opaque` slots alone and keeps `opaque` usable, not that every old object is unchanged. The frames become `Own L s` together with the allocator's bytes.",
-        "line": 58,
-        "path": "projects/bzip2/bridge/fn/BZ2_decompress/StateEnv.lean"
-      },
-      {
-        "body": "`keep` asks that the initializer's allocation changed no existing object, so this lemma cannot be used with an arena or with an allocator that counts through `opaque`, although `StreamPre` and `Allocation.Call` admit both. Expected: assume only what the conclusion needs, namely that the stream's bytes 56-63 and 72-79 are unchanged and that `c.context` is still usable in `m\u2080`. Then drop the \"later extension\" sentence at lines 12-14.",
-        "line": 196,
-        "path": "projects/bzip2/bridge/fn/BZ2_decompress/StateInit.lean"
-      }
-    ],
-    "epoch": 15,
-    "outcome": "changes",
-    "reviewed_sha": "a3413428f80d0ea3b3fb7cbe5debb11158583f6b",
-    "summary": "One change is needed: the allocator contract at `magic4` excludes allocators that the task's reference contract, and the rest of this track, allow. Everything else the task lists is there and proved.\n\nWhat I checked\n- `check-task.sh BZ2_decompress`: \"check-task: BZ2_decompress: ok (L0)\", about 2 minutes.\n- `#print axioms` on arm_eq_armF, between_initialized, allocatorFields_installed, gb_const, gb_var, entry_run, restore_run, exit_run, lifted_run, armSpec_blkhdr2, armSpec_mapping1, armSpec_coding2, mtf5_first_bits, tableOk_create, runDigit_bounds, atFinish_of_eob, AtFinish.topOfLoop, fastAlloc, smallAlloc and print_header_run: only propext, Classical.choice and Quot.sound.\n- The theorems run `step E` / `lifted E` of Lifted.lean from the labels' real blocks. `restore_run` proves the label table against the `switch` for all 41 labels. A textual comparison of the lifted blocks shows that all 41 GET_BITS uses have the shapes of `gb_const` (38) or `gb_var` (3).\n- By reading, the clauses of `Inv`, `Rep` and `AtFinish` agree with decompress.c and Parser.lean, including the run bounds, `zn` = 21 at a further bit, and the mtfa/mtfbase segments.\n\nWhat has to change: `Allocates` (State.lean:736)\nThe task says to follow `Allocation.Call` of the initializer's Spec for `bzalloc`: null, or a fresh writable *region*. That contract leaves the callback's memory effect open, and `Allocation.Room` says the region \"may be elsewhere in the same arena object\". `Allocates` instead requires a new *object* (`m.size <= d.block`) and that no existing object changes at all (`keep`). So an arena allocator cannot meet it, and neither can one that updates a counter or free list behind `opaque`. I confirmed both in Lean against this head: each case implies `not (Allocates ..)`. These are legitimate callers of the public API. BZ2_bzDecompressInit and BZ2_bzDecompressEnd are proved for arenas, and the unRLE_obuf_to_output_FAST record relies on `tt` being an arena slice. As it stands, a stream that `between_initialized` accepts can fail `ArmEnv` at `magic4`. StateInit.lean:12-14 calls this a later extension, but `ArmSpec .magic4` is the interface that `header` proves and the later parts build on, so it belongs in this task. The inline comments give the expected fix.\n\nNot requested (followups)\n- `blkhdr6`'s premise `currBlockNo != intMax` is needed, because the signed increment at decompress.c:237 is UB there. It may deserve an entry in trial/bugs.toml.\n- The `At`/`Reg`/`Frame` library could move to the shared proofs, as the files already say.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T11:22:11Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T11:32:19Z",
-    "kind": "work",
-    "nonce": "9b65909f74b7317f",
+    "at": "2026-12-25T11:34:54Z",
+    "epoch": 16,
+    "outcome": "success",
+    "progress": "Nothing left in this task. `ArmSpec .magic4` itself is not proved here (it belongs to `header`); StateMagic4.lean has its input loop and range checks, and StateEnv.lean its two allocation paths. Followups: move `At`/`Reg`/`Frame`/`GrowingFrame` to the shared proofs; consider a trial/bugs.toml entry for the signed `s->currBlockNo++` at decompress.c:237.",
     "spec": "f5224eb126edf388",
-    "spec_rev": "a0713c2c7e8b57237a1c73edc7870483ec9c5830",
+    "summary": "Addresses the one change the last review asked for: the allocator contract at `magic4` is now stated by regions. Everything else the task lists was already proved on this branch and still builds unchanged.\n\nDefinitions (State.lean): `Layout.heap` is the set of bytes the allocator may change or hand out (its arena and its own state). `Allocates` now has `frame : GrowingFrame L.heap m r.memory` (old objects keep their metadata and every byte outside `heap`) in place of `keep`, and the returned region is an aligned `Region` that is `Placed`: in a new object, or inside `heap`. `HeapApart`, a new field of `ArmEnv` at `magic4`, keeps `heap` off the DState, the stream, `pos` and the unread input. The second small-mode region must be disjoint from the first. `Workspaces` uses `Placed`, and the `magic4` frame in `ArmPost` is over `Reach L s` = `Own L s` together with `heap`. `PrintGlobals` in `ArmEnv` is over `Reach`, so the `stderr` slot is outside `heap` too.\n\nTheorems, new: `Placed.apart` (a new array is disjoint from the DState, the stream, `pos` and the unread input), `AllocatorFields.growing`, `PrintGlobals.magic4` (the globals survive the allocations), `allocates_malloc` (default_bzalloc over the linked malloc is an instance, for any `heap`, so also the empty one) and `allocates_arena` (an allocator that carves from an existing object and writes its own bookkeeping is an instance). Changed to the weaker contract: `Allocates.nextFields`, `ArmEnv.fastAlloc`, `ArmEnv.smallAlloc`, and `allocatorFields_installed`, which now assumes only that bytes 56-63 and 72-79 of the stream are unchanged and that the context is usable. The 'later extension' sentence in StateInit.lean is gone and State.lean's header describes the new contract.\n\nChecked: State.lean exists, and `projects/bzip2/bridge/check-task.sh BZ2_decompress` on the committed content prints 'check-task: BZ2_decompress: ok (L0)', exit 0. `#print axioms` on 24 theorems (arm_eq_armF, between_initialized, allocatorFields_installed, gb_const, gb_var, entry_run, restore_run, exit_run, lifted_run, armSpec_blkhdr2, armSpec_mapping1, armSpec_coding2, mtf5_first_bits, tableOk_create, AtFinish.topOfLoop, print_header_run and the allocation lemmas above except AllocatorFields.growing, which Allocates.nextFields uses): propext, Classical.choice and Quot.sound only. Only State*.lean files differ from origin/master.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "a3413428f80d0ea3b3fb7cbe5debb11158583f6b",
+    "head_sha": "c3b17927c8789cef27306a0a2fd328bfea27304e",
     "number": 239,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "f5224eb126edf388",
