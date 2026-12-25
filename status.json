@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 5,
+  "epoch": 6,
   "failed_at": "2026-12-25T12:14:45Z",
   "last": {
     "agent": {
@@ -26,7 +26,16 @@
     "summary": "Committed 9dd7626e. Proved blkhdr1_marker for lifted bb877 and armSpec_blkhdr1 for every first block-header outcome (decompress.c:222-226). Built fn.BZ2_decompress.HeaderBlkhdr1; #print axioms for both new theorems reported only propext, Classical.choice, Quot.sound. Required check: \"check-task: BZ2_decompress: ok (L0)\". Git status is clean; git diff --stat origin/master...HEAD lists only allowed Header*.lean files.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T13:17:20Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T13:17:20Z",
+    "kind": "work",
+    "nonce": "c037e8c6e9afdb9e",
+    "spec": "8f627368defe5c6f",
+    "spec_rev": "f8953ba2b5bf0dbfaab78fb8812b5a3a458cfcf8",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/header/e2",
