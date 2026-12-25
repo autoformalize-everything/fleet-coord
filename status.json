@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -24,7 +24,16 @@
     "summary": "BZ2_decompress stays at L0 with its stack bound proved (BZ2_decompress_stack, X = 16, from the previous attempt; Example.lean shows 16 is tight). This round I rechecked the attempt after the master merge and updated the record. The merge (07b14b20..HEAD) touched no bridge toolchain, shared-library or check files. It did add BZ2_bzDecompressInit (L3) and default_bzalloc (L1) Specs, so commit 82bce44d brings `blocked` up to date. Init's `initialized` encodes only the first call's DState (state = BZ_X_MAGIC_1 at offset 8, bsBuff/bsLive, calculatedCombinedCRC, smallDecompress, tt/ll16/ll4 = NULL, currBlockNo, verbosity, in a 64144-byte Region). So it covers a call entering at BZ_X_MAGIC_1 but not the other 40 resumable states. default_bzalloc's Spec gives the bzalloc contract in terms of malloc, but a user callback still needs an assumption. I re-read the record's citations against the source: decompress.c:43 (GET_BITS), 74-101 (GET_MTF_VAL), 167-191, 210-220, 291-320, 323-335, 358, 364-376, 408-420, 427-486, 614; bzlib_private.h:102 (BZALLOC) and 294/334 (BZ_X_MAGIC_1 = 10, BZ_X_CCRC_4 = 50); the oracle-map rows; and the callee records (hbCreateDecodeTables L4; makeMaps_d, indexIntoF, AssertH L1; indexIntoF still has no Spec.lean). All match. Checks: `sh -c 'projects/bzip2/bridge/check-task.sh BZ2_decompress'` on the final tree printed `check-task: BZ2_decompress: ok (L0)`, exit 0. git status is clean. git diff --stat origin/master...HEAD lists only fn/BZ2_decompress/Example.lean, fn/BZ2_decompress/Stack.lean and results/BZ2_decompress.toml.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T06:41:57Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T06:41:57Z",
+    "kind": "work",
+    "nonce": "fbc2ad3d6c9367b4",
+    "spec": "bb06398d3732d6b1",
+    "spec_rev": "ae933f6748106c91951bfc868a581cf11b84b26a",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_decompress/e1",
