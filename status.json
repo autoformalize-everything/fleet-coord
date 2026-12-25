@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet1",
   "epoch": 5,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-6"
-    },
-    "at": "2026-12-25T07:14:26Z",
-    "comments": [],
+    "at": "2026-12-25T07:14:39Z",
+    "by": "admin",
     "epoch": 5,
-    "outcome": "approve",
-    "reviewed_sha": "ab6eac68169216475b3adb6762c236cf6b62320f",
-    "summary": "Approve. The change does what TASK.md asks, and I found nothing that needs to change.\n\nWhat I ran at ab6eac68:\n- `check-task.sh BZ2_hbAssignCodes` -> `ok (L2)`, and `check-task.sh mmed3` -> `ok (L2)`. These are the two halves of the verify command, run one after the other.\n- `git diff --stat`: 7 files, all under the task's paths.\n- I did not run `verify.sh` or `tests/run-checks.sh` (no check was changed).\n\nTheorem: `correct` is `CallOk lines 8 Pre` over the generated 136 bytes in `Code.lean`. Its result applies `Bzip2.Oracle.Compress.Huffman.assignCodes` to the entry `length[0..alphaSize)`, minLen and maxLen directly. The frame allows only `code[0..4*alphaSize)` and the 8 bytes below RSP to change. `Call.lean` only gains lines, so the existing contract is not changed.\n\nPreconditions: each field of `Pre` has a matching sentence in the record. `sendMTFValues` meets the argument and array ones: minLen and maxLen are computed over the same `len[t][0..alphaSize)` (compress.c:482-487) and asserted to be in 1..17 (488-489), alphaSize = nInUse+2 (266), and `len` and `code` are separate members of EState (bzlib_private.h:259-260). The no-alias and separation facts about the process are stated as assumed, not proved.\n\nInstruction rules: they are general in registers, immediates and values. `movzxByteMem` and `mov32Mem` take any address expression, scaled indexes included, and nothing in them refers to this function.\n\nMeasurements, all present and reproduced:\n- Non-blank, non-comment lines: 274 + 146 + 84 = 504 reusable, 1,100 in Proof.lean, 143 in Codes.lean. All exact.\n- Proof.lean: 13.1 s and 2,153,244 KiB peak here (record: 13.4 s, 2,125,320 KiB). Codes.lean: 0.5 s.\n- Instruction forms, recounted from the 61 listings with my own script: 11,713 instructions, 170 forms, 36 with a rule (5,918), 134 without (5,795). All exact.\n\nPossible followups, not requests:\n- The two new data-memory rules require `addr.seg = .ds`, so stack-segment operands still need rules. The record already lists stack-segment stores among the commonest forms without one.\n- The record's caller paragraph does not mention the 4-byte alignment of `code`. It follows from `code` being an Int32 member of an EState that the default allocator aligns. An application's own `bzalloc` could break this too, as it could the aliasing fact the record already names.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "ab6eac68169216475b3adb6762c236cf6b62320f",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/toolchain/amd64-assigncodes/e1",
     "draft": false,
