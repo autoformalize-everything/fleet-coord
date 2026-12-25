@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 16,
+  "epoch": 17,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Addresses the one change the last review asked for: the allocator contract at `magic4` is now stated by regions. Everything else the task lists was already proved on this branch and still builds unchanged.\n\nDefinitions (State.lean): `Layout.heap` is the set of bytes the allocator may change or hand out (its arena and its own state). `Allocates` now has `frame : GrowingFrame L.heap m r.memory` (old objects keep their metadata and every byte outside `heap`) in place of `keep`, and the returned region is an aligned `Region` that is `Placed`: in a new object, or inside `heap`. `HeapApart`, a new field of `ArmEnv` at `magic4`, keeps `heap` off the DState, the stream, `pos` and the unread input. The second small-mode region must be disjoint from the first. `Workspaces` uses `Placed`, and the `magic4` frame in `ArmPost` is over `Reach L s` = `Own L s` together with `heap`. `PrintGlobals` in `ArmEnv` is over `Reach`, so the `stderr` slot is outside `heap` too.\n\nTheorems, new: `Placed.apart` (a new array is disjoint from the DState, the stream, `pos` and the unread input), `AllocatorFields.growing`, `PrintGlobals.magic4` (the globals survive the allocations), `allocates_malloc` (default_bzalloc over the linked malloc is an instance, for any `heap`, so also the empty one) and `allocates_arena` (an allocator that carves from an existing object and writes its own bookkeeping is an instance). Changed to the weaker contract: `Allocates.nextFields`, `ArmEnv.fastAlloc`, `ArmEnv.smallAlloc`, and `allocatorFields_installed`, which now assumes only that bytes 56-63 and 72-79 of the stream are unchanged and that the context is usable. The 'later extension' sentence in StateInit.lean is gone and State.lean's header describes the new contract.\n\nChecked: State.lean exists, and `projects/bzip2/bridge/check-task.sh BZ2_decompress` on the committed content prints 'check-task: BZ2_decompress: ok (L0)', exit 0. `#print axioms` on 24 theorems (arm_eq_armF, between_initialized, allocatorFields_installed, gb_const, gb_var, entry_run, restore_run, exit_run, lifted_run, armSpec_blkhdr2, armSpec_mapping1, armSpec_coding2, mtf5_first_bits, tableOk_create, AtFinish.topOfLoop, print_header_run and the allocation lemmas above except AllocatorFields.growing, which Allocates.nextFields uses): propext, Classical.choice and Quot.sound only. Only State*.lean files differ from origin/master.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T11:34:56Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T11:34:56Z",
+    "kind": "review",
+    "nonce": "1e0376b6f5fee708",
+    "spec": "f5224eb126edf388",
+    "spec_rev": "a0713c2c7e8b57237a1c73edc7870483ec9c5830",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
