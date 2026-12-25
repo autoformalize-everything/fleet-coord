@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 16,
+  "epoch": 17,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 03661780: proved selector3_skip_next, the lifted selector-loop advance after a parsed digit (decompress.c:290-304). Checked: lake build +fn.BZ2_decompress.Tables completed successfully; #print axioms reported [propext, Classical.choice, Quot.sound]; the required gate reported 'check-task: BZ2_decompress: ok (L0)'; git status was clean, git diff --stat origin/master...HEAD listed only Tables.lean, and git show --check passed.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T14:30:51Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T14:30:51Z",
+    "kind": "work",
+    "nonce": "c60c32432c23ca02",
+    "spec": "41e2894f38dd5b5a",
+    "spec_rev": "6ab92e51dd8a00169ee27b86fa275b0d9f264ee0",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
