@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 5,
+  "epoch": 6,
   "failed_at": "2026-12-25T07:33:00Z",
   "last": {
     "at": "2026-12-25T07:33:00Z",
@@ -9,7 +9,16 @@
     "outcome": "expired",
     "reason": "spec-changed"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T16:56:30Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T16:56:30Z",
+    "kind": "work",
+    "nonce": "65b2fcad7f2b916e",
+    "spec": "6fb536e3946e2483",
+    "spec_rev": "b69d8421e192bd64d870236b32d1268e095472c4",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_decompress/e1",
