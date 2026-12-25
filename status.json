@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Committed b4ecf198. Proved L3 for BZ2_bzDecompressEnd, covering all three parameter errors, termination, ordered frees including partially allocated workspaces, the exact final memory, and refinement of Decompress.close. Added the caller contract and a zero-byte stack bound under the callback contract. The required checker returned \"check-task: BZ2_bzDecompressEnd: ok (L3)\". Git status reported \"nothing to commit, working tree clean\". The diff against origin/master contained only five allowed files and passed git diff --check. Rechecked the source citations.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T05:40:21Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T05:40:21Z",
+    "kind": "review",
+    "nonce": "0b60eb41419a379a",
+    "spec": "6f7b27384505f273",
+    "spec_rev": "80d61a92c0c1a3d4904f4f47225718aa56b836dd",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompressEnd/e1",
