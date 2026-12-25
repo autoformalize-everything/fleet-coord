@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "bz_config_ok (bzlib.c:90-97) proved at L1, its highest level (trial/oracle-map.tsv:18 gives no Oracle function), terminates = true, stack = 0. Clang folds the three sizeof checks (bzlib.c:93-95) at compile time; for x86_64-pc-linux-gnu its raw -O0 IR is already `ret i32 1`, checked in scratch, so the lifted function is one block returning the fully defined i32 1. Proof.lean: bz_config_ok_returns (any Env, any memory, fuel+1: .ok (1, m), memory unchanged) and bz_config_ok_safe (the AGENTS.md L1 form, k = 1). Spec.lean: Spec/Pre/Post for callers (args = [] -> returns .int 32 1, m' = m) and entry_spec, for BZ2_bzCompressInit (bzlib.c:157) and BZ2_bzDecompressInit (bzlib.c:499). Stack.lean: bz_config_ok_stack with bound 0. Example.lean: the bound reached with E.stack = 0, and fuel 0 gives Stop.fuel. The only hypothesis is StackRoom E m 0. Checked: `sh -c 'projects/bzip2/bridge/check-task.sh bz_config_ok'` printed `check-task: bz_config_ok: ok (L1)` and exited 0. git status is clean; git diff --stat origin/master...HEAD lists only fn/bz_config_ok/{Example,Proof,Spec,Stack}.lean and results/bz_config_ok.toml.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T05:38:30Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T05:38:30Z",
+    "kind": "review",
+    "nonce": "abfe6a981338a5f4",
+    "spec": "7848ffc1961fb034",
+    "spec_rev": "80d61a92c0c1a3d4904f4f47225718aa56b836dd",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/bz_config_ok/e1",
