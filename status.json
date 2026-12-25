@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "failed_at": "2026-12-25T12:14:45Z",
   "last": {
     "agent": {
@@ -26,7 +26,16 @@
     "summary": "Committed 006a79bd with ArmSpec proofs for magic1-3, blkhdr3-5, and endhdr2-5. Checked lake build and the required task check: \"check-task: BZ2_decompress: ok (L0)\". #print axioms on all ten ArmSpec theorems reported only propext, Classical.choice, Quot.sound. git diff --check passed; only Header.lean changed and git status was clean.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T12:39:38Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T12:39:38Z",
+    "kind": "work",
+    "nonce": "6d606b68bbf9726c",
+    "spec": "8f627368defe5c6f",
+    "spec_rev": "d7f95ac6e7c91d98d076d798977822609a3c5b61",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/header/e2",
