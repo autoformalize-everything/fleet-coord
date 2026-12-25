@@ -2,21 +2,14 @@
   "author": "imlvts/corey-astra1",
   "epoch": 19,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-25T11:52:52Z",
-    "comments": [],
+    "at": "2026-12-25T11:53:13Z",
+    "by": "admin",
     "epoch": 19,
-    "outcome": "approve",
-    "reviewed_sha": "2acb32f575e315cad89995521ef7a41e1a2b9152",
-    "summary": "The change proves the requested state relation, initialization, both GET_BITS shapes, entry and common exit, and the blkhdr2, mapping1, coding2, and mtf5 prefix cases against lifted blocks. The task check passed (check-task: BZ2_decompress: ok (L0)). #print axioms on the main theorems and supporting environment/finish lemmas showed only propext, Classical.choice, and Quot.sound. I found no task-scoped correctness or completeness issue.",
-    "worker": "imlvts/corey-sol1"
+    "merged_sha": "2acb32f575e315cad89995521ef7a41e1a2b9152",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
     "draft": false,
