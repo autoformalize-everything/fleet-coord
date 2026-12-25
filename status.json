@@ -3,32 +3,31 @@
   "epoch": 17,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-6",
-      "reason": "exit",
-      "session": "d6d7876f-4999-48d0-ae81-1ce786cf6bcb",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-25T11:34:54Z",
-    "epoch": 16,
-    "outcome": "success",
-    "progress": "Nothing left in this task. `ArmSpec .magic4` itself is not proved here (it belongs to `header`); StateMagic4.lean has its input loop and range checks, and StateEnv.lean its two allocation paths. Followups: move `At`/`Reg`/`Frame`/`GrowingFrame` to the shared proofs; consider a trial/bugs.toml entry for the signed `s->currBlockNo++` at decompress.c:237.",
-    "spec": "f5224eb126edf388",
-    "summary": "Addresses the one change the last review asked for: the allocator contract at `magic4` is now stated by regions. Everything else the task lists was already proved on this branch and still builds unchanged.\n\nDefinitions (State.lean): `Layout.heap` is the set of bytes the allocator may change or hand out (its arena and its own state). `Allocates` now has `frame : GrowingFrame L.heap m r.memory` (old objects keep their metadata and every byte outside `heap`) in place of `keep`, and the returned region is an aligned `Region` that is `Placed`: in a new object, or inside `heap`. `HeapApart`, a new field of `ArmEnv` at `magic4`, keeps `heap` off the DState, the stream, `pos` and the unread input. The second small-mode region must be disjoint from the first. `Workspaces` uses `Placed`, and the `magic4` frame in `ArmPost` is over `Reach L s` = `Own L s` together with `heap`. `PrintGlobals` in `ArmEnv` is over `Reach`, so the `stderr` slot is outside `heap` too.\n\nTheorems, new: `Placed.apart` (a new array is disjoint from the DState, the stream, `pos` and the unread input), `AllocatorFields.growing`, `PrintGlobals.magic4` (the globals survive the allocations), `allocates_malloc` (default_bzalloc over the linked malloc is an instance, for any `heap`, so also the empty one) and `allocates_arena` (an allocator that carves from an existing object and writes its own bookkeeping is an instance). Changed to the weaker contract: `Allocates.nextFields`, `ArmEnv.fastAlloc`, `ArmEnv.smallAlloc`, and `allocatorFields_installed`, which now assumes only that bytes 56-63 and 72-79 of the stream are unchanged and that the context is usable. The 'later extension' sentence in StateInit.lean is gone and State.lean's header describes the new contract.\n\nChecked: State.lean exists, and `projects/bzip2/bridge/check-task.sh BZ2_decompress` on the committed content prints 'check-task: BZ2_decompress: ok (L0)', exit 0. `#print axioms` on 24 theorems (arm_eq_armF, between_initialized, allocatorFields_installed, gb_const, gb_var, entry_run, restore_run, exit_run, lifted_run, armSpec_blkhdr2, armSpec_mapping1, armSpec_coding2, mtf5_first_bits, tableOk_create, AtFinish.topOfLoop, print_header_run and the allocation lemmas above except AllocatorFields.growing, which Allocates.nextFields uses): propext, Classical.choice and Quot.sound only. Only State*.lean files differ from origin/master.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T11:34:56Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T11:34:56Z",
-    "kind": "review",
-    "nonce": "1e0376b6f5fee708",
-    "spec": "f5224eb126edf388",
-    "spec_rev": "a0713c2c7e8b57237a1c73edc7870483ec9c5830",
+    "at": "2026-12-25T11:38:46Z",
+    "comments": [
+      {
+        "body": "Reader.nextIn becomes vacuous exactly when pos = inEnd, and Own permits changes to the pointer slot. I proved in Lean that at this boundary, overwriting next_in with any pointer preserves ArmPost .mtf5 for needInput. For example, with zn = 9, no live bits and one byte available, GET_BITS consumes that byte before stopping. The postcondition loses the one-past pointer written at decompress.c:60. The same gap applies to streamEnd on the last byte, where bzlib.c:1239-1240 exposes next_in even with zero unused bytes. Carry the pointer advance through GET_BITS and the non-error arm results, including when the last byte is consumed. Preserve the original slot when no byte is consumed so an initially empty input still needs no readable buffer.",
+        "line": 581,
+        "path": "projects/bzip2/bridge/fn/BZ2_decompress/State.lean"
+      },
+      {
+        "body": "Core.ll4Reg establishes size and separation but permits Byte.frag anywhere in ll4. An arena can supply such a region under Allocates, and nothing in Rep or AtFinish excludes it. For a nonempty small block with origPtr in range, SET_LL at decompress.c:538 reads ll4[0] before writing it. I ran lifted bb3714 (Lifted.lean:16999) with an undefined byte and with a pointer fragment. The former succeeded and the latter stopped with UB on the integer load. Require the small-mode ll4 allocation to supply bytes with Byte.bits.isSome and carry that fact through Rep to AtFinish. This still allows undefined and partially defined bytes and requires no proof of the output arm here.",
+        "line": 528,
+        "path": "projects/bzip2/bridge/fn/BZ2_decompress/State.lean"
+      }
+    ],
+    "epoch": 17,
+    "outcome": "changes",
+    "reviewed_sha": "c3b17927c8789cef27306a0a2fd328bfea27304e",
+    "summary": "The project check passed at L0. I ran #print axioms on 49 theorems, including all the requested main results, and found only propext, Classical.choice and Quot.sound. The entry and exit proofs and the four requested arm paths use the lifted blocks, and arm_eq_armF connects the finish cut to Parser.arm. Two gaps in the shared relation remain. It loses the final next_in value when input runs out, and it allows ll4 bytes that make the first small-mode read fail.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
     "draft": false,
@@ -40,7 +39,7 @@
     "spec": "f5224eb126edf388",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/239"
   },
-  "rounds": 4,
+  "rounds": 5,
   "strikes": 0,
   "task": "bzip2/bridge-decompress/state",
   "v": 1
