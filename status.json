@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Proved bb452_step for the first lifted GET_BITS branch from concrete DState memory; committed as 42b3524f. Checked lake build +fn.BZ2_decompress.State (Build completed successfully), #print axioms (propext, Classical.choice, Quot.sound), and the required checker: check-task: BZ2_decompress: ok (L0). Final git status is clean; origin/master...HEAD changes only State.lean.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T07:41:58Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T07:41:58Z",
+    "kind": "work",
+    "nonce": "4c3adad947507095",
+    "spec": "f5224eb126edf388",
+    "spec_rev": "a9a13d0fba493eb7a8a680a4c4a8cef99e5f2def",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/state/e1",
