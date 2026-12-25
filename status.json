@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 11,
+  "epoch": 12,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 2a25d922: proved selector3_store_in_range and selector3_store_out_of_range for the lifted selector storage-cap branch (decompress.c:302-303). lake build +fn.BZ2_decompress.Tables succeeded; both theorems use only propext, Classical.choice, and Quot.sound. Required gate: check-task: BZ2_decompress: ok (L0). git status is clean; origin/master...HEAD changes only Tables.lean; git diff --check passed.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T13:40:59Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T13:40:59Z",
+    "kind": "work",
+    "nonce": "5e9e4b7e82a9dc9a",
+    "spec": "41e2894f38dd5b5a",
+    "spec_rev": "f8953ba2b5bf0dbfaab78fb8812b5a3a458cfcf8",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
