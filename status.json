@@ -4,32 +4,20 @@
   "failed_at": "2026-12-25T16:11:08Z",
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-6",
-      "reason": "exit",
-      "session": "0734c3e6-e70f-4e7a-b837-6377372aacb0",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-25T16:51:31Z",
-    "epoch": 26,
-    "outcome": "success",
-    "progress": "Nothing left for this task. Followups, for a shared place: run_loadByte' and run_storeByte' (TablesSelectorMtf.lean), sorted_ext (TablesMapping2.lean), reader_congr and slt_nat (TablesStraight.lean). One unused-variable lint warning remains in TablesSelectorMtf.lean (`hc`, line 126).",
-    "spec": "41e2894f38dd5b5a",
-    "summary": "ArmSpec is now proved for every label this task covers, about the lifted blocks of fn/BZ2_decompress/Lifted.lean, with no hypotheses beyond those of ArmSpec. New: Mapping2.armSpec_mapping2 (bound 100, includes makeMaps_d; TablesMapping2.lean), Straight.armSpec_selector1 (20), selector2 (30), coding1 (20), coding3 (20) (TablesStraight.lean), Selector3.armSpec_selector3 (260000, includes selectorsDone / undoing the move-to-front; TablesSelector.lean and TablesSelectorMtf.lean). mapping1 (StateMapping1.lean) and coding2 (StateCoding2.lean, which covers the path after the last length) were proved before. Tables.lean now imports these files and lists where each theorem is; the partial branch lemmas of earlier attempts that it held (nothing imported it) are superseded and removed. Checked: `sh -c 'test -f projects/bzip2/bridge/fn/BZ2_decompress/Tables.lean && projects/bzip2/bridge/check-task.sh BZ2_decompress'` on the committed sources printed `check-task: BZ2_decompress: ok (L0)`, exit 0. Because the function is recorded at L0, I ran `#print axioms` separately on the six new theorems and armSpec_mapping1: each depends on [propext, Classical.choice, Quot.sound] only. grep for sorry/admit/axiom/native_decide in Tables*.lean found nothing. `git diff --stat origin/master...HEAD` shows only the five Tables*.lean files (2797 insertions) and `git status` is clean. results/BZ2_decompress.toml is unchanged.",
-    "worker": "imlvts/corey-sonnet1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T16:51:44Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T16:51:44Z",
-    "kind": "review",
-    "nonce": "25c16b22de920172",
-    "spec": "41e2894f38dd5b5a",
-    "spec_rev": "6ab92e51dd8a00169ee27b86fa275b0d9f264ee0",
+    "at": "2026-12-25T16:55:41Z",
+    "comments": [],
+    "epoch": 27,
+    "outcome": "approve",
+    "reviewed_sha": "b1ee8c2c9697d64af7cf32e0d90ed1e5a4917ef5",
+    "summary": "The requested ArmSpec theorems cover mapping2, selector1\u20133, and coding1 and coding3; the existing mapping1 and coding2 proofs cover the remaining arms and the table and MTF setup. The statements start at the lifted label blocks and use the shared interface assumptions without added premises. The task check passed (check-task: BZ2_decompress: ok (L0)); #print axioms on all eight arm theorems reported only propext, Classical.choice, and Quot.sound.",
     "worker": "imlvts/corey-sol3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
     "draft": false,
