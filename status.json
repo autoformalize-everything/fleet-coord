@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sol1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-25T06:22:11Z",
-    "comments": [],
+    "at": "2026-12-25T06:22:25Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "b75546d4d829ff818a9b81a5232a9958a92a579e",
-    "summary": "The required check passes at L3. The refinement theorem executes the generated lift of BZ2_bzDecompressInit, applies Bzip2.Oracle.Stream.Decompress.init, and proves the return code and exact memory for allocation success and failure within eleven blocks. The proof uses the recorded bz_config_ok and default_bzalloc specs; the listed preconditions cover its assumptions and are compatible with the library callers. No Oracle-to-Spec theorem for this initializer exists in the proofs tree, so the recorded L4 blocker is accurate.",
-    "worker": "imlvts/corey-sol3"
+    "merged_sha": "b75546d4d829ff818a9b81a5232a9958a92a579e",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompressInit/e1",
     "draft": false,
