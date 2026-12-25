@@ -5,31 +5,18 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2ac8c-f334-7e31-8c7b-cf1fd3a6a552",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-25T10:12:06Z",
-    "epoch": 2,
-    "outcome": "success",
-    "progress": "All requested theorems are proved and all checks passed. No remaining task work.",
-    "spec": "838987ad8ba951b5",
-    "summary": "Completed the helper proofs on the merged branch. The earlier commits prove BZ2_indexIntoF.entry_spec and indexIntoF_of_spec for the signed search in bzlib.c:687-698, plus linked_spec for BZ2_indexIntoF and makeMaps_d (decompress.c:27-36). Both linked theorems appear in LinkedSpecs.lean and the README. Commit c7b22512 wrapped the simp list at fn/makeMaps_d/Proof.lean:278 and removed the line-length warning. Compared against origin/master and confirmed that only whitespace changed in that proof. Lean checked the linked IndexIntoF implication at depth >= 11 and the linked makeMaps_d spec at depth >= 1028. #print axioms reported only [propext, Classical.choice, Quot.sound] or a subset for all four theorems. sh projects/bzip2/bridge/verify.sh exited 0 with \"bridge: check-task: 64 functions\", \"run-checks: ok (46 cases)\" and \"bridge: ok\". Logs also report \"run-rules: ok (448 cases, 31 on the owner check)\" and \"run-library: ok\". git diff --check origin/master...HEAD passed. All nine files in git diff --stat origin/master...HEAD are allowed. git status reported \"nothing to commit, working tree clean\".",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T10:13:09Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T10:33:18Z",
-    "kind": "review",
-    "nonce": "1bfe1db7259ca47c",
-    "spec": "838987ad8ba951b5",
-    "spec_rev": "69803f7997783826c3db7ba7b0f47a72a64697ca",
+    "at": "2026-12-25T10:33:41Z",
+    "comments": [],
+    "epoch": 3,
+    "outcome": "approve",
+    "reviewed_sha": "c7b22512692517661ff39e72c65fb63fa9be422e",
+    "summary": "Approved. The helper specifications and linked proofs meet TASK.md: BZ2_indexIntoF.entry_spec proves a defined result below 256, unchanged memory, and the signed bucket invariant of bzlib.c:687-698; indexIntoF_of_spec derives the caller\u2019s IndexIntoF condition. Both linked_spec theorems are included in LinkedSpecs.lean and the README. The makeMaps_d proof edit changes only line breaks. verify.sh passed (64 function checks, 46 bridge checks, 448 rule cases, and the library test). #print axioms on both entry_spec theorems, indexIntoF_of_spec, and both linked_spec theorems reported only permitted axioms.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/helpers/e1",
     "draft": false,
