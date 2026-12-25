@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 3,
+  "epoch": 4,
   "failed_at": "2026-12-25T12:14:45Z",
   "last": {
     "agent": {
@@ -26,7 +26,16 @@
     "summary": "Committed 16dbab00. Proved lifted GET_BITS loop, reader-state, and need-input theorems for blkhdr1, blkhdr6, bcrc1-4, randbit, origptr1-3, endhdr6, and ccrc1-4 (decompress.c:222-259, decompress.c:598-609). The prior ten ArmSpec proofs remain. Checked both Lean modules, all 45 new theorem axiom reports (only propext, Classical.choice, Quot.sound), git diff --check, and the required task check: \"check-task: BZ2_decompress: ok (L0)\". git status is clean; origin/master...HEAD changes only allowed Header*.lean files.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T12:50:40Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T12:50:40Z",
+    "kind": "work",
+    "nonce": "d5e249c462ac7d80",
+    "spec": "8f627368defe5c6f",
+    "spec_rev": "f8953ba2b5bf0dbfaab78fb8812b5a3a458cfcf8",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/header/e2",
