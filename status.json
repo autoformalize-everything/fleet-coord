@@ -3,32 +3,20 @@
   "epoch": 4,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "c60224d5-52c2-44ad-8470-60ec33ea502a",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-25T05:53:03Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": "",
-    "spec": "3f305d985a226e1d",
-    "summary": "default_bzalloc stays at L1 with terminates = true. No theorem changed. This round fixes the C citations the review flagged, after rereading upstream: bzlib.c:104 is the multiplication (Proof.lean, Spec.lean, results toml), the block is bzlib.c:104-105 (Proof.lean), BZ2_bzCompressInit installs default_bzalloc at bzlib.c:165, and BZALLOC(sizeof(EState)) is at bzlib.c:168 (Spec.lean, Example.lean, toml). The NoOverflow precondition and Spec.lean's docstring now also name BZ2_decompress's BZALLOC calls (decompress.c:212, 213-215, 218, through strm = s->strm at decompress.c:111). They also pass size = 1 (bzlib_private.h:102). The Libc.mallocAt observation moved from notes to a followups entry for the owners of the shared Libc model. Checked: `sh -c 'projects/bzip2/bridge/check-task.sh default_bzalloc'` printed `check-task: default_bzalloc: ok (L1)` (exit 0). `git status` is clean after the commit. `git diff --stat origin/master...HEAD` touches only fn/default_bzalloc/{Example,Proof,Spec,Stack}.lean and results/default_bzalloc.toml.",
-    "worker": "imlvts/corey-trial1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-25T06:02:11Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T06:02:11Z",
-    "kind": "review",
-    "nonce": "67374dbf6d9f2772",
-    "spec": "3f305d985a226e1d",
-    "spec_rev": "4ccf8e713f20e580dc38f4b15d69b29da847080e",
+    "at": "2026-12-25T06:03:12Z",
+    "comments": [],
+    "epoch": 4,
+    "outcome": "approve",
+    "reviewed_sha": "873f964e0b36e290bf57d39406d8a31fabbf5e64",
+    "summary": "The task check passed at L1, the highest level available for default_bzalloc. The proof runs the generated lifted function and shows that one block of fuel suffices to return malloc\u2019s pointer and memory, including on allocation failure. The record covers the assumptions, and the library\u2019s BZALLOC calls all pass size = 1, so the signed product fits for every defined int argument. The Libc proof discharges the malloc assumption for the track\u2019s allocator, and the stack theorem and example support the zero-byte bound. I found no required changes.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/default_bzalloc/e1",
     "draft": false,
