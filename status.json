@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 971b5791: proved coding1_take for the lifted five-bit code-length taking block (decompress.c:323-325). Existing refill and bit-taking theorems remain proved. Checked lake build: \"Build completed successfully (6449 jobs).\" Checked #print axioms for coding1_take: only propext, Classical.choice, Quot.sound. Required checker: \"check-task: BZ2_decompress: ok (L0)\". Git status is clean; origin/master...HEAD changes only Tables.lean, and git diff --check is clean.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-25T12:25:11Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-25T12:25:11Z",
+    "kind": "work",
+    "nonce": "6309912bd8f8da4b",
+    "spec": "41e2894f38dd5b5a",
+    "spec_rev": "d7f95ac6e7c91d98d076d798977822609a3c5b61",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/tables/e1",
