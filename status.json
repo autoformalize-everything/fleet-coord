@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sol1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-25T06:04:36Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-25T06:19:46Z",
-    "kind": "work",
-    "nonce": "f8dd7894a73e61bf",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2abcd-4819-7060-8c94-a9e01869cc47",
+      "turns": 1
+    },
+    "at": "2026-12-25T06:19:47Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "L4 requires an Oracle-to-Spec theorem for Stream.Decompress.init.",
     "spec": "93a330af93a86c5d",
-    "spec_rev": "b3d54896efb5e75775d2d1925d30472c315d35f1",
+    "summary": "Proved L3 modular Oracle refinement for BZ2_bzDecompressInit, covering allocation success and failure, parameter errors, exact memory updates, termination within 11 lifted blocks, and a zero-byte Bridge stack bound. Committed the stack proof and examples in 4283d606 and the refinement and results record in 32c6d5f1. The required checker returned \"check-task: BZ2_bzDecompressInit: ok (L3)\". Verified the clean git status and that all six files in git diff --stat origin/master...HEAD are allowed.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/BZ2_bzDecompressInit/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "b75546d4d829ff818a9b81a5232a9958a92a579e",
+    "number": 234,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "93a330af93a86c5d",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/234"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_bzDecompressInit",
