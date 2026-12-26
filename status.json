@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Committed L4 proof of BZ2_bsInitWrite (e9c64cba): exact two-store memory result, termination, zero-byte stack bound, empty Oracle writer and Spec bit view. Ran reviewer check: 'check-task: BZ2_bsInitWrite: ok (L4)'. Checked git status (clean), diff scope (only six allowed files), and diff --check (no errors).",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T08:22:53Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T08:22:53Z",
+    "kind": "review",
+    "nonce": "e53bcce131ddbbca",
+    "spec": "8fe3e1365dfe5886",
+    "spec_rev": "fdb667e84c121061bd024fe64ebdb4b61dc7213b",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bsInitWrite/e1",
