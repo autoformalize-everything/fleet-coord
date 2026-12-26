@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "effort": "high",
@@ -20,7 +20,16 @@
     "summary": "Items 2 and 3 (`write_reads_back`, `ok_accepts`) do what the task asks. Item 1 (`read_reads`) is sound as a statement about runs that reach `BZ_STREAM_END`. One thing is missing: item 4, \"what 2 writes, 1 reads\", is only conditional. `write_then_read` assumes that `BZ2_bzReadOpen` gives a handle (`opened.handle = some r`) and that `readUntilEnd` returns `some`. Nothing in the PR shows that any sequence of reads of a written file ever gets there, so the theorem would still hold if every such `BZ2_bzRead` answered `BZ_UNEXPECTED_EOF`. The module doc says this itself (\"reading a valid stream with positive sizes gets there is not proved\"). Details and the expected statement are in the comment.\n\nI expect the statement to be true. In a scratch run of the oracle (chunk lists of 0, 1, 305 and 600 bytes; read sizes 1, 2, 3, 300, 305, 600 and 5000) every case reached `BZ_STREAM_END` with the chunks. It is real work, though: `Single.single_ref` and `Chunks.call_sim` only go from a successful chunked or whole-input run to the one-shot decoder, and I found no theorem going the other way. If whoever owns the task meant partial correctness for item 4, this comment is the only thing between the PR and approval.\n\nChecked:\n- `projects/bzip2/tools/verify.sh` passes every stage (`verify: ok`; 53 tests passed).\n- Only `Proofs/Stdio.lean` and `Proofs/Stdio/*` change.\n- Spot-checked against the C, all matching:\n  - `bzlib.c:159-162`: range of level and work factor.\n  - `bzlib.c:194`: `nblockMAX`, hence at least 99981 bytes in a full block.\n  - `bzlib.c:224-246`: one input byte adds at most 5 to the block.\n  - `bzlib.c:994-1003` and `bzlib.c:1056-1064`: short `fwrite` and loop exits.\n  - `bzlib.c:1192-1215`: refill, `BZ_UNEXPECTED_EOF`, `BZ_OK` only with a full buffer.\n  - `compress.c:494-515`: symbol map of at most 272 bits.\n  - `compress.c:659-661`: end-of-stream magic.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T10:08:52Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T10:08:52Z",
+    "kind": "work",
+    "nonce": "b3d94137a1654ff7",
+    "spec": "41ff99097e7db479",
+    "spec_rev": "0c7425df3c582bc63add3f7918a208f8d485ad34",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/stdio/proofs/e1",
