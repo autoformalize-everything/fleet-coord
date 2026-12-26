@@ -4,43 +4,34 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
+      "exit": 143,
       "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "3dfc1563-b9bc-4ccc-b006-7c58805ec006",
-      "turns": 1
+      "reason": "cancelled",
+      "session": "833f3843-c706-47ec-baba-449e05272b0f",
+      "turns": 0
     },
-    "at": "2026-12-26T11:26:09Z",
+    "at": "2026-12-26T11:26:30Z",
     "debug": {
-      "detail": "No toolchain blocker. The remaining L1 proof is large: 62 blocks, a bit array, and a nested loop with a callee. Time ran out after the radix phase. One omega call failed on a goal with an Exists.choose atom in the partition lemma; I worked around it with the standalone arithmetic lemmas part_end_bound and part_step_bound. The commit message of 068a890f gives the old line range 235-240; the files themselves cite blocksort.c:236-241.",
+      "detail": null,
       "kind": "task",
-      "verify_log": "check-task: fallbackQSort3: ok (L1)\ncheck-task: fallbackSort: ok (L0)\n",
-      "verify_ok": true
+      "verify_log": "not run: the worker was shutting down",
+      "verify_ok": false
     },
-    "epoch": 2,
+    "epoch": 3,
     "outcome": "partial",
-    "progress": "For fallbackSort L1, the rest of the run after bb94 (blocksort.c:243-328) is missing, as listed in results/fallbackSort.toml blocked. (1) A bit-level model of bhtab with per-bit definedness. When nblock % 32 != 0, the sentinel loop (blocksort.c:254-257) ORs into word nBhtab, which the zeroing loop (blocksort.c:244) never wrote. or/and keep per-bit definedness (Semantics.lean:307-314) but icmp needs fully defined operands (Semantics.lean:340-342). (2) The doubling loop (blocksort.c:260-313): H <= nblock; eclass words defined and below nblock after the first eclass loop (from fmap_perm); bhtab bits >= nblock unchanged; termination of the bucket scan via the sentinels; and meeting fallbackQSort3.Spec at blocksort.c:297. (3) The reconstruction (blocksort.c:323-328), with the invariant that ftabCopy sums to nblock - i. (4) fallbackSort_safe on lifted, and Example.lean. Possible follow-up outside this task: Linked/fallbackQSort3.lean from the new entry_spec.",
+    "progress": null,
     "spec": "9f300fb07149915a",
-    "summary": "fallbackSort stays at L0. This attempt adds proved theorems that the next one can build on. (1) fallbackQSort3, within this task's files: every loop lemma of Part.lean and Loop.lean now bounds its block count. The outer loop is bounded by 8 * phi + 2, phi being the sum of size^2 + 1 over the stack of ranges (push_bound, cont_bound). fallbackQSort3_run now also states k <= fuelBound = 8 * (2^30 * 2^30 + 1) + 3. The new Spec.lean exports Spec (what a caller may assume of E.call \"fallbackQSort3\", with the memory left given exactly) and entry_spec (entry meets Spec for fuel >= fuelBound). This clears the earlier blocker at blocksort.c:297. The record stays L1, with entry_spec added to theorems; no conclusion was weakened and no hypothesis added. (2) fallbackSort: Mem.lean (the ftab/ftabCopy memory model fs E m F C, and run_bb, the entry block for verb < 4); Radix.lean (loop_zero, loop_count, loop_copy, loop_cum for blocksort.c:231-234); Fill.lean (loop_fill for blocksort.c:236-241, with pos_lt and pos_ne); Phase1.lean (run_radix from the entry to bb94, and pos_surj/fmap_perm: fmap[0..nblock-1] is a permutation of 0..nblock-1). These are proved but not listed in theorems, because they are about Step.run from a label, not lifted/entry. Checked: sh -c 'projects/bzip2/bridge/check-task.sh fallbackQSort3 && projects/bzip2/bridge/check-task.sh fallbackSort' printed \"check-task: fallbackQSort3: ok (L1)\" and \"check-task: fallbackSort: ok (L0)\", exit 0. No sorry/admit under either directory. git status is clean, and git diff --stat origin/master...HEAD touches only fn/fallbackQSort3/*, fn/fallbackSort/*, results/fallbackQSort3.toml and results/fallbackSort.toml.",
+    "summary": "",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": {
-    "claimed_at": "2026-12-26T11:26:12Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T11:26:12Z",
-    "kind": "work",
-    "nonce": "8642972c21434a7e",
-    "spec": "9f300fb07149915a",
-    "spec_rev": "cc568d3da798f6aa9c6a169a770d7ca96061f4fc",
-    "worker": "imlvts/corey-trial2"
-  },
+  "lease": null,
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/fallbackSort/e1",
     "draft": true,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "87e055e28a5032732d170f0db82fec3616f6868c",
+    "head_sha": "54ef35daa319131c60f0b673daf2fc9439ce73f7",
     "number": 274,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "9f300fb07149915a",
