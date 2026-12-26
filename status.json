@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Committed L1 safety and termination proof for flush_RL, stack bound and zero-stack example. Checked: check-task: flush_RL: ok (L1). Git status clean; only four allowed paths changed.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T09:05:41Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T09:05:41Z",
+    "kind": "review",
+    "nonce": "09b833f4c8aceeaf",
+    "spec": "ec34658240b4a534",
+    "spec_rev": "1f03ff02a33bb2ae3a7240fc9a49eefac67d31ee",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/flush_RL/e1",
