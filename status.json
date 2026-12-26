@@ -3,32 +3,20 @@
   "epoch": 2,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-6",
-      "reason": "exit",
-      "session": "089e63a4-ec4f-4b6a-9f47-a4b3387d6791",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-26T11:28:19Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing left for this task.",
-    "spec": "f75fa01f65604683",
-    "summary": "Proved the lifted BZ2_bzflush (bzlib.c:1509-1513) at L2 against Bzip2.Oracle.Stdio.bzflush, terminates = true, stack = 0. BZ2_bzflush_returns: for every Env, memory with StackRoom E m 0 and pointer (null, dangling and invalid included), it returns 0 and leaves the memory as it was. BZ2_bzflush_refines: the result is the value of the oracle's reply, and any relation Rep between memory and the handle, file and allocator that held before the call holds of the reply's after it. Also BZ2_bzflush_safe (L1), entry_spec (Spec.lean), BZ2_bzflush_stack (Stack.lean) and Example.lean, which runs it with no stack on four kinds of pointer. L3 is not claimed because the function has no library callee; L4 has no Oracle-to-Spec theorem about bzflush (no file in proofs/ or spec/ mentions it). Checked: projects/bzip2/bridge/check-task.sh BZ2_bzflush printed 'check-task: BZ2_bzflush: ok (L2)', exit 0. git status is clean, and the diff against origin/master has only the four new files in fn/BZ2_bzflush/ and results/BZ2_bzflush.toml.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T11:44:59Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T11:44:59Z",
-    "kind": "review",
-    "nonce": "cc5b2b7de721aee1",
-    "spec": "f75fa01f65604683",
-    "spec_rev": "a90d40511397d82ea435afce268fdd08a11dbc8e",
+    "at": "2026-12-26T11:46:11Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "74849b9039e576acd3ba32b76286683baf586116",
+    "summary": "The L2 proof matches the compiled BZ2_bzflush: it returns 0, preserves memory for every pointer, and applies Bzip2.Oracle.Stdio.bzflush directly. The recorded preconditions and termination claim match the theorems. The required check passes: check-task: BZ2_bzflush: ok (L2).",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzflush/e1",
     "draft": false,
