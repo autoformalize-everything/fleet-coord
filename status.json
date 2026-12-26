@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 77a1f9ca: proved the zero-byte stack bound for copy_input_until_stop and a concrete full-block return. Checked the committed state with sh -c 'projects/bzip2/bridge/check-task.sh copy_input_until_stop': 'check-task: copy_input_until_stop: ok (L0)'. Git status was clean, and git diff --stat origin/master...HEAD listed only the three allowed files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T12:21:08Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T12:21:08Z",
+    "kind": "work",
+    "nonce": "8a8999b220ad3f23",
+    "spec": "bb66c200b6ea3644",
+    "spec_rev": "1502f87ba1457293eca7ba5f6f74567053693d63",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/copy_input_until_stop/e1",
