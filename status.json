@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed fb5c7772: proved both immediate exits of copy_output_until_stop with unchanged memory, plus its zero-byte stack bound. Checked: `check-task: copy_output_until_stop: ok (L0)`. Git status is clean; git diff --stat origin/master...HEAD lists only the three allowed files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T11:55:04Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T11:55:04Z",
+    "kind": "work",
+    "nonce": "04384fa53a515154",
+    "spec": "93bfd0c163bb0ed8",
+    "spec_rev": "f5cab08a2f5e8382dfd048c2335c08ec902725e6",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/copy_output_until_stop/e1",
