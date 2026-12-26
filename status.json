@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet3",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T08:33:27Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T09:24:40Z",
-    "kind": "work",
-    "nonce": "69009fb59a6e86b4",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-6",
+      "reason": "exit",
+      "session": "54d1bf5c-c8b8-4853-9090-7b3bb91113d7",
+      "turns": 1
+    },
+    "at": "2026-12-26T09:26:04Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "434795bc0a7dcd3f",
-    "spec_rev": "cce1ea6551e94112a6b987e63e11e3d183693178",
+    "summary": "Added the unit harness `stdio`: fuzz/unit/stdio_diff.c, fuzz/ffi/Bzip2/Ffi/Unit/Stdio.lean and 58 seed programs (29, each on both kinds of FILE) in fuzz/corpus/stdio-seed/. No disagreement between libbz2 and Bzip2.Oracle.Stdio was found.\n\nHow it works. The input is a program of calls over both interfaces, with closes at any point, BZ2_bzReadGetUnused, reopening with the unused bytes, stdin/stdout, read failures, scripted fwrite/fflush failures and one failed allocation. The C side makes the calls and records the ones it made; Lean replays exactly those, so the rules for calls outside the model exist only in the harness. After every call it compares the return value, *bzerror, BZ2_bzerror's number and string, delivered bytes, byte counters, live allocations and the state and written bytes of three files. The input picks either the harness's model FILE or the C library's unbuffered fopencookie streams.\n\nWhat the fopencookie inputs cannot test: an unbuffered fflush never fails there; a write that takes every byte and still fails is reported to libc as one byte short; the file position is compared only through the bytes left at the end.\n\nThree planted mistakes, each in a scratch copy, on a heavily loaded host (timings are rough):\n1. C error handling: removed the ferror check after fread (bzlib.c:1195-1196). 4 of 58 seeds catch it; from the seeds it is found in 1.0-1.1 s; from an empty corpus in 18-28 s (42k-47k executions, 3 libFuzzer seeds).\n2. Oracle read: dropped `out.size < len` from the unexpected-EOF test (oracle/Bzip2/Oracle/Stdio.lean:502). 6 of 58 seeds catch it; from the seeds it is found in about 1.0 s. From an empty corpus it was NOT found in three 200 s runs (84k-125k executions): catching it depends on the committed seeds that cut a stream exactly after its block.\n3. Model of fread: error indicator set only when fread gets nothing (`take = 0` for `take < n`, Stdio.lean:195). 4 of 58 seeds catch it; from the seeds 1.1 s; from an empty corpus about 0.2 s (800-1650 executions).\n\nChecks, on the final sources.\n- The task's verify command: exit 0, with `verify: ok`, `check_fuzz: ok (9 programs: ... stdio_diff, stream_vm)` and `Done 1619 runs in 92 second(s)` (that replay included my local campaign corpus, since deleted).\n- `run.sh stdio 300 -fork=4 -ignore_crashes=1`: exit 0, no AFE-FUZZ or sanitizer lines, last status `#98641 ... oom/timeout/crash: 0/0/0 time: 307s`. origin/master was merged afterwards (only bridge/ changes), before the verify run.\n- With the harness instrumented for coverage, the seeds reached every line of bzlib.c:886-1241 and 1375-1569 except the `return 0; /*not reached*/` at bzlib.c:1219.\n- `git diff --stat origin/master...HEAD`: 60 files, all within the task's paths; nothing untracked.\n\nFollowups, outside this task's files:\n- fuzz/coverage.sh instruments only libbz2.a, but stdio_diff compiles bzlib.c inside the harness, so `coverage.sh stdio` would not measure it (from reading the script; not run). The same likely applies to other harnesses that include a .c file.\n- afe-tasks' tasks/bzip2/fuzz.toml would need a stdio campaign if a standing one is wanted.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/stdio/diff/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "bc66712533554e562bea06f2d9110758f379a60c",
+    "number": 267,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "434795bc0a7dcd3f",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/267"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/stdio/diff",
