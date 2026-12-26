@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "fallbackQSort3 goes from L0 to L1 with terminates = true (commits 906d5b97..57dccab4). New files are fn/fallbackQSort3/State.lean, Part.lean, Loop.lean and Safe.lean; Proof.lean only has a docstring update. The top theorem fallbackQSort3_safe (with fallbackQSort3_run, which also gives the final memory) proves that the lifted function returns without UB for every bucket with 0 <= loSt <= hiSt + 1 and hiSt < 2^30. Its only callee hypothesis is fallbackSimpleSort.Spec, whose preconditions it meets at every call. It assumes nothing about BZ2_bz__AssertH__fail, because it proves the call never happens: Inv keeps sp <= 28 < 99 at blocksort.c:111. The final memory has fmap changed only in words loSt..hiSt, which still hold values below N. Part.lean has one lemma per loop: scanLo, scanHi, part, vswap1 and vswap2. part proves through the invariant Piv that a word equal to the pivot reaches an end (lo < ltLo or gtHi < hi). It also proves that the final swap is of two different words, so the partition ends with unHi = unLo - 1. Loop.lean has run_pivot, run_157, run_184, run_212, run_222, run_233 and run_after. Its loop lemma works by strong induction on the measure mu = sum of 2^size over the stack entries. The invariant Inv bounds entry i to 2^i * size <= hiSt - loSt + 1, which gives the depth bound. Preconditions, all in the record with the callers' evidence: StackRoom E m 832; fallbackSimpleSort.Hyps and Win for fmap and eclass (s->arr1 and s->arr2); eclass words below 2^31 (eclass[k] = j < nblock, blocksort.c:270), which keeps the sub nsw at blocksort.c:138/149 from overflowing; hiSt < 2^30, which keeps lo+hi (blocksort.c:129) and lo+unLo (blocksort.c:169) from overflowing, given nblock < 900000. fallbackSimpleSort's files and record are unchanged. Checks: `sh -c 'projects/bzip2/bridge/check-task.sh fallbackSimpleSort && projects/bzip2/bridge/check-task.sh fallbackQSort3'`, run as its two parts, printed 'check-task: fallbackSimpleSort: ok (L1)' and 'check-task: fallbackQSort3: ok (L1)', both exit 0. git status is clean. git diff --stat origin/master...HEAD lists only files under fn/fallbackQSort3/ and fn/fallbackSimpleSort/ and the two results records. I re-read the cited C lines (blocksort.c:107-180, 236-241, 267-271, 297, 1045, 1079; bzlib.c:160, 177-178, 194) and Oracle lines (FallbackSort.lean:45, 94-101; Quick.lean:302).",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T10:35:40Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T10:35:40Z",
+    "kind": "review",
+    "nonce": "3aed26482c9dd429",
+    "spec": "88de8ae2a2f886f7",
+    "spec_rev": "93b573a111d6a82db97b98af669d491748e72d56",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/fallbackQSort3/e1",
