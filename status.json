@@ -1,19 +1,43 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T10:45:01Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T10:50:11Z",
-    "kind": "work",
-    "nonce": "6f82f41a27c2fbba",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b1f4-643e-75a0-84d6-fb23f238e604",
+      "turns": 1
+    },
+    "at": "2026-12-26T10:51:20Z",
+    "debug": {
+      "detail": "fallbackQSort3 currently proves return with an input-dependent existential fuel bound but exports no Spec.lean/entry_spec. The full fallbackSort memory safety and termination invariants are not yet proved.",
+      "kind": "task",
+      "verify_log": "check-task: fallbackQSort3: ok (L1)\ncheck-task: fallbackSort: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "Prove a callable fallbackQSort3 specification with a uniform fuel bound, then prove fallbackSort radix, bucket, doubling, and reconstruction invariants to reach L1; functional Oracle refinement remains for L2 and above.",
     "spec": "9f300fb07149915a",
-    "spec_rev": "d59b8e891581b6a1ca96f8be7986c8cb1655cdf2",
+    "summary": "Committed 0848265f: proved fallbackSort_stack, a 2912-byte bound for the whole lifted entry, and recorded the precise L1 blocker. Checked with the required combined command: \"check-task: fallbackQSort3: ok (L1)\" and \"check-task: fallbackSort: ok (L0)\". Git status is clean; origin/master...HEAD changes only the two allowed fallbackSort files.",
     "worker": "imlvts/corey-sol2"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/fallbackSort/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "0848265fd63758f2fb0e03a4398445b8cb2ecec2",
+    "number": 274,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "9f300fb07149915a",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/274"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/fallbackSort",
