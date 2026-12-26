@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -24,7 +24,16 @@
     "summary": "generateMTFValues (compress.c:119-231) is proved to L1 on the bridge track. The function's memory safety and termination are proved for the whole lifted function: theorem generateMTFValues_safe (fn/generateMTFValues/Proof.lean). It takes makeMaps_e.Spec for the callee, StackRoom E c.m 272 once, and Hyps E c. Hyps covers: EState live, writable, 8-aligned, >= 1704 bytes, with defined inUse bytes; ptr/mtfv = arr1 and block = arr2 as pointer fields; nblock + 2 < 2^31; arr1 4-aligned with room for nblock u32 and nblock+1 u16, ptr[i] <= nblock; block bytes defined and marked in inUse; three distinct objects; yy's address c.a = E.stackPlace c.m 256 with c.a + 256 < 2^64. Its axioms are only [propext, Classical.choice, Quot.sound]. The proof is split per block across Mem/Arith/Init/Flush/Search/Iter/Loop/Proof.lean; it covers the ptr/mtfv aliasing through the invariant |out| + zPend <= i, the termination of the MTF search through a permutation invariant, the RUNA/RUNB loops by strong induction, every nsw bound, and the ptrtoint difference. New Example.lean: a concrete call (block 'abba', nblock = 4) meets Hyps (theorem hyps) and the makeMaps_e Spec (mm), so safe instantiates generateMTFValues_safe; its #guards run the lifted code to mtfv = [0,2,0,2,3], nMTF = 5, mtfFreq = [2,0,2,1], matching the Oracle's generateMtf. With exactly 272 free stack bytes it returns; with 256 it stops with Stop.stack (the bound is tight). The results record says level L1, stack 272, terminates = true, theorems [generateMTFValues_safe, generateMTFValues_stack], uses [makeMaps_e], with preconditions, blocked and follow-ups. Checks run: `sh -c 'projects/bzip2/bridge/check-task.sh generateMTFValues'` printed `check-task: generateMTFValues: ok (L1)` with exit 0, on the final committed state (after the Example and record update). `lake build +fn.generateMTFValues.Example` completed with no warnings in the function's files; #print axioms on hyps, safe, mm, no_stop and room_short gives [propext, Classical.choice, Quot.sound]. git status is clean. git diff --stat origin/master...HEAD touches only projects/bzip2/bridge/fn/generateMTFValues/*.lean (Lifted.lean unchanged) and projects/bzip2/bridge/results/generateMTFValues.toml.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T10:02:00Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T10:02:00Z",
+    "kind": "work",
+    "nonce": "9a625447121a459a",
+    "spec": "8f68377231de63cf",
+    "spec_rev": "adc02d6e9bc32368de42eafc2f29ceafd5f96e3a",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/generateMTFValues/e1",
