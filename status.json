@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet3",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -20,7 +20,16 @@
     "summary": "One change is needed, in `LoopAt`. The first-half theorems themselves are fine.\n\n**Checked**\n- The task's check passes: `check-task: mainSort: ok (L0)`, exit 0. The record lists no theorems, so the check verifies none of them itself.\n- `#print axioms` on `mainSort_radix`, `mainSort_radix_lifted` and `sort?_eq_rest` gives only `propext`, `Classical.choice`, `Quot.sound`.\n- `mainSort_radix` runs the blocks of `Lifted.lean` from the entry to `bb357`, and `mainSort_radix_lifted` is about `lifted`.\n- The hypotheses are ones `BZ2_blockSort` can meet (the four objects, the quadrant offset, the budget, `10000 <= n <= 900000`).\n\n**To fix: `LoopAt` cannot hold again after a trip that calls `mainQSort3`**\n`LoopAt.memory` says `mm = mem E m A X`, so `mm.size = m.size + 4`. `mainQSort3` is a `frame` with six `alloca`s. `killStack` marks them dead but leaves them in memory, so memory grows by 6 on every call. The second half therefore cannot prove `LoopAt (i+1)` from `LoopAt i`. `LoopAt 0` is true, which is why nothing in this PR fails. Details and the fix are in the comment.\n\nI checked this with a scratch file outside the repository:\n- `LoopAt ... mm \u2192 mm.size = m.size + 4` is provable.\n- Running the real `mainQSort3.lifted` with `lo = 0`, `hi = 1` and a stubbed `mainSimpleSort`, on a memory of 1 object, returns ok with 7 objects, the 6 new ones dead.\n\n**Not required**\n`Hyps.stack` covers only `mainSort`'s own 3392 bytes. `mainQSort3`'s six arrays take another 1296 (3 \u00d7 416 + 3 \u00d7 16), so the second half will need `StackRoom E m (3392 + 1296)`. It can add that as its own hypothesis, since it implies this one. Putting it in `Hyps` now would also be reasonable, since `BZ2_blockSort`'s proof will have to supply it either way.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T08:39:58Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T08:39:58Z",
+    "kind": "work",
+    "nonce": "eaae11bfefe8ba49",
+    "spec": "eecd2708062e3790",
+    "spec_rev": "e0652d1f2c07820c62ba54fee771c7fe2d70d11b",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-compress/mainsort-radix/e1",
