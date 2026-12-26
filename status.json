@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Committed 5e19e453: proved L1 termination of lifted bsPutUInt32 under the staged bsW writer preconditions, its zero-byte stack bound, and a zero-stack example. Checked upstream compress.c:82-89, git diff --check, allowed-file scope, and reviewer command: 'check-task: bsPutUInt32: ok (L1)'.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T08:29:58Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T08:29:58Z",
+    "kind": "review",
+    "nonce": "98284a8908250a4c",
+    "spec": "5b7cc48e5b2c05dd",
+    "spec_rev": "975d7242e042d71bc71a4ba0500cc32a34a5b818",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/bsPutUInt32/e1",
