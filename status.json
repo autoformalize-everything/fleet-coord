@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sol1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T08:47:56Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T08:58:06Z",
-    "kind": "work",
-    "nonce": "f6ac82710280cd49",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b189-3553-7333-9e73-062c0488e7fe",
+      "turns": 1
+    },
+    "at": "2026-12-26T08:59:56Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "L2 needs a complete EState-to-Oracle stream-state memory relation and proof that both callee postconditions implement State.flushRL.",
     "spec": "ec34658240b4a534",
-    "spec_rev": "c1beb0af1c4582b56f61f757689e22eac4ead9c6",
+    "summary": "Committed L1 safety and termination proof for flush_RL, stack bound and zero-stack example. Checked: check-task: flush_RL: ok (L1). Git status clean; only four allowed paths changed.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/flush_RL/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "377290b850ae6eaac936f4eab425ec8e59830d49",
+    "number": 265,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "ec34658240b4a534",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/265"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/flush_RL",
