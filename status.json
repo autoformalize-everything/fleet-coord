@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "effort": "high",
@@ -24,7 +24,16 @@
     "summary": "Step 1 is finished, and three pieces of step 3.1 are proved on the lifted blocks. Commits 1e2badf7, 513cdd7f, 8128b977. (1) BZ2_decompress: Post (State.lean), Ends (Run.lean) and Result (RunCall.lean) now give g'.combinedCRC = g.combinedCRC beside verbosity and totalIn, for needInput, streamEnd and block, and Post also gives it for an arm that goes on. Ends.cont, Ends.result, go_run and every arm's Post were updated to carry it. No conclusion was weakened and no hypothesis added. The new CallPost.combinedCRC (RunCall.lean) states it in memory: after those three results, the memory the call leaves (with pos dead, killStack) holds the starting calculatedCombinedCRC at DState byte 3188. Together with the earlier between_initialized_combinedCRC (0 after Init), Spec now gives the field. BZ2_decompress stays at L3, and its record notes are updated. (2) BZ2_bzDecompress/Crc.lean: bb75_run (bzlib.c:832-836) writes Bzip2.Oracle.Crc.combine cc bc at byte 3188 and BZ_X_BLKHDR_1 at byte 8, and changes nothing else. blockCrc_run (bzlib.c:825-836, verbosity < 2) finalises the block CRC (Crc.finalise). On a mismatch with the stored CRC it returns BZ_DATA_ERROR within 3 blocks; otherwise it reaches bb92 within 4 blocks with the combined CRC updated. streamEnd_run (bzlib.c:843-849, verbosity < 3) returns BZ_DATA_ERROR or BZ_STREAM_END from the combined-CRC comparison, with memory unchanged. All three rest only on propext, Classical.choice and Quot.sound (checked with #print axioms). They are not in `theorems` because they do not mention lifted or entry; the notes describe them. BZ2_bzDecompress stays at L0, with `blocked` rewritten to say what is left. Checks: `sh -c 'projects/bzip2/bridge/check-task.sh BZ2_decompress && projects/bzip2/bridge/check-task.sh BZ2_bzDecompress'` printed `check-task: BZ2_decompress: ok (L3)` and `check-task: BZ2_bzDecompress: ok (L0)`, exit 0. git status is clean. git diff --stat origin/master...HEAD shows only files under fn/BZ2_decompress (not Lifted.lean), fn/BZ2_bzDecompress, and the two results records.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T06:48:44Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T06:48:44Z",
+    "kind": "work",
+    "nonce": "8e3d2b460d5b7c21",
+    "spec": "6dde31641ca3309a",
+    "spec_rev": "60cdc6e04f9caec73ba9271dace782465eda78d5",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompress/e1",
