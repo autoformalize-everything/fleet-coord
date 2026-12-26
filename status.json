@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 0848265f: proved fallbackSort_stack, a 2912-byte bound for the whole lifted entry, and recorded the precise L1 blocker. Checked with the required combined command: \"check-task: fallbackQSort3: ok (L1)\" and \"check-task: fallbackSort: ok (L0)\". Git status is clean; origin/master...HEAD changes only the two allowed fallbackSort files.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T10:58:55Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T10:58:55Z",
+    "kind": "work",
+    "nonce": "2dde18d7801a5ebd",
+    "spec": "9f300fb07149915a",
+    "spec_rev": "f99fca819f3f7e1366ca7c2983208f2370c9a2a0",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/fallbackSort/e1",
