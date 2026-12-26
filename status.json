@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "The main loop of mainSort (blocksort.c:868-1010) is proved on the lifted blocks: one trip from LoopAt i to LoopAt (i + 1), then all 256, then the return. Main theorems, in projects/bzip2/bridge/fn/mainSort/: BucketsTrip.lean: `trip` (from LoopAt i the code reaches LoopAt (i + 1) with the Oracle's next state, or the return block with a negative budget where the Oracle's loop ends with none), `trips` (every trip from i on), `main_loop` (from LoopAt 0 the function returns ok, and memory holds what the Oracle's sort? returns: the rotation map with budget >= 0, or none with budget < 0). (1) BucketsSmall.lean `step1_run`: the small buckets, with mainQSort3 only through mainQSort3.Spec (`sort_call`, BucketsCall.lean) and the early return. (2) BucketsScan.lean `step2_run`: copyStart, signed copyEnd, both scans; assertions 1006 and 1007 hold. 1007 uses the sortedness facts of proofs/ (BucketsRel.lean `scan_1007`). (3) BucketsQuad.lean `step3_run`: the marks, shifts, quadrant values with the 34 extra entries, the skip on trip 255; assertion 1002 holds. (4) BucketsShell.lean and BucketsBudget.lean `quick_budget`: the budget mainQSort3 leaves is at least -2^31, which its Hyps.budget_ge needs. Proved for every block up to 900000 bytes, not assumed: each Shell pass keeps the array sorted with the previous gap, so one insertion makes at most 3276 comparisons, and at most five insertions run between two looks at the budget. Hypotheses of the theorems: State.lean's Hyps; verbosity < 4 (as in mainSort_radix); `Callee` (mainQSort3 meets its Spec, stack room for its frame, and the global incs is a live object of its own holding the gaps); and for `trip` and `trips` also `QuadLt`, that quadrant values are below 2^16. LoopAt does not state QuadLt, and mainQSort3.Hyps.quad_lt needs it. State.lean is unchanged: `trip` proves QuadLt is kept, `quadLt_init` that it holds at the start, and `main_loop` does not assume it. Checked on the final commit 2fd75a0b: `sh -c 'test -f projects/bzip2/bridge/fn/mainSort/Buckets.lean && projects/bzip2/bridge/check-task.sh mainSort'` printed `check-task: mainSort: ok (L0)`, exit 0. #print axioms on trip, trips, main_loop, quick_budget, step1_run, step2_run and step3_run gives [propext, Classical.choice, Quot.sound] for each. git status is clean, and git diff --stat origin/master...HEAD lists only the ten files fn/mainSort/Buckets*.lean. The blocksort.c line references in the nine new files were compared with the source, and four wrong ones were fixed.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T16:42:40Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T16:42:40Z",
+    "kind": "review",
+    "nonce": "367b959e00c53fed",
+    "spec": "cf031975f3fdd30b",
+    "spec_rev": "b9cabc879bfd7276e4a40e24f0007aa26d0e1b0a",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-compress/mainsort-buckets/e1",
