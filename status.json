@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Committed bc5e22c3: proved zero-byte stack safety for all runs and unchanged-memory return when lo = hi; recorded honest L0. Checked: check-task: fallbackSimpleSort: ok (L0). Git status clean; origin/master...HEAD changes only four allowed files.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T08:36:57Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T08:36:57Z",
+    "kind": "review",
+    "nonce": "434a570dfcc2b2f9",
+    "spec": "9e1478ddf2bf0f33",
+    "spec_rev": "45b58c330582eeb32f49c4aea0ec39d556fc22fa",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/fallbackSimpleSort/e1",
