@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet3",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T09:26:12Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T09:56:21Z",
-    "kind": "work",
-    "nonce": "10d9786b5b2a22da",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-6",
+      "reason": "exit",
+      "session": "46e77b2d-c53f-4967-bd6c-28a16547c9c8",
+      "turns": 1
+    },
+    "at": "2026-12-26T10:00:38Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing left for this task. For the task that joins the sections: Written is stated against Oracle.Compress.Stream.writeMap with inUseArr c (the 256 flags of c.inUse), so it has to match that with the Oracle block's inUse array; after returnCut, return_block (State.lean) finishes the run. Followups: the lemmas that are not about sendMTFValues (Goes, gepn, addn, idx8, setWidth32_byte in WriteBase.lean) belong in the shared library.",
     "spec": "a0199b7690fe34c2",
-    "spec_rev": "07ea1aa0bc4a1580ea1fd4129bc7cafb399e3aaf",
+    "summary": "Proved everything the task lists. Main theorem: Bzip2.Bridge.Fn.sendMTFValues.write_sect (bridge/fn/sendMTFValues/Write.lean): for every Env E with bsW.Spec E (E.call \"bsW\"), WriteSect E (fun c _ m => Written m c). From the cut Coded (compress.c:494), for every call that meets State.lean's AtCoded, the run reaches the return within 3000000 blocks and changes only writeWrites. Written says: the memory holds a bit writer (Z, buff, live) that is exactly the Oracle's writeMap, writeSelectors, writeLengths and writeSymbols applied to the writer at the cut, and Z.length = (bitLen - lastBits) / 8, lastBits being the width of the last symbol's code (what Stream.Compress.Block.writeBlock returns). Every bsW goes through its Spec. The fast track (bb2410, 50 calls) and the slow loop write the same bits (group_goes in WriteSym.lean). AssertH 3006 and 3007 are never reached, so nothing is assumed about BZ2_bz__AssertH__fail. No hypothesis beyond AtCoded and bsW.Spec. Pieces: WriteBase.lean, WriteMap.lean, WriteSel.lean, WriteLen.lean, WriteSym.lean. Checked: `sh -c 'test -f projects/bzip2/bridge/fn/sendMTFValues/Write.lean && projects/bzip2/bridge/check-task.sh sendMTFValues'` printed `check-task: sendMTFValues: ok (L0)`, exit 0; `#print axioms write_sect` gives [propext, Classical.choice, Quot.sound]; git status is clean and `git diff --stat origin/master...HEAD` lists only the six Write*.lean files. The results record is unchanged (L0, theorems = []), as the task says, so the check does not inspect write_sect itself; the axioms were checked by hand.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/bridge-compress/send-write/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "be44a93f3546f3aa52790a466e8a4dbe5fdd1adc",
+    "number": 271,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "a0199b7690fe34c2",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/271"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/bridge-compress/send-write",
