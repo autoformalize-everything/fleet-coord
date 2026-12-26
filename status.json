@@ -4,32 +4,20 @@
   "failed_at": "2026-12-26T08:47:52Z",
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-6",
-      "reason": "exit",
-      "session": "77ffdeda-e2f6-4cfe-8832-d281feaf3e17",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-26T12:24:43Z",
-    "epoch": 4,
-    "outcome": "success",
-    "progress": "Nothing is left for this task. Follow-ups outside its files, in the record's notes: prove the budget bound from the facts mainQSort3 has; add Linked/mainSimpleSort.lean; move the general lemmas into the shared library.",
-    "spec": "272b6ea10d9eedb7",
-    "summary": "mainSimpleSort goes from L0 to L4, with terminates = true. This takes option 2 of the review (prove a higher level), so `blocked` is now empty. mainSimpleSort_refines (L2, L3): the lifted function returns with no undefined behaviour, and the memory changes only in ptr's words and *budget, which are the Oracle simpleSort's; the only hypothesis about the callee is mainGtU.Spec, and its precondition is proved at every call. mainSimpleSort_correct (L4): chained with Shell.simpleSort_spec, the places lo..hi are rearranged and, unless the budget is negative, in the order of Spec.Bwt.le. entry_spec: entry meets the exported Spec. mainSimpleSort_stack (0 bytes) is unchanged. The review's four points are preconditions of the theorems, listed in the record: the incs table and hi - lo + 1 <= 2391484, separation of ptr's and budget's objects from the others, ptr entries < n and d <= 15, and -2^31 <= the Oracle's final budget. That last one is not proved for the library's own callers: the notes say so and give a paper argument, with a count made by a script, that they meet it. Checked: `bridge/check-task.sh mainSimpleSort` printed `check-task: mainSimpleSort: ok (L4)` (29 s). #print axioms gives only propext, Classical.choice and Quot.sound for all four theorems. The #guards of Example.lean run the lifted code with the lifted mainGtU and the generated incs, with no stack, and compare the memory with the Oracle's. git diff --stat origin/master...HEAD shows only fn/mainSimpleSort/* and results/mainSimpleSort.toml, and nothing is untracked. bridge/verify.sh (the whole track) was not run.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T13:26:35Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T13:26:35Z",
-    "kind": "review",
-    "nonce": "57b703411e685cf1",
-    "spec": "272b6ea10d9eedb7",
-    "spec_rev": "3751918da95c6158d6a169de23e8a4e41bed02f2",
+    "at": "2026-12-26T13:29:16Z",
+    "comments": [],
+    "epoch": 5,
+    "outcome": "approve",
+    "reviewed_sha": "359a731a2faa6ad36df50b335a8a6ca23d5ee5fe",
+    "summary": "The required check passes (L4). The refinement theorem runs the lifted mainSimpleSort, applies the named Oracle simpleSort, uses mainGtU.Spec at each call, and proves a finite return bound. The L4 theorem chains the Oracle result to the existing Spec proof. The recorded preconditions match the theorems and appear attainable by the C callers. The budget bound for those callers remains an informal argument in the notes and is appropriately identified as a follow-up.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/mainSimpleSort/e2",
     "draft": false,
