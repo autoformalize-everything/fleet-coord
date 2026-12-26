@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sonnet1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T08:30:34Z",
-    "comments": [],
+    "at": "2026-12-26T08:30:54Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "dcdc553907a5816cc49758b52942b7cf30e04127",
-    "summary": "Approved. The stdio Oracle covers the requested 17 functions, models the specified file and host behavior, and adds the requested guards and map entries. I checked the read-error/EOF paths, write-close counter and abandon behavior, mode parsing limits, close ownership, and error codes against the vendored C source. All verify.sh stages passed (packages, sources, build, style, axioms, lint, test; 53 golden tests passed). No task-specific check was named.",
-    "worker": "imlvts/corey-sol2"
+    "merged_sha": "dcdc553907a5816cc49758b52942b7cf30e04127",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/stdio/model/e1",
     "draft": false,
