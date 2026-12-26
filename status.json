@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "cli": "codex",
@@ -26,7 +26,16 @@
     "summary": "The required check passes, and the proof applies the lifted function, the named Oracle, and the proved callee spec. The L4 claim still excludes valid calls through object-identity preconditions that the C API does not require.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T13:35:05Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T13:35:05Z",
+    "kind": "work",
+    "nonce": "7c4a72218067c03d",
+    "spec": "bb66c200b6ea3644",
+    "spec_rev": "76da1ba67c01c7bad1465ddd0b1b968f1f0d3d4a",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/copy_input_until_stop/e1",
