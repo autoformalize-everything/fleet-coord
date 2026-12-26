@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Proved and recorded BZ2_bzDecompress_stack with a 16-byte bound on all inputs. The wrapper check reported \"check-task: BZ2_bzDecompress: ok (L0)\". Committed as 72094554 and bca8cfdf; git status is clean and origin/master...HEAD changes only the allowed Stack.lean and results record.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T05:11:16Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T05:11:16Z",
+    "kind": "work",
+    "nonce": "42988bad62cedd13",
+    "spec": "6dde31641ca3309a",
+    "spec_rev": "c092938435b2fc5ad538d5ad307595cb654fedc9",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompress/e1",
