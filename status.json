@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "flush_RL moved from L1 to L4, as the review asked: prove the refinement against State.flushRL through the callees' Specs instead of recording a blocker. New fn/flush_RL/Layout.lean holds the partial view: estBytes and after m sb so bk bo n0 T, with the EState's nblock, inUse, blockCRC, state_in_ch (chWord: 256 for none) and state_in_len taken from the Blocks.State T, and the block's bytes from position n0 on. It also holds Hyps for both branches. On the pending branch (S.rl.ch = some c) the hypothesis is add_pair_to_block.Hyps on S.rl. On the empty branch it is Empty: state_in_ch = 256, and nblock/blockCRC/inUse hold S.rl's. Proof.lean: flush_RL_refines (L3). Given Callees E (exactly add_pair_to_block.Spec and init_RL.Spec), for every fuel, (lifted E (fuel+3) (.mem sb so)).run m = .ok ((), after m sb so bk bo S.rl.block.size S.flushRL.rl). The statement applies the Oracle function, and the proof composes the two callees' Posts (mem_pending, mem_empty). Also flush_RL_spec (L4), which chains that with Bzip2.Proofs.Rle.Split.addPairToBlock_block/_crc_inUse and Crc.updateByte_eq_spec, written per branch with Bzip2.Spec.Rle1.pair and Bzip2.Spec.Crc.crcUpdate in the statement. Spec.lean: Pre/Post/Spec, entry_run, entry_spec (fuel >= 3). Example.lean, both branches with E.stack = 0: on the empty branch, `hyps` proves Hyps and a #guard checks the result; on the pending branch (add_pair_to_block's example, run with both callees' lifted entries), #guards check after and the field bytes. The record now has level L4, the oracle, uses = [add_pair_to_block, init_RL], the four theorems, every precondition in words, terminates = true and blocked = \"\". Checked: `sh -c 'projects/bzip2/bridge/check-task.sh flush_RL'` prints `check-task: flush_RL: ok (L4)` with exit 0. `git status` is clean after the commit (d48524eb), and `git diff --stat origin/master...HEAD` touches only projects/bzip2/bridge/fn/flush_RL/{Example,Layout,Proof,Spec,Stack}.lean and projects/bzip2/bridge/results/flush_RL.toml. I re-read the C citations (bzlib.c:133-134, 168, 178, 198, 251-256, 264-282, 385), Lifted.lean:63/68, and oracle-map.tsv:13/17.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T09:58:27Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T09:58:27Z",
+    "kind": "review",
+    "nonce": "78628dd7c7510edb",
+    "spec": "ec34658240b4a534",
+    "spec_rev": "054bad4e1f0f3a7eff065c8318f15fef2e708e38",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/flush_RL/e1",
