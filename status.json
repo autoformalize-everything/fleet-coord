@@ -1,19 +1,43 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T11:46:14Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T11:51:24Z",
-    "kind": "work",
-    "nonce": "66b832c5681023da",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b22c-6f00-7c72-ba90-007cc48c899f",
+      "turns": 1
+    },
+    "at": "2026-12-26T11:53:35Z",
+    "debug": {
+      "detail": "The copying iteration through bb14, bb49 and bb55 still needs an invariant for memory writes, pointer movement, signed state_out_pos increment, and low/high total_out carry. The two exit proofs do not establish L1 for the general call.",
+      "kind": "task",
+      "verify_log": "check-task: copy_output_until_stop: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "Prove the copying loop safe and terminating, with exact output bytes and updated stream fields; then add the full caller-facing Spec and entry_spec and raise the record to L1.",
     "spec": "93bfd0c163bb0ed8",
-    "spec_rev": "a90d40511397d82ea435afce268fdd08a11dbc8e",
+    "summary": "Committed fb5c7772: proved both immediate exits of copy_output_until_stop with unchanged memory, plus its zero-byte stack bound. Checked: `check-task: copy_output_until_stop: ok (L0)`. Git status is clean; git diff --stat origin/master...HEAD lists only the three allowed files.",
     "worker": "imlvts/corey-daybreak1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/copy_output_until_stop/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "fb5c77727327c04512dccf9eff1e1b0c3520936a",
+    "number": 279,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "93bfd0c163bb0ed8",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/279"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/copy_output_until_stop",
