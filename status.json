@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Proved codes_count_asserts: lifted blocks bb2110 and bb2113 take the successful branches for assertions 3002 and 3003 (compress.c:455-458), leaving memory unchanged. Committed as 376b435b. Checked: `check-task: sendMTFValues: ok (L0)`; `#print axioms` reported `[propext, Classical.choice, Quot.sound]`; git status was clean and origin/master...HEAD changed only Codes.lean.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T09:55:02Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T09:55:02Z",
+    "kind": "work",
+    "nonce": "cec49f2fe30c0dd4",
+    "spec": "d2681647d58b1208",
+    "spec_rev": "054bad4e1f0f3a7eff065c8318f15fef2e708e38",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-compress/send-codes/e1",
