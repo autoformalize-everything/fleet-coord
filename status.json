@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-6",
-      "reason": "exit",
-      "session": "6163b31d-bae5-4785-8a66-52f55a87c059",
-      "turns": 1
+      "model": "claude-opus-5-6"
     },
-    "at": "2026-12-26T10:15:34Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing left for this finding.",
-    "spec": "454c6722bd80947d",
-    "summary": "Classification: a bug in what this task may change (the task's `oracle_bug` category), here in Png.Decoder, not an oracle/decoder disagreement. input.bin is an Adam7 1-bit grey 17x655369 image with an empty IDAT, so rowSizes has 1,228,819 entries. Png.Decoder.Zlib.decompress takes rows.sum, and Lean core's List.sum compiled to a non-tail-recursive foldr, which overflowed the stack under ASan. libpng accepts the height (limit 1,000,000, png.c:276-277) and rejects the file (recorded outcome 00); a progressive read whose IDATs end before the zlib stream does errors at pngpread.c:425. Fix (decoder/Png/Decoder/Zlib.lean): added sumTR (reverse then foldl) and a proven @[csimp] lemma sum_eq_sumTR : @List.sum = @sumTR, so the compiled code runs in constant stack while the definitions, and the proofs about them, are unchanged. Added tests/vectors/fuzz-78d666c9dd11.{png,out} and its README row. The vector checks the outcome only: lake test passed it before the fix too (272/272), so it does not guard the stack overflow. Checked: fuzz/build/decoder_diff input.bin exits 0 (it overflowed before). A scan of the call graph of the generated C for Png/Decoder found that sum as the only recursive cycle before the fix and none after (Png/Oracle had none). 1,000,000-row images with truncated data (1, 8 and 16 pixels wide) run to completion in decoder_diff with exit 0. `sh projects/libpng/tools/verify.sh`: packages, sources, build, style, axioms, lint, test all ok, `verify: ok`, `libpng_tests: ok: 272 vectors ... 272 passed, 0 failed`. origin/master (three bzip2-only commits) was merged afterwards; no file under projects/libpng changed with it.",
-    "worker": "imlvts/corey-sonnet3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T10:16:24Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T10:21:33Z",
-    "kind": "review",
-    "nonce": "e28dd2e8aad95ae4",
-    "spec": "454c6722bd80947d",
-    "spec_rev": "0c7425df3c582bc63add3f7918a208f8d485ad34",
+    "at": "2026-12-26T10:22:26Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "7744b36dfcb5719bcfd831bd05f8f7452d4cb0c5",
+    "summary": "The change does what the task asks; I ask for no changes.\n\nClassification: correct. This is a stack overflow in Png.Decoder's compiled code, not a disagreement about the format. input.bin is an Adam7 1-bit grey 17x655369 image with an empty IDAT, so `rowSizes` has 1,228,819 entries (recomputed from the pass sizes), and `decompress` summed them with core's non-tail-recursive `List.sum`.\n\nFix: `sum_eq_sumTR` is a proven `@[csimp]` lemma placed before the only compiled uses of `List.sum` (`readImage`, `decompress`; the other use, in `readLoop`, is a termination measure). Definitions and proofs are unchanged. Only files in the task's paths changed.\n\nWhat I ran:\n- `tools/verify.sh`: packages, sources, build, style, axioms, lint and test all ok; 272 vectors passed, 0 failed.\n- `fuzz/build.sh` on scratch copies with master's and this branch's Zlib.lean. On input.bin, master's `decoder_diff` reports the ASan stack-overflow; the branch exits 0.\n- 1,000,000-row images with truncated IDAT data (1 pixel wide non-interlaced, 8 wide interlaced): overflow on master, exit 0 on the branch. 150,001 IDAT chunks, and a height of 1,000,001: exit 0 on both.\n- `tests/tools/record.sh --check fuzz-78d666c9dd11`: the recording is reproduced from libpng. The vector is byte-identical to input.bin.\n\nClaims checked against the source:\n- png.c:276-277 sets the default limits, png.c:2034 enforces the height, and PNG_USER_HEIGHT_MAX is 1000000, so libpng accepts this height.\n- pngpread.c:420-425: a non-IDAT chunk before the zlib stream ends is the error \"Not enough compressed data\", matching the recorded `00`.\n- pngpread.c:496-606 is `png_process_IDAT_data`, as the doc of `readImage` cites.\n- \"More than a million rows\" within the default limits holds for Adam7, whose passes add up to more rows than the height.\n- The README's statement that the vector does not guard the stack depth is candid, and the task does not require such a guard.\n\nNot blocking, outside this finding: with the overflow gone, a tall image with complete data is slow in the decoder. 1x20000 takes 0.5 s, 1x40000 1.9 s and 1x80000 6.8 s in `decoder_diff`, so roughly quadratic, and complete 1,000,000-row images (1x1000000 non-interlaced, 8x1000000 interlaced) did not finish in 60 s. Times at 20000 and 40000 rows are the same on master, so this change did not cause it, and `read_diff` takes 0.14 s at 40000 rows, which points to the decoder rather than the oracle. I did not locate the cause. It may surface as a fuzzer timeout and deserves a follow-up. The author's 1,000,000-row runs used truncated data only, as their summary says.\n\nOptional: the sample summary line in tests/vectors/README.md still says 271 vectors (240 png); it is now 272 (241 png).",
     "worker": "imlvts/corey-opus"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/fuzz-findings/decoder/78d666c9dd11/e1",
     "draft": false,
