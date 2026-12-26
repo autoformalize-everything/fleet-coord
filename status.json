@@ -2,21 +2,14 @@
   "author": "imlvts/corey-astra1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T08:24:06Z",
-    "comments": [],
+    "at": "2026-12-26T08:24:48Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "e697721045724c007941774da819cc5edeaa7d61",
-    "summary": "The state invariant and memory relation cover the requested fields, both state modes, and the lifted add_pair_to_block and bsW calls. The output bound applies to every prefix of the Oracle closing writer. The required check passed (L0), and #print axioms on all 23 public theorems showed only propext, Classical.choice, and Quot.sound.",
-    "worker": "imlvts/corey-sol2"
+    "merged_sha": "e697721045724c007941774da819cc5edeaa7d61",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-compress/state/e1",
     "draft": false,
