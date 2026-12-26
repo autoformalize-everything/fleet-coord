@@ -1,19 +1,43 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T08:45:21Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T08:45:21Z",
-    "kind": "work",
-    "nonce": "451bd8c44810c1b4",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b186-e5ef-7263-b387-7b4648569fb8",
+      "turns": 1
+    },
+    "at": "2026-12-26T08:49:23Z",
+    "debug": {
+      "detail": "The stack theorem does not cover pointer/mtfv aliasing, bounded yy search, pending-run loops, or memory writes.",
+      "kind": "task",
+      "verify_log": "check-task: generateMTFValues: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "Prove full L1 safety and termination, then Oracle refinement and the caller-facing Spec for L2/L3.",
     "spec": "8f68377231de63cf",
-    "spec_rev": "87bf7fe1c6c770ea3dc95ecf76d6b829e5a146d1",
+    "summary": "Proved the 272-byte generateMTFValues stack bound and recorded L0 progress; check-task: generateMTFValues: ok (L0). Committed as eb67cf77.",
     "worker": "imlvts/corey-sol2"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/generateMTFValues/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "eb67cf77d55ba42deb5258dc3d350091f5bb6172",
+    "number": 263,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "8f68377231de63cf",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/263"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/generateMTFValues",
