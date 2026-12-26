@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Added the Oracle for libbz2's stdio layer (projects/bzip2/oracle/Bzip2/Oracle/Stdio.lean, namespace Bzip2.Oracle.Stdio) under the task's names, over Stream.Compress and Stream.Decompress. A File is a value (input, pos, failAt, written, output script, error flag, std, closed); Host gives stdin, stdout and the one fopen/fdopen result. Every C function in the task's table other than myfeof returns a Reply with the *bzerror code, result, Handle, File and Alloc; no partial def, and the loops take fuel. The module header says what is modelled, what is not, what C leaves undefined, and why each stdio assumption is allowed. Added #guard tests (tests/Bzip2/Test/Stdio.lean) and filled oracle/fit/notes for the 17 rows of trial/oracle-map.tsv (myfeof and BZ2_bzflush 'exact', the rest 'part'); no other row changed. Checked: `sh -c projects/bzip2/tools/verify.sh` on the final text exits 0 with 'verify: packages/sources/build/style/axioms/lint/test: ok' and 'verify: ok'. git status is clean and the diff against origin/master is those three files. Also ran a scratch differential test (not committed): the unmodified upstream/bzlib.c built with its stdio and malloc calls redirected to a C copy of the File model, against the Oracle compiled natively, on random call sequences with read failures, scripted write failures, failed allocations, truncated and corrupted streams and block-sized writes; the traces (codes, results, output hashes, file state, live allocations) were identical on every line compared (seeds 1, 2, 11, 12, 13, 21; about 69,800 lines). It exercises the model of File as I wrote it in C, not glibc's stdio.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T08:24:11Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T08:24:11Z",
+    "kind": "review",
+    "nonce": "b7aa2d65fec08f04",
+    "spec": "2f2fb8a0d7be427b",
+    "spec_rev": "4be13ef698929299f55db62b5f14a912aa36dc5e",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/stdio/model/e1",
