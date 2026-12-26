@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "mmed3 (blocksort.c:581-592) taken to L3 on the bridge track. fn/mmed3/Proof.lean: mmed3_refines proves that for bytes a, b, c < 256 (BitVec.ofNat 8) the lifted single block returns the fully defined byte BitVec.ofNat 8 (med3 a b c), with med3 the Oracle's private Bzip2.Oracle.Compress.MainSort.med3 (via open private), memory unchanged, with fuel + 1; sgt_zext turns the icmp sgt of zero-extended bytes into the Nat comparison. Spec.lean: Pre/Post/Spec and entry_spec (fuel >= 1) for the only caller mainQSort3 (blocksort.c:656-659, fn/mainQSort3/Lifted.lean:772), plus callArgs_ofBitVec to put loaded BitVec 8 arguments into the Spec's form. Stack.lean: mmed3_stack, stack = 0 (no alloca, no call). Example.lean: the four select paths run with E.stack = 0, the stop with no fuel, and the UB of an undefined argument. Record results/mmed3.toml: level L3, terminates = true, uses = [] (no callees), preconditions listed, L4 blocked because there is no Oracle \u2291 Spec theorem for med3 (only med3_mem/med_mem at proofs/Bzip2/Proofs/Compress/MainSort/Quick.lean:66,71, which stay inside the Oracle; spec/ has no median, pivot or quicksort). Checked: `sh -c 'projects/bzip2/bridge/check-task.sh mmed3'` printed `check-task: mmed3: ok (L3)` with exit 0; git status is clean; git diff --stat origin/master...HEAD touches only fn/mmed3/{Example,Proof,Spec,Stack}.lean and results/mmed3.toml.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T08:51:27Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T08:51:27Z",
+    "kind": "review",
+    "nonce": "c5938082ebb8a5f8",
+    "spec": "33b783f19e888982",
+    "spec_rev": "c1beb0af1c4582b56f61f757689e22eac4ead9c6",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/mmed3/e1",
