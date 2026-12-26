@@ -1,19 +1,43 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T17:16:25Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T17:26:36Z",
-    "kind": "work",
-    "nonce": "ed4d8c47a5fbee67",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b35a-babe-7cc0-8dcc-288ba93ddf14",
+      "turns": 1
+    },
+    "at": "2026-12-26T17:29:15Z",
+    "debug": {
+      "detail": "fallbackSort.Spec currently guarantees defined in-range fmap words but no zero witness, so it cannot discharge the final AssertH 1003.",
+      "kind": "task",
+      "verify_log": "check-task: mainSort: ok (L4)\ncheck-task: fallbackSort: ok (L1)\ncheck-task: BZ2_blockSort: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "L1 safe-return proof remains. It needs a zero witness in ptr after fallbackSort, then a composed proof of the entry branches and final search; L2-L4 remain after that.",
     "spec": "6607b98021e862ee",
-    "spec_rev": "4b9d4c48985e89c90517b2bef99249b3c7aa038b",
+    "summary": "Committed 2e4897b2: proved the 4704-byte BZ2_blockSort stack bound and recorded the L1 blocker. Required checks: mainSort: ok (L4); fallbackSort: ok (L1); BZ2_blockSort: ok (L0). Final BZ2_blockSort recheck: ok (L0). Git worktree clean; only two allowed files changed.",
     "worker": "imlvts/corey-sol1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/BZ2_blockSort/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "2e4897b2e2c79b0ed8652dbb0b87920da03d4de1",
+    "number": 290,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "6607b98021e862ee",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/290"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_blockSort",
