@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 0edc30d5: proved failure-free read probe and refill invariants, plus successful fwrite byte accounting. Checked the required verifier: 'verify: ok'; tests reported 'bzip2-tests: 53 passed, 0 skipped, 0 failed'. The worktree is clean and only the allowed Stdio.lean differs from origin/master.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T09:00:13Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T09:00:13Z",
+    "kind": "work",
+    "nonce": "23ceedaeb6c2ecc6",
+    "spec": "41ff99097e7db479",
+    "spec_rev": "47a2ee7182804a974d9c2f71331bf066c62de47c",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/stdio/proofs/e1",
