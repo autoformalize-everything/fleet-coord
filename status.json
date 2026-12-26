@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T08:04:21Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T08:19:41Z",
-    "kind": "work",
-    "nonce": "b53b092ab29d9287",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-6",
+      "reason": "exit",
+      "session": "44653ba3-206d-4063-a37e-08077ff23f8c",
+      "turns": 1
+    },
+    "at": "2026-12-26T08:23:12Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing left in this task.",
     "spec": "2f2fb8a0d7be427b",
-    "spec_rev": "fdb667e84c121061bd024fe64ebdb4b61dc7213b",
+    "summary": "Added the Oracle for libbz2's stdio layer (projects/bzip2/oracle/Bzip2/Oracle/Stdio.lean, namespace Bzip2.Oracle.Stdio) under the task's names, over Stream.Compress and Stream.Decompress. A File is a value (input, pos, failAt, written, output script, error flag, std, closed); Host gives stdin, stdout and the one fopen/fdopen result. Every C function in the task's table other than myfeof returns a Reply with the *bzerror code, result, Handle, File and Alloc; no partial def, and the loops take fuel. The module header says what is modelled, what is not, what C leaves undefined, and why each stdio assumption is allowed. Added #guard tests (tests/Bzip2/Test/Stdio.lean) and filled oracle/fit/notes for the 17 rows of trial/oracle-map.tsv (myfeof and BZ2_bzflush 'exact', the rest 'part'); no other row changed. Checked: `sh -c projects/bzip2/tools/verify.sh` on the final text exits 0 with 'verify: packages/sources/build/style/axioms/lint/test: ok' and 'verify: ok'. git status is clean and the diff against origin/master is those three files. Also ran a scratch differential test (not committed): the unmodified upstream/bzlib.c built with its stdio and malloc calls redirected to a C copy of the File model, against the Oracle compiled natively, on random call sequences with read failures, scripted write failures, failed allocations, truncated and corrupted streams and block-sized writes; the traces (codes, results, output hashes, file state, live allocations) were identical on every line compared (seeds 1, 2, 11, 12, 13, 21; about 69,800 lines). It exercises the model of File as I wrote it in C, not glibc's stdio.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/stdio/model/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "dcdc553907a5816cc49758b52942b7cf30e04127",
+    "number": 253,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "2f2fb8a0d7be427b",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/253"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/stdio/model",
