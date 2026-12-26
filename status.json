@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "init_RL is at L1, which is its highest level (trial/oracle-map.tsv:13 gives it no Oracle function), with terminates = true and stack = 0. New files in fn/init_RL/: State.lean defines Hyps (m[sb]? = some o, o is live and writable, so % 8 = 0 for the align-8 store at offset 96, and so + 100 <= size) and the exact memory afterwards (after/newBytes: two writeBytes of encode 32 256 at so+92 and encode 32 0 at so+96). It also has lemmas for callers: newBytes_size, newBytes_get, after_sb, after_ne and after_size. Proof.lean: init_RL_returns, (lifted E (fuel+1) (.mem sb so)).run m = .ok ((), after m sb so o), and init_RL_safe, the L1 statement with k = 1. Spec.lean: Pre/Post/Spec in the AGENTS.md form, plus entry_run and entry_spec (fuel >= 1). Stack.lean: init_RL_stack with bound 0. Example.lean: Hyps holds for a concrete EState; #guards check the run's memory, the bytes [0,1,0,0] and [0,0,0,0], and that other bytes are unchanged; no_fuel shows k = 1 is the least; a misaligned EState (byte 12) gives UB, so the alignment precondition is needed. results/init_RL.toml lists every precondition. Checked: `sh -c 'projects/bzip2/bridge/check-task.sh init_RL'` printed `check-task: init_RL: ok (L1)`, exit 0. git status is clean, and git diff --stat origin/master...HEAD shows only fn/init_RL/{Example,Proof,Spec,Stack,State}.lean and results/init_RL.toml.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T08:38:23Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T08:38:23Z",
+    "kind": "review",
+    "nonce": "1a4d282dcfbb9ebb",
+    "spec": "1039ce83fc8392d2",
+    "spec_rev": "e0652d1f2c07820c62ba54fee771c7fe2d70d11b",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/init_RL/e1",
