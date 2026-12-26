@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T10:21:34Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T10:52:49Z",
-    "kind": "work",
-    "nonce": "b0fc8ea6367e8534",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "9a3ddbe9-fe52-46dd-9fe4-99c4cd96d4f8",
+      "turns": 1
+    },
+    "at": "2026-12-26T10:56:17Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing left for this task. Follow-ups outside its files are in the record's notes: (1) move killStack_get/killStack_old/bytesOf_killStack and StateMem's Reach/Unchanged into the shared library; (2) Linked/sendMTFValues.lean (Library.link meets the Spec); (3) BZ2_compressBlock must establish Room.",
     "spec": "c67674fa55814d68",
-    "spec_rev": "e95e75901f2f6fa28719caf28091859337983301",
+    "summary": "sendMTFValues on the bridge track at L4 (terminates = true, stack = 5312, uses bsW, BZ2_hbMakeCodeLengths, BZ2_hbAssignCodes). Proof.lean: sendMTFValues_refines joins entry_reaches and the three proved sections (choose_sectK, codes_sectK, write_sectK) under frame. Under Hyps, Room and StackRoom E m 5312, with the three callees given only by their Specs, the lifted function returns within fuelBound blocks, and the memory is the same for every fuel past that. That memory holds (a) in zbits[0..numZ), bsBuff and bsLive the Oracle's writer: writeMap/writeSelectors/writeLengths/writeSymbols over choose mtfv (nInUse+2), with all bytes but the last symbol's out of the buffer, as Block.closeBlock needs; (b) choose's tables in len, code, selector and selectorMtf; (c) every byte outside callWrites (numZ, bsBuff, bsLive, selector, selectorMtf, len, code, rfreq, len_pack, zbits from numZ on) unchanged, and only dead objects added. EndToEnd.lean: sendMTFValues_spec (L4) chains this with Proofs.Huffman.Tables.choose_lengths and choose_code_getElem: each table is a Spec.Huffman.Complete code and code[t][v] = Spec.Huffman.code. Through the writers' theorems, each symbol's bits are Spec.Huffman.codeword. Spec.lean: Spec and entry_spec. Stack.lean (generated, one lemma per block): sendMTFValues_stack, 96 + 5216 = 5312. Example.lean: #guard runs on the block \"A\" with the lifted callees. The writer and tables are the Oracle's; it returns with 5312 bytes of room and stops with Stop.stack at 5296. Small changes to the earlier parts: SectK names each section's bound; writes_oracleWrite now takes Inputs; WriteLen's alpha_bounds is renamed start_alpha_bounds because it clashed with ChooseBase's. Checked: `sh -c 'projects/bzip2/bridge/check-task.sh sendMTFValues'` from a cold build printed `check-task: sendMTFValues: ok (L4)` and exited 0. `git status` is clean. `git diff --stat origin/master...HEAD` lists only files under projects/bzip2/bridge/fn/sendMTFValues/ and results/sendMTFValues.toml (11 files). The C line citations in the record were re-read against upstream/compress.c and bzlib.c.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/sendMTFValues/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "4b1a438157186d36c1ed6fef55541277143a0400",
+    "number": 275,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "c67674fa55814d68",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/275"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/sendMTFValues",
