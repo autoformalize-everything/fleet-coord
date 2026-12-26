@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "fallbackQSort3 is at L3 (was L1). Proved for every bucket the lifted function is called with: the words of fmap after the call are exactly those of the Oracle's FallbackSort.quickSort on the arrays the memory holds, a permutation of the old ones and unchanged outside the bucket. The theorem is Bzip2.Bridge.Fn.fallbackQSort3.fallbackQSort3_refines (fn/fallbackQSort3/Safe.lean). Spec (Spec.lean) keeps everything it said, adds that conclusion quantified over the held arrays, and adds no hypothesis; entry_spec proves it of the lifted entry. No listed theorem is missing. fallbackSimpleSort.Spec is used unchanged. New file Oracle.lean holds the one-iteration equations of the Oracle's loops; Part.lean and Loop.lean carry the Oracle's array through scanLo, scanHi, part, vswap1, vswap2 and the stack (empty pushes dropped). Outside fallbackQSort3: one pattern in fn/fallbackSort/Loop.lean discards the new conjunct, and results/fallbackSort.toml has its statements that this change made false corrected (its level stays L1). Checked: ran the task's four-function check command; output: 'check-task: fallbackSimpleSort: ok (L3)', 'check-task: fallbackQSort3: ok (L3)', 'check-task: fallbackSort: ok (L1)', 'check-task: mainSort: ok (L4)', exit 0. The check's theorems.log shows fallbackQSort3_refines resting on [propext, Classical.choice, Quot.sound]. git status is clean; git diff --stat origin/master...HEAD lists 8 files, all in the allowed paths. Commit b45936d5.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T20:37:11Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T20:37:11Z",
+    "kind": "review",
+    "nonce": "045c36fde95fda9e",
+    "spec": "4aee2d89d23ad4dd",
+    "spec_rev": "2cb8359e1f13fcb072bf064028dc1e8bdf46823e",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-compress/fallback-quick/e1",
