@@ -2,21 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T11:46:11Z",
-    "comments": [],
+    "at": "2026-12-26T11:46:31Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "74849b9039e576acd3ba32b76286683baf586116",
-    "summary": "The L2 proof matches the compiled BZ2_bzflush: it returns 0, preserves memory for every pointer, and applies Bzip2.Oracle.Stdio.bzflush directly. The recorded preconditions and termination claim match the theorems. The required check passes: check-task: BZ2_bzflush: ok (L2).",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "74849b9039e576acd3ba32b76286683baf586116",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzflush/e1",
     "draft": false,
