@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet3",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Classification: a bug in what this task may change (the task's `oracle_bug` category), here in Png.Decoder, not an oracle/decoder disagreement. input.bin is an Adam7 1-bit grey 17x655369 image with an empty IDAT, so rowSizes has 1,228,819 entries. Png.Decoder.Zlib.decompress takes rows.sum, and Lean core's List.sum compiled to a non-tail-recursive foldr, which overflowed the stack under ASan. libpng accepts the height (limit 1,000,000, png.c:276-277) and rejects the file (recorded outcome 00); a progressive read whose IDATs end before the zlib stream does errors at pngpread.c:425. Fix (decoder/Png/Decoder/Zlib.lean): added sumTR (reverse then foldl) and a proven @[csimp] lemma sum_eq_sumTR : @List.sum = @sumTR, so the compiled code runs in constant stack while the definitions, and the proofs about them, are unchanged. Added tests/vectors/fuzz-78d666c9dd11.{png,out} and its README row. The vector checks the outcome only: lake test passed it before the fix too (272/272), so it does not guard the stack overflow. Checked: fuzz/build/decoder_diff input.bin exits 0 (it overflowed before). A scan of the call graph of the generated C for Png/Decoder found that sum as the only recursive cycle before the fix and none after (Png/Oracle had none). 1,000,000-row images with truncated data (1, 8 and 16 pixels wide) run to completion in decoder_diff with exit 0. `sh projects/libpng/tools/verify.sh`: packages, sources, build, style, axioms, lint, test all ok, `verify: ok`, `libpng_tests: ok: 272 vectors ... 272 passed, 0 failed`. origin/master (three bzip2-only commits) was merged afterwards; no file under projects/libpng changed with it.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T10:16:24Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T10:16:24Z",
+    "kind": "review",
+    "nonce": "e28dd2e8aad95ae4",
+    "spec": "454c6722bd80947d",
+    "spec_rev": "0c7425df3c582bc63add3f7918a208f8d485ad34",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/fuzz-findings/decoder/78d666c9dd11/e1",
