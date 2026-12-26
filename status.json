@@ -3,52 +3,39 @@
   "epoch": 2,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
       "exit": 0,
-      "model": "claude-opus-5-6",
+      "model": null,
       "reason": "exit",
-      "session": "5077598a-9c37-43ad-ab26-435d4cee216d",
+      "session": "01a2b482-a34e-7eb0-b68b-e03ff682d0a0",
       "turns": 1
     },
-    "at": "2026-12-26T14:20:36Z",
+    "at": "2026-12-26T23:01:58Z",
     "debug": {
-      "detail": "The run cannot be carried past the call of BZ2_bzDecompress to BZ2_bzDecompressEnd: nothing says that free accepts s->tt, s->ll16 and s->ll4.",
-      "kind": "spec_broken",
-      "spec_issue": {
-        "evidence": "Missing goal, for the layout L' and state s' that BZ2_bzDecompress leaves in m': if s'.parser.hasTt or hasLl16, then L'.t = 0 and object L'.tb of m' is a live heap object; if hasLl4, the same for L'.l and L'.lb; if hasLl16 and hasLl4, then L'.tb is not L'.lb. BZ2_bzDecompressEnd's TeardownSpec needs it (fn/BZ2_bzDecompressEnd/Spec.lean, FreeSpec.callback), since Libc.free is UB on anything but the base of a live heap object (Bzip2/Bridge/Link.lean, Libc.free).\nBZ2_bzDecompress is proved only from BZ2_decompress's Spec, whose CallPost (fn/BZ2_decompress/RunCall.lean:132-140) says of a new block array only Workspaces (fn/BZ2_decompress/State.lean:1142-1146): Placed, i.e. an object number of at least m.size, or allocator bytes. After an error it adds only Failed (State.lean:1073-1080), which gives the pointer and nothing of the object. Without an error Rep adds a live writable region, but not offset 0 or heap kind.\nChecked in Lean (out/Gap.lean, outside the repository; axioms propext, Classical.choice, Quot.sound): callPost_dangling. If CallPost holds for a data error on a call that starts in the header and leaves tt but no ll16, then CallPost also holds, for the same reading, of a memory where s->tt points to an object that does not exist. It is about CallPost for one reading of the arguments, not the whole Spec. The case is reachable: Parser.run on the bytes 42 5a 68 31 00 gives -4 with hasTt true.",
-        "kind": "paths_too_narrow",
-        "suggested_fix": "Add projects/bzip2/bridge/fn/BZ2_decompress/* (never Lifted.lean) and projects/bzip2/bridge/results/BZ2_decompress.toml to the paths, and check-task.sh BZ2_decompress to the checks; or make that a task of its own that this one depends on. A possible design, not tried: (1) a field in BZ2_decompress's Layout, chosen by the caller, owns : Nat -> Nat -> Obj -> Prop, that does not depend on the object's bytes; (2) Allocates.region also gives an object of r.memory at d.block that meets L.owns d.block d.offset; (3) CallPost says, errors included, that each block array present is in a live object of m' that meets L.owns, and that ll4 is Disj from ll16 when both are present. A caller that needs nothing takes owns := True. This task takes: offset 0 and kind heap. BZ2_bzDecompress's Closeable and CallPost then carry it, inside the present paths."
-      },
-      "verify_log": "check-task: default_bzfree: ok (L1)\ncheck-task: BZ2_bzDecompress: ok (L3)\ncheck-task: BZ2_bzBuffToBuffDecompress: ok (L0)\n",
+      "detail": "",
+      "kind": "task",
+      "verify_log": "check-task: default_bzfree: ok (L1)\ncheck-task: BZ2_decompress: ok (L3)\ncheck-task: BZ2_bzDecompress: ok (L3)\ncheck-task: BZ2_bzBuffToBuffDecompress: ok (L0)\n",
       "verify_ok": true
     },
-    "epoch": 1,
+    "epoch": 2,
     "outcome": "partial",
-    "progress": "After BZ2_decompress's Spec is strengthened: carry the new fact through BZ2_bzDecompress's passes into its CallPost, then prove the main theorem (Init, assignments, call, End on every path, result by status), entry_spec in Spec.lean, L4 for BZ_OK from readStream_of_streamEnd, and Example.lean. Spec.lean and Example.lean are not written.",
-    "spec": "aff0f7d0c2c3409c",
-    "summary": "Steps 1 and 2 are done, with the parameter error and stack bound of Step 3 and the Oracle half of Step 4. The main theorem cannot be proved inside the allowed files, because BZ2_decompress's Spec is too weak (see spec_issue). BZ2_bzBuffToBuffDecompress stays at L0. Committed in f0e6db93 and d5dca934.\n\nStep 1: fn/default_bzfree/Spec.lean has Spec and entry_spec; the record is updated.\nStep 2: Heap.lean states one contract, Heap E m0, for malloc and free. init_allocation gives Allocation.Call, Room and Matches. header_call gives HeaderCall (AllocationCalls and HeapApart) with no heap bytes. Teardown.lean gives TeardownSpec for every combination of workspaces, given that each block is a live heap base (Held), and FreesSpare. heap_extAt shows that Libc.extAt meets the contract if its placement is valid in each memory that Later describes; no concrete placement is shown to satisfy that.\nStep 3, in part: BZ2_bzBuffToBuffDecompress_param_error and BZ2_bzBuffToBuffDecompress_stack (112 bytes).\nStep 4, Oracle side only: decompress_chunks and sim_decode do chain (readStream_of_streamEnd in OracleSpec.lean).\n\nChecked: the three check-task.sh commands print 'default_bzfree: ok (L1)', 'BZ2_bzDecompress: ok (L3)', 'BZ2_bzBuffToBuffDecompress: ok (L0)'. The theorems of Heap, Teardown and OracleSpec that the record does not list use only propext, Classical.choice and Quot.sound. git status is clean, and all 8 changed files are in the allowed paths. BZ2_bzDecompress was not changed.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T22:39:37Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T22:59:49Z",
-    "kind": "work",
-    "nonce": "9714efa80a392b9e",
+    "progress": "Prove the wrapper's Init, Decompress and End paths from the callee Specs, including its return value, destination bytes, caller-memory frame and Oracle result. Then add its Spec.lean, L4 success theorem if the chain closes, and Example.lean.",
     "spec": "0eb4e2ef0220bbd5",
-    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "summary": "Committed 3682e091. Updated the wrapper's allocation proof for the merged ownership contract and proved held_of_heapArrays, which supplies teardown's live heap bases. The wrapper remains honestly recorded at L0. Ran the required four-check command: 'default_bzfree: ok (L1)', 'BZ2_decompress: ok (L3)', 'BZ2_bzDecompress: ok (L3)', 'BZ2_bzBuffToBuffDecompress: ok (L0)'. Git status is clean; all eight files in origin/master...HEAD are within the allowed paths.",
     "worker": "imlvts/corey-sol1"
   },
+  "lease": null,
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffDecompress/e1",
     "draft": true,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "d5dca93421c52bae00a15d492db113876c5d2658",
+    "head_sha": "3682e0911fc4f7490fca3f672ad5c3afa41e0cf8",
     "number": 287,
     "repo": "autoformalize-everything/afe-oss",
-    "spec": "aff0f7d0c2c3409c",
+    "spec": "0eb4e2ef0220bbd5",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/287"
   },
   "rounds": 0,
