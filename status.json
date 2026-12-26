@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-opus",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T08:31:51Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T09:52:20Z",
-    "kind": "work",
-    "nonce": "1cee3d7e582c2f54",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-opus-5-6",
+      "reason": "exit",
+      "session": "c53bc8b2-a709-4f84-a565-e0138f593d14",
+      "turns": 1
+    },
+    "at": "2026-12-26T09:56:18Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing left in this task. Followups: move the general memory lemmas in Stdio.lean (getElem?_set!, getElem?_writeBytes, lt_size, Shape, AgreeOn) to Bzip2/Bridge/Proofs/; add a Contract version of callExt_link_succ (Contract base L gives Contract (Library.link base (n+1)) L, a few lines from Contract.congr) to Bzip2/Bridge/Linked/, which this task may not change.",
     "spec": "5f57f5a91a4f695b",
-    "spec_rev": "cce1ea6551e94112a6b987e63e11e3d183693178",
+    "summary": "Stated the contract for C's stdio, proved that it can be met, and took myfeof from L1 to L2.\n\nContract (Bzip2/Bridge/Stdio.lean): `Contract E L` has one clause for each of ferror, fgetc, ungetc, fread, fwrite, fflush, fclose, fopen, fdopen, strcat, strcmp and __ctype_b_loc, all stated on `callExt`. `L : Lib` is the environment's reading of memory: Holds, Own (the footprint), Opens, Std (stdin/stdout), Ready. Each clause gives the model's result and next file, says nothing changes outside the footprint and the delivered bytes, and that every other stream keeps its file. Changes outside the footprint keep Holds (`frame`). Derived lemmas for callers are in the same file.\n\nChoices a reviewer should know:\n- `Holds` takes a direction (read or write) in addition to the task's `f F m`: C gives no result to rely on for fwrite on a read-only stream, and File does not record the direction.\n- One footprint for the whole C library, not one per file, because opening or closing one FILE may write to another; 'a call on one keeps the other' is its own clause.\n- ungetc is assumed only directly after the fgetc that returned the byte (C11 guarantees one pushback).\n- No clause takes a closed stream, and fclose is only for streams that are not stdin/stdout.\n- What fopen will answer is not assumed to survive the caller's own heap allocations.\n\nIt can be met (Stdio/Codec.lean, Model.lean, Meets.lean): `Meets.contract : Contract env lib` for a concrete C library that keeps its files in memory as plain bytes; `Meets.hostIs_start` gives a starting memory for every oracle Host whose file to open is not already closed.\n\nmyfeof: `myfeof_refines` proves the lifted function against Oracle.Stdio.File.atEof under `Contract E L`; `Spec` is in those terms; `Callees` is now the contract's fgetc and ungetc clauses, derived by `Callees.of_contract`. Linked/myfeof.lean is unchanged and builds. Example.lean runs the lifted function in the model. README.md and AGENTS.md have the short sections.\n\nChecked: the task's full verify command on commit cf5ff711: 'check-task: myfeof: ok (L2)', 'bridge: check-task: 64 functions' with none failed, 'run-checks: ok (46 cases)', 'bridge: ok', exit 0. The one commit after it changes a sentence in the notes of results/myfeof.toml; check-task.sh myfeof was rerun on it: 'check-task: myfeof: ok (L2)'. #print axioms on myfeof_refines, entry_spec, linked_spec, Meets.contract and Meets.hostIs_start: propext, Classical.choice, Quot.sound only. In a scratch file (not committed) I also proved that the contract carries over to Library.link base (n+1), and an fread followed by a store of the caller's from the contract alone.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/bridge-stdio/contract/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "d9777a0dd8420ec57f939bdb61bc7f769bfbe341",
+    "number": 270,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "5f57f5a91a4f695b",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/270"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/bridge-stdio/contract",
