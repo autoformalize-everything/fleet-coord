@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "bsPutUChar (compress.c:93-97, the single call bsW(s, 8, (UInt32)c) at compress.c:96) proved at L4 on the bridge track, modularly through bsW's Spec (uses = [\"bsW\"], bsW is at L4). fn/bsPutUChar/Proof.lean: bsPutUChar_refines assumes only Fn.bsW.Spec E (E.call \"bsW\") about the Env, plus bsW's Hyps for (s, 8, c) and StackRoom E m 0. It shows the lifted run returns in 1 block with any extra fuel and leaves exactly Fn.bsW.after, and that the Oracle writer of the result is BitWriter.writeByte c of the old writer (the oracle function itself). bsPutUChar_spec chains this with Bzip2.Proofs.Compress.Writer.writes_writeByte (Spec bits = old bits ++ written 8 c) and reads_readNat. The width and value fields of Hyps hold for every byte (byte_n_pos, byte_n_le, byte_v_lt). Spec.lean: callArgs, Pre, Post, Spec and entry_spec (fuel >= 1). Stack.lean: bsPutUChar_stack with CallsFit [(\"bsW\", 0)], stack = 0. Example.lean: bsW's example EState with bsPutUChar(s, 0x5A) in an Env whose bsW is the lifted bsW, Hyps proved (not vacuous), #guards checking the run equals after and the writeByte writer, and the stack bound reached with zero room. Checked: `sh -c 'projects/bzip2/bridge/check-task.sh bsPutUChar'` printed `check-task: bsPutUChar: ok (L4)` and exited 0. `git status` is clean, and `git diff --stat origin/master...HEAD` lists only projects/bzip2/bridge/fn/bsPutUChar/{Example,Proof,Spec,Stack}.lean and projects/bzip2/bridge/results/bsPutUChar.toml.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T08:19:11Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T08:19:11Z",
+    "kind": "review",
+    "nonce": "563c1520b4af73d6",
+    "spec": "3d5e47d31670dd8a",
+    "spec_rev": "fdb667e84c121061bd024fe64ebdb4b61dc7213b",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/bsPutUChar/e1",
