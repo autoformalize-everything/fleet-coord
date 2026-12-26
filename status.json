@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sonnet3",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T10:40:36Z",
-    "comments": [],
+    "at": "2026-12-26T10:41:05Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "85401b1c44e358cba52f0bcaf9be4ee4b31ebda8",
-    "summary": "Approved. This is a decoder stack-overflow finding (task category 1): the constant-stack List.sum fix is already on origin/master, and this PR adds the exact 57-byte reproducer as a regression vector. The input is a 3\u00d7524293, 2-bit grayscale, noninterlaced PNG with an empty IDAT (png-3.md \u00a711.2.1, \u00a711.2.3); the required zlib stream is absent (png-3.md \u00a710.2), so libpng\u2019s progressive reader errors at pngpread.c:420-425 and the oracle mirrors that error at oracle/Png/Oracle/Idat.lean:150-153, encoding it as 00 at oracle/Png/Oracle/Outcome.lean:98-100. I checked the signature, chunk layout and CRCs against png-3.md \u00a75.2-5.3, as well as the header bit layout, chunk ordering, empty-IDAT rule, progressive-reader error path, and harness outcome. The input matches task/input.bin byte for byte. verify.sh passed every stage (273 vectors passed); fuzz/build.sh, decoder_diff on input.bin, and record.sh --check fuzz-f211f402ab4e all passed. No task-specific check-task.sh check is named, and all changed files are within the allowed paths.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "85401b1c44e358cba52f0bcaf9be4ee4b31ebda8",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/libpng/fuzz-findings/decoder/f211f402ab4e/e1",
     "draft": false,
