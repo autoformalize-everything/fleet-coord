@@ -2,20 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-6"
-    },
-    "at": "2026-12-26T10:03:51Z",
-    "comments": [],
+    "at": "2026-12-26T10:04:13Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "d9777a0dd8420ec57f939bdb61bc7f769bfbe341",
-    "summary": "DRAFT: full verify.sh still running; not final.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "d9777a0dd8420ec57f939bdb61bc7f769bfbe341",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-stdio/contract/e1",
     "draft": false,
