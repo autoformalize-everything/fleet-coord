@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-opus",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T16:48:11Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T17:08:22Z",
-    "kind": "work",
-    "nonce": "e6518e0c3394e785",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-opus-5-6",
+      "reason": "exit",
+      "session": "a244dc5e-94b8-4c7e-9b32-aeb95a7f31cc",
+      "turns": 1
+    },
+    "at": "2026-12-26T17:10:54Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing is left for the task. Follow-ups are in the record's notes: Linked/mainSort.lean, verb >= 4 (fprintf), general lemmas to move to the shared library, and Exact.MainSortSorts for every work factor.",
     "spec": "54c4a49f051a2cbf",
-    "spec_rev": "f9627cbc82acc9b223cdb3a9c3815f4bbc89eeda",
+    "summary": "mainSort is proved at L4 on the bridge track, for verb < 4, with mainQSort3.Spec as the only assumption about a callee. mainSort_refines: the lifted function returns within 2^44 blocks, with no UB and no failed assertion, and leaves the result of Oracle sort? for every work factor: the rotation map in ptr, or a negative Int32 budget where sort? gives none. In both cases the block's nblock bytes are unchanged and ptr, block, ftab and budget are still live, writable and as large. mainSort_correct (L4): a map it leaves lists the rotations as Bzip2.Spec.Bwt.sortedRotations. entry_spec: entry meets Spec from fuel 2^44. mainSort_stack: 4688 bytes (3392 for its arrays, 1296 for mainQSort3). Caller.lean proves that what is left meets fallbackSort's preconditions on its arrays (Args, Input), given that the block's object has 4 * nblock bytes, as arr2 has. To get a uniform fuel bound I changed the existing modules: Rank.lean gives each label a number that every step lowers, and Reach (RadixMem.lean) carries it; Gone, Spent and Ends now also say that the budget is an Int32 and the map has nblock entries. Two helper theorems that nothing uses any more (mainSort_radix_lifted, bucket_loop_returns) were removed. Checked: projects/bzip2/bridge/check-task.sh mainSort printed 'check-task: mainSort: ok (L4)', exit 0, in about 3 minutes. Example.lean takes about 1 minute of that: three interpreted runs on 10000-byte blocks, one sorted and one with the budget spent, both with exactly 4688 bytes of stack, and one with 4672 that stops with Stop.stack. git diff --stat origin/master...HEAD lists only fn/mainSort/* and results/mainSort.toml, and git status is clean.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/mainSort/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "35f3c1691d4fafa5e33b0bda1d23af1dd610fbc7",
+    "number": 289,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "54c4a49f051a2cbf",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/289"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/mainSort",
