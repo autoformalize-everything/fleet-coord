@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Proved the second section of sendMTFValues (compress.c:455-492) on the lifted blocks of fn/sendMTFValues/Lifted.lean. Committed as 6a64540b.\n\nTheorems:\n- `codes_sect` (Codes.lean): `CodeSect E` as State.lean states it, for every E with `BZ2_hbAssignCodes.Spec E (E.call \"BZ2_hbAssignCodes\")`. `BZ2_hbAssignCodes.entry_spec` proves that Spec for the lifted entry. It goes from `AtChosen` to `AtCoded`, writes only `codeWrites`, and takes at most 262502 blocks, a bound independent of the call.\n- `codes_count_asserts` (Codes.lean, from the previous attempt): assertions 3002 and 3003.\n- `codes_mtf` (CodesMtf.lean): the `pos` fill and the selector move-to-front loop; `selectorMtf` holds `selectorPositions c`.\n- `codes_tables` (CodesTables.lean): for each table, the min/max length scan, assertions 3004 and 3005, and the `BZ2_hbAssignCodes` call through its Spec; `code` holds `c.tables.code` for every table and symbol below alphaSize.\n- `writeSelectors_positions` (Codes.lean): `Compress.Stream.writeSelectors` appends the two counts, then the unary code of each entry of `selectorPositions c`.\n\nChecked, after the commit:\n- `sh -c 'test -f projects/bzip2/bridge/fn/sendMTFValues/Codes.lean && projects/bzip2/bridge/check-task.sh sendMTFValues'` printed `check-task: sendMTFValues: ok (L0)`, exit 0.\n- `#print axioms` on codes_sect, writeSelectors_positions, codes_count_asserts, codes_mtf and codes_tables reported `[propext, Classical.choice, Quot.sound]` for each.\n- `git status --short` was empty, and `git diff --stat origin/master...HEAD` lists only Codes.lean, CodesMtf.lean and CodesTables.lean under projects/bzip2/bridge/fn/sendMTFValues/.\n\nFollowups (lemmas kept in this task's files that could move): `le_foldl_max`, `foldl_max_le`, `foldl_min_le`, `le_foldl_min`, `zext8` and `bytesOf_set!` (CodesTables.lean) are general and could go to the shared library; `read_putSlots` (CodesTables.lean) could go beside `decode32_putSlots` in BZ2_hbAssignCodes/Spec.lean.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T10:15:37Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T10:15:37Z",
+    "kind": "review",
+    "nonce": "06e959ec7dcc380f",
+    "spec": "d2681647d58b1208",
+    "spec_rev": "0c7425df3c582bc63add3f7918a208f8d485ad34",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-compress/send-codes/e1",
