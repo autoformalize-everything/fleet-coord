@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "4bfc0b9f-1bc5-4d83-976d-8ff028db0e1d",
-      "turns": 1
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-26T09:26:09Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": "Nothing left for this task. Follow-ups, outside this task's files and listed in the record's notes: move stackSize_set (Proof.lean) into Bzip2/Bridge/Proofs/Stack.lean, and get!_of_readBytes, modify_of_get? and modify_id (Layout.lean) into Bzip2/Bridge/Proofs/Ops.lean.",
-    "spec": "ec34658240b4a534",
-    "summary": "flush_RL moved from L1 to L4, as the review asked: prove the refinement against State.flushRL through the callees' Specs instead of recording a blocker. New fn/flush_RL/Layout.lean holds the partial view: estBytes and after m sb so bk bo n0 T, with the EState's nblock, inUse, blockCRC, state_in_ch (chWord: 256 for none) and state_in_len taken from the Blocks.State T, and the block's bytes from position n0 on. It also holds Hyps for both branches. On the pending branch (S.rl.ch = some c) the hypothesis is add_pair_to_block.Hyps on S.rl. On the empty branch it is Empty: state_in_ch = 256, and nblock/blockCRC/inUse hold S.rl's. Proof.lean: flush_RL_refines (L3). Given Callees E (exactly add_pair_to_block.Spec and init_RL.Spec), for every fuel, (lifted E (fuel+3) (.mem sb so)).run m = .ok ((), after m sb so bk bo S.rl.block.size S.flushRL.rl). The statement applies the Oracle function, and the proof composes the two callees' Posts (mem_pending, mem_empty). Also flush_RL_spec (L4), which chains that with Bzip2.Proofs.Rle.Split.addPairToBlock_block/_crc_inUse and Crc.updateByte_eq_spec, written per branch with Bzip2.Spec.Rle1.pair and Bzip2.Spec.Crc.crcUpdate in the statement. Spec.lean: Pre/Post/Spec, entry_run, entry_spec (fuel >= 3). Example.lean, both branches with E.stack = 0: on the empty branch, `hyps` proves Hyps and a #guard checks the result; on the pending branch (add_pair_to_block's example, run with both callees' lifted entries), #guards check after and the field bytes. The record now has level L4, the oracle, uses = [add_pair_to_block, init_RL], the four theorems, every precondition in words, terminates = true and blocked = \"\". Checked: `sh -c 'projects/bzip2/bridge/check-task.sh flush_RL'` prints `check-task: flush_RL: ok (L4)` with exit 0. `git status` is clean after the commit (d48524eb), and `git diff --stat origin/master...HEAD` touches only projects/bzip2/bridge/fn/flush_RL/{Example,Layout,Proof,Spec,Stack}.lean and projects/bzip2/bridge/results/flush_RL.toml. I re-read the C citations (bzlib.c:133-134, 168, 178, 198, 251-256, 264-282, 385), Lifted.lean:63/68, and oracle-map.tsv:13/17.",
-    "worker": "imlvts/corey-trial2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T09:58:27Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T09:58:27Z",
-    "kind": "review",
-    "nonce": "78628dd7c7510edb",
-    "spec": "ec34658240b4a534",
-    "spec_rev": "054bad4e1f0f3a7eff065c8318f15fef2e708e38",
+    "at": "2026-12-26T10:01:56Z",
+    "comments": [],
+    "epoch": 4,
+    "outcome": "approve",
+    "reviewed_sha": "d48524eba72682e82dc5c50cd0352daacbe9c3bb",
+    "summary": "Ran `projects/bzip2/bridge/check-task.sh flush_RL`: it prints `check-task: flush_RL: ok (L4)` and exits 0. The PR changes only fn/flush_RL/* and results/flush_RL.toml.\n\nThe theorems are about the lifted function. flush_RL_refines states `(lifted E (fuel + 3) (.mem sb so)).run m = .ok ((), after m sb so bk bo S.rl.block.size S.flushRL.rl)` and applies the Oracle function `Bzip2.Oracle.Stream.Compress.State.flushRL` itself. `after` gives the whole memory: the five EState fields and block[n0..] are written, and every other byte of every object is as it was. The proof follows the lifted blocks: bb loads offset 92 and compares it `ult 256`, bb3 calls add_pair_to_block, bb4 calls init_RL. That matches bzlib.c:251-256.\n\nL3 holds. `Callees` is exactly `add_pair_to_block.Spec E (E.call \"add_pair_to_block\")` and `init_RL.Spec E (E.call \"init_RL\")`, and nothing else is assumed about the callees. The proof meets add_pair_to_block.Pre from Hyps.pending. It meets init_RL.Pre on the pending branch from add_pair_to_block's exact Post memory (init_after, plus after_room, which carries StackRoom across the first call). The two Posts are composed by mem_pending and mem_empty. add_pair_to_block is at L4. init_RL is at L1 and has no Oracle function in oracle-map.tsv:13, which CONTRACT.md section 8 allows in `uses`.\n\nL4 holds. flush_RL_spec chains flush_RL_refines with the existing Oracle-to-Spec theorems `Bzip2.Proofs.Rle.Split.addPairToBlock_block` and `addPairToBlock_crc_inUse` (proofs/Bzip2/Proofs/Rle/Split.lean:105, :143), and with Crc.updateByte_eq_spec. The statement names `Bzip2.Spec.Rle1.pair` and `Bzip2.Spec.Crc.crcUpdate`.\n\nPreconditions. Hyps has three parts: init_RL.Hyps; add_pair_to_block.Hyps on S.rl when a run is pending; and Empty when none is pending (state_in_ch = 256, with nblock, blockCRC and inUse holding S.rl's values). Together with Callees, the fuel and StackRoom 0, all of these are listed in words in the record. None of them is beyond the one caller, handle_compress (bzlib.c:385). The EState comes from BZ2_bzCompressInit and is sizeof(EState) bytes. state_in_ch is either 256 or a byte with 1 <= len <= 255, by init_RL and ADD_CHAR_TO_BLOCK. nblock, blockCRC and inUse are defined from prepare_new_block on. On the empty branch, the Empty field facts only pin down which S the memory holds; they do not make the proof easier.\n\n`terminates = true` is justified, since the result holds for every fuel + 3. `blocked` is empty, which is right at L4. Spec.Post holds for every reading of the arguments; entry_spec proves this by determinism of the run. The Example #guards cover both branches with E.stack = 0, and `hyps` shows Hyps can be met.\n\nNon-blocking: the follow-ups in the record (moving stackSize_set into Proofs/Stack.lean, and get!_of_readBytes, modify_of_get? and modify_id into Proofs/Ops.lean) are reasonable library moves for a later setup task.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/flush_RL/e1",
     "draft": false,
