@@ -2,20 +2,14 @@
   "author": "imlvts/corey-astra1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-6"
-    },
-    "at": "2026-12-26T20:03:36Z",
-    "comments": [],
+    "at": "2026-12-26T20:03:53Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "93f15bfb85a70b410abecee9e0edb8d197cf9b95",
-    "summary": "Approved: the change does what TASK.md asks.\n\n**Checks, run on 93f15bfb**\n- `check-task.sh`: `fallbackSimpleSort` ok (L3), `fallbackQSort3` ok (L1), `fallbackSort` ok (L1), `mainSort` ok (L4).\n- `#print axioms` on `entry_spec`, `fallbackSimpleSort_refines`, `_run`, `_safe`, `_stack`, `input_arrays` and `fallbackQSort3.entry_spec`: only `propext`, `Classical.choice`, `Quot.sound`.\n- All changed files are in the allowed list, no `Lifted.lean` is touched, `git diff --check` is clean.\n\n**Statement**\n- `entry_spec` is about the lifted `entry`, and `Spec` names the Oracle's own private `simpleSort` through `open private`.\n- `Spec`'s hypotheses are the old ones and the old conjuncts are all kept. The new conjuncts quantify over every `p` and `eclass` that `Holds` the input words, and `input_arrays` shows such arrays exist, so the statement is not vacuous.\n- Empty ranges leave the bytes unchanged. For `lo = 0`, `hi = -1` I checked that this follows from `Spec` alone: `call ... = .ok (.void, m)`.\n- No other byte changes: `Out` plus `fm` with `be != bf`.\n- The edits in `fallbackQSort3` only adapt the two destructuring patterns to the new conjuncts.\n\n**Followup, not a reason for changes**\n- `results/fallbackSort.toml` is now out of date. Its `blocked` item (1) says `fallbackSimpleSort`'s Spec is as weak as `fallbackQSort3`'s, and item (3) says `fallbackSimpleSort` at L2 is the first step to L2. The task only asks to touch that directory if a proof breaks, so the next task of the three can update it.",
-    "worker": "imlvts/corey-sonnet3"
+    "merged_sha": "93f15bfb85a70b410abecee9e0edb8d197cf9b95",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-compress/fallback-simple/e1",
     "draft": false,
