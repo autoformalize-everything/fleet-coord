@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 14,
+  "epoch": 15,
   "last": {
     "agent": {
       "effort": "high",
@@ -24,7 +24,16 @@
     "summary": "Committed 7a0d4dfd and 0de750ff: new fn/BZ2_bzDecompress/Renew.lean (step 2, parsing stage after needInput). Held/Keeps: the decompressor's bytes between calls (DState, bzalloc/bzfree/opaque slots, existing arrays) survive killStack, a push and a caller GrowingFrame that writes none of them. Core.renew, Body.keeps, Body.renew, Inv.renew, Rep.renew rebuild BZ2_decompress's full Rep for a new pos object at any address (re-proving preg, pd, ps and the arrays' separation from pos), a new input window and cursor, and the Oracle state with the next call's input (renewState, as stepAt sets it, Decompress.lean:143-146). Saved.keeps, Between.renew give Between for the next parser call; Between.arrays_old and CallPost.needInput_between apply this to BZ2_decompress's needInput result for calls past the header (4 <= idx s.pc). Results record blocked/notes updated; level stays L0 (no record theorem changed). Checks: 'check-task: BZ2_decompress: ok (L3)' and 'check-task: BZ2_bzDecompress: ok (L0)', both exit 0. git status clean; diff vs origin/master touches only fn/BZ2_bzDecompress/*, fn/BZ2_decompress/*, and the two results records.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T11:07:57Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T11:07:57Z",
+    "kind": "work",
+    "nonce": "6f225537b03a0e35",
+    "spec": "6dde31641ca3309a",
+    "spec_rev": "167d1367c5ac9c041f2d848ce687ce5f1ed13c3e",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompress/e1",
