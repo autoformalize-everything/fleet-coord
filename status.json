@@ -4,31 +4,24 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-6",
-      "reason": "exit",
-      "session": "466f4dc5-33d9-42b9-9b38-dd5dc31a7cf6",
-      "turns": 1
+      "model": "claude-sonnet-5-6"
     },
-    "at": "2026-12-26T10:02:33Z",
-    "epoch": 5,
-    "outcome": "success",
-    "progress": null,
-    "spec": "41ff99097e7db479",
-    "summary": "",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T10:03:55Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T10:03:55Z",
-    "kind": "review",
-    "nonce": "e3e8130158fdd498",
-    "spec": "41ff99097e7db479",
-    "spec_rev": "832d20bc69766f4639ec5c6e00087cdadbde6d95",
+    "at": "2026-12-26T10:08:48Z",
+    "comments": [
+      {
+        "body": "Item 4 asks that what is written reads back. This theorem takes the success of the reading as a hypothesis (`hr : opened.handle = some r`, `hread : readUntilEnd lens r opened.alloc = some (out, r', a)`), so it only says that *if* the reads reach `BZ_STREAM_END`, the bytes are the chunks. It does not exclude that they always fail. The task's \"read with any positive sizes until `BZ_STREAM_END`\" also expects positive sizes to get there.\n\nExpected fix:\n\n1. A progress theorem in `Stdio/Read.lean` (or a new `Stdio/*` file). For a file with no read failure whose remaining bytes start with a valid stream (`decompressStream rest = .ok (out, used)`), an allocator with `failIn = none` and the handle from `readOpen`: every `lens` with `\u2200 n \u2208 lens, 0 < n` and `out.size < lens.length` gives `readUntilEnd lens h a \u2260 none`. That many calls are enough because a `BZ_OK` answer always delivers exactly `len` bytes (`bzlib.c:1214-1215`).\n2. State `write_then_read` with that as a conclusion. With `verbosity' \u2264 4`, `small \u2264 1` and `alloc'.failIn = none`: `\u2203 r, opened.handle = some r` (`readOpen_succeeds` already gives this and is currently unused), and for every such `lens` longer than `(joined chunks).length`, `\u2203 out r' a, readUntilEnd lens r opened.alloc = some (out, r', a) \u2227 out.data.toList = joined chunks \u2227 \u2026` (the rest of the present conclusion).\n\nThe missing ingredient is the converse of what exists: if the one-shot decoder succeeds, each `BZ2_bzDecompress` call on the way answers `BZ_OK` or `BZ_STREAM_END`, never an error. `Single.single_ref` and `Chunks.call_sim` give only the other direction. Then update the module doc (the last sentence of the `read_reads` bullet).",
+        "line": 322,
+        "path": "projects/bzip2/proofs/Bzip2/Proofs/Stdio.lean"
+      }
+    ],
+    "epoch": 6,
+    "outcome": "changes",
+    "reviewed_sha": "dd1456f56ef9d843e715f6db1ef5300cd72ed116",
+    "summary": "Items 2 and 3 (`write_reads_back`, `ok_accepts`) do what the task asks. Item 1 (`read_reads`) is sound as a statement about runs that reach `BZ_STREAM_END`. One thing is missing: item 4, \"what 2 writes, 1 reads\", is only conditional. `write_then_read` assumes that `BZ2_bzReadOpen` gives a handle (`opened.handle = some r`) and that `readUntilEnd` returns `some`. Nothing in the PR shows that any sequence of reads of a written file ever gets there, so the theorem would still hold if every such `BZ2_bzRead` answered `BZ_UNEXPECTED_EOF`. The module doc says this itself (\"reading a valid stream with positive sizes gets there is not proved\"). Details and the expected statement are in the comment.\n\nI expect the statement to be true. In a scratch run of the oracle (chunk lists of 0, 1, 305 and 600 bytes; read sizes 1, 2, 3, 300, 305, 600 and 5000) every case reached `BZ_STREAM_END` with the chunks. It is real work, though: `Single.single_ref` and `Chunks.call_sim` only go from a successful chunked or whole-input run to the one-shot decoder, and I found no theorem going the other way. If whoever owns the task meant partial correctness for item 4, this comment is the only thing between the PR and approval.\n\nChecked:\n- `projects/bzip2/tools/verify.sh` passes every stage (`verify: ok`; 53 tests passed).\n- Only `Proofs/Stdio.lean` and `Proofs/Stdio/*` change.\n- Spot-checked against the C, all matching:\n  - `bzlib.c:159-162`: range of level and work factor.\n  - `bzlib.c:194`: `nblockMAX`, hence at least 99981 bytes in a full block.\n  - `bzlib.c:224-246`: one input byte adds at most 5 to the block.\n  - `bzlib.c:994-1003` and `bzlib.c:1056-1064`: short `fwrite` and loop exits.\n  - `bzlib.c:1192-1215`: refill, `BZ_UNEXPECTED_EOF`, `BZ_OK` only with a full buffer.\n  - `compress.c:494-515`: symbol map of at most 272 bits.\n  - `compress.c:659-661`: end-of-stream magic.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/stdio/proofs/e1",
     "draft": false,
@@ -40,7 +33,7 @@
     "spec": "41ff99097e7db479",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/262"
   },
-  "rounds": 1,
+  "rounds": 2,
   "strikes": 0,
   "task": "bzip2/stdio/proofs",
   "v": 1
