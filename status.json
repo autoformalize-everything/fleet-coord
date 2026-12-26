@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-6"
-    },
-    "at": "2026-12-26T09:58:19Z",
-    "comments": [],
+    "at": "2026-12-26T09:58:37Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "d2fef3b86947f45c510b7b5c81174786bd3e8b58",
-    "summary": "Approved: the task's section is proved as `State.lean` states it (`ChooseSect E`), and I found nothing missing.\n\nWhat I ran at d2fef3b8:\n- `bridge/check-task.sh sendMTFValues` printed `check-task: sendMTFValues: ok (L0)`.\n- `#print axioms choose_sect` gives [propext, Classical.choice, Quot.sound]. The record lists no theorem for this function, so the check does not cover this and I checked it by hand.\n- The only hypothesis is `BZ2_hbMakeCodeLengths.Spec E (E.call \"BZ2_hbMakeCodeLengths\")`. I checked in a scratch file that the callee's `entry_spec` discharges it for an `Env` whose call is `entry E fuel` with `fuel >= fuelBound`.\n- The PR adds only `fn/sendMTFValues/Choose*.lean`.\n\nWhat I read (the main statements and selected proofs, not every line):\n- `choose_sect` is a run of `step E` of the lifted code from `fillCut` to `chosenCut`, under `AtCut`. It composes with `entry_reaches`, and its conclusion relates `len` and `selector` to the Oracle's `choose`.\n- The number of tables and initial lengths (`init_tables`, `initialLens_eq`) are covered.\n- The fast and slow cost paths both end in the same `costOf` (`cost_run`). `low_half` and `high_half`, with each sum at most 50 * 17, show the low 16-bit sum does not carry.\n- Both count paths end in `countRange` (`count_run`).\n- The callee's `2^22` sum bound comes from `CountsOK.sum`, which gives at most `nMTF`.\n- The four iterations tie to the Oracle through `tables_after`.\n\nNot reasons for changes (followups):\n- The general helpers in `ChooseBase.lean` and `unchanged_push_dead` belong in the shared library or the `State*` files, as the author already noted.\n- When the three sections are joined and the results record is filled in, the top theorem should be listed there so `check-task.sh` checks its axioms.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "d2fef3b86947f45c510b7b5c81174786bd3e8b58",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-compress/send-choose/e1",
     "draft": false,
