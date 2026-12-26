@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 85eec6a9: proved empty_entry_skip, showing that an empty block bypasses the CRC updates and BZ2_blockSort from the lifted entry under Rep. The required checks reported: 'check-task: BZ2_blockSort: ok (L4)'; 'check-task: generateMTFValues: ok (L4)'; 'check-task: sendMTFValues: ok (L4)'; 'check-task: BZ2_compressBlock: ok (L0)'. Git status is clean; git diff --stat origin/master...HEAD lists four allowed BZ2_compressBlock files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T23:27:40Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T23:27:40Z",
+    "kind": "work",
+    "nonce": "2c151e249969489e",
+    "spec": "dc57c69191ee66b1",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_compressBlock/e1",
