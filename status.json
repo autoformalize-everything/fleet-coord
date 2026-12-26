@@ -3,21 +3,14 @@
   "epoch": 5,
   "failed_at": "2026-12-26T08:47:52Z",
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T13:29:16Z",
-    "comments": [],
+    "at": "2026-12-26T13:29:38Z",
+    "by": "admin",
     "epoch": 5,
-    "outcome": "approve",
-    "reviewed_sha": "359a731a2faa6ad36df50b335a8a6ca23d5ee5fe",
-    "summary": "The required check passes (L4). The refinement theorem runs the lifted mainSimpleSort, applies the named Oracle simpleSort, uses mainGtU.Spec at each call, and proves a finite return bound. The L4 theorem chains the Oracle result to the existing Spec proof. The recorded preconditions match the theorems and appear attainable by the C callers. The budget bound for those callers remains an informal argument in the notes and is appropriately identified as a follow-up.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "359a731a2faa6ad36df50b335a8a6ca23d5ee5fe",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/mainSimpleSort/e2",
     "draft": false,
