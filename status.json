@@ -2,21 +2,14 @@
   "author": "imlvts/corey-astra1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T08:35:58Z",
-    "comments": [],
+    "at": "2026-12-26T08:36:39Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "bd44f8fb3faf0b231b7cb55a205c50299c37cedd",
-    "summary": "The L3 proof matches the generated lift of bzlib.c:138-144 and applies the named Oracle function. Its memory, alignment, value, fuel, and stack assumptions are recorded and compatible with the library callers. The proof establishes return and unchanged memory; there are no library callees. The L4 blocker matches the bridge rules. Required check passed: check-task: isempty_RL: ok (L3).",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "bd44f8fb3faf0b231b7cb55a205c50299c37cedd",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/isempty_RL/e1",
     "draft": false,
