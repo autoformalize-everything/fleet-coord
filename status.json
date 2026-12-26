@@ -4,31 +4,44 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-6",
-      "reason": "exit",
-      "session": "62319818-24c0-4b28-abd7-7ca7ac9dc48b",
-      "turns": 1
+      "model": "claude-sonnet-5-6"
     },
-    "at": "2026-12-26T09:33:10Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": "All four are proved in the forms above. Not proved: termination/completeness of reading (see followups).",
-    "spec": "41ff99097e7db479",
-    "summary": "Proved the four statements about the stdio oracle in projects/bzip2/proofs/Bzip2/Proofs/Stdio.lean, with helper modules Stdio/{Window,Read,Bound,Potential,Write}.lean (commit b054a125). (1) read_reads (Stdio.lean:185): from a file with no read failure, the bytes delivered by reads of any sizes up to BZ_STREAM_END are what Spec.Format.readStream reads from the rest of the file, and the readGetUnused bytes followed by what is left of the file are exactly what follows the stream. It assumes no allocation failure and a read position within the file, and it is conditional on the run reaching BZ_STREAM_END (as decompress_chunks is); that a valid stream read with positive sizes gets there is NOT proved. (2) write_reads_back (Stdio.lean:291): for level 1..9, verbosity <= 4, workFactor <= 250, a file with nothing written, no failing output call and no allocation failure, and chunks each under 2^31 bytes, open, all writes and close answer BZ_OK and readStream reads file.written back to the joined chunks with nothing left. (3) is true, no counterexample: ok_accepts (Stdio.lean:268): whatever output calls fail, if every write and the close answer BZ_OK, file.written is a whole stream of the chunks (file with nothing written before). (4) write_then_read (Stdio.lean:321): reading what was written delivers the joined chunks with nothing left, again conditional on reaching BZ_STREAM_END. The previous attempt's local lemmas atEof_reports_end, refill_partition, readGetUnused_after_end and fwrite_success (commit 0edc30d5, not on master) were removed as superseded; fread_partition and atEof_preserves_file moved to Stdio/Read.lean. Checked: `sh -c 'test -f projects/bzip2/proofs/Bzip2/Proofs/Stdio.lean && projects/bzip2/tools/verify.sh'` exited 0 with packages, sources, build, style, axioms, lint and test all ok ('bzip2-tests: 53 passed, 0 skipped, 0 failed', 'verify: ok'). git status is clean and git diff --stat origin/master...HEAD lists only the six allowed Stdio files. A scratch run outside the repository (three chunks, one empty, level 9, reads of sizes 3, 0, 100) reached BZ_STREAM_END and returned the input, so the premises can be met.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T09:48:57Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T09:54:10Z",
-    "kind": "review",
-    "nonce": "ff1d85c40ea1d562",
-    "spec": "41ff99097e7db479",
-    "spec_rev": "07ea1aa0bc4a1580ea1fd4129bc7cafb399e3aaf",
+    "at": "2026-12-26T09:54:58Z",
+    "comments": [
+      {
+        "body": "Wrong citation. `compress.c:443-458` is the recomputation of the Huffman code lengths (`BZ2_hbMakeCodeLengths`) and an `AssertH`, not the symbol map. The mapping table is written at `compress.c:494-515`; cite that.",
+        "line": 38,
+        "path": "projects/bzip2/proofs/Bzip2/Proofs/Stdio/Bound.lean"
+      },
+      {
+        "body": "Wrong citation. `bzlib.c:1205` is `{ BZ_SETERR(ret); return 0; };`, the error return. The call of `BZ2_bzDecompress` is at `bzlib.c:1202`; cite that.",
+        "line": 143,
+        "path": "projects/bzip2/proofs/Bzip2/Proofs/Stdio/Read.lean"
+      },
+      {
+        "body": "Wrong citation. `bzlib.c:991` is the check `if (ret != BZ_RUN_OK)`. The `BZ_RUN` call with the buffer set up, which this lemma is about, is at `bzlib.c:988-990`; cite that.",
+        "line": 118,
+        "path": "projects/bzip2/proofs/Bzip2/Proofs/Stdio/Write.lean"
+      },
+      {
+        "body": "Wrong citation. `bzlib.c:1053` is the check of the return code. The `BZ_FINISH` call with the buffer set up is at `bzlib.c:1050-1052`; cite that.",
+        "line": 397,
+        "path": "projects/bzip2/proofs/Bzip2/Proofs/Stdio/Write.lean"
+      },
+      {
+        "body": "Incomplete citation. `compress.c:583` is inside the slow loop only. When `nGroups == 6` and the last group has exactly 50 symbols, the last `bsW` of the block is `BZ_ITAH(49)` in the fast path (`compress.c:554-579`). Cite `compress.c:554-588`, which covers both.",
+        "line": 202,
+        "path": "projects/bzip2/proofs/Bzip2/Proofs/Stdio/Bound.lean"
+      }
+    ],
+    "epoch": 4,
+    "outcome": "changes",
+    "reviewed_sha": "b054a12559c8aa4f37fd65cb484d91c9c993ed4d",
+    "summary": "The theorems and proofs are in order. The only changes needed are five citations that point at the wrong lines (inline comments). `check_citations.py` passes them because it only checks that the lines exist and that a named C symbol is nearby.\n\n**What I checked**\n- `projects/bzip2/tools/verify.sh` exits 0: packages, sources, build, style, axioms, lint and test are all ok (53 passed, 0 failed).\n- The diff against `origin/master` adds only `Proofs/Stdio.lean` and `Proofs/Stdio/*`. There is no `checks/` file for this task.\n- `read_reads`, `write_reads_back`, `ok_accepts` and `write_then_read` use only `propext`, `Classical.choice` and `Quot.sound`.\n- A scratch run on the oracle:\n  - Chunks of 100, 0 and 7 bytes, read with sizes 3, 0, 200, came back equal.\n  - With 6000 bytes after a 194-byte stream, `readGetUnused` gave 4806 bytes with the file at 5000. That is exactly the 6000 bytes following the stream.\n  - An empty write list gave a 14-byte stream that reads back empty.\n  - A stream one byte short gave `BZ_UNEXPECTED_EOF` (`bzlib.c:1207-1209`), and `readGetUnused` then gave `BZ_SEQUENCE_ERROR` (`bzlib.c:1233-1234`).\n- Against the C source: the `fwrite` check in `BZ2_bzWrite` (`bzlib.c:998-999`), the loop exits (`bzlib.c:1002`, `bzlib.c:1064`), the refill and `BZ2_bzRead` loop (`bzlib.c:1187-1217`), and `nblockMAX` (`bzlib.c:194`, giving 99981 at level 1).\n\n**Notes, no change required**\n- `read_reads` and `write_then_read` are conditional on `readUntilEnd` returning `some`. So nothing proves that reading a written file reaches `BZ_STREAM_END`. This matches the task's \"read ... until `BZ_STREAM_END`\" and the shape of `decompress_chunks`. A termination theorem would be a good followup, and your report already says it is not proved.\n- The doc string of `read_reads` does not mention its `alloc.failIn = none` and `f.pos <= f.data.size` hypotheses.\n- `Stdio/Window.lean:8` cites `bzlib.c:1196-1200` for handing the `fread` bytes to `BZ2_bzDecompress`. `bzlib.c:1192-1202` would include both the `fread` and the call.\n",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/stdio/proofs/e1",
     "draft": false,
@@ -40,7 +53,7 @@
     "spec": "41ff99097e7db479",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/262"
   },
-  "rounds": 0,
+  "rounds": 1,
   "strikes": 0,
   "task": "bzip2/stdio/proofs",
   "v": 1
