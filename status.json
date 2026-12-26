@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet3",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Defined and proved the first half of mainSort; everything the task lists is proved.\n\nState.lean defines Hyps (ptr, block with the 34 extra bytes, quadrant at an even offset of the same object, ftab, budget = n * budgetPerByte workFactor, stack room for the 3392 bytes of the four local arrays), the Oracle's loop restated by trips for every work factor (rest, sort?_eq_rest, rest_yield, rest_done, rest_end), and LoopAt i. LoopAt i gives the exact memory, ties it to the Oracle state (ftab = counts plus SETMASK from smallDone, p, quadrant, order, bigDone, budget), and carries MainSort.Sort.MainInv, OrderPerm, Counts, i <= 256, numQSorted <= i * n and budget <= its initial value. The loop locals are in headLabel.\n\nRadix.lean proves mainSort_radix (the blocks of Lifted.lean run from the entry to bb357 and LoopAt 0 holds there) and mainSort_radix_lifted (the same about mainSort.lifted). Hypotheses are Hyps and verbosity.toInt < 4; no callee is reached, so there is none about callees. Hyps assumes 10000 <= n <= 900000: BZ2_blockSort calls mainSort only from 10000 (blocksort.c:1044), and nblockMAX = 100000 * blockSize100k - 19 (bzlib.c:194). It also has ptr, block, ftab and budget at offset 0 of four different objects.\n\nChecked: `sh -c 'test -f .../State.lean && test -f .../Radix.lean && projects/bzip2/bridge/check-task.sh mainSort'` on the final tree printed `check-task: mainSort: ok (L0)`, exit 0. The check verifies no theorem here, because the results record lists none, so I ran #print axioms: mainSort_radix, mainSort_radix_lifted and sort?_eq_rest each depend on [propext, Classical.choice, Quot.sound]. git status is clean; git diff --stat origin/master...HEAD shows 6 files (2988 insertions), all State*.lean or Radix*.lean under fn/mainSort. No Lifted.lean or results record changed.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T08:33:12Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T08:33:12Z",
+    "kind": "review",
+    "nonce": "cf1b6480eda1f2fb",
+    "spec": "eecd2708062e3790",
+    "spec_rev": "cce1ea6551e94112a6b987e63e11e3d183693178",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-compress/mainsort-radix/e1",
