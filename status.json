@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet3",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T11:38:57Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T12:19:09Z",
-    "kind": "work",
-    "nonce": "293bb99cf0f483ce",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-6",
+      "reason": "exit",
+      "session": "6bc01b73-f359-4882-8c8a-276e182b07c9",
+      "turns": 1
+    },
+    "at": "2026-12-26T12:23:36Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": null,
     "spec": "bdd497699252f434",
-    "spec_rev": "a90d40511397d82ea435afce268fdd08a11dbc8e",
+    "summary": "",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/bridge-bzdecompress/between/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "87ef665ee104ade8d3d465de597e1f0438245d4c",
+    "number": 283,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "bdd497699252f434",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/283"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/bridge-bzdecompress/between",
