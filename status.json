@@ -1,5 +1,5 @@
 {
-  "author": null,
+  "author": "imlvts/corey-opus",
   "epoch": 6,
   "last": {
     "agent": {
@@ -7,48 +7,28 @@
       "exit": 0,
       "model": "claude-opus-5-6",
       "reason": "exit",
-      "session": "c9db40f3-3a04-4fe0-aa9b-0f392f967b95",
+      "session": "d86666cf-afb3-4bdb-893a-093bbbb73adc",
       "turns": 1
     },
-    "at": "2026-12-26T18:26:06Z",
-    "debug": {
-      "detail": "The missing fact is that a call of fallbackQSort3 keeps the words of its bucket. No toolchain feature is missing.",
-      "kind": "spec_broken",
-      "spec_issue": {
-        "evidence": "projects/bzip2/bridge/fn/fallbackQSort3/Spec.lean:36: the only thing said of the new words is `Win bs' loSt hiSt N` (each below N). Exact goal that fails: from fallbackQSort3.Spec E call, a call on a bucket that holds a word 0 leaves a word 0. projects/bzip2/bridge/fn/BZ2_blockSort/Gap.lean, zero_not_kept, proves that it does not follow. BZ2_blockSort needs it for AssertH 1003 (blocksort.c:1083-1088) after both fallbackSort calls (blocksort.c:1045, 1079). fallbackSimpleSort/Spec.lean:27-32, on which fallbackQSort3's proof rests, is as weak.",
-        "kind": "paths_too_narrow",
-        "suggested_fix": "Preferred: add tasks that take bzip2/verify/bridge/fallbackSimpleSort and then bzip2/verify/bridge/fallbackQSort3 to L2 (refining FallbackSort.simpleSort and FallbackSort.quickSort, with Specs that say so), and make this task depend on them. Alternative: add projects/bzip2/bridge/fn/fallbackSimpleSort/*, projects/bzip2/bridge/results/fallbackSimpleSort.toml, projects/bzip2/bridge/fn/fallbackQSort3/* and projects/bzip2/bridge/results/fallbackQSort3.toml to this task's paths, name both functions in 'If a callee's Spec is too weak', and add their check-task.sh runs to verify."
-      },
-      "verify_log": "check-task: mainSort: ok (L4)\ncheck-task: fallbackSort: ok (L1)\ncheck-task: BZ2_blockSort: ok (L0)\n",
-      "verify_ok": true
-    },
-    "epoch": 5,
-    "outcome": "partial",
-    "progress": "Left: permutation (L1) or the Oracle's quickSort (L2) in fallbackSimpleSort.Spec and fallbackQSort3.Spec; then a stronger fallbackSort.Spec; then the two fallback paths of BZ2_blockSort using run_search. L2 also needs that rootSize block = block.size implies distinct rotations, which no theorem in proofs/ says; it could be proved in this task's directory.",
-    "spec": "6607b98021e862ee",
-    "summary": "The task cannot get past L0 with its allowed paths: fallbackQSort3.Spec is too weak even for L1, and fn/fallbackQSort3 is outside the task (TASK.md asks for spec_broken in this case). fallbackSort.Spec cannot be strengthened to repair it, because fallbackSort's proof rests on fallbackQSort3.Spec. Proved and committed in fn/BZ2_blockSort: (1) Gap.lean, zero_not_kept: a callee can meet fallbackQSort3.Spec and turn the bucket 0,1 into 1,1; a #guard runs the lifted BZ2_blockSort and fallbackSort on one two-byte block with such a callee and it ends in BZ2_bz__AssertH__fail. (2) MainPath.lean, main_path: for nblock >= 10000, verbosity < 3 and a main sort whose budget lasts (sort? w wf = some p), the function returns without UB or a failed assertion, with p in ptr and the first row of 0 in s->origPtr, assuming only mainSort.Spec about callees. Its lemma run_search covers blocksort.c:1083-1088 for any path that leaves a 0 in ptr. (3) MainOracle.lean, main_path_oracle: on that path the last column is ExactBwt.bwt's, origPtr is valid for the Spec, and it is the Oracle's pointer when the block repeats a shorter one. The level stays L0, because (2) and (3) cover one path only. Also corrected the record: the 16-byte local is budget (blocksort.c:1040), not i. Checked with the task's command, exit 0: \"check-task: mainSort: ok (L4)\", \"check-task: fallbackSort: ok (L1)\", \"check-task: BZ2_blockSort: ok (L0)\". Only fn/BZ2_blockSort/* and results/BZ2_blockSort.toml changed.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T21:23:57Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T21:49:07Z",
-    "kind": "work",
-    "nonce": "0b8846d2ba1182f9",
+    "at": "2026-12-26T21:50:19Z",
+    "epoch": 6,
+    "outcome": "success",
+    "progress": "Nothing left for this task. Follow-ups outside its files: move Aperiodic.lean (and sorted_eq, rotation_last) to proofs/Bzip2/Proofs/Bwt/; move run_add_ofNat32 and sext_ofNat32 to the shared library; add Linked/BZ2_blockSort.lean once mainSort and fallbackSort have theirs; cover the progress output (blocksort.c:1070-1074, 1077-1078) under the stdio Contract.",
     "spec": "619980e38805e623",
-    "spec_rev": "53aa9953e9555f0ed8f96b273f305538015a178a",
+    "summary": "BZ2_blockSort is at L4 (it was L0), for the whole function: a block below 10000 bytes, a main sort that finishes, and a spent budget followed by fallbackSort.\n\nProved in fn/BZ2_blockSort:\n- BZ2_blockSort_refines (L2, L3): for a block w of 1 to 900000 bytes and wf = s->workFactor, the function returns without undefined behaviour or a failed assertion; block[(ptr[i]+nblock-1) % nblock] is byte i of the last column of ExactBwt.bwt w wf, s->origPtr is its pointer, the block and the rest of s are unchanged. The only assumptions about callees are mainSort.Spec and fallbackSort.Spec.\n- BZ2_blockSort_correct (L4): ptr names Spec.Bwt.sortedRotations, the last column is Spec.Bwt.bwt, and origPtr meets IsOrigPtr.\n- BZ2_blockSort_safe, entry_spec (Spec.lean, for BZ2_compressBlock) and the existing BZ2_blockSort_stack (4704 bytes).\n- Aperiodic.lean: if Bwt.rootSize b = b.size, the rotations of b are distinct, so only one origPtr is valid.\n\nOther changes:\n- Gap.lean is deleted, as asked. main_path and main_path_oracle are replaced by the theorems for the whole function, which cover the same verbosities; main_path's extra clause, that arr1 past ptr[nblock-1] is unchanged, is not kept, because fallbackSort.Spec does not give it.\n- fallbackSort's Left, and so its Spec, is strengthened: bhtab gets no byte of a stored pointer, so the next block's call can meet its precondition. No hypothesis was added and no conclusion weakened.\n- mainSort: one lemma each taken out of a proof in Caller.lean and Example.lean; its Spec is unchanged.\n\nPreconditions to note: nblock > 0 (compress.c:604 tests it) and a verbosity for which nothing is printed (below 2 is always enough).\n\nChecked: check-task.sh for the three functions, output \"check-task: mainSort: ok (L4)\", \"check-task: fallbackSort: ok (L4)\", \"check-task: BZ2_blockSort: ok (L4)\". The first two ran in the task's chained command; I stopped that before its third part to rewrap a comment in BZ2_blockSort/Example.lean, then ran the third on its own (exit 0). Example.lean runs the lifted function with the lifted callees on all three paths, and on an empty block, which ends in the assertion. git status is clean and every changed file is one the task allows.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_blockSort/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "986d80617513cdbf7de603201cca9edf962c2d06",
+    "head_sha": "0298ce35cff40af8811d892ce8f0a1446303ac04",
     "number": 290,
     "repo": "autoformalize-everything/afe-oss",
-    "spec": "6607b98021e862ee",
+    "spec": "619980e38805e623",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/290"
   },
   "rounds": 0,
