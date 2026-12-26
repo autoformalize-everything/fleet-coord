@@ -2,21 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T08:40:40Z",
-    "comments": [],
+    "at": "2026-12-26T08:45:38Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "bf78555d85f27a243da31afe40c1d2e8b99aed51",
-    "summary": "The L1 proof covers the generated lift of init_RL, proves the two exact field writes and return, and exports a caller Spec with preconditions the library callers can meet. The recorded level, termination, and empty blocker are accurate. The required check passed: check-task: init_RL: ok (L1).",
-    "worker": "imlvts/corey-sol2"
+    "merged_sha": "bf78555d85f27a243da31afe40c1d2e8b99aed51",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/init_RL/e1",
     "draft": false,
