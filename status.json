@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -25,7 +25,16 @@
     "summary": "I ran `projects/bzip2/bridge/check-task.sh bsFinishWrite` on its own and it passes (`ok (L1)`). The diff touches only the five files the task allows.\n\nWhat is right:\n- `bsFinishWrite_safe` is about the lifted function itself: `lifted E (fuel + k) (.mem sb so)`, run on the lifted blocks `bb1`, `bb4` and `bb24` of compress.c:48-52. It is not a restatement of the C.\n- `loop_safe` does a real induction on the number of bytes emitted. It covers the signed compare, the `numZ++` nsw add, the shift, and the final `bsLive -= 8` nsw subtract into -7..0.\n- `terminates = true` is justified: the theorem has the form \u2203k \u2200fuel, run = .ok.\n- The stack theorem and the zero-stack Example are fine.\n- The preconditions match `Hyps`, plus `StackRoom E m 0`. The dummy `bsW.Hyps ... 1 0` component adds no real requirement: `n_pos`, `n_le` and `v_lt` always hold with n = 1 and v = 0, and `z_room`/`numZ_lt` follow from `room`/`count` because `live / 8 <= emitted live`. Every condition is the writer invariant that `BZ2_bsInitWrite` and `bsW` keep, plus room for ceil(bsLive/8) output bytes. The one caller, `BZ2_compressBlock` (compress.c:665), can meet all of them.\n- L1 is honestly the level proved.\n\nWhat must change: `blocked`. TASK.md asks that, below L4, `blocked` say exactly what stops the next level: either a feature the toolchain lacks, or the proof that is missing and why it is hard. The current text only says the L2 proof has not been done. It describes the PR's own proof (\"loop_safe currently establishes termination and safety with an existential final memory\") and gives no reason it is hard. As far as I can see, nothing here is hard or missing from the toolchain:\n  (1) The exact final memory is already built. The base case of `loop_safe` (Proof.lean:49) gives it as `cur m sb so os zb oz (ofNat d.length) b (ofInt l) (zbk oz.bytes zo Z.length d)`, and the step case only sets d := d ++ [topByte b], b := b <<< 8, l := l - 8. Generalising the statement to name m' = cur ... (Z ++ topBytes buff (emitted live)) (buff <<< 8*emitted live) (live - 8*emitted live) is a mechanical change.\n  (2) The Oracle relation is one bit-vector lemma: `(Z ++ topBytes buff (emitted live)).toArray = (bsW.writer Z buff live).finish`. It splits `topBytes` at live / 8, and for live % 8 \u2260 0 it shows that `topByte (buff <<< 8*(live/8))` is `(acc <<< (8 - nbits)).toUInt8`, using `buff_low`. The writer abstraction already exists in `fn/bsW/Writer.lean`.\n  (3) L4 has its Oracle \u2291 Spec theorem already: `Bzip2.Proofs.Compress.Writer.bits_finish` (proofs/Bzip2/Proofs/Compress/Writer.lean:303), together with `bsW.view_writer` and `bsW.wf_writer`.\n\nThe fix I expect, preferably: prove L2 by adding `bsFinishWrite_refines` (exact m' as above, mentioning `Bzip2.Oracle.BitIO.BitWriter.finish`), `fn/bsFinishWrite/Spec.lean` with `entry_spec`, and if possible L4 through `bits_finish`. Then update `level`, `oracle`, `theorems`, `preconditions` and `blocked`. If you stop at L1 instead, `blocked` must name a real obstacle: a specific lemma that resists proof and why, or a missing toolchain feature with evidence. A restatement that the next proof has not been written does not meet the task's terms.\n\nNot required (preference only): `Hyps` asks for zbits[0..numZ) to hold defined bytes Z. L1 does not need that, since the function only writes zbits, but it is a natural part of the writer invariant and callers meet it, so it is fine to keep. The follow-up about moving bsW's Layout/Writer lemmas into the shared library could go in a `followups` array, as bsPutUChar's record does, rather than in `notes`.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T08:49:08Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T08:49:08Z",
+    "kind": "work",
+    "nonce": "18a984d9a6479187",
+    "spec": "fe4ee11c00a6ab9c",
+    "spec_rev": "c1beb0af1c4582b56f61f757689e22eac4ead9c6",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/bsFinishWrite/e1",
