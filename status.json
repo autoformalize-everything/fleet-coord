@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed b832386a. Proved OwnedRegion.killStack_new and CallPost.owned_exit: an owned live array object allocated after the parser's local pos remains live, writable, and owned in the returned memory, assuming ownership at the parser exit; this applies on error returns too. Existing L3 theorems remain. Checked: \"check-task: BZ2_decompress: ok (L3)\" and \"check-task: BZ2_bzDecompress: ok (L3)\". Axiom checks found only propext, Classical.choice, and Quot.sound. Git status is clean and git diff --stat origin/master...HEAD lists only allowed paths.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T21:50:28Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T21:50:28Z",
+    "kind": "work",
+    "nonce": "f71ecf1833c5a4eb",
+    "spec": "56cb1e29704ec1e4",
+    "spec_rev": "53aa9953e9555f0ed8f96b273f305538015a178a",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/owned-blocks/e1",
