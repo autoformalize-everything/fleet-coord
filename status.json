@@ -1,19 +1,43 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T08:36:02Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T08:46:26Z",
-    "kind": "work",
-    "nonce": "890dd47f70e6cd5c",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b17e-6aad-75a3-9398-5fb88b27a54d",
+      "turns": 1
+    },
+    "at": "2026-12-26T08:49:10Z",
+    "debug": {
+      "detail": "",
+      "kind": "task",
+      "verify_log": "verify: packages: ok\nverify: sources: ok\nverify: build: ok\nverify: style: ok\nverify: axioms: ok\nverify: lint: ok\nverify: test: ok\nPASS compress/text/level1\nPASS compress/text/level9\nbzip2-tests: 53 passed, 0 skipped, 0 failed\nverify: ok\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "The full read, write, successful-write acceptance, and write-then-read sequence theorems remain to be proved. No counterexample to successful-write acceptance was established.",
     "spec": "41ff99097e7db479",
-    "spec_rev": "45b58c330582eeb32f49c4aea0ec39d556fc22fa",
+    "summary": "Proved that a failure-free 5000-byte fread partitions the unread file suffix, and that readGetUnused returns buffered bytes after stream end. Committed e9e472b0 and 9463441e, and merged origin/master. Checked the required verifier: 'verify: ok'; its tests reported 'bzip2-tests: 53 passed, 0 skipped, 0 failed'.",
     "worker": "imlvts/corey-daybreak1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/stdio/proofs/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "b8e3effe616912fc119f70308ce8a43e41f69902",
+    "number": 262,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "41ff99097e7db479",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/262"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/stdio/proofs",
