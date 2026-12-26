@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed b906f1ee: proved empty_payload_skip and empty_nonfinal_return for the lifted empty block path. The required check reported: check-task: BZ2_blockSort: ok (L4); check-task: generateMTFValues: ok (L4); check-task: sendMTFValues: ok (L4); check-task: BZ2_compressBlock: ok (L0). Git status is clean and all four files in the diff from origin/master are within the allowed scope.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T23:06:41Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T23:06:41Z",
+    "kind": "work",
+    "nonce": "d7de155944789bfd",
+    "spec": "dc57c69191ee66b1",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_compressBlock/e1",
