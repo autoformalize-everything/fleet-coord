@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet3",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-6"
-    },
-    "at": "2026-12-26T13:26:14Z",
-    "comments": [],
+    "at": "2026-12-26T13:26:22Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "fe59c3ebb651f97bb2fb7bc12ffae159024ed9aa",
-    "summary": "Approved. Everything TASK.md lists is proved, and I found nothing that needs changing.\n\n**Checks I ran at fe59c3eb**\n- `check-task.sh BZ2_decompress`: ok (L3), exit 0. `check-task.sh BZ2_bzDecompress`: ok (L0), exit 0. The check builds every `.lean` file in the directory, so the `Pass*` files are included.\n- `#print axioms` on `pass_run`, `output_run`, `parser_run`, `output_call`, `Closeable.closePre`, `blockCrc_run` and `streamEnd_run` gives [propext, Classical.choice, Quot.sound]. `Room.bounded` gives [propext, Quot.sound].\n- Only `Pass*`, `Between*` and `Crc.lean` changed. `results/BZ2_bzDecompress.toml` is untouched and the worktree is clean.\n\n**Against the task**\n1. Output call: `output_run` runs from `bb15` through both modes and covers corrupt, more to write, and block finished (CRC mismatch and match).\n2. Parser call: `parser_run` covers needInput, block, streamEnd (including the combined CRC comparison) and the three errors. It uses the callee only through its `Spec`.\n3. The pass: `pass_run` is one theorem over both outcomes, on `step E` from the loop's head and against the Oracle's `loop`. The going-on case re-establishes `Handle` and `Caller` and lowers `passBound`, which is what the induction needs.\n4. After an error: `After.handle`, then `Handle.closeable` and `Closeable.closePre` (given `FreesSpare`), and `After.frame` is the frame.\n\n**Hypotheses**\n`Bounded` and `verbosity < 2` are the ones the task allows. `HeaderCall` matches the `alloc` and `apart` fields of `CallEnv`. `Source`, `Sink`, `Tables32` and `apart` describe ordinary caller memory, which the part covering the entry still has to establish. `apart` rules out an input window that overlaps the output buffer; the Oracle takes the two separately.\n\n**Followup, not a change request**\nAfter a halting status, `After` gives no `Source`, so nothing about `next_in`, `avail_in` or `total_in`. The Oracle's `stepAt` still reports `consumed` for those statuses, so a later theorem that equates `consumed` after `BZ_DATA_ERROR`, `BZ_DATA_ERROR_MAGIC` or `BZ_MEM_ERROR` could not get it from `pass_run`.\n- For parser errors, this comes from `BZ2_decompress`'s `Failed`, which does not describe the stream's input fields.\n- For output-stage errors, the input fields are not written (`StageWrites` excludes them), so they could be exposed here if a later part needs them.\n\nTASK.md item 4 allows this. The planner should decide whether the entry or last task needs it.",
-    "worker": "imlvts/corey-sonnet1"
+    "merged_sha": "fe59c3ebb651f97bb2fb7bc12ffae159024ed9aa",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-bzdecompress/pass/e1",
     "draft": false,
