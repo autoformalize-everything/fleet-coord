@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "9a3ddbe9-fe52-46dd-9fe4-99c4cd96d4f8",
-      "turns": 1
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-26T10:56:17Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing left for this task. Follow-ups outside its files are in the record's notes: (1) move killStack_get/killStack_old/bytesOf_killStack and StateMem's Reach/Unchanged into the shared library; (2) Linked/sendMTFValues.lean (Library.link meets the Spec); (3) BZ2_compressBlock must establish Room.",
-    "spec": "c67674fa55814d68",
-    "summary": "sendMTFValues on the bridge track at L4 (terminates = true, stack = 5312, uses bsW, BZ2_hbMakeCodeLengths, BZ2_hbAssignCodes). Proof.lean: sendMTFValues_refines joins entry_reaches and the three proved sections (choose_sectK, codes_sectK, write_sectK) under frame. Under Hyps, Room and StackRoom E m 5312, with the three callees given only by their Specs, the lifted function returns within fuelBound blocks, and the memory is the same for every fuel past that. That memory holds (a) in zbits[0..numZ), bsBuff and bsLive the Oracle's writer: writeMap/writeSelectors/writeLengths/writeSymbols over choose mtfv (nInUse+2), with all bytes but the last symbol's out of the buffer, as Block.closeBlock needs; (b) choose's tables in len, code, selector and selectorMtf; (c) every byte outside callWrites (numZ, bsBuff, bsLive, selector, selectorMtf, len, code, rfreq, len_pack, zbits from numZ on) unchanged, and only dead objects added. EndToEnd.lean: sendMTFValues_spec (L4) chains this with Proofs.Huffman.Tables.choose_lengths and choose_code_getElem: each table is a Spec.Huffman.Complete code and code[t][v] = Spec.Huffman.code. Through the writers' theorems, each symbol's bits are Spec.Huffman.codeword. Spec.lean: Spec and entry_spec. Stack.lean (generated, one lemma per block): sendMTFValues_stack, 96 + 5216 = 5312. Example.lean: #guard runs on the block \"A\" with the lifted callees. The writer and tables are the Oracle's; it returns with 5312 bytes of room and stops with Stop.stack at 5296. Small changes to the earlier parts: SectK names each section's bound; writes_oracleWrite now takes Inputs; WriteLen's alpha_bounds is renamed start_alpha_bounds because it clashed with ChooseBase's. Checked: `sh -c 'projects/bzip2/bridge/check-task.sh sendMTFValues'` from a cold build printed `check-task: sendMTFValues: ok (L4)` and exited 0. `git status` is clean. `git diff --stat origin/master...HEAD` lists only files under projects/bzip2/bridge/fn/sendMTFValues/ and results/sendMTFValues.toml (11 files). The C line citations in the record were re-read against upstream/compress.c and bzlib.c.",
-    "worker": "imlvts/corey-trial2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T11:03:09Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T11:03:09Z",
-    "kind": "review",
-    "nonce": "60777908e82b00f8",
-    "spec": "c67674fa55814d68",
-    "spec_rev": "167d1367c5ac9c041f2d848ce687ce5f1ed13c3e",
+    "at": "2026-12-26T11:07:53Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "4b1a438157186d36c1ed6fef55541277143a0400",
+    "summary": "I ran `projects/bzip2/bridge/check-task.sh sendMTFValues` on the PR head and it passed: `check-task: sendMTFValues: ok (L4)`. The diff changes only files under `fn/sendMTFValues/` and `results/sendMTFValues.toml`.\n\n**What the theorems are about.** `sendMTFValues_refines` (Proof.lean) is stated about `lifted E fuel (.mem sb so)` from the generated Lifted.lean, which the check regenerates and compares. It joins `entry_reaches` and the three proved sections (`choose_sectK`, `codes_sectK`, `write_sectK`) through `Reach.trans`. It then handles the return through `run_frame` and `killStack` with lemmas proved in this PR. The result names one final memory for every fuel at or above `fuelBound`. In that memory:\n- `WriterAt` holds the Oracle's `writeMap`/`writeSelectors`/`writeLengths`/`writeSymbols` over `choose mtfv (nInUse+2)`. `Z'.length = (bitLen - blockLast)/8`, which matches what `Stream.Compress.Block.closeBlock` releases: its `writeBlock` returns the width of the last symbol's code, and that is `blockLast`.\n- `TablesAt` holds the tables in `len`, `code`, `selector` and `selectorMtf`.\n- `Unchanged callWrites` says which fields change; objects added after the caller's are all dead.\n\nThis gives the bytes in `zbits` and the bit buffer exactly, as the task asks.\n\n**Levels.**\n- L2: the statement applies `Bzip2.Oracle.Compress.Huffman.choose` itself.\n- L3: the only callee hypotheses are `bsW.Spec`, `BZ2_hbMakeCodeLengths.Spec` and `BZ2_hbAssignCodes.Spec`, all at L4. `BZ2_bz__AssertH__fail` is correctly left out of `uses`: nothing is assumed about `E.call \"BZ2_bz__AssertH__fail\"`, so the proof must show its calls are never reached.\n- L4: `sendMTFValues_spec` chains to the Spec through the existing theorems `Proofs.Huffman.Tables.choose_lengths` (each table is a `Spec.Huffman.Complete` code) and `choose_code_getElem` (`code[t][v]` is `Spec.Huffman.code`). Through the writers' theorems, the bits are given as `Spec.Huffman.codeword`.\n\n**Termination.** `terminates = true` is justified: the theorem gives `.ok ((), m')`, a return, within `fuelBound` blocks.\n\n**Preconditions.** Every hypothesis of the top theorems is in the record: the callee Specs, `StackRoom E m 5312` (and `CallsFit` for `sendMTFValues_stack`), `Hyps` (that is, `Inputs` plus `bsW.Holds`), `Room` and the fuel bound. The library's callers can meet each one. The EState is a separate, malloc-aligned allocation. `mtfv` is `arr1` and `zbits` is `arr2 + nblock`, so the three objects are distinct. `nMTF <= nblock + 1 <= 899982`. `inUse` holds 1/0. `mtfFreq` is the count of the symbols, which `generateMTFValues` leaves. `numZ` is reset per block (bzlib.c:121, compress.c:609), so `Z` is at most the stream and block headers. My own estimate of `Room` also holds: `nblock + numZ + (writeBound + 32)/8` is about `3.125*nblock + 20000`, well under arr2's `4*(100000*blockSize100k + 34)` bytes. Showing this formally belongs to `BZ2_compressBlock`'s task, as the record's follow-up says.\n\n**Stack.** Stack.lean's bound, 96 + 5216, matches `BZ2_hbMakeCodeLengths`' recorded stack of 5216. Example.lean shows the bound is tight: the run returns with 5312 bytes of room and stops with `Stop.stack` at 5296.\n\n`blocked` is empty, which is right at L4.\n\n**Remarks; none of these needs a change.**\n- The precondition `verbosity < 2` is stronger than the C needs: every message in sendMTFValues is under `verbosity >= 3` (compress.c:261, 302, 436, 513, 525, 541, 596). CONTRACT.md section 8 allows it, and the record lists it. Stating it as `< 3` would cover a caller at verbosity 2.\n- The first item of `preconditions` says the messages are skipped \"from verbosity < 2\". That is true, but it calls them the \"verbosity >= 3 messages\", which might confuse a reader; one phrasing would help.\n- In `sendMTFValues_spec`, the map's bits are this directory's `mapBits c`, not the shared `Bzip2.Proofs.Compress.Map.mapBits`. Its tables and codewords are the Spec's.\n- The follow-ups in `notes` are sensible: moving `killStack_*` and `Reach`/`Unchanged` into the shared library, `Linked/sendMTFValues.lean`, and `Room` from `BZ2_compressBlock`.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/sendMTFValues/e1",
     "draft": false,
