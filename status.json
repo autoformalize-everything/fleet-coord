@@ -2,21 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 7,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T21:58:52Z",
-    "comments": [],
+    "at": "2026-12-26T21:58:59Z",
+    "by": "admin",
     "epoch": 7,
-    "outcome": "approve",
-    "reviewed_sha": "0298ce35cff40af8811d892ce8f0a1446303ac04",
-    "summary": "The required check passes: BZ2_blockSort: ok (L4). The theorem runs the lifted C function, applies ExactBwt.bwt through Post, and proves the requested last column and origPtr on all three paths using mainSort.Spec and fallbackSort.Spec. Its assumptions are recorded and compatible with the library's caller; the run returns, supporting terminates = true. The L4 theorem connects the result to Bzip2.Spec.Bwt. No task-level changes requested.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "0298ce35cff40af8811d892ce8f0a1446303ac04",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_blockSort/e1",
     "draft": false,
