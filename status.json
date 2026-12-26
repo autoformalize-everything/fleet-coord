@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T10:03:55Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T10:03:55Z",
+    "kind": "review",
+    "nonce": "e3e8130158fdd498",
+    "spec": "41ff99097e7db479",
+    "spec_rev": "832d20bc69766f4639ec5c6e00087cdadbde6d95",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/stdio/proofs/e1",
