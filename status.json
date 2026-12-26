@@ -3,32 +3,20 @@
   "epoch": 2,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "7007359d-40ca-43b4-af6b-fad7e567bb3a",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-26T08:13:48Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing left for the task. The record's followups list two items: a Linked/bsPutUChar linked_spec (setup work), and moving bsW's Writer abstraction lemmas into a shared module.",
-    "spec": "3d5e47d31670dd8a",
-    "summary": "bsPutUChar (compress.c:93-97, the single call bsW(s, 8, (UInt32)c) at compress.c:96) proved at L4 on the bridge track, modularly through bsW's Spec (uses = [\"bsW\"], bsW is at L4). fn/bsPutUChar/Proof.lean: bsPutUChar_refines assumes only Fn.bsW.Spec E (E.call \"bsW\") about the Env, plus bsW's Hyps for (s, 8, c) and StackRoom E m 0. It shows the lifted run returns in 1 block with any extra fuel and leaves exactly Fn.bsW.after, and that the Oracle writer of the result is BitWriter.writeByte c of the old writer (the oracle function itself). bsPutUChar_spec chains this with Bzip2.Proofs.Compress.Writer.writes_writeByte (Spec bits = old bits ++ written 8 c) and reads_readNat. The width and value fields of Hyps hold for every byte (byte_n_pos, byte_n_le, byte_v_lt). Spec.lean: callArgs, Pre, Post, Spec and entry_spec (fuel >= 1). Stack.lean: bsPutUChar_stack with CallsFit [(\"bsW\", 0)], stack = 0. Example.lean: bsW's example EState with bsPutUChar(s, 0x5A) in an Env whose bsW is the lifted bsW, Hyps proved (not vacuous), #guards checking the run equals after and the writeByte writer, and the stack bound reached with zero room. Checked: `sh -c 'projects/bzip2/bridge/check-task.sh bsPutUChar'` printed `check-task: bsPutUChar: ok (L4)` and exited 0. `git status` is clean, and `git diff --stat origin/master...HEAD` lists only projects/bzip2/bridge/fn/bsPutUChar/{Example,Proof,Spec,Stack}.lean and projects/bzip2/bridge/results/bsPutUChar.toml.",
-    "worker": "imlvts/corey-trial1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T08:19:11Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T08:19:11Z",
-    "kind": "review",
-    "nonce": "563c1520b4af73d6",
-    "spec": "3d5e47d31670dd8a",
-    "spec_rev": "fdb667e84c121061bd024fe64ebdb4b61dc7213b",
+    "at": "2026-12-26T08:23:24Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "8cb5a5610a9d506cd39cc9451445d0368bbc14de",
+    "summary": "The required check passed at L4. The proof runs the generated lift of bsPutUChar (compress.c:93\u201397), establishes the arguments and preconditions for bsW, and uses its proved Spec to show return and the exact final memory. The refinement applies BitWriter.writeByte directly, and the L4 theorem uses writes_writeByte to show that the new state appends the byte in the Spec\u2019s bit order. The recorded assumptions match the proof and are compatible with the header, block, and trailer calls in BZ2_compressBlock. The termination and zero-byte stack claims are supported.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/bsPutUChar/e1",
     "draft": false,
