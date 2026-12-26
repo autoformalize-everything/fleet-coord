@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-astra1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T08:25:46Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T08:30:59Z",
-    "kind": "work",
-    "nonce": "f8adf4db4a4f3c5b",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b174-f7ea-71c3-b72b-72c181284da4",
+      "turns": 1
+    },
+    "at": "2026-12-26T08:31:59Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "All requested work is committed. L4 is blocked because proofs/ has no existing theorem relating State.rlEmpty to Bzip2.Spec. The result record documents this limit.",
     "spec": "5cb05f36981a111d",
-    "spec_rev": "61afa420a2687024a08584e79679d1479d06b6f4",
+    "summary": "Verified the lifted isempty_RL (bzlib.c:138-144) at L3 against Bzip2.Oracle.Stream.Compress.State.rlEmpty. Proved termination within four blocks, unchanged memory, a zero-byte stack bound and the caller specification. Checked all three paths in Lean and re-read the C, Oracle and proof references. The required clean check returned \"check-task: isempty_RL: ok (L3)\". git status reported \"nothing to commit, working tree clean\" and git diff --stat origin/master...HEAD showed only the five allowed files.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/isempty_RL/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "bd44f8fb3faf0b231b7cb55a205c50299c37cedd",
+    "number": 256,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "5cb05f36981a111d",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/256"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/isempty_RL",
