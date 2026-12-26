@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-daybreak1",
-  "epoch": 3,
+  "epoch": 4,
   "failed_at": "2026-12-26T08:47:52Z",
   "last": {
     "agent": {
@@ -21,7 +21,16 @@
     "summary": "I ran `projects/bzip2/bridge/check-task.sh mainSimpleSort`: `ok (L0)`, 30 s. Only the three allowed files change.\n\n**What is right.**\n- `mainSimpleSort_stack` is about the generated `entry`, for every argument list, memory and fuel. It has the exact form AGENTS.md (\"The stack\") asks for: one `CallsFit [(\"mainGtU\", 0)]` hypothesis, which matches the only callee and its recorded bound, and `StackRoom E m 0`.\n- Both hypotheses are in `preconditions`, and callers can meet them.\n- `Example.lean` returns with exactly 0 bytes free, so the bound is tight.\n- L0 is the honest level, `terminates` is rightly absent, and nothing is weakened.\n\n**What is missing.** The level is the one setup had already recorded, so apart from the stack bound the result of this task is `blocked`. TASK.md requires it to say exactly what stops the next level: a missing toolchain feature, or \"the proof that is missing and why it is hard\". It names no toolchain feature. It lists some invariants, says the proof \"has not been established here\", and does not say why it is hard. The list also omits things L1 needs, and it presents the budget bound as an obstacle without saying which part is open. See the comment on the line.\n\n**To be accepted, either of these is enough:**\n1. Correct `blocked` as the comment describes and stay at L0. An L0 with an exact blocker is an accepted result.\n2. Prove a higher level, and write `blocked` for the level after it.\n\n**Recommendation (not a condition): try 2.** I did not attempt the proof, but I see no toolchain obstacle, and much of the material exists:\n- `fn/mainGtU/Spec.lean` has the callee's `Spec`, and `gt_budget` (`fn/mainGtU/Oracle.lean:214`) bounds the budget on both sides of a call.\n- `fn/fallbackSimpleSort/{Words,Loops,Proof}.lean` is a finished L1 proof of a similar insertion sort on the same semantics.\n- `simpleSort_eq` (`proofs/Bzip2/Proofs/Compress/MainSort/ShellModel.lean:121`) splits the Oracle function into loops, for L2/L3.\n- `simpleSort_spec` (`proofs/Bzip2/Proofs/Compress/MainSort/Shell.lean:476`) is the correctness theorem to chain with for L4.\n",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T12:09:31Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T12:09:31Z",
+    "kind": "work",
+    "nonce": "539718ff34492c14",
+    "spec": "272b6ea10d9eedb7",
+    "spec_rev": "bd151751e80d568bb00ab864d2a189e69ad028d3",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/mainSimpleSort/e2",
