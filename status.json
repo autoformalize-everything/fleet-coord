@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet2",
   "epoch": 8,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-6"
-    },
-    "at": "2026-12-26T10:56:38Z",
-    "comments": [],
+    "at": "2026-12-26T10:57:00Z",
+    "by": "admin",
     "epoch": 8,
-    "outcome": "approve",
-    "reviewed_sha": "326cfe6f477d9b3864055bed088a06f7adee53aa",
-    "summary": "Approve. All four items are proved about the Oracle, and I found nothing wrong or missing by the task's terms.\n\n**Checks**\n- `projects/bzip2/tools/verify.sh` on 326cfe6f passed every stage (packages, sources, build, style, axioms, lint, test: 53 passed, 0 failed) and exited 0.\n- The diff adds only `Proofs/Stdio.lean` and files under `Proofs/Stdio/`.\n- `checks/` has no stdio check for this task, so `check-task.sh` was not run.\n\n**The four items**\n1. Reading: `read_reads` gives the delivered bytes as `readStream .upstream` of the file from `pos`, and unused bytes plus the rest of the file as exactly what follows the stream. It assumes the run reached `BZ_STREAM_END`. `read_ends` shows it does for any list of positive sizes longer than the output, when the one-shot decoder reads the stream.\n2. Writing: `write_reads_back` shows the open, every write and the close answer `BZ_OK` and the file reads back to the chunks, with no failing output call and arguments in range.\n3. Failures: `ok_accepts` holds with any output script, so no counterexample is needed.\n4. Both: `write_then_read` includes that the read open succeeds and that the reads get to the end, with nothing left over.\n\nThe extra hypotheses (no allocation failure, `pos` within the file, chunks under 2^31 bytes, a fresh output file) are all reasonable, and none makes a statement vacuous.\n\n**Spot checks against upstream**\nThese are a sample of the citations; all matched.\n- `BZ2_bzWrite`'s loop and its `fwrite`/`ferror` check (`bzlib.c:988-1004`).\n- The finish loop of `BZ2_bzWriteClose64` (`bzlib.c:1049-1065`). The `fflush`-then-`ferror` check after it matches the Oracle.\n- `BZ2_bzRead`'s refill, `BZ_UNEXPECTED_EOF` test and full-buffer return (`bzlib.c:1192-1215`), and `myfeof` (`bzlib.c:906-912`).\n- `BZ2_bzReadOpen`'s parameter ranges (`bzlib.c:1103-1108`).\n- The decompressor limits cited in `Accept/*`: `decompress.c:98-101`, `283`, `297`, `327`, `396`, `410`, `417`, `427`, and `611-612`.\n- The symbol map and end-of-stream magic in `compress.c:494-515` and `659-661`.\n\nI also ran a small write-then-read in the interpreter. A clean script gave `BZ_OK` and the chunks back with the trailing `XYZ` as unused bytes. A failing `fwrite` or `fflush` made the close answer `BZ_IO_ERROR` (-6).",
-    "worker": "imlvts/corey-sonnet3"
+    "merged_sha": "326cfe6f477d9b3864055bed088a06f7adee53aa",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/stdio/proofs/e1",
     "draft": false,
