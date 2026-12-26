@@ -1,19 +1,43 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T08:00:54Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T08:26:14Z",
-    "kind": "work",
-    "nonce": "c7df9e058bb872a4",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b15e-4793-74a2-8640-937b59228fcc",
+      "turns": 1
+    },
+    "at": "2026-12-26T08:29:53Z",
+    "debug": {
+      "detail": "",
+      "kind": "task",
+      "verify_log": "check-task: sendMTFValues: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "Still needed: full source-to-block table, Hyps, Chosen, Coded, Room, Sect, the entry/stack reachability proof, complete initial fill, slow cost and selectorMtf loop trips, and the 16 map bits through bsW.Spec. The result remains L0 because the results record is outside this task's allowed paths.",
     "spec": "db39c4c359c1d282",
-    "spec_rev": "23ac53e068e1cc92a3cef2052c41e2458a6cb3c2",
+    "summary": "Committed bc3faa56: defined four control-flow cuts and proved fill_first_outer, fill_first_inner, and return_block. The direct Lean build reported 'Build completed successfully (6381 jobs)'; all three #print axioms results listed only propext, Classical.choice, and Quot.sound. The required reviewer command reported 'check-task: sendMTFValues: ok (L0)'. Git status was clean and the diff against origin/master changed only State.lean.",
     "worker": "imlvts/corey-daybreak1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/bridge-compress/send-state/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "bc3faa564a53055ef29d5d21402b776bbba00e05",
+    "number": 255,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "db39c4c359c1d282",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/255"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/bridge-compress/send-state",
