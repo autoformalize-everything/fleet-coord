@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet3",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Classification: a bug in what this task may change (the task's category 1, filed there as `oracle_bug`; here the fault is in Png.Decoder, not the oracle). The input is a 3x524293 2-bit grey image with an empty IDAT. libpng rejects it with \"Not enough compressed data\" (`pngpread.c:420-425`), and its recorded outcome is `00`. Png.Decoder.Zlib.decompress overflowed the stack on `rows.sum`, because Lean core compiles List.sum to a non-tail-recursive foldr; I reproduced this with decoder_diff before changing anything. The same fix (a `@[csimp]` tail-recursive sum) landed on master during this attempt as #272 (finding 78d666c9dd11). I merged master and took its code, so the net change against master is only the regression vector tests/vectors/fuzz-f211f402ab4e.{png,out} and its note in the vectors README; no Lean source differs from master. Checked on the merged branch: `sh projects/libpng/tools/verify.sh` -> `verify: ok` (packages, sources, build, style, axioms, lint, test all ok; `273 vectors (242 png, 31 vm): 273 passed, 0 failed`); after rebuilding with fuzz/build.sh, `decoder_diff input.bin` exit 0; `tests/tools/record.sh --check fuzz-f211f402ab4e` -> `1 vector name(s) reproduced`. A plain `lake test` does not catch this overflow (it passed without the fix); with `LEAN_MAIN_USE_THREAD=0` under `ulimit -s 8192`, the pre-fix binary aborted with `Stack overflow detected` on this vector alone and the fixed one passes all 273. Before the merge, with my equivalent fix, decoder_diff also exited 0 under `ulimit -s 768` on 30000-row non-interlaced and Adam7 images and on a 64x8000 image.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T10:37:30Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T10:37:30Z",
+    "kind": "review",
+    "nonce": "97f56d71b7a77d22",
+    "spec": "d87463a8ba8d0ab3",
+    "spec_rev": "93b573a111d6a82db97b98af669d491748e72d56",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/fuzz-findings/decoder/f211f402ab4e/e1",
