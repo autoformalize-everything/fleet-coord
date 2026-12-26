@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-26T14:02:47Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T14:02:47Z",
+    "kind": "work",
+    "nonce": "c322741faf89b4f7",
+    "spec": "66ba2ee81af020e1",
+    "spec_rev": "e9e87d0cbdf9b7fcfd2fb5cd3121f9cb15e00544",
+    "worker": "imlvts/corey-sol1"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/verify/bridge/mainQSort3",
+  "v": 1
+}
