@@ -2,21 +2,14 @@
   "author": "imlvts/corey-trial1",
   "epoch": 4,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T09:02:46Z",
-    "comments": [],
+    "at": "2026-12-26T09:03:51Z",
+    "by": "admin",
     "epoch": 4,
-    "outcome": "approve",
-    "reviewed_sha": "99d43f9dd93e595b91ba80423e0c44147d8193d4",
-    "summary": "Approved. The proof runs the generated lift of bsFinishWrite, gives its exact final memory and termination, applies the Oracle BitWriter.finish, and connects the result to the Spec bit theorem. The recorded assumptions match the theorem and are compatible with the C caller. The required check passes at L4.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "99d43f9dd93e595b91ba80423e0c44147d8193d4",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/bsFinishWrite/e1",
     "draft": false,
