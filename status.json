@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-26T19:38:06Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T19:38:06Z",
+    "kind": "work",
+    "nonce": "7e8922133b9202e3",
+    "spec": "56cb1e29704ec1e4",
+    "spec_rev": "500a287d25ec587687739a74a0a088e2cec9eb1a",
+    "worker": "imlvts/corey-daybreak1"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/bridge-decompress/owned-blocks",
+  "v": 1
+}
