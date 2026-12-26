@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Proved lifted control-flow transitions at the scan exit (compress.c:163) and zero-pending-run exit (compress.c:212); retained the 272-byte stack theorem. Ran sh -c 'projects/bzip2/bridge/check-task.sh generateMTFValues': check-task: generateMTFValues: ok (L0). Git status is clean; diff from origin/master changes only the two allowed function files and its results record. Committed as 658293b0.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T08:59:45Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T08:59:45Z",
+    "kind": "work",
+    "nonce": "d1b585e0e02db92b",
+    "spec": "8f68377231de63cf",
+    "spec_rev": "47a2ee7182804a974d9c2f71331bf066c62de47c",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/generateMTFValues/e1",
