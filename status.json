@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Proved fallbackSimpleSort_refines for the lifted function (blocksort.c:30-59) and entry_spec for the stronger Spec. Both insertion passes leave the exact Oracle simpleSort words, with Win, Out and all prior preconditions preserved. Empty ranges including [0, -1] leave memory unchanged. Proved input_arrays and adapted the two fallbackQSort3 call sites. The required four-check command exited 0 and printed \"check-task: fallbackSimpleSort: ok (L3)\", \"check-task: fallbackQSort3: ok (L1)\", \"check-task: fallbackSort: ok (L1)\" and \"check-task: mainSort: ok (L4)\". #print axioms reported only [propext, Classical.choice, Quot.sound]. git status reported \"nothing to commit, working tree clean\". All 10 files in git diff --stat origin/master...HEAD are allowed, and git diff --check passed.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T19:55:59Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T19:55:59Z",
+    "kind": "review",
+    "nonce": "7ab35169b3d2f170",
+    "spec": "b1a3fe15efed1f4f",
+    "spec_rev": "500a287d25ec587687739a74a0a088e2cec9eb1a",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-compress/fallback-simple/e1",
