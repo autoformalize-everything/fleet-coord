@@ -1,19 +1,42 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T08:50:25Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T09:00:36Z",
-    "kind": "work",
-    "nonce": "5596aa08faadf524",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "f4666ce3-1c01-4cdc-8261-ea972bdd4e41",
+      "turns": 1
+    },
+    "at": "2026-12-26T09:05:31Z",
+    "debug": {
+      "detail": "No toolchain blocker was found. The full L1 is a large simulation of 37 blocks with nested loops, a termination measure and a stack-depth argument, and it did not fit in this attempt. The callee fallbackSimpleSort has no Spec or L1 yet, so an L1 or L3 here would need its contract first.",
+      "kind": "task",
+      "verify_log": "check-task: fallbackSimpleSort: ok (L0)\ncheck-task: fallbackQSort3: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "Proved: fallbackQSort3_stack, fallbackQSort3_small, run_bb, run_pop_small (reusable for every small pop in a full proof), run_empty, and the stk memory lemmas. Missing for L1: (1) the partition and the pushes (blocksort.c:126-178, Lifted.lean bb43 to bb244). This needs the partition loops with fmap swaps, an invariant keeping fmap[lo..hi] entries in eclass's bounds, Int32 no-overflow facts, the fvswap loops, the fpush stores, a termination measure over pops, and a stack-depth bound (sp < 99, AssertH 1004 at blocksort.c:111) from smaller-part-pushed-last (blocksort.c:172-178). (2) A Spec for fallbackSimpleSort, which is still L0. It must return for lo <= hi + 1 with hi - lo < 10, including the empty range lo - 1, which the C pushes but the Oracle does not. It must keep the stack arrays and eclass, and change fmap only by permuting fmap[lo..hi]. L2 then needs the simulation against the Oracle's quickSort, using quick_eq in proofs/Bzip2/Proofs/Compress/Fallback/Quick.lean:302.",
     "spec": "88de8ae2a2f886f7",
-    "spec_rev": "c1beb0af1c4582b56f61f757689e22eac4ead9c6",
+    "summary": "fallbackQSort3 stays at L0, and the record now carries two proved theorems. (1) fallbackQSort3_stack (fn/fallbackQSort3/Stack.lean): the stack bound is 832 bytes, stack = 832, which is Mem.reserve 400 for each of stackLo and stackHi plus 0 for both callees, under E.CallsFit [(BZ2_bz__AssertH__fail, 0), (fallbackSimpleSort, 0)]. Example.lean shows the bound is tight. On eleven equal keys, fallbackQSort3(fmap, eclass, 0, 10) returns with exactly 832 bytes of room and stops with Stop.stack with 816 (checked by #guard, with no_stop as a theorem). (2) fallbackQSort3_small (fn/fallbackQSort3/Proof.lean) is built from three lemmas. run_bb is the entry block: the allocas, fpush(loSt, hiSt) and sp = 1. run_pop_small is one pop of a range with hi - lo < 10 from any sp = k + 1 < 99: it loads stackLo[k] and stackHi[k], skips AssertH 1004 and calls fallbackSimpleSort. run_empty is the exit at sp = 0. Together: a small initial range returns after 7 blocks, if the callee returns from any memory that has the caller's objects as they were. Mem.lean models the stack arrays as word functions (stk E m L H). Its lemmas are copied from BZ2_hbMakeCodeLengths/Mem.lean, and moving them into the shared library is recorded as a follow-up. fallbackSimpleSort is unchanged. Checks: `sh -c 'projects/bzip2/bridge/check-task.sh fallbackSimpleSort && projects/bzip2/bridge/check-task.sh fallbackQSort3'` printed `check-task: fallbackSimpleSort: ok (L0)` and `check-task: fallbackQSort3: ok (L0)`, rc=0. git diff --stat origin/master...HEAD touches only projects/bzip2/bridge/fn/fallbackQSort3/{Stack,Example,Mem,Proof}.lean and results/fallbackQSort3.toml, and nothing is untracked.",
     "worker": "imlvts/corey-trial2"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/fallbackQSort3/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "35fe6fce2130fc80f1684398653260161ae7fc06",
+    "number": 266,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "88de8ae2a2f886f7",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/266"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/fallbackQSort3",
