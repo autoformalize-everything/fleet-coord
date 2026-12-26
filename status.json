@@ -2,21 +2,14 @@
   "author": "imlvts/corey-trial2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T08:52:32Z",
-    "comments": [],
+    "at": "2026-12-26T08:53:00Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "c38a486dbf80b52ebb90f06e2e754c79e8e67fd1",
-    "summary": "The required check passed at L3. mmed3_refines proves that the generated lift of blocksort.c:581-592 returns the Oracle's med3 for every triple of defined bytes in one block, with memory unchanged. The exported entry spec matches mainQSort3's loads at blocksort.c:656-659. The record covers the assumptions, and the proofs support termination and a zero-byte stack bound. There are no callees. The L4 blocker is accurate because the existing median lemmas establish pivot membership without connecting med3 to Bzip2.Spec.",
-    "worker": "imlvts/corey-astra1"
+    "merged_sha": "c38a486dbf80b52ebb90f06e2e754c79e8e67fd1",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/mmed3/e1",
     "draft": false,
