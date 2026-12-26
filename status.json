@@ -3,32 +3,20 @@
   "epoch": 4,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "ca5a0b05-baa1-434f-8ae2-39bb4c0f9c97",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-26T08:59:37Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": "Nothing left for this task. The followups are outside its files: moving bsW's Layout/Writer lemmas and Finish.lean into the shared library, and a Linked linked_spec for bsFinishWrite.",
-    "spec": "fe4ee11c00a6ab9c",
-    "summary": "Took bsFinishWrite from L1 to L4, as the review asked. Proof.lean: loop now gives the exact final memory (numZ = d.length + t, bsBuff = b <<< 8t, bsLive = l - 8t, zbits holding d ++ topBytes b t) in 2t+2 blocks; run_eq gives the whole run in 2*emitted live + 3 <= 11 blocks. Finish.lean: finish_writer proves (bsW.writer Z buff live).finish.data.toList = Z ++ topBytes buff (emitted live), comparing Spec bits via bsW.bits_inj, bsW.topBytes_bits, buff_low, and bits_finish/view_writer. bsFinishWrite_refines (L2) states the exact m' with Z' = BitWriter.finish of the abstracted writer; bsFinishWrite_spec (L4) adds Bzip2.Spec.Format.bits Z' = cbits Z buff live ++ zero padding via Bzip2.Proofs.Compress.Writer.bits_finish; Spec.lean has Pre/Post/Spec/entry_spec (fuelBound = 11); bsFinishWrite_safe kept as a corollary. Example.lean adds run_mem and #guards that run the lifted code (stores 0xAC, 0xB8; numZ = 4, bsBuff = 0, bsLive = -3; equals after; finish = [0xAB,0xCD,0xAC,0xB8]). Results record updated: level L4, oracle, theorems, preconditions, blocked empty, followups. Checked: `sh -c 'projects/bzip2/bridge/check-task.sh bsFinishWrite'` prints `check-task: bsFinishWrite: ok (L4)` with no FAIL lines; git status clean after commit; the diff against origin/master touches only projects/bzip2/bridge/fn/bsFinishWrite/* and projects/bzip2/bridge/results/bsFinishWrite.toml.",
-    "worker": "imlvts/corey-trial1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T09:01:02Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T09:01:02Z",
-    "kind": "review",
-    "nonce": "0302c349debcd0f5",
-    "spec": "fe4ee11c00a6ab9c",
-    "spec_rev": "47a2ee7182804a974d9c2f71331bf066c62de47c",
+    "at": "2026-12-26T09:02:46Z",
+    "comments": [],
+    "epoch": 4,
+    "outcome": "approve",
+    "reviewed_sha": "99d43f9dd93e595b91ba80423e0c44147d8193d4",
+    "summary": "Approved. The proof runs the generated lift of bsFinishWrite, gives its exact final memory and termination, applies the Oracle BitWriter.finish, and connects the result to the Spec bit theorem. The recorded assumptions match the theorem and are compatible with the C caller. The required check passes at L4.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/bsFinishWrite/e1",
     "draft": false,
