@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet3",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T12:31:43Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T13:06:55Z",
-    "kind": "work",
-    "nonce": "64417e9deb30f7ee",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-6",
+      "reason": "exit",
+      "session": "4c304b3d-9365-40fe-9b70-483bd312ea4c",
+      "turns": 1
+    },
+    "at": "2026-12-26T13:07:02Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing of this part is left. The next part should use `pass_run`, with `Specs`, `Caller`, `After`, `Delivered` and `Bounded`/`Room.bounded`; `room_passes` (Count.lean) keeps `Room` across the `Passes` that pass_run returns, and its `passBound s' < passBound s` drives the induction. The part that covers the entry has to establish `Caller` at the loop's head (Source, Sink, Tables32, apart, HeaderCall, StackRoom E m 16, verbosity).\n\nFollowups (lemmas kept here that could move to the shared library): `Preserves.mono_old`, `GrowingFrame.mono_old`, `Preserves.at_`, `Preserves.object`, `readBytes_congr` (PassEnv.lean), `at_of_readBytes` (PassParser.lean), `growing_refl` (Pass.lean).",
     "spec": "c3a830e6996dc1b6",
-    "spec_rev": "3751918da95c6158d6a169de23e8a4e41bed02f2",
+    "summary": "Proved one pass of BZ2_bzDecompress's loop (bzlib.c:817-853) from bb15 on the lifted blocks as one theorem over both outcomes: `pass_run` (fn/BZ2_bzDecompress/Pass.lean). It either returns within 16 blocks with the status, memory and delivered output of the Oracle's passes (`Passes`/`pass`, and `loop` with any fuel above `passBound s`), or is back at bb15 within 16 blocks with `Handle` for the state on which `loop` goes on, `passBound` lower and `Caller` true again for the advanced output window. One C pass is one Oracle `pass`, or two when a finished block falls through to the parser's call (bzlib.c:836-842). Halves, also proved: `output_run` (PassOutput.lean: corrupt, more to write, block finished with CRC mismatch or match) and `parser_run` (PassParser.lean: needInput, block, streamEnd, errors). PassEnv.lean has the caller's side (Source, Sink, Tables32, Moved) and how it survives a frame.\n\nHypotheses of pass_run: `Handle L g s m`; `s` not halted (the Oracle's `stepAt` answers a halted state before the loop); `Bounded g s` (the currBlockNo bound; `Room.bounded` gives it from Count's `Room`); `Specs E` (the Specs of BZ2_decompress and both unRLE functions); `Caller` = Source (input window and total_in), Sink (next_out, avail_out, the buffer), Tables32 (BZ2_crc32Table, BZ2_rNums), `apart` (the input window does not overlap the output buffer; the Oracle takes the two separately), HeaderCall (allocator contracts, only at parser labels of index <= 3), StackRoom E m 16, verbosity < 2.\n\nAfter an error: `After.handle` gives `Handle` for the Oracle's state, so `Handle.closeable` then `Closeable.closePre` (BetweenEnd.lean, which also needs `FreesSpare` of the allocator) give ClosePre, and `After.frame` is the frame. `After.source` (avail_in, total_in, the window) is given only when the new state is not halted.\n\nChanges to earlier files: `blockCrc_run` (Crc.lean) and `Handle.blockCrc` (BetweenCrc.lean) no longer take `fuel` as an argument, so one memory serves all fuels, and `Handle.blockCrc` also gives the frame. BetweenParse.lean has a new `Handle.parsed_at`, from which `Handle.parsed` is now derived. results/BZ2_bzDecompress.toml is unchanged.\n\nChecked: `test -f .../Pass.lean && check-task.sh BZ2_decompress && check-task.sh BZ2_bzDecompress` printed `check-task: BZ2_decompress: ok (L3)` and `check-task: BZ2_bzDecompress: ok (L0)`, exit 0. `#print axioms` on pass_run, parser_run and output_run: [propext, Classical.choice, Quot.sound]. git status is clean and every file changed against origin/master matches Pass*, Between* or Crc.lean.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/bridge-bzdecompress/pass/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "fe59c3ebb651f97bb2fb7bc12ffae159024ed9aa",
+    "number": 285,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "c3a830e6996dc1b6",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/285"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/bridge-bzdecompress/pass",
