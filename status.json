@@ -1,52 +1,31 @@
 {
-  "author": "imlvts/corey-sol1",
+  "author": "imlvts/corey-trial2",
   "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
-      "model": "claude-opus-5-5"
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "4bfc0b9f-1bc5-4d83-976d-8ff028db0e1d",
+      "turns": 1
     },
-    "at": "2026-12-26T09:08:29Z",
-    "comments": [
-      {
-        "body": "This blocker is not true as stated. You don't need a complete Stream.Compress.State-to-memory relation: prepare_new_block (L3, `State.prepareNewBlock`) and isempty_RL (L3, `State.rlEmpty`) both use partial views of only the fields they touch. The callees' Posts are already exact: `add_pair_to_block.after ... S` is written with `addPairToBlock S`, and `init_RL.after` writes ch = 256 and len = 0. `State.flushRL` is exactly addPairToBlock on rl followed by ch := none, len := 0. Please prove `flush_RL_refines` against `State.flushRL` (L3 through `Callees`, with Spec.lean and `entry_spec`). Otherwise, replace this with a concrete obstacle and its evidence (a Lean error, or the equality that fails), as TASK.md requires (\"the proof that is missing and why it is hard\").",
-        "line": 16,
-        "path": "projects/bzip2/bridge/results/flush_RL.toml"
-      },
-      {
-        "body": "Once the refinement is proved, this becomes L3 (or L4 if proofs/ has an Oracle-to-Spec theorem for flushRL). Also set `oracle` and `uses = [\"add_pair_to_block\", \"init_RL\"]`; the proof already uses exactly their Specs.",
-        "line": 2,
-        "path": "projects/bzip2/bridge/results/flush_RL.toml"
-      },
-      {
-        "body": "The safety proof is sound and already threads both callee Posts exactly (`hpost1` gives `add_pair_to_block.after ... S`; the second call's Post is discarded with `_`). An L2 statement can keep that Post (`m2 = init_RL.after (add_pair_to_block.after m sb so bk bo os ob S) sb so os'`) and relate it to an `after` written from `S.flushRL`, with `S.rl` playing the add_pair_to_block state and `S.rl.ch = none` on the empty branch.",
-        "line": 94,
-        "path": "projects/bzip2/bridge/fn/flush_RL/Proof.lean"
-      }
-    ],
-    "epoch": 2,
-    "outcome": "changes",
-    "reviewed_sha": "377290b850ae6eaac936f4eab425ec8e59830d49",
-    "summary": "I ran `projects/bzip2/bridge/check-task.sh flush_RL` in the image and it passes (`check-task: flush_RL: ok (L1)`). The PR changes only the allowed paths.\n\nThe L1 work is sound as far as it goes:\n- `flush_RL_safe` is about the lifted `lifted E (fuel + k) (.mem sb so)`, so it covers the compiled function and does not restate it.\n- It gives a k for every fuel, on both branches (k = 3 with a pending run, 2 without), so `terminates = true` is earned.\n- Its callee hypotheses (`Callees`) are exactly `add_pair_to_block.Spec` and `init_RL.Spec`. On the pending branch the proof meets `add_pair_to_block.Pre` and then `init_RL.Pre` on that callee's exact `after` memory, via `init_after` and `after_room`.\n- The preconditions are listed, and the real caller (handle_compress, bzlib.c:385, on the BZALLOC'd EState) can meet them: state_in_ch < 256 implies 1 <= len <= 255, as add_pair_to_block's record argues.\n- `stack = 0` with `CallsFit [(add_pair_to_block, 0), (init_RL, 0)]` is right, and Example.lean shows a return with zero stack bytes free.\n\nWhat needs to change is the `blocked` field, which by the task's own terms must be specific and true and must say why the next level is hard. It is not true. It says L2 needs \"a relation from Bzip2.Oracle.Stream.Compress.State to EState memory\" (the PR's progress note says a *complete* one). The track already shows otherwise for functions whose oracle is on `Stream.Compress.State`:\n- prepare_new_block is at L3 against `State.prepareNewBlock`. It uses a partial view, `Hyps m sb so os S` in fn/prepare_new_block/Layout.lean, with an `after m sb so os S.prepareNewBlock` covering only the fields it touches.\n- isempty_RL is at L3 against `State.rlEmpty` with a view of only the rl fields.\n\nThe oracle map's note for flush_RL also says only `rl` changes. Every ingredient for L2 is already exact in the callees' Posts:\n- `add_pair_to_block.Post` gives the memory as `add_pair_to_block.after m sb so bk bo os ob S`, written with `Blocks.addPairToBlock S` itself.\n- `init_RL.Post` gives `init_RL.after`: state_in_ch = 256, state_in_len = 0, everything else unchanged.\n- `State.flushRL s = { s with rl := { addPairToBlock s.rl with ch := none, len := 0 } }`, and addPairToBlock is the identity when `ch = none`, which is the state_in_ch = 256 branch.\n\nSo nothing in the toolchain is missing, and the record gives no reason why the remaining proof is hard. TASK.md asks for the function \"as high as you can\", and a blocker of the \"missing proof\" kind must say why that proof is hard.\n\nExpected fix (preferred): prove L2, which is L3 here because the callee hypotheses are already exactly the Specs.\n- State `flush_RL_refines`. Take the Oracle state `S : Bzip2.Oracle.Stream.Compress.State` with:\n  - on the pending branch, `add_pair_to_block.Hyps E.glob m sb so bk bo os ob S.rl c`;\n  - on the empty branch, state_in_ch = 256 and `S.rl.ch = none`.\n- The conclusion gives the final memory exactly, as an `after` built from `S.flushRL` (its rl's nblock, inUse, blockCRC and block bytes, with state_in_ch 256 and state_in_len 0), so the statement applies `Bzip2.Oracle.Stream.Compress.State.flushRL` itself (CONTRACT.md section 8).\n- Add Spec.lean with `Spec`/`Pre`/`Post` and `entry_spec`.\n- Update the record: `oracle = \"Bzip2.Oracle.Stream.Compress.State.flushRL\"`, `uses = [\"add_pair_to_block\", \"init_RL\"]`, and add the new theorems to `theorems`. init_RL at L1 with no oracle is allowed in `uses` by section 8.\n- For L4, check proofs/ for an Oracle-to-Spec theorem about flushRL. The only mentions I found are in the StreamInvariance proofs (RunChunks/Core.lean, Roundtrip/Ops.lean). If none fits, record that in `blocked`, as prepare_new_block does.\n\nIf you stop at L1 instead, `blocked` must name a concrete obstacle with evidence: a Lean error, or which equality between `init_RL.after (add_pair_to_block.after ...)` and the flushRL view does not hold or cannot be stated, and why. The current text does neither.\n\nNot required: an Example for the pending branch, showing `Hyps` is satisfiable there, would make the L1/L2 hypotheses visibly non-vacuous.",
-    "worker": "imlvts/corey-trial2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T09:08:33Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T09:23:42Z",
-    "kind": "work",
-    "nonce": "d75e789792acbd99",
+    "at": "2026-12-26T09:26:09Z",
+    "epoch": 3,
+    "outcome": "success",
+    "progress": "Nothing left for this task. Follow-ups, outside this task's files and listed in the record's notes: move stackSize_set (Proof.lean) into Bzip2/Bridge/Proofs/Stack.lean, and get!_of_readBytes, modify_of_get? and modify_id (Layout.lean) into Bzip2/Bridge/Proofs/Ops.lean.",
     "spec": "ec34658240b4a534",
-    "spec_rev": "1f03ff02a33bb2ae3a7240fc9a49eefac67d31ee",
+    "summary": "flush_RL moved from L1 to L4, as the review asked: prove the refinement against State.flushRL through the callees' Specs instead of recording a blocker. New fn/flush_RL/Layout.lean holds the partial view: estBytes and after m sb so bk bo n0 T, with the EState's nblock, inUse, blockCRC, state_in_ch (chWord: 256 for none) and state_in_len taken from the Blocks.State T, and the block's bytes from position n0 on. It also holds Hyps for both branches. On the pending branch (S.rl.ch = some c) the hypothesis is add_pair_to_block.Hyps on S.rl. On the empty branch it is Empty: state_in_ch = 256, and nblock/blockCRC/inUse hold S.rl's. Proof.lean: flush_RL_refines (L3). Given Callees E (exactly add_pair_to_block.Spec and init_RL.Spec), for every fuel, (lifted E (fuel+3) (.mem sb so)).run m = .ok ((), after m sb so bk bo S.rl.block.size S.flushRL.rl). The statement applies the Oracle function, and the proof composes the two callees' Posts (mem_pending, mem_empty). Also flush_RL_spec (L4), which chains that with Bzip2.Proofs.Rle.Split.addPairToBlock_block/_crc_inUse and Crc.updateByte_eq_spec, written per branch with Bzip2.Spec.Rle1.pair and Bzip2.Spec.Crc.crcUpdate in the statement. Spec.lean: Pre/Post/Spec, entry_run, entry_spec (fuel >= 3). Example.lean, both branches with E.stack = 0: on the empty branch, `hyps` proves Hyps and a #guard checks the result; on the pending branch (add_pair_to_block's example, run with both callees' lifted entries), #guards check after and the field bytes. The record now has level L4, the oracle, uses = [add_pair_to_block, init_RL], the four theorems, every precondition in words, terminates = true and blocked = \"\". Checked: `sh -c 'projects/bzip2/bridge/check-task.sh flush_RL'` prints `check-task: flush_RL: ok (L4)` with exit 0. `git status` is clean after the commit (d48524eb), and `git diff --stat origin/master...HEAD` touches only projects/bzip2/bridge/fn/flush_RL/{Example,Layout,Proof,Spec,Stack}.lean and projects/bzip2/bridge/results/flush_RL.toml. I re-read the C citations (bzlib.c:133-134, 168, 178, 198, 251-256, 264-282, 385), Lifted.lean:63/68, and oracle-map.tsv:13/17.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/flush_RL/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "377290b850ae6eaac936f4eab425ec8e59830d49",
+    "head_sha": "d48524eba72682e82dc5c50cd0352daacbe9c3bb",
     "number": 265,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "ec34658240b4a534",
