@@ -3,32 +3,20 @@
   "epoch": 3,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-6",
-      "reason": "exit",
-      "session": "6e8bc7db-d50c-4ca7-b403-2856b62a66c4",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-26T09:02:10Z",
-    "epoch": 2,
-    "outcome": "success",
-    "progress": "Nothing left of this task. Follow-ups: the sections themselves (send-choose, send-codes, send-write); the general lemmas in StateMem.lean (Reach, Unchanged, load/store lemmas over Obj8) and Unchanged.same/stackRoom in StateFrame.lean belong in the shared library bridge/Bzip2/Bridge/Proofs/.",
-    "spec": "db39c4c359c1d282",
-    "summary": "Commit 14717d44, all in projects/bzip2/bridge/fn/sendMTFValues/State*.lean. DEFINED: the four cuts (entry bb, compress.c:455 bb2110, compress.c:494 bb2218 with i=0, return bb3027) with their live values and a source-line-to-block table (State.lean); Call, Inputs and Hyps (Inputs plus bsW.Holds for the bit writer), Room with Room.at_call (the z_room/numZ_lt form bsW.Hyps needs), Chosen, Coded, AtEntry/AtCut/AtChosen/AtCoded, the written-byte sets, Sect with Sect.trans, and the section statements ChooseSect, CodeSect, WriteSect for the follow-up parts (these three are statements to be proved by send-choose/codes/write, not theorems). PROVED, about step of Lifted.lean: entry_reaches (the four stack objects, 2 blocks, to the first section); fill_len (the whole fill of len, compress.c:267-269, any alphaSize <= 258); cost_trip (one trip of the slow cost loop, compress.c:389-392); mtf_trip (one trip of the selectorMtf loop, compress.c:465-477); map16 (the 16 bits of compress.c:504-505 through bsW.Spec, via call_bsW); return_block; assert_bounds (the bounds of AssertH 3001-3007 from Inputs); and the frame lemmas AtCut.unchanged, AtCut.of_chooseWrites, AtCut.of_codeWrites, Chosen.of_codeWrites. The previous attempt's fill_first_outer and fill_first_inner are removed, subsumed by fill_len. CHECKED on the committed files: `sh -c 'test -f .../State.lean && bridge/check-task.sh sendMTFValues'` gave 'check-task: sendMTFValues: ok (L0)', exit 0. #print axioms (run before a final line-wrapping and docstring edit) on the theorems above gave [propext, Classical.choice, Quot.sound] for each. git status is clean and the diff against origin/master is the 8 State*.lean files. Room is not proved for the real caller; by reading compress.c:619 (zbits = arr2 + nblock) and bzlib.c:178 (arr2 is (n+BZ_N_OVERSHOOT) UInt32s) there is at least 3n+136 bytes, above writeBound/8 for n = 100000..900000.",
-    "worker": "imlvts/corey-sonnet1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T09:02:50Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T09:02:50Z",
-    "kind": "review",
-    "nonce": "167343967c49e0f0",
-    "spec": "db39c4c359c1d282",
-    "spec_rev": "3499b0c6c7c8a6868c531e84335e9d4a236901f3",
+    "at": "2026-12-26T09:07:39Z",
+    "comments": [],
+    "epoch": 3,
+    "outcome": "approve",
+    "reviewed_sha": "14717d44fc6769661e935c7ab67116f384e8c1d4",
+    "summary": "The requested cuts, call hypotheses, Chosen/Coded states, room condition, section shape, and source-to-block table are present. The entry, initial length fill, slow cost trip, selector MTF trip, and 16 map-bit writes are proved against the lifted blocks with usable premises and frame results. `check-task.sh sendMTFValues` passed. `#print axioms` for the main theorems and supporting section, room, assertion, return, and bsW results showed only propext, Classical.choice, and Quot.sound.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-compress/send-state/e1",
     "draft": false,
