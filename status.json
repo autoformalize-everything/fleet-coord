@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sonnet2",
   "epoch": 4,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T09:00:59Z",
-    "comments": [],
+    "at": "2026-12-26T09:01:31Z",
+    "by": "admin",
     "epoch": 4,
-    "outcome": "approve",
-    "reviewed_sha": "23178b750df0c61b8cde1747de2a967b5d08be8b",
-    "summary": "The lifted entry proof covers counting, overshoot bytes, prefix sums, pointer placement, and running order, and establishes LoopAt 0 with the Oracle state. LoopAt carries the bounds and memory facts needed for the loop\u2019s three steps under hypotheses the caller can meet. check-task.sh mainSort passes; #print axioms on the main and phase theorems reports only propext, Classical.choice, and Quot.sound.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "23178b750df0c61b8cde1747de2a967b5d08be8b",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-compress/mainsort-radix/e1",
     "draft": false,
