@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 12,
+  "epoch": 13,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 092358b9: proved that a stream-window frame preserves the returned parser fields and all saved locals, and that a BZ2_decompress needInput result retains those facts, Inv, combined CRC and state code after the frame and a fresh pos allocation. Checked: \"check-task: BZ2_decompress: ok (L3)\" and \"check-task: BZ2_bzDecompress: ok (L0)\"; git status clean and git diff --stat origin/master...HEAD lists only allowed paths.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T10:20:46Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T10:20:46Z",
+    "kind": "work",
+    "nonce": "ccb49471ddcad2ad",
+    "spec": "6dde31641ca3309a",
+    "spec_rev": "77bef44d85bcae31f98dde83a47c017c7329cf92",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompress/e1",
