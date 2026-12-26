@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-6",
-      "reason": "exit",
-      "session": "71d96bc6-c415-49d3-b8d8-58e67764fc51",
-      "turns": 1
+      "model": "claude-sonnet-5-6"
     },
-    "at": "2026-12-26T09:48:46Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing left to prove for this task. followups: move the general helpers to the shared library or the State files (Run, gepN, addN, store16, store32 in ChooseBase.lean; unchanged_push_dead in Choose.lean).",
-    "spec": "7b431f9253dd93a9",
-    "summary": "Proved Bzip2.Bridge.Fn.sendMTFValues.choose_sect (fn/sendMTFValues/Choose.lean): given BZ2_hbMakeCodeLengths' Spec, ChooseSect E, the choice of the tables (compress.c:267-452). Covers the number of tables and initial lengths (ChooseInit.lean), the clears and len_pack (ChooseClear.lean), the fast and slow costs with no carry between the packed 16-bit sums (ChooseCost.lean), the choice of bt and the loop over the groups (ChooseGroup.lean), fast and slow counts (ChooseCount.lean), the calls of BZ2_hbMakeCodeLengths and the four iterations (Choose.lean), with the Oracle-side folds in ChooseOracle.lean and shared helpers in ChooseBase.lean. The only hypothesis is the callee's Spec. Checked: check-task.sh sendMTFValues printed 'check-task: sendMTFValues: ok (L0)', EXIT 0, at 459a8444; a rerun at d2fef3b8 (which only rewords one doc comment in ChooseOracle.lean) had not finished when this was written. #print axioms choose_sect: [propext, Classical.choice, Quot.sound]. No sorry, admit or axiom in Choose*.lean. Only Choose*.lean files are added; the results record is unchanged.",
-    "worker": "imlvts/corey-sonnet1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T09:51:48Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T09:57:03Z",
-    "kind": "review",
-    "nonce": "eefb01bdb54cc057",
-    "spec": "7b431f9253dd93a9",
-    "spec_rev": "07ea1aa0bc4a1580ea1fd4129bc7cafb399e3aaf",
+    "at": "2026-12-26T09:58:19Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "d2fef3b86947f45c510b7b5c81174786bd3e8b58",
+    "summary": "Approved: the task's section is proved as `State.lean` states it (`ChooseSect E`), and I found nothing missing.\n\nWhat I ran at d2fef3b8:\n- `bridge/check-task.sh sendMTFValues` printed `check-task: sendMTFValues: ok (L0)`.\n- `#print axioms choose_sect` gives [propext, Classical.choice, Quot.sound]. The record lists no theorem for this function, so the check does not cover this and I checked it by hand.\n- The only hypothesis is `BZ2_hbMakeCodeLengths.Spec E (E.call \"BZ2_hbMakeCodeLengths\")`. I checked in a scratch file that the callee's `entry_spec` discharges it for an `Env` whose call is `entry E fuel` with `fuel >= fuelBound`.\n- The PR adds only `fn/sendMTFValues/Choose*.lean`.\n\nWhat I read (the main statements and selected proofs, not every line):\n- `choose_sect` is a run of `step E` of the lifted code from `fillCut` to `chosenCut`, under `AtCut`. It composes with `entry_reaches`, and its conclusion relates `len` and `selector` to the Oracle's `choose`.\n- The number of tables and initial lengths (`init_tables`, `initialLens_eq`) are covered.\n- The fast and slow cost paths both end in the same `costOf` (`cost_run`). `low_half` and `high_half`, with each sum at most 50 * 17, show the low 16-bit sum does not carry.\n- Both count paths end in `countRange` (`count_run`).\n- The callee's `2^22` sum bound comes from `CountsOK.sum`, which gives at most `nMTF`.\n- The four iterations tie to the Oracle through `tables_after`.\n\nNot reasons for changes (followups):\n- The general helpers in `ChooseBase.lean` and `unchanged_push_dead` belong in the shared library or the `State*` files, as the author already noted.\n- When the three sections are joined and the results record is filled in, the top theorem should be listed there so `check-task.sh` checks its axioms.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-compress/send-choose/e1",
     "draft": false,
