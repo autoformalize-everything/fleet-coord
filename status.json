@@ -3,32 +3,20 @@
   "epoch": 4,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-6",
-      "reason": "exit",
-      "session": "9dcce30b-c69e-4fb5-98fc-b0959d65f649",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-26T08:51:58Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": "Nothing left for this task. For the second half: (1) Hyps.stack still covers only mainSort's 3392 bytes (the review said this was not required); mainQSort3's six arrays need 1296 more, so assume StackRoom E m (frameBytes + 1296), which gives StackRoom E mm 1296 by LoopAt.stackRoom. (2) The operation lemmas in RadixMem.lean are stated for `mem E m A X`; during the loop the memory is `mem E m A X ++ dead`, so they need to be carried over the appended suffix.",
-    "spec": "eecd2708062e3790",
-    "summary": "Fixed the review finding on LoopAt. LoopAt.memory is now `\u2203 X dead, mm = mem E m A X ++ dead \u2227 DeadStack dead \u2227 Holds O w A s X`, so the dead local arrays that mainQSort3 leaves no longer break it; mainSort_radix supplies #[] for dead, and the module docstring of State.lean describes the new form. New fn/mainSort/StateCall.lean proves that the form survives a call with a frame (killStack_call: after pushing stack objects and killStack at the entry size, memory has the same form) and that during the loop the stack in use is the caller's plus frameBytes (stackUse_mem, LoopAt.stackUse, LoopAt.stackRoom). Checked on the committed tree: the task's verify command prints `check-task: mainSort: ok (L0)`, exit 0 (the mainSort record lists no theorems, so the check does not check theorem statements or axioms itself). `#print axioms`: mainSort_radix, mainSort_radix_lifted, sort?_eq_rest, LoopAt.stackUse and LoopAt.stackRoom use only propext, Classical.choice, Quot.sound; killStack_call only propext, Quot.sound. git status is clean, and origin/master...HEAD changes only State*.lean and Radix*.lean under fn/mainSort.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T08:58:32Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T08:58:32Z",
-    "kind": "review",
-    "nonce": "1ec5266af09a15fa",
-    "spec": "eecd2708062e3790",
-    "spec_rev": "47a2ee7182804a974d9c2f71331bf066c62de47c",
+    "at": "2026-12-26T09:00:59Z",
+    "comments": [],
+    "epoch": 4,
+    "outcome": "approve",
+    "reviewed_sha": "23178b750df0c61b8cde1747de2a967b5d08be8b",
+    "summary": "The lifted entry proof covers counting, overshoot bytes, prefix sums, pointer placement, and running order, and establishes LoopAt 0 with the Oracle state. LoopAt carries the bounds and memory facts needed for the loop\u2019s three steps under hypotheses the caller can meet. check-task.sh mainSort passes; #print axioms on the main and phase theorems reports only propext, Classical.choice, and Quot.sound.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-compress/mainsort-radix/e1",
     "draft": false,
