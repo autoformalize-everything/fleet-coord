@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed a3242f19: strengthened BZ2_decompress's between_initialized theorem to expose the zeroed calculatedCombinedCRC at DState byte 3188 and added between_initialized_combinedCRC for the first wrapper call. Checked `lake build +fn.BZ2_decompress.StateInit`: Build completed successfully (6451 jobs). Checked `projects/bzip2/bridge/check-task.sh BZ2_bzDecompress`: check-task: BZ2_bzDecompress: ok (L0). Git status is clean and origin/master...HEAD changes only the five allowed files.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T05:36:16Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T05:36:16Z",
+    "kind": "work",
+    "nonce": "13b8981808317eca",
+    "spec": "6dde31641ca3309a",
+    "spec_rev": "f7a41f50729265a5a878f8b776369cde70dbf544",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompress/e1",
