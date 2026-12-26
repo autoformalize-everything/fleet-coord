@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet3",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T10:20:11Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T10:35:23Z",
-    "kind": "work",
-    "nonce": "c4cd2eab34c07ff6",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-6",
+      "reason": "exit",
+      "session": "c35a2995-db19-4bcc-9f9d-b703f7547859",
+      "turns": 1
+    },
+    "at": "2026-12-26T10:37:21Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing left for this finding.",
     "spec": "d87463a8ba8d0ab3",
-    "spec_rev": "77bef44d85bcae31f98dde83a47c017c7329cf92",
+    "summary": "Classification: a bug in what this task may change (the task's category 1, filed there as `oracle_bug`; here the fault is in Png.Decoder, not the oracle). The input is a 3x524293 2-bit grey image with an empty IDAT. libpng rejects it with \"Not enough compressed data\" (`pngpread.c:420-425`), and its recorded outcome is `00`. Png.Decoder.Zlib.decompress overflowed the stack on `rows.sum`, because Lean core compiles List.sum to a non-tail-recursive foldr; I reproduced this with decoder_diff before changing anything. The same fix (a `@[csimp]` tail-recursive sum) landed on master during this attempt as #272 (finding 78d666c9dd11). I merged master and took its code, so the net change against master is only the regression vector tests/vectors/fuzz-f211f402ab4e.{png,out} and its note in the vectors README; no Lean source differs from master. Checked on the merged branch: `sh projects/libpng/tools/verify.sh` -> `verify: ok` (packages, sources, build, style, axioms, lint, test all ok; `273 vectors (242 png, 31 vm): 273 passed, 0 failed`); after rebuilding with fuzz/build.sh, `decoder_diff input.bin` exit 0; `tests/tools/record.sh --check fuzz-f211f402ab4e` -> `1 vector name(s) reproduced`. A plain `lake test` does not catch this overflow (it passed without the fix); with `LEAN_MAIN_USE_THREAD=0` under `ulimit -s 8192`, the pre-fix binary aborted with `Stack overflow detected` on this vector alone and the fixed one passes all 273. Before the merge, with my equivalent fix, decoder_diff also exited 0 under `ulimit -s 768` on 30000-row non-interlaced and Adam7 images and on a 64x8000 image.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/libpng/fuzz-findings/decoder/f211f402ab4e/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "85401b1c44e358cba52f0bcaf9be4ee4b31ebda8",
+    "number": 273,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "d87463a8ba8d0ab3",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/273"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "libpng/fuzz-findings/decoder/f211f402ab4e",
