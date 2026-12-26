@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed b957a220: proved a general three-step, memory-preserving full-block return in both modes, for a live, aligned EState with defined mode and block-count fields. Ran sh -c 'projects/bzip2/bridge/check-task.sh copy_input_until_stop': 'check-task: copy_input_until_stop: ok (L0)'. Git status is clean; git diff --stat origin/master...HEAD lists only four allowed files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T12:58:53Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T12:58:53Z",
+    "kind": "work",
+    "nonce": "509e12734dd719f0",
+    "spec": "bb66c200b6ea3644",
+    "spec_rev": "3751918da95c6158d6a169de23e8a4e41bed02f2",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/copy_input_until_stop/e1",
