@@ -3,33 +3,19 @@
   "epoch": 2,
   "last": {
     "agent": {
-      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2b3dc-f973-7060-85a2-8721c49d03d7",
-      "turns": 1
+      "model": "claude-sonnet-5-6"
     },
-    "at": "2026-12-26T19:55:11Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "All requested theorems and checks are complete. The L3 record documents the missing L4 link to Bzip2.Spec and the shared-library follow-ups.",
-    "spec": "b1a3fe15efed1f4f",
-    "summary": "Proved fallbackSimpleSort_refines for the lifted function (blocksort.c:30-59) and entry_spec for the stronger Spec. Both insertion passes leave the exact Oracle simpleSort words, with Win, Out and all prior preconditions preserved. Empty ranges including [0, -1] leave memory unchanged. Proved input_arrays and adapted the two fallbackQSort3 call sites. The required four-check command exited 0 and printed \"check-task: fallbackSimpleSort: ok (L3)\", \"check-task: fallbackQSort3: ok (L1)\", \"check-task: fallbackSort: ok (L1)\" and \"check-task: mainSort: ok (L4)\". #print axioms reported only [propext, Classical.choice, Quot.sound]. git status reported \"nothing to commit, working tree clean\". All 10 files in git diff --stat origin/master...HEAD are allowed, and git diff --check passed.",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T19:55:59Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T20:01:08Z",
-    "kind": "review",
-    "nonce": "7ab35169b3d2f170",
-    "spec": "b1a3fe15efed1f4f",
-    "spec_rev": "500a287d25ec587687739a74a0a088e2cec9eb1a",
+    "at": "2026-12-26T20:03:36Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "93f15bfb85a70b410abecee9e0edb8d197cf9b95",
+    "summary": "Approved: the change does what TASK.md asks.\n\n**Checks, run on 93f15bfb**\n- `check-task.sh`: `fallbackSimpleSort` ok (L3), `fallbackQSort3` ok (L1), `fallbackSort` ok (L1), `mainSort` ok (L4).\n- `#print axioms` on `entry_spec`, `fallbackSimpleSort_refines`, `_run`, `_safe`, `_stack`, `input_arrays` and `fallbackQSort3.entry_spec`: only `propext`, `Classical.choice`, `Quot.sound`.\n- All changed files are in the allowed list, no `Lifted.lean` is touched, `git diff --check` is clean.\n\n**Statement**\n- `entry_spec` is about the lifted `entry`, and `Spec` names the Oracle's own private `simpleSort` through `open private`.\n- `Spec`'s hypotheses are the old ones and the old conjuncts are all kept. The new conjuncts quantify over every `p` and `eclass` that `Holds` the input words, and `input_arrays` shows such arrays exist, so the statement is not vacuous.\n- Empty ranges leave the bytes unchanged. For `lo = 0`, `hi = -1` I checked that this follows from `Spec` alone: `call ... = .ok (.void, m)`.\n- No other byte changes: `Out` plus `fm` with `be != bf`.\n- The edits in `fallbackQSort3` only adapt the two destructuring patterns to the new conjuncts.\n\n**Followup, not a reason for changes**\n- `results/fallbackSort.toml` is now out of date. Its `blocked` item (1) says `fallbackSimpleSort`'s Spec is as weak as `fallbackQSort3`'s, and item (3) says `fallbackSimpleSort` at L2 is the first step to L2. The task only asks to touch that directory if a proof breaks, so the next task of the three can update it.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-compress/fallback-simple/e1",
     "draft": false,
