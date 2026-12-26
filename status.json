@@ -5,31 +5,18 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2b15e-3486-7872-bd96-cf93c2c07896",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-26T08:19:05Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "All requested proofs are complete. Followups for shared-library maintainers: view_length and writer_length could move alongside the writer lemmas, and flatBound could be shared as a list lemma.",
-    "spec": "0025aa9c2ed60cbb",
-    "summary": "Defined Inv and Rep for input, active writing and output. Proved the pending-run bound through a final flush, both callees' Hyps and restoration of Rep on their exact after memories, the two lifted entry results, teardown reads, and independence from the four stream window fields. Proved that every Oracle closing prefix and the final padded bytes fit in arr2 starting at nblock (compress.c:619). The layout uses separate objects with arbitrary aligned offsets. The required clean check returned \"check-task: BZ2_compressBlock: ok (L0)\". #print axioms on all 23 public theorems showed at most [propext, Classical.choice, Quot.sound]. git status reported \"nothing to commit, working tree clean\" and git diff --stat origin/master...HEAD listed only the four allowed State*.lean files. git diff --check passed.",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T08:19:39Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T08:19:39Z",
-    "kind": "review",
-    "nonce": "efd710486dd7bb6f",
-    "spec": "0025aa9c2ed60cbb",
-    "spec_rev": "fdb667e84c121061bd024fe64ebdb4b61dc7213b",
+    "at": "2026-12-26T08:24:06Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "e697721045724c007941774da819cc5edeaa7d61",
+    "summary": "The state invariant and memory relation cover the requested fields, both state modes, and the lifted add_pair_to_block and bsW calls. The output bound applies to every prefix of the Oracle closing writer. The required check passed (L0), and #print axioms on all 23 public theorems showed only propext, Classical.choice, and Quot.sound.",
     "worker": "imlvts/corey-sol2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-compress/state/e1",
     "draft": false,
