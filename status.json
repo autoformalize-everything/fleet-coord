@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -29,7 +29,16 @@
     "summary": "Steps 1 and 2 are done, with the parameter error and stack bound of Step 3 and the Oracle half of Step 4. The main theorem cannot be proved inside the allowed files, because BZ2_decompress's Spec is too weak (see spec_issue). BZ2_bzBuffToBuffDecompress stays at L0. Committed in f0e6db93 and d5dca934.\n\nStep 1: fn/default_bzfree/Spec.lean has Spec and entry_spec; the record is updated.\nStep 2: Heap.lean states one contract, Heap E m0, for malloc and free. init_allocation gives Allocation.Call, Room and Matches. header_call gives HeaderCall (AllocationCalls and HeapApart) with no heap bytes. Teardown.lean gives TeardownSpec for every combination of workspaces, given that each block is a live heap base (Held), and FreesSpare. heap_extAt shows that Libc.extAt meets the contract if its placement is valid in each memory that Later describes; no concrete placement is shown to satisfy that.\nStep 3, in part: BZ2_bzBuffToBuffDecompress_param_error and BZ2_bzBuffToBuffDecompress_stack (112 bytes).\nStep 4, Oracle side only: decompress_chunks and sim_decode do chain (readStream_of_streamEnd in OracleSpec.lean).\n\nChecked: the three check-task.sh commands print 'default_bzfree: ok (L1)', 'BZ2_bzDecompress: ok (L3)', 'BZ2_bzBuffToBuffDecompress: ok (L0)'. The theorems of Heap, Teardown and OracleSpec that the record does not list use only propext, Classical.choice and Quot.sound. git status is clean, and all 8 changed files are in the allowed paths. BZ2_bzDecompress was not changed.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T22:39:37Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T22:39:37Z",
+    "kind": "work",
+    "nonce": "9714efa80a392b9e",
+    "spec": "0eb4e2ef0220bbd5",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffDecompress/e1",
