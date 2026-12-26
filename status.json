@@ -3,32 +3,20 @@
   "epoch": 17,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-6",
-      "reason": "exit",
-      "session": "9e270b5c-b94f-4e78-8407-f7e06cca4ecf",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-26T13:47:36Z",
-    "epoch": 16,
-    "outcome": "success",
-    "progress": null,
-    "spec": "581a618f39f171e6",
-    "summary": "",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T13:47:37Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T13:57:46Z",
-    "kind": "review",
-    "nonce": "bbf58c7d68f15483",
-    "spec": "581a618f39f171e6",
-    "spec_rev": "76da1ba67c01c7bad1465ddd0b1b968f1f0d3d4a",
+    "at": "2026-12-26T13:59:50Z",
+    "comments": [],
+    "epoch": 17,
+    "outcome": "approve",
+    "reviewed_sha": "31ea8ce960c925e8a9686d47a299af4ef6abe2dc",
+    "summary": "The L3 claim matches the lifted BZ2_bzDecompress theorem: it applies the named Oracle step, uses the three callees\u2019 Specs, proves a terminating return, and records the relevant preconditions and L4 blocker. Both required check-task runs pass (BZ2_decompress and BZ2_bzDecompress).",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompress/e1",
     "draft": false,
