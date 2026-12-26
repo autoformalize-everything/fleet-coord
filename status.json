@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 2688cd94. Proved both lifted bb367 SETMASK branches (bucket_ftab_marked, bucket_ftab_unmarked), their LoopAt corollaries, the ftab marker/Oracle flag correspondence, and the smallDone/bigDone relation. lake build +fn.mainSort.Buckets: \"Build completed successfully (6513 jobs).\" Required check: \"check-task: mainSort: ok (L0)\". #print axioms on all eight new theorems found only propext, Classical.choice, Quot.sound. git status clean; origin/master...HEAD changes only projects/bzip2/bridge/fn/mainSort/Buckets.lean.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T15:52:36Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T15:52:36Z",
+    "kind": "work",
+    "nonce": "01bcbb1ec2729391",
+    "spec": "cf031975f3fdd30b",
+    "spec_rev": "b9cabc879bfd7276e4a40e24f0007aa26d0e1b0a",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-compress/mainsort-buckets/e1",
