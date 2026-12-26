@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -30,7 +30,16 @@
     "summary": "I ran `projects/bzip2/bridge/check-task.sh flush_RL` in the image and it passes (`check-task: flush_RL: ok (L1)`). The PR changes only the allowed paths.\n\nThe L1 work is sound as far as it goes:\n- `flush_RL_safe` is about the lifted `lifted E (fuel + k) (.mem sb so)`, so it covers the compiled function and does not restate it.\n- It gives a k for every fuel, on both branches (k = 3 with a pending run, 2 without), so `terminates = true` is earned.\n- Its callee hypotheses (`Callees`) are exactly `add_pair_to_block.Spec` and `init_RL.Spec`. On the pending branch the proof meets `add_pair_to_block.Pre` and then `init_RL.Pre` on that callee's exact `after` memory, via `init_after` and `after_room`.\n- The preconditions are listed, and the real caller (handle_compress, bzlib.c:385, on the BZALLOC'd EState) can meet them: state_in_ch < 256 implies 1 <= len <= 255, as add_pair_to_block's record argues.\n- `stack = 0` with `CallsFit [(add_pair_to_block, 0), (init_RL, 0)]` is right, and Example.lean shows a return with zero stack bytes free.\n\nWhat needs to change is the `blocked` field, which by the task's own terms must be specific and true and must say why the next level is hard. It is not true. It says L2 needs \"a relation from Bzip2.Oracle.Stream.Compress.State to EState memory\" (the PR's progress note says a *complete* one). The track already shows otherwise for functions whose oracle is on `Stream.Compress.State`:\n- prepare_new_block is at L3 against `State.prepareNewBlock`. It uses a partial view, `Hyps m sb so os S` in fn/prepare_new_block/Layout.lean, with an `after m sb so os S.prepareNewBlock` covering only the fields it touches.\n- isempty_RL is at L3 against `State.rlEmpty` with a view of only the rl fields.\n\nThe oracle map's note for flush_RL also says only `rl` changes. Every ingredient for L2 is already exact in the callees' Posts:\n- `add_pair_to_block.Post` gives the memory as `add_pair_to_block.after m sb so bk bo os ob S`, written with `Blocks.addPairToBlock S` itself.\n- `init_RL.Post` gives `init_RL.after`: state_in_ch = 256, state_in_len = 0, everything else unchanged.\n- `State.flushRL s = { s with rl := { addPairToBlock s.rl with ch := none, len := 0 } }`, and addPairToBlock is the identity when `ch = none`, which is the state_in_ch = 256 branch.\n\nSo nothing in the toolchain is missing, and the record gives no reason why the remaining proof is hard. TASK.md asks for the function \"as high as you can\", and a blocker of the \"missing proof\" kind must say why that proof is hard.\n\nExpected fix (preferred): prove L2, which is L3 here because the callee hypotheses are already exactly the Specs.\n- State `flush_RL_refines`. Take the Oracle state `S : Bzip2.Oracle.Stream.Compress.State` with:\n  - on the pending branch, `add_pair_to_block.Hyps E.glob m sb so bk bo os ob S.rl c`;\n  - on the empty branch, state_in_ch = 256 and `S.rl.ch = none`.\n- The conclusion gives the final memory exactly, as an `after` built from `S.flushRL` (its rl's nblock, inUse, blockCRC and block bytes, with state_in_ch 256 and state_in_len 0), so the statement applies `Bzip2.Oracle.Stream.Compress.State.flushRL` itself (CONTRACT.md section 8).\n- Add Spec.lean with `Spec`/`Pre`/`Post` and `entry_spec`.\n- Update the record: `oracle = \"Bzip2.Oracle.Stream.Compress.State.flushRL\"`, `uses = [\"add_pair_to_block\", \"init_RL\"]`, and add the new theorems to `theorems`. init_RL at L1 with no oracle is allowed in `uses` by section 8.\n- For L4, check proofs/ for an Oracle-to-Spec theorem about flushRL. The only mentions I found are in the StreamInvariance proofs (RunChunks/Core.lean, Roundtrip/Ops.lean). If none fits, record that in `blocked`, as prepare_new_block does.\n\nIf you stop at L1 instead, `blocked` must name a concrete obstacle with evidence: a Lean error, or which equality between `init_RL.after (add_pair_to_block.after ...)` and the flushRL view does not hold or cannot be stated, and why. The current text does neither.\n\nNot required: an Example for the pending branch, showing `Hyps` is satisfiable there, would make the L1/L2 hypotheses visibly non-vacuous.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T09:08:33Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T09:08:33Z",
+    "kind": "work",
+    "nonce": "d75e789792acbd99",
+    "spec": "ec34658240b4a534",
+    "spec_rev": "1f03ff02a33bb2ae3a7240fc9a49eefac67d31ee",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/flush_RL/e1",
