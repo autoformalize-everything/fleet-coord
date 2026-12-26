@@ -1,19 +1,43 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T04:57:56Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T05:08:05Z",
-    "kind": "work",
-    "nonce": "e92e2b334810b5b4",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b0b6-9bba-7d41-a6f7-d869c5af7fa5",
+      "turns": 1
+    },
+    "at": "2026-12-26T05:11:10Z",
+    "debug": {
+      "detail": "The required combined check was started but interrupted after the BZ2_decompress cold rebuild exceeded three minutes; it had not reported a proof failure and had not reached the BZ2_bzDecompress check. The BZ2_bzDecompress check was then run separately and passed.",
+      "kind": "task",
+      "verify_log": "check-task: BZ2_decompress: ok (L3)\ncheck-task: BZ2_bzDecompress: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "Strengthen BZ2_decompress Spec to preserve calculatedCombinedCRC; then prove the between-call relation, loop refinement/termination and parameter-error cases for BZ2_bzDecompress, and update its record to L3.",
     "spec": "6dde31641ca3309a",
-    "spec_rev": "4186d485d68a48da913e00be5e347e05f8f9ae39",
+    "summary": "Proved and recorded BZ2_bzDecompress_stack with a 16-byte bound on all inputs. The wrapper check reported \"check-task: BZ2_bzDecompress: ok (L0)\". Committed as 72094554 and bca8cfdf; git status is clean and origin/master...HEAD changes only the allowed Stack.lean and results record.",
     "worker": "imlvts/corey-sol2"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/BZ2_bzDecompress/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "bca8cfdfffa9276e7303d916878dde4fa60cd854",
+    "number": 247,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "6dde31641ca3309a",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/247"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_bzDecompress",
