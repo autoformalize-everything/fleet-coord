@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-6",
-      "reason": "exit",
-      "session": "ddca0386-59ee-4e89-8c80-2cfee2e613ab",
-      "turns": 1
+      "model": "claude-sonnet-5-6"
     },
-    "at": "2026-12-26T10:11:29Z",
-    "epoch": 2,
-    "outcome": "success",
-    "progress": "",
-    "spec": "d2681647d58b1208",
-    "summary": "Proved the second section of sendMTFValues (compress.c:455-492) on the lifted blocks of fn/sendMTFValues/Lifted.lean. Committed as 6a64540b.\n\nTheorems:\n- `codes_sect` (Codes.lean): `CodeSect E` as State.lean states it, for every E with `BZ2_hbAssignCodes.Spec E (E.call \"BZ2_hbAssignCodes\")`. `BZ2_hbAssignCodes.entry_spec` proves that Spec for the lifted entry. It goes from `AtChosen` to `AtCoded`, writes only `codeWrites`, and takes at most 262502 blocks, a bound independent of the call.\n- `codes_count_asserts` (Codes.lean, from the previous attempt): assertions 3002 and 3003.\n- `codes_mtf` (CodesMtf.lean): the `pos` fill and the selector move-to-front loop; `selectorMtf` holds `selectorPositions c`.\n- `codes_tables` (CodesTables.lean): for each table, the min/max length scan, assertions 3004 and 3005, and the `BZ2_hbAssignCodes` call through its Spec; `code` holds `c.tables.code` for every table and symbol below alphaSize.\n- `writeSelectors_positions` (Codes.lean): `Compress.Stream.writeSelectors` appends the two counts, then the unary code of each entry of `selectorPositions c`.\n\nChecked, after the commit:\n- `sh -c 'test -f projects/bzip2/bridge/fn/sendMTFValues/Codes.lean && projects/bzip2/bridge/check-task.sh sendMTFValues'` printed `check-task: sendMTFValues: ok (L0)`, exit 0.\n- `#print axioms` on codes_sect, writeSelectors_positions, codes_count_asserts, codes_mtf and codes_tables reported `[propext, Classical.choice, Quot.sound]` for each.\n- `git status --short` was empty, and `git diff --stat origin/master...HEAD` lists only Codes.lean, CodesMtf.lean and CodesTables.lean under projects/bzip2/bridge/fn/sendMTFValues/.\n\nFollowups (lemmas kept in this task's files that could move): `le_foldl_max`, `foldl_max_le`, `foldl_min_le`, `le_foldl_min`, `zext8` and `bytesOf_set!` (CodesTables.lean) are general and could go to the shared library; `read_putSlots` (CodesTables.lean) could go beside `decode32_putSlots` in BZ2_hbAssignCodes/Spec.lean.",
-    "worker": "imlvts/corey-sonnet1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T10:15:37Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T10:15:37Z",
-    "kind": "review",
-    "nonce": "06e959ec7dcc380f",
-    "spec": "d2681647d58b1208",
-    "spec_rev": "0c7425df3c582bc63add3f7918a208f8d485ad34",
+    "at": "2026-12-26T10:20:08Z",
+    "comments": [],
+    "epoch": 3,
+    "outcome": "approve",
+    "reviewed_sha": "6a64540b0ece721526003d842247fd047a50c1ee",
+    "summary": "Approved. The change proves everything TASK.md lists for compress.c:455-492 on the lifted blocks of fn/sendMTFValues/Lifted.lean. I have no changes to request.\n\nChecks run on 6a64540b:\n- `bridge/check-task.sh sendMTFValues` prints `check-task: sendMTFValues: ok (L0)`, exit 0.\n- `#print axioms` on `codes_sect`, `writeSelectors_positions`, `codes_count_asserts`, `codes_mtf`, `codes_tables` and `BZ2_hbAssignCodes.entry_spec` gives only `propext`, `Classical.choice` and `Quot.sound`.\n- The diff only adds Codes.lean, CodesMtf.lean and CodesTables.lean. State.lean, Lifted.lean and the results records are unchanged.\n- A grep of the three files finds no `sorry`, `native_decide`, `axiom` or `set_option`.\n\nAgainst the task:\n- `codes_sect : CodeSect E` is State.lean's own statement, from `AtChosen` to `AtCoded`, writing only `codeWrites`, with a block bound that does not depend on the call.\n- Its one hypothesis is `BZ2_hbAssignCodes.Spec E (E.call \"BZ2_hbAssignCodes\")`, which the task asks for. I checked that `entry_spec` discharges it when the call is the lifted `entry` with at least `fuelBound` fuel.\n- Assertions 3002 to 3005 are passed on the way, not assumed.\n- `Coded.selectorMtf_bytes` holds `selectorPositions c`, and `writeSelectors_positions` shows that `Compress.Stream.writeSelectors` writes the two counts and then the unary code of each of those positions. It needs only `Inputs`, which `AtCoded` provides.\n- `Coded.code_words` holds the Oracle's code for every table and every symbol below `alphaSize`.\n\nFollowups, not required here: the general lemmas kept private in CodesTables.lean (the `foldl` min/max bounds, `zext8`, `bytesOf_set!`, `read_putSlots`) could move to the shared library or beside the callee's Spec.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-compress/send-codes/e1",
     "draft": false,
