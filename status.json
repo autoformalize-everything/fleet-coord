@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "prepare_new_block (bzlib.c:116-126) is proved at L3 on the bridge track, with terminates = true and stack = 0. The top theorem, Bzip2.Bridge.Fn.prepare_new_block.prepare_new_block_refines (fn/prepare_new_block/Proof.lean), covers any Env with StackRoom E m 0. If s points at a multiple-of-8 offset of a live, writable object of at least so+664 bytes, blockNo holds the Oracle's S.blockNo, and S.blockNo + 1 < 2^31, then the lifted function returns after exactly fuel + 515 blocks. It hits no UB and leaves m.set! sb {os with bytes := est os.bytes so S.prepareNewBlock}: nblock, numZ, state_out_pos, inUse[0..255], blockCRC and blockNo hold those of the Oracle's S.prepareNewBlock, and every other byte is unchanged. s->state is neither assumed nor written; the Oracle's outputting := false is the caller's bzlib.c:376. Also proved: entry_spec (Spec.lean, the caller-facing Spec) and prepare_new_block_stack (Stack.lean, a 0-byte bound). Example.lean #guards a concrete run against the theorem's memory, shows that blockNo = 2^31-1 stops with 'add nsw overflow' (so that precondition is needed), and shows the run returns with no stack at all. The function has no callees, so uses = [] and L2 is L3. Checked: `sh -c 'projects/bzip2/bridge/check-task.sh prepare_new_block'` printed `check-task: prepare_new_block: ok (L3)` with exit 0. `git diff --stat origin/master...HEAD` lists only fn/prepare_new_block/{Example,Layout,Mem,Proof,Spec,Stack}.lean and results/prepare_new_block.toml, and `git status` is clean.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T08:36:51Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T08:36:51Z",
+    "kind": "review",
+    "nonce": "87affd2c640b6cb9",
+    "spec": "4b9627f0fe31c9a9",
+    "spec_rev": "45b58c330582eeb32f49c4aea0ec39d556fc22fa",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/prepare_new_block/e1",
