@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Proved that a failure-free 5000-byte fread partitions the unread file suffix, and that readGetUnused returns buffered bytes after stream end. Committed e9e472b0 and 9463441e, and merged origin/master. Checked the required verifier: 'verify: ok'; its tests reported 'bzip2-tests: 53 passed, 0 skipped, 0 failed'.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T08:49:14Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T08:49:14Z",
+    "kind": "work",
+    "nonce": "11fc6e66376af720",
+    "spec": "41ff99097e7db479",
+    "spec_rev": "c1beb0af1c4582b56f61f757689e22eac4ead9c6",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/stdio/proofs/e1",
