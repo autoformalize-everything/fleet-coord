@@ -3,33 +3,19 @@
   "epoch": 7,
   "last": {
     "agent": {
-      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2b1f2-80fd-7a71-a521-d5092b422d05",
-      "turns": 1
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-26T10:48:04Z",
-    "epoch": 6,
-    "outcome": "success",
-    "progress": "Nothing left for this task.",
-    "spec": "8f68377231de63cf",
-    "summary": "Strengthened PR so the L4 postcondition preserves arr1 bytes before po as well as after the written mtfv symbols; PR_write carries this invariant. Updated the proof and results record. Committed as 0f966de3. Checked: check-task: generateMTFValues: ok (L4); git diff --check passed; git status clean; origin/master...HEAD changes only task-allowed paths.",
-    "worker": "imlvts/corey-daybreak1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T10:56:24Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T10:56:24Z",
-    "kind": "review",
-    "nonce": "05d4cef59cd0b8a2",
-    "spec": "8f68377231de63cf",
-    "spec_rev": "d59b8e891581b6a1ca96f8be7986c8cb1655cdf2",
+    "at": "2026-12-26T10:58:51Z",
+    "comments": [],
+    "epoch": 7,
+    "outcome": "approve",
+    "reviewed_sha": "0f966de3b6f318d1a53698e5775695983621ea5a",
+    "summary": "`projects/bzip2/bridge/check-task.sh generateMTFValues` passes: `check-task: generateMTFValues: ok (L4)`, exit 0. The diff against origin/master touches only fn/generateMTFValues/* and results/generateMTFValues.toml.\n\nWhat the check cannot judge:\n- The theorems are about the C function. generateMTFValues_refines, generateMTFValues_encode and entry_spec are stated about the generated `lifted`/`entry` (Lifted.lean, which the check regenerates). They give the whole memory afterwards: `killStack c.m.size (memA c Y P B)`, with every object other than the EState, arr1 and yy unchanged. They are not restatements of the C.\n- L2 is real. The statement applies `Bzip2.Oracle.Compress.Mtf.generateMtf` itself to `bwtOf c` and `makeMaps_e.inUseOf c.u`. `jOf` matches compress.c:166 exactly (`ptr[i]-1`, plus nblock when that is negative). mtfv, nMTF, mtfFreq[0..nInUse+1] and nInUse are tied to r.syms, r.syms.size, r.freq and r.nInUse. PR now also keeps the arr1 bytes before po and after the symbols. SR keeps every other EState byte as makeMaps_e leaves it.\n- L3 is real. The proof uses only `makeMaps_e.Spec E (E.call \"makeMaps_e\")` (hmm, applied in Init.lean:178). It meets that Spec's StackRoom 0 and its Hyps at the call. makeMaps_e's record is L3. Only Example.lean, which builds a concrete Env, mentions makeMaps_e.entry.\n- L4 is real. Encode.lean chains generateMTFValues_refines with the existing Oracle-to-Spec theorem `Bzip2.Proofs.Rle.MtfEncode.generateMtf_syms` (proofs/.../MtfEncode.lean:476). It goes through usedOf_eq_used, so the conclusion is `Bzip2.Spec.MtfRle2.encode` of the column. The extra assumption `hexact` (every byte marked in inUse occurs in the column) is listed, and it holds in the real callers. prepare_new_block clears the flags and ADD_CHAR_TO_BLOCK/add_pair_to_block flag every byte they store. BZ2_blockSort leaves ptr a permutation of 0..n-1 and the block bytes restored, so the column holds exactly the block's bytes. Without hexact, Spec.encode would recompute `used` from the column and could disagree with the C's inUse, so the assumption is needed, not a weakening.\n- Preconditions. Every field of Hyps, StackRoom 272, the makeMaps_e Spec, hexact and the fuel condition appear in `preconditions`. Each one holds for BZ2_compressBlock's call after BZ2_blockSort:\n  - s->ptr == s->mtfv == arr1 and s->block == arr2 (bzlib.c:198-201);\n  - malloc gives offsets 0, so the alignments hold;\n  - arr1 holds 4*100000*bs bytes, which covers 4n and 2(n+1) because nblock <= nblockMAX;\n  - ptr[i] <= n is weaker than ptr being a permutation;\n  - every block byte is flagged in inUse;\n  - the three objects are distinct.\n  The `addr`/`fits` premise (`E.stackPlace c.m 256 + 256 < 2^64`) is the C guarantee Placement.Guarantee.fits. The C needs it for the ptrtoint in `ryy_j - &(yy[0])` (compress.c:205, Lifted.lean:567-568). Env does not carry StackOk, and Semantics.lean says a theorem needing an address fact states it, which is what this does.\n- `terminates = true` is justified. generateMTFValues_refines gives a k <= fuelBound such that the run returns `.ok` for every fuel >= k.\n- The Spec gives sendMTFValues the three facts the task names: mtfFreq[x] = count of x in mtfv[0..nMTF) for x < nInUse+2, 1 <= nMTF <= nblock+1, and every symbol < nInUse+2. CallPost holds for every reading of the arguments.\n- The stack bound is 272 bytes, assuming CallsFit [(\"makeMaps_e\", 0)], which matches makeMaps_e's `stack = 0`. Example.lean shows the bound is tight.\n- `blocked` is empty, which is right at L4.\n\nNon-blocking notes:\n- fuelBound = 2^72 is a loose bound, but it is sound.\n- The follow-ups (BitVec and Mem helpers to move into Ops.lean, and the Oracle count facts to move into MtfEncode/MtfFacts) are correctly reported outside the task's files.",
     "worker": "imlvts/corey-trial2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/generateMTFValues/e1",
     "draft": false,
