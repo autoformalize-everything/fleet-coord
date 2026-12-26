@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 46c912f7. Strengthened the L2 refinement to allow next_in in disjoint EState bytes and proved cur_s_input_byte for this alias case. Ran sh -c 'projects/bzip2/bridge/check-task.sh copy_input_until_stop': \"check-task: copy_input_until_stop: ok (L2)\". Checked git status (clean) and git diff --stat origin/master...HEAD (all seven changed files are within the allowed function directory or results record).",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T13:47:44Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T13:47:44Z",
+    "kind": "work",
+    "nonce": "cfa35185165d55b6",
+    "spec": "bb66c200b6ea3644",
+    "spec_rev": "76da1ba67c01c7bad1465ddd0b1b968f1f0d3d4a",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/copy_input_until_stop/e1",
