@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-26T12:31:43Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T12:31:43Z",
+    "kind": "work",
+    "nonce": "64417e9deb30f7ee",
+    "spec": "c3a830e6996dc1b6",
+    "spec_rev": "3751918da95c6158d6a169de23e8a4e41bed02f2",
+    "worker": "imlvts/corey-sonnet3"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/bridge-bzdecompress/pass",
+  "v": 1
+}
