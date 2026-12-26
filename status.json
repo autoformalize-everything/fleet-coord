@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "sendMTFValues on the bridge track at L4 (terminates = true, stack = 5312, uses bsW, BZ2_hbMakeCodeLengths, BZ2_hbAssignCodes). Proof.lean: sendMTFValues_refines joins entry_reaches and the three proved sections (choose_sectK, codes_sectK, write_sectK) under frame. Under Hyps, Room and StackRoom E m 5312, with the three callees given only by their Specs, the lifted function returns within fuelBound blocks, and the memory is the same for every fuel past that. That memory holds (a) in zbits[0..numZ), bsBuff and bsLive the Oracle's writer: writeMap/writeSelectors/writeLengths/writeSymbols over choose mtfv (nInUse+2), with all bytes but the last symbol's out of the buffer, as Block.closeBlock needs; (b) choose's tables in len, code, selector and selectorMtf; (c) every byte outside callWrites (numZ, bsBuff, bsLive, selector, selectorMtf, len, code, rfreq, len_pack, zbits from numZ on) unchanged, and only dead objects added. EndToEnd.lean: sendMTFValues_spec (L4) chains this with Proofs.Huffman.Tables.choose_lengths and choose_code_getElem: each table is a Spec.Huffman.Complete code and code[t][v] = Spec.Huffman.code. Through the writers' theorems, each symbol's bits are Spec.Huffman.codeword. Spec.lean: Spec and entry_spec. Stack.lean (generated, one lemma per block): sendMTFValues_stack, 96 + 5216 = 5312. Example.lean: #guard runs on the block \"A\" with the lifted callees. The writer and tables are the Oracle's; it returns with 5312 bytes of room and stops with Stop.stack at 5296. Small changes to the earlier parts: SectK names each section's bound; writes_oracleWrite now takes Inputs; WriteLen's alpha_bounds is renamed start_alpha_bounds because it clashed with ChooseBase's. Checked: `sh -c 'projects/bzip2/bridge/check-task.sh sendMTFValues'` from a cold build printed `check-task: sendMTFValues: ok (L4)` and exited 0. `git status` is clean. `git diff --stat origin/master...HEAD` lists only files under projects/bzip2/bridge/fn/sendMTFValues/ and results/sendMTFValues.toml (11 files). The C line citations in the record were re-read against upstream/compress.c and bzlib.c.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T11:03:09Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T11:03:09Z",
+    "kind": "review",
+    "nonce": "60777908e82b00f8",
+    "spec": "c67674fa55814d68",
+    "spec_rev": "167d1367c5ac9c041f2d848ce687ce5f1ed13c3e",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/sendMTFValues/e1",
