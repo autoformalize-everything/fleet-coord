@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "All three items are proved, about the Oracle and a counter (no memory, no lifted code), in bridge/fn/BZ2_bzDecompress/CountParser.lean and Count.lean, namespace Bzip2.Bridge.Fn.BZ2_bzDecompress.\n\n1. A block takes input: parser_block_80 (from blkhdr1, a Parser.run that ends in .block has bits m' + 80 <= bits m, where bits = bsLive + 8*(inEnd - pos)); parser_bits_le (from any state, bits do not go up); passes_parsing_blkhdr1 (after any pass that goes on, a parsing pass is at blkhdr1, so only a call's first pass can parse from another label). No invariant is assumed.\n\n2. Fuel: pass is one pass of loop (loop_succ), Passes k is k passes that go on, and the measure passBound falls on each (pass_bound) and starts below stepAt's fuel 2*(inEnd - start) + 4 (passBound_start). So every reachable configuration has fuel left (stepAt_never_out, loop_passes). Hypothesis: s.parser.bsLive < 80, which the parser's Inv gives (< 32; passBound_start_of_inv).\n\n3. currBlockNo: Room n s is 80*n + owedStage s + bits s.parser <= 80*intMax. Every pass keeps it (room_next, room_last, room_passes), and it gives BZ2_decompress Spec's precondition before each parser call of the loop (room_spec, spec_before_each_call). After a call: stepAt_credit, credit (= 80*currBlockNo + owedStage + bsLive) rises by at most 8 per byte consumed; credit_init is 32; room_of_credit gives Room for the next call; room_init gives it for a first call with any avail < 2^32.\n\nFor the next part: startCall (its parser is renewState of s.parser, Renew.lean:141, with inEnd = min (start+avail) buf.size) and stepAt_eq; loop_induction (induction over passes, with Room at each), or loop_succ + Passes; room_of_credit / room_init at the start of a call; room_spec for the Spec; tick_needInput / tick_block / tick_streamEnd to match CallPost's currBlockNo; loop_last and stepAt_credit at the end. On a parser error, tick still adds bump, but CallPost's Failed case is not matched by a tick_ lemma; the state is then halted and Room asks nothing further of the parser.\n\nChecked: the task's verify command exited 0 with 'check-task: BZ2_decompress: ok (L3)' and 'check-task: BZ2_bzDecompress: ok (L0)'. #print axioms on the main theorems above shows at most propext, Classical.choice, Quot.sound. git diff --stat origin/master...HEAD shows only the two Count*.lean files (1026 insertions), and git status is clean. results/BZ2_bzDecompress.toml is unchanged.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T12:00:20Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T12:00:20Z",
+    "kind": "review",
+    "nonce": "215cf8122fc7f8b1",
+    "spec": "16eead11b6d87a6a",
+    "spec_rev": "bd151751e80d568bb00ab864d2a189e69ad028d3",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-bzdecompress/count/e1",
