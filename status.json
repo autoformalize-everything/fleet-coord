@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-6",
-      "reason": "exit",
-      "session": "34287c38-09b6-4f7c-b2ab-6ecf2edd635d",
-      "turns": 1
+      "model": "claude-sonnet-5-6"
     },
-    "at": "2026-12-26T10:51:07Z",
-    "epoch": 7,
-    "outcome": "success",
-    "progress": "",
-    "spec": "41ff99097e7db479",
-    "summary": "Addressed the open review comment (item 4 assumed that the read run succeeded). (1) Stdio.read_ends: for a file with no read failure whose remaining bytes start with a stream that decompressStream reads, with no allocation to fail, readUntilEnd succeeds for every list of positive sizes longer than the decompressed bytes; read_reads then gives what is delivered. (2) Stdio.write_then_read now concludes that the read open gives a handle r and that every such list longer than (joined chunks).length reads the chunks back, with readGetUnused empty and nothing left in the file. It assumes, as before, that the writes and close answered BZ_OK, plus verbosity' <= 4, small <= 1 and alloc'.failIn = none. (3) The module doc is updated. The supporting proofs are new: Stdio/Accept/* (the streaming parser accepts every stream the one-shot decoder reads, Accept.Run.whole_ends), Stdio/Leftover.lean (a parse holds over fewer than 8 bits, so the decompressor's loop limit is never reached) and Stdio/Progress.lean (a chunked call on a valid stream answers BZ_OK or BZ_STREAM_END, never an error; BZ_OK from BZ2_bzRead delivers exactly len bytes). Checked: `sh -c 'test -f projects/bzip2/proofs/Bzip2/Proofs/Stdio.lean && projects/bzip2/tools/verify.sh'` on the final commit 326cfe6f gave 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok', exit 0. git status is clean, and `git diff --stat origin/master...HEAD` lists 15 files, all Stdio.lean or under Stdio/.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T10:51:44Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T10:51:44Z",
-    "kind": "review",
-    "nonce": "864d0b3b49853ebc",
-    "spec": "41ff99097e7db479",
-    "spec_rev": "d59b8e891581b6a1ca96f8be7986c8cb1655cdf2",
+    "at": "2026-12-26T10:56:38Z",
+    "comments": [],
+    "epoch": 8,
+    "outcome": "approve",
+    "reviewed_sha": "326cfe6f477d9b3864055bed088a06f7adee53aa",
+    "summary": "Approve. All four items are proved about the Oracle, and I found nothing wrong or missing by the task's terms.\n\n**Checks**\n- `projects/bzip2/tools/verify.sh` on 326cfe6f passed every stage (packages, sources, build, style, axioms, lint, test: 53 passed, 0 failed) and exited 0.\n- The diff adds only `Proofs/Stdio.lean` and files under `Proofs/Stdio/`.\n- `checks/` has no stdio check for this task, so `check-task.sh` was not run.\n\n**The four items**\n1. Reading: `read_reads` gives the delivered bytes as `readStream .upstream` of the file from `pos`, and unused bytes plus the rest of the file as exactly what follows the stream. It assumes the run reached `BZ_STREAM_END`. `read_ends` shows it does for any list of positive sizes longer than the output, when the one-shot decoder reads the stream.\n2. Writing: `write_reads_back` shows the open, every write and the close answer `BZ_OK` and the file reads back to the chunks, with no failing output call and arguments in range.\n3. Failures: `ok_accepts` holds with any output script, so no counterexample is needed.\n4. Both: `write_then_read` includes that the read open succeeds and that the reads get to the end, with nothing left over.\n\nThe extra hypotheses (no allocation failure, `pos` within the file, chunks under 2^31 bytes, a fresh output file) are all reasonable, and none makes a statement vacuous.\n\n**Spot checks against upstream**\nThese are a sample of the citations; all matched.\n- `BZ2_bzWrite`'s loop and its `fwrite`/`ferror` check (`bzlib.c:988-1004`).\n- The finish loop of `BZ2_bzWriteClose64` (`bzlib.c:1049-1065`). The `fflush`-then-`ferror` check after it matches the Oracle.\n- `BZ2_bzRead`'s refill, `BZ_UNEXPECTED_EOF` test and full-buffer return (`bzlib.c:1192-1215`), and `myfeof` (`bzlib.c:906-912`).\n- `BZ2_bzReadOpen`'s parameter ranges (`bzlib.c:1103-1108`).\n- The decompressor limits cited in `Accept/*`: `decompress.c:98-101`, `283`, `297`, `327`, `396`, `410`, `417`, `427`, and `611-612`.\n- The symbol map and end-of-stream magic in `compress.c:494-515` and `659-661`.\n\nI also ran a small write-then-read in the interpreter. A clean script gave `BZ_OK` and the chunks back with the trailing `XYZ` as unused bytes. A failing `fwrite` or `fflush` made the close answer `BZ_IO_ERROR` (-6).",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/stdio/proofs/e1",
     "draft": false,
