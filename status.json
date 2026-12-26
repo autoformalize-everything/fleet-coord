@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-daybreak1",
-  "epoch": 2,
+  "epoch": 3,
   "failed_at": "2026-12-26T08:47:52Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Committed 2d171e91: proved the zero-byte stack bound for all mainSimpleSort inputs under mainGtU CallsFit, added a zero-stack short-return example, and recorded L0 with the precise L1 blocker. Built fn.mainSimpleSort.Stack and fn.mainSimpleSort.Example. Ran sh -c 'projects/bzip2/bridge/check-task.sh mainSimpleSort': check-task: mainSimpleSort: ok (L0). Git status is clean; git diff --stat origin/master...HEAD lists only the three allowed files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T12:06:58Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T12:06:58Z",
+    "kind": "review",
+    "nonce": "0fdf805a419ca97d",
+    "spec": "272b6ea10d9eedb7",
+    "spec_rev": "bd151751e80d568bb00ab864d2a189e69ad028d3",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/mainSimpleSort/e2",
