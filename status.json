@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-26T12:16:25Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T12:16:25Z",
+    "kind": "work",
+    "nonce": "893ec2c55dbdb7b5",
+    "spec": "bb66c200b6ea3644",
+    "spec_rev": "675fc1588400fcb521413faf061e7cfad7b0b819",
+    "worker": "imlvts/corey-daybreak1"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/verify/bridge/copy_input_until_stop",
+  "v": 1
+}
