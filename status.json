@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed bc3faa56: defined four control-flow cuts and proved fill_first_outer, fill_first_inner, and return_block. The direct Lean build reported 'Build completed successfully (6381 jobs)'; all three #print axioms results listed only propext, Classical.choice, and Quot.sound. The required reviewer command reported 'check-task: sendMTFValues: ok (L0)'. Git status was clean and the diff against origin/master changed only State.lean.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T08:29:50Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T08:29:50Z",
+    "kind": "work",
+    "nonce": "03594e053fd13094",
+    "spec": "db39c4c359c1d282",
+    "spec_rev": "975d7242e042d71bc71a4ba0500cc32a34a5b818",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-compress/send-state/e1",
