@@ -2,20 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 7,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-6"
-    },
-    "at": "2026-12-26T22:32:24Z",
-    "comments": [],
+    "at": "2026-12-26T22:37:56Z",
+    "by": "admin",
     "epoch": 7,
-    "outcome": "approve",
-    "reviewed_sha": "6c264744124fe393bf00442124f7e03339cf94e4",
-    "summary": "Approve. All three points of the task are proved at 6c264744, and I ask for no changes.\n\nRun on the PR head:\n- `check-task.sh BZ2_decompress`: ok (L3). `check-task.sh BZ2_bzDecompress`: ok (L3).\n- `#print axioms` on BZ2_decompress_refines, BZ2_decompress_blocks, BZ2_decompress.entry_spec, Between.blocks, BZ2_bzDecompress_refines, BZ2_bzDecompress.entry_spec and BZ2_bzDecompress_heapArrays: propext, Classical.choice and Quot.sound only. Closeable.heapArrays, HeapObject.free, Distinct.initial and CallPost.distinct use no other axiom.\n- The diff stays within the allowed paths, changes no Lifted.lean, and adds no sorry, axiom or native_decide.\n\n1. BZ2_decompress: CallPost, and so Spec, gives Blocks for the memory left (pos dead) on every Oracle result, errors and a failed second allocation included. The theorems are about the lifted function (call_run, `lifted E`). The only assumption about earlier arrays is `Blocks L s m`, inside the postcondition, in the form the call before proves. It is vacuous before the level byte (blocks_early) and follows from Between when `owns` is true of everything (Between.blocks). The new field Allocates.owned is trivial in that case.\n\n2. BZ2_bzDecompress: Closeable.blocks carries the same facts into Handle for the next call and into CallPost.close. Handle is now a stronger precondition, but for the non-halted states that CallPre admits, the new field follows from Base's other fields when `owns` is true of everything. I checked that `blocks_of_arrays h.ttArr h.llArr h.ll4Arr h.llApart` proves it from any `Base`, so arena callers are asked nothing new.\n\n3. Enough for free: HeapArrays gives each present array as the base of a live, writable heap object, with the arrays, DState and stream all distinct objects. BZ2_bzDecompress_heapArrays has one hypothesis the task did not name, Distinct L s.parser. Callers can meet it: Distinct.initial gives it for the first call from L.db != L.sb, and every call passes it on (CallPost.distinct, Distinct.window).\n\nBoth results records say what is new.\n\nNotes, not requests for changes, for the task that adapts the BZ2_bzBuffToBuffDecompress draft:\n- The helper Failed.closePre now takes a `blocks` argument. It is not a Spec, and I saw no user of it on the base outside its own file's documentation. A caller gets the argument from CallPost's clause.\n- HeapArrays does not say that the DState is the base of a heap object (the record says so). The draft's `Held` needs that for the DState too, and it has to come from BZ2_bzDecompressInit's allocation.\n- As the followups already say, the draft's Heap.lean has to supply Allocates.owned.",
-    "worker": "imlvts/corey-sonnet3"
+    "merged_sha": "6c264744124fe393bf00442124f7e03339cf94e4",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/owned-blocks/e1",
     "draft": false,
