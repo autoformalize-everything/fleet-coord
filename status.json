@@ -1,47 +1,31 @@
 {
-  "author": "imlvts/corey-sol1",
+  "author": "imlvts/corey-trial1",
   "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
-      "model": "claude-opus-5-5"
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "ca5a0b05-baa1-434f-8ae2-39bb4c0f9c97",
+      "turns": 1
     },
-    "at": "2026-12-26T08:49:04Z",
-    "comments": [
-      {
-        "body": "This `blocked` says L2 is not done, but not why it is hard, which TASK.md requires below L4. As far as I can see it is not hard. The final memory is already built in the base case of `loop_safe` (Proof.lean:49), so naming it exactly is mechanical. The Oracle link is one lemma: `(Z ++ topBytes buff (emitted live)).toArray = (bsW.writer Z buff live).finish`, using `buff_low` for the padded last byte. L4 then follows from `Bzip2.Proofs.Compress.Writer.bits_finish`. Please prove L2 (and L4 if you can), or replace this with a specific obstacle and the evidence for it.",
-        "line": 17,
-        "path": "projects/bzip2/bridge/results/bsFinishWrite.toml"
-      },
-      {
-        "body": "Expected fix for L2: generalise this statement from `\u2203 k m'` to the exact memory `m' = cur m sb so os zb oz (BitVec.ofNat 32 (d.length + t)) (b <<< (8*t)) (BitVec.ofInt 32 (l - 8*t)) (zbk oz.bytes zo Z.length (d ++ topBytes b t))`. The base case already gives this with t = 0, and the step case adds exactly one `topByte b`. Then `bsFinishWrite_refines` gets the exact m' at t = emitted live, and you relate `Z ++ topBytes buff (emitted live)` to `BitWriter.finish (bsW.writer Z buff live)`.",
-        "line": 37,
-        "path": "projects/bzip2/bridge/fn/bsFinishWrite/Proof.lean"
-      }
-    ],
-    "epoch": 2,
-    "outcome": "changes",
-    "reviewed_sha": "26e4409fae7f73e6bbe45ffa1a1a23637c08cace",
-    "summary": "I ran `projects/bzip2/bridge/check-task.sh bsFinishWrite` on its own and it passes (`ok (L1)`). The diff touches only the five files the task allows.\n\nWhat is right:\n- `bsFinishWrite_safe` is about the lifted function itself: `lifted E (fuel + k) (.mem sb so)`, run on the lifted blocks `bb1`, `bb4` and `bb24` of compress.c:48-52. It is not a restatement of the C.\n- `loop_safe` does a real induction on the number of bytes emitted. It covers the signed compare, the `numZ++` nsw add, the shift, and the final `bsLive -= 8` nsw subtract into -7..0.\n- `terminates = true` is justified: the theorem has the form \u2203k \u2200fuel, run = .ok.\n- The stack theorem and the zero-stack Example are fine.\n- The preconditions match `Hyps`, plus `StackRoom E m 0`. The dummy `bsW.Hyps ... 1 0` component adds no real requirement: `n_pos`, `n_le` and `v_lt` always hold with n = 1 and v = 0, and `z_room`/`numZ_lt` follow from `room`/`count` because `live / 8 <= emitted live`. Every condition is the writer invariant that `BZ2_bsInitWrite` and `bsW` keep, plus room for ceil(bsLive/8) output bytes. The one caller, `BZ2_compressBlock` (compress.c:665), can meet all of them.\n- L1 is honestly the level proved.\n\nWhat must change: `blocked`. TASK.md asks that, below L4, `blocked` say exactly what stops the next level: either a feature the toolchain lacks, or the proof that is missing and why it is hard. The current text only says the L2 proof has not been done. It describes the PR's own proof (\"loop_safe currently establishes termination and safety with an existential final memory\") and gives no reason it is hard. As far as I can see, nothing here is hard or missing from the toolchain:\n  (1) The exact final memory is already built. The base case of `loop_safe` (Proof.lean:49) gives it as `cur m sb so os zb oz (ofNat d.length) b (ofInt l) (zbk oz.bytes zo Z.length d)`, and the step case only sets d := d ++ [topByte b], b := b <<< 8, l := l - 8. Generalising the statement to name m' = cur ... (Z ++ topBytes buff (emitted live)) (buff <<< 8*emitted live) (live - 8*emitted live) is a mechanical change.\n  (2) The Oracle relation is one bit-vector lemma: `(Z ++ topBytes buff (emitted live)).toArray = (bsW.writer Z buff live).finish`. It splits `topBytes` at live / 8, and for live % 8 \u2260 0 it shows that `topByte (buff <<< 8*(live/8))` is `(acc <<< (8 - nbits)).toUInt8`, using `buff_low`. The writer abstraction already exists in `fn/bsW/Writer.lean`.\n  (3) L4 has its Oracle \u2291 Spec theorem already: `Bzip2.Proofs.Compress.Writer.bits_finish` (proofs/Bzip2/Proofs/Compress/Writer.lean:303), together with `bsW.view_writer` and `bsW.wf_writer`.\n\nThe fix I expect, preferably: prove L2 by adding `bsFinishWrite_refines` (exact m' as above, mentioning `Bzip2.Oracle.BitIO.BitWriter.finish`), `fn/bsFinishWrite/Spec.lean` with `entry_spec`, and if possible L4 through `bits_finish`. Then update `level`, `oracle`, `theorems`, `preconditions` and `blocked`. If you stop at L1 instead, `blocked` must name a real obstacle: a specific lemma that resists proof and why, or a missing toolchain feature with evidence. A restatement that the next proof has not been written does not meet the task's terms.\n\nNot required (preference only): `Hyps` asks for zbits[0..numZ) to hold defined bytes Z. L1 does not need that, since the function only writes zbits, but it is a natural part of the writer invariant and callers meet it, so it is fine to keep. The follow-up about moving bsW's Layout/Writer lemmas into the shared library could go in a `followups` array, as bsPutUChar's record does, rather than in `notes`.",
-    "worker": "imlvts/corey-trial1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T08:49:08Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T08:59:18Z",
-    "kind": "work",
-    "nonce": "18a984d9a6479187",
+    "at": "2026-12-26T08:59:37Z",
+    "epoch": 3,
+    "outcome": "success",
+    "progress": "Nothing left for this task. The followups are outside its files: moving bsW's Layout/Writer lemmas and Finish.lean into the shared library, and a Linked linked_spec for bsFinishWrite.",
     "spec": "fe4ee11c00a6ab9c",
-    "spec_rev": "c1beb0af1c4582b56f61f757689e22eac4ead9c6",
+    "summary": "Took bsFinishWrite from L1 to L4, as the review asked. Proof.lean: loop now gives the exact final memory (numZ = d.length + t, bsBuff = b <<< 8t, bsLive = l - 8t, zbits holding d ++ topBytes b t) in 2t+2 blocks; run_eq gives the whole run in 2*emitted live + 3 <= 11 blocks. Finish.lean: finish_writer proves (bsW.writer Z buff live).finish.data.toList = Z ++ topBytes buff (emitted live), comparing Spec bits via bsW.bits_inj, bsW.topBytes_bits, buff_low, and bits_finish/view_writer. bsFinishWrite_refines (L2) states the exact m' with Z' = BitWriter.finish of the abstracted writer; bsFinishWrite_spec (L4) adds Bzip2.Spec.Format.bits Z' = cbits Z buff live ++ zero padding via Bzip2.Proofs.Compress.Writer.bits_finish; Spec.lean has Pre/Post/Spec/entry_spec (fuelBound = 11); bsFinishWrite_safe kept as a corollary. Example.lean adds run_mem and #guards that run the lifted code (stores 0xAC, 0xB8; numZ = 4, bsBuff = 0, bsLive = -3; equals after; finish = [0xAB,0xCD,0xAC,0xB8]). Results record updated: level L4, oracle, theorems, preconditions, blocked empty, followups. Checked: `sh -c 'projects/bzip2/bridge/check-task.sh bsFinishWrite'` prints `check-task: bsFinishWrite: ok (L4)` with no FAIL lines; git status clean after commit; the diff against origin/master touches only projects/bzip2/bridge/fn/bsFinishWrite/* and projects/bzip2/bridge/results/bsFinishWrite.toml.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/bsFinishWrite/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "26e4409fae7f73e6bbe45ffa1a1a23637c08cace",
+    "head_sha": "99d43f9dd93e595b91ba80423e0c44147d8193d4",
     "number": 261,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "fe4ee11c00a6ab9c",
