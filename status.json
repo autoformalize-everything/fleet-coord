@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sonnet2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T12:14:45Z",
-    "comments": [],
+    "at": "2026-12-26T12:15:05Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "d8a250baddf6ef855ae938dcae4e1ab4d0cfc19d",
-    "summary": "All three requested counting results are proved for the Oracle: parser_block_80 and parser_bits_le count input; pass_bound, passBound_start_of_inv, and stepAt_never_out establish sufficient fuel; spec_before_each_call, room_init, loop_last, and stepAt_credit track currBlockNo and its bound across calls. Both required checks pass (BZ2_decompress L3; BZ2_bzDecompress L0). #print axioms on the main theorems shows only propext, Classical.choice, and Quot.sound. The next part should use loop_induction, spec_before_each_call, room_init, room_of_credit, stepAt_credit, loop_last, and the tick lemmas to connect this count to the bridge loop.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "d8a250baddf6ef855ae938dcae4e1ab4d0cfc19d",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-bzdecompress/count/e1",
     "draft": false,
