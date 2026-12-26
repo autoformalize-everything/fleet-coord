@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial2",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "makeMaps_e (compress.c:105-115) proved at L3 on the bridge track, with terminates = true and stack = 0. In fn/makeMaps_e/: Spec.lean defines Hyps, inUseOf, bytesOf, after and Spec. Proof.lean proves makeMaps_e_refines (L2): under Hyps (the EState at a 4-aligned offset so of a live, writable object with at least so+640 bytes, and the 256 inUse bytes defined), the lifted code returns within 1027 blocks with no UB. Its statement writes out the final memory, m.set! sb {o with bytes := bytesOf o.bytes so (inUseOf u) (makeMaps (inUseOf u)) 256}: it applies Bzip2.Oracle.Compress.Mtf.makeMaps to the flags, so nInUse holds its count and the used entries of unseqToSeq hold its map. Every other byte is unchanged, the unused entries included, as oracle-map.tsv asks. Proof.lean also proves makeMaps_e_safe and entry_spec (Spec, with fuel >= 1027). The loop invariant is the Oracle's own loop as a fold over List.range' (makeMaps_eq_ofold). Stack.lean proves makeMaps_e_stack. Example.lean proves Hyps for a concrete EState and #guards the lifted run against `after` and the Oracle (nInUse = 4, map [0,1,2,3]), with exactly 775 blocks and no stack. Mem.lean copies makeMaps_d's byte-write lemmas. Check run: `sh -c 'projects/bzip2/bridge/check-task.sh makeMaps_e'` printed `check-task: makeMaps_e: ok (L3)`. git status is clean; git diff --stat origin/master...HEAD shows only bridge/fn/makeMaps_e/{Example,Mem,Proof,Spec,Stack}.lean and bridge/results/makeMaps_e.toml. I checked the C, header and proofs/spec line references against the files.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T08:23:29Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T08:23:29Z",
+    "kind": "review",
+    "nonce": "2425b2ab02f4dec5",
+    "spec": "19118bf1a3c86c9a",
+    "spec_rev": "fdb667e84c121061bd024fe64ebdb4b61dc7213b",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/makeMaps_e/e1",
