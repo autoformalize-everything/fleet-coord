@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet3",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-6"
-    },
-    "at": "2026-12-26T10:07:28Z",
-    "comments": [],
+    "at": "2026-12-26T10:07:54Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "be44a93f3546f3aa52790a466e8a4dbe5fdd1adc",
-    "summary": "The change proves everything the task lists; no changes are needed.\n\nChecks run at be44a93f:\n- `projects/bzip2/bridge/check-task.sh sendMTFValues` printed `check-task: sendMTFValues: ok (L0)`, exit 0, from a clean build of the function's directory. The Write*.lean files build with no warnings.\n- `#print axioms` on `write_sect`, `inUse16_goes`, `map_goes`, `sel_goes`, `len_goes`, `sym_goes` and `writes_oracleWrite` gives [propext, Classical.choice, Quot.sound] for each. The check does not look at these theorems, because the results record is L0 with no theorems, as the task requires.\n- The diff adds only the six `fn/sendMTFValues/Write*.lean` files. No Lifted.lean, State.lean or results record is changed.\n\nWhat was judged:\n- Lifted blocks: `write_sect : bsW.Spec E (E.call \"bsW\") -> WriteSect E (fun c _ m => Written m c)` is State.lean's own shape for the third section. It runs `step E` of Lifted.lean from `codedCut` (bb2218) to `returnCut` (bb3027). The fast block bb2410 is rewritten as 50 `itah` steps by `rfl` (`bb2410_eq`), so it is the lifted block and not a restatement.\n- Coverage: the map, the selectors, the code lengths and the symbols are each proved to write their bits, and `writes_oracleWrite` ties the total to the Oracle's `writeMap`, `writeSelectors`, `writeLengths` and `writeSymbols`. `group_goes` gives the same `symBitsAt` for the fast track and the slow version. The branches of checks 3006 (bb2396) and 3007 (bb3014) are shown to take the passing side, so nothing is assumed about AssertH.\n- Exact bytes and buffer: `Written` gives equality of the Oracle's writer with the one in memory, the invariant on the low bits of `bsBuff`, and `Z.length = (bitLen - lastBits) / 8`, which is `released` in `closeBlock`. Together these fix `numZ`, `zbits[0..numZ)`, `bsBuff` and `bsLive`.\n- Hypotheses: only `bsW.Spec`, which `bsW.entry_spec` provides given enough fuel, and `AtCoded`, which is the postcondition `CodeSect` asks of the section before. Nothing the task asks for is left as a hypothesis.\n\nFollowups, not requests:\n- The task that joins the sections must match `inUseArr c` with the Oracle block's `inUse` array.\n- The general lemmas in WriteBase.lean (`gepn`, `addn`, `idx8`, `setWidth32_byte`) belong in the shared library, as the author says.",
-    "worker": "imlvts/corey-opus"
+    "merged_sha": "be44a93f3546f3aa52790a466e8a4dbe5fdd1adc",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-compress/send-write/e1",
     "draft": false,
