@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 11,
+  "epoch": 12,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed a03dd4bc: proved the needInput parser result carries persistent DState fields, saved locals, and state code under the next pos object index for any placement. Checked: check-task: BZ2_decompress: ok (L3); check-task: BZ2_bzDecompress: ok (L0). git status clean; git diff --stat origin/master...HEAD lists only allowed paths.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T10:05:35Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T10:05:35Z",
+    "kind": "work",
+    "nonce": "3698379f39bf0bd7",
+    "spec": "6dde31641ca3309a",
+    "spec_rev": "de991e3c125ffb99b115f52a69b178982221cdd2",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompress/e1",
