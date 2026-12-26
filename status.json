@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Proved the four statements about the stdio oracle in projects/bzip2/proofs/Bzip2/Proofs/Stdio.lean, with helper modules Stdio/{Window,Read,Bound,Potential,Write}.lean (commit b054a125). (1) read_reads (Stdio.lean:185): from a file with no read failure, the bytes delivered by reads of any sizes up to BZ_STREAM_END are what Spec.Format.readStream reads from the rest of the file, and the readGetUnused bytes followed by what is left of the file are exactly what follows the stream. It assumes no allocation failure and a read position within the file, and it is conditional on the run reaching BZ_STREAM_END (as decompress_chunks is); that a valid stream read with positive sizes gets there is NOT proved. (2) write_reads_back (Stdio.lean:291): for level 1..9, verbosity <= 4, workFactor <= 250, a file with nothing written, no failing output call and no allocation failure, and chunks each under 2^31 bytes, open, all writes and close answer BZ_OK and readStream reads file.written back to the joined chunks with nothing left. (3) is true, no counterexample: ok_accepts (Stdio.lean:268): whatever output calls fail, if every write and the close answer BZ_OK, file.written is a whole stream of the chunks (file with nothing written before). (4) write_then_read (Stdio.lean:321): reading what was written delivers the joined chunks with nothing left, again conditional on reaching BZ_STREAM_END. The previous attempt's local lemmas atEof_reports_end, refill_partition, readGetUnused_after_end and fwrite_success (commit 0edc30d5, not on master) were removed as superseded; fread_partition and atEof_preserves_file moved to Stdio/Read.lean. Checked: `sh -c 'test -f projects/bzip2/proofs/Bzip2/Proofs/Stdio.lean && projects/bzip2/tools/verify.sh'` exited 0 with packages, sources, build, style, axioms, lint and test all ok ('bzip2-tests: 53 passed, 0 skipped, 0 failed', 'verify: ok'). git status is clean and git diff --stat origin/master...HEAD lists only the six allowed Stdio files. A scratch run outside the repository (three chunks, one empty, level 9, reads of sizes 3, 0, 100) reached BZ_STREAM_END and returned the input, so the premises can be met.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T09:48:57Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T09:48:57Z",
+    "kind": "review",
+    "nonce": "ff1d85c40ea1d562",
+    "spec": "41ff99097e7db479",
+    "spec_rev": "07ea1aa0bc4a1580ea1fd4129bc7cafb399e3aaf",
+    "worker": "imlvts/corey-sonnet1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/stdio/proofs/e1",
