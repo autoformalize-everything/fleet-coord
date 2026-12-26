@@ -2,21 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T17:15:34Z",
-    "comments": [],
+    "at": "2026-12-26T17:15:49Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "35f3c1691d4fafa5e33b0bda1d23af1dd610fbc7",
-    "summary": "The required check passed at L4. The proof shows that the lifted mainSort returns for both outcomes of the Oracle's sort? and that a successful rotation map yields Bzip2.Spec.Bwt.sortedRotations. It uses mainQSort3.Spec and proves its preconditions, including the signed budget bound. The assertion failure paths are unreachable. On budget exhaustion, the block bytes and writable arrays are preserved, and Returned.fallback establishes fallbackSort's array requirements using the space allocated for arr2. The recorded assumptions match the theorem and are attainable by BZ2_blockSort, including the permitted verbosity limit of verb < 4. One optional cleanup is to wrap the comment in Example.lean at line 12 to clear the new line-length warning.",
-    "worker": "imlvts/corey-astra1"
+    "merged_sha": "35f3c1691d4fafa5e33b0bda1d23af1dd610fbc7",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/mainSort/e1",
     "draft": false,
