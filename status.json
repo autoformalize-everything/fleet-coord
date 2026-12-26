@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "generateMTFValues (compress.c:119-231) is proved to L4 on the bridge track, building on the earlier L1 proof. (1) OracleLoop.lean (new, pure Lean): mstep/mfold describe one pass of the Oracle's loop on lists; oracle_loop and generateMtf_eq prove Bzip2.Oracle.Compress.Mtf.generateMtf's syms are mfinal of mfold over the column's sequence numbers and its freq are their counts (Cnt: new, since MtfEncode covers syms only). (2) The C-side invariants were made exact: PR now records mtfv's contents, flush_loop/flush_loop2 write out ++ runDigits zPend, iter steps the state by mstep, main_loop gives the fold, eob_block/final_block give the final bytes, and every lemma bounds its fuel (k <= fuelBound = 2^72). (3) generateMTFValues_refines (L2, Proof.lean): under makeMaps_e.Spec (L3 use), StackRoom E c.m 272 and Hyps E c, the lifted run returns ((), killStack c.m.size (memA c Y P B)) with mtfv[0..nMTF) = generateMtf(bwtOf c, inUse).syms, nMTF = syms.size, mtfFreq[x] = freq[x] for x < nInUse+2, nInUse = r.nInUse, every other byte unchanged, yy dead. generateMTFValues_safe is now a corollary. (4) Spec.lean: Spec/CallPre/CallPost/Leaves and entry_spec (fuel >= fuelBound), exporting the three facts sendMTFValues needs: mtfFreq = counts of mtfv, 1 <= nMTF <= nblock+1, every symbol < nInUse+2. (5) Encode.lean, generateMTFValues_encode (L4): with the extra precondition hexact (every marked byte occurs in the column; callers meet it once ptr is a permutation), mtfv holds Bzip2.Spec.MtfRle2.encode of the column, chained through MtfEncode.generateMtf_syms and usedOf_eq_used. Example.lean also instantiates refines and encode on the 'abba' call. Record: level L4, oracle generateMtf, uses [makeMaps_e], theorems [encode, refines, entry_spec, safe, stack], blocked empty, preconditions and follow-ups updated. Checks: `sh -c 'projects/bzip2/bridge/check-task.sh generateMTFValues'` printed `check-task: generateMTFValues: ok (L4)` with exit 0 on the committed state; #print axioms on generateMTFValues_encode, generateMTFValues_refines and entry_spec gives [propext, Classical.choice, Quot.sound]; no build warnings in the function's files; git status clean; git diff --stat origin/master...HEAD touches only projects/bzip2/bridge/fn/generateMTFValues/*.lean (Lifted.lean unchanged) and projects/bzip2/bridge/results/generateMTFValues.toml. C line citations in the new docs and record were re-read against upstream.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T10:40:40Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T10:40:40Z",
+    "kind": "review",
+    "nonce": "37b0e64d732871b5",
+    "spec": "8f68377231de63cf",
+    "spec_rev": "6f2b624b2a8da065f435e1f1207ac2152e279720",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/generateMTFValues/e1",
