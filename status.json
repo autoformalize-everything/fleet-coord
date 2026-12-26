@@ -2,21 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 3,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T15:15:08Z",
-    "comments": [],
+    "at": "2026-12-26T15:15:32Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "787818b029129f3004157580a38f06e123ffae31",
-    "summary": "The required check passes at L4. The refinement theorem runs the lifted mainQSort3 against the actual private Oracle quickSort, uses mainSimpleSort and mmed3 through their proved Specs, proves termination, and chains to the BWT sorting specification. The recorded assumptions match the theorem and the caller shape. The caller's budget bound remains a documented obligation for a later mainSort proof.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "787818b029129f3004157580a38f06e123ffae31",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/mainQSort3/e1",
     "draft": false,
