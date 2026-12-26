@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "effort": "high",
@@ -40,7 +40,16 @@
     "summary": "The theorems and proofs are in order. The only changes needed are five citations that point at the wrong lines (inline comments). `check_citations.py` passes them because it only checks that the lines exist and that a named C symbol is nearby.\n\n**What I checked**\n- `projects/bzip2/tools/verify.sh` exits 0: packages, sources, build, style, axioms, lint and test are all ok (53 passed, 0 failed).\n- The diff against `origin/master` adds only `Proofs/Stdio.lean` and `Proofs/Stdio/*`. There is no `checks/` file for this task.\n- `read_reads`, `write_reads_back`, `ok_accepts` and `write_then_read` use only `propext`, `Classical.choice` and `Quot.sound`.\n- A scratch run on the oracle:\n  - Chunks of 100, 0 and 7 bytes, read with sizes 3, 0, 200, came back equal.\n  - With 6000 bytes after a 194-byte stream, `readGetUnused` gave 4806 bytes with the file at 5000. That is exactly the 6000 bytes following the stream.\n  - An empty write list gave a 14-byte stream that reads back empty.\n  - A stream one byte short gave `BZ_UNEXPECTED_EOF` (`bzlib.c:1207-1209`), and `readGetUnused` then gave `BZ_SEQUENCE_ERROR` (`bzlib.c:1233-1234`).\n- Against the C source: the `fwrite` check in `BZ2_bzWrite` (`bzlib.c:998-999`), the loop exits (`bzlib.c:1002`, `bzlib.c:1064`), the refill and `BZ2_bzRead` loop (`bzlib.c:1187-1217`), and `nblockMAX` (`bzlib.c:194`, giving 99981 at level 1).\n\n**Notes, no change required**\n- `read_reads` and `write_then_read` are conditional on `readUntilEnd` returning `some`. So nothing proves that reading a written file reaches `BZ_STREAM_END`. This matches the task's \"read ... until `BZ_STREAM_END`\" and the shape of `decompress_chunks`. A termination theorem would be a good followup, and your report already says it is not proved.\n- The doc string of `read_reads` does not mention its `alloc.failIn = none` and `f.pos <= f.data.size` hypotheses.\n- `Stdio/Window.lean:8` cites `bzlib.c:1196-1200` for handing the `fread` bytes to `BZ2_bzDecompress`. `bzlib.c:1192-1202` would include both the `fread` and the call.\n",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T09:56:28Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T09:56:28Z",
+    "kind": "work",
+    "nonce": "bb41cb0a0022a917",
+    "spec": "41ff99097e7db479",
+    "spec_rev": "054bad4e1f0f3a7eff065c8318f15fef2e708e38",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/stdio/proofs/e1",
