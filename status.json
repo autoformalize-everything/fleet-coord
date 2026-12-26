@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "9e841ee9-d035-4cea-b2a5-67d015ea9c78",
-      "turns": 1
+      "model": "claude-opus-5-5"
     },
-    "at": "2026-12-26T10:21:27Z",
-    "epoch": 4,
-    "outcome": "success",
-    "progress": "L2 and up are not proved; the record's blocked says why. (1) fallbackSimpleSort needs L2: its Spec says nothing about which words it leaves. (2) A simulation of the Oracle's quickSort has to carry the exact fmap words through the partition and fvswap loops. It also has to match the C stack, which holds empty ranges the Oracle never pushes. (3) A Spec and entry_spec for fallbackQSort3 need an explicit fuel bound; loop's block count exists but is not given in closed form. Follow-ups outside this task's files: move the Mem.lean, Words.lean and State.lean word-array lemmas into bridge/Bzip2/Bridge/Proofs/.",
-    "spec": "88de8ae2a2f886f7",
-    "summary": "fallbackQSort3 goes from L0 to L1 with terminates = true (commits 906d5b97..57dccab4). New files are fn/fallbackQSort3/State.lean, Part.lean, Loop.lean and Safe.lean; Proof.lean only has a docstring update. The top theorem fallbackQSort3_safe (with fallbackQSort3_run, which also gives the final memory) proves that the lifted function returns without UB for every bucket with 0 <= loSt <= hiSt + 1 and hiSt < 2^30. Its only callee hypothesis is fallbackSimpleSort.Spec, whose preconditions it meets at every call. It assumes nothing about BZ2_bz__AssertH__fail, because it proves the call never happens: Inv keeps sp <= 28 < 99 at blocksort.c:111. The final memory has fmap changed only in words loSt..hiSt, which still hold values below N. Part.lean has one lemma per loop: scanLo, scanHi, part, vswap1 and vswap2. part proves through the invariant Piv that a word equal to the pivot reaches an end (lo < ltLo or gtHi < hi). It also proves that the final swap is of two different words, so the partition ends with unHi = unLo - 1. Loop.lean has run_pivot, run_157, run_184, run_212, run_222, run_233 and run_after. Its loop lemma works by strong induction on the measure mu = sum of 2^size over the stack entries. The invariant Inv bounds entry i to 2^i * size <= hiSt - loSt + 1, which gives the depth bound. Preconditions, all in the record with the callers' evidence: StackRoom E m 832; fallbackSimpleSort.Hyps and Win for fmap and eclass (s->arr1 and s->arr2); eclass words below 2^31 (eclass[k] = j < nblock, blocksort.c:270), which keeps the sub nsw at blocksort.c:138/149 from overflowing; hiSt < 2^30, which keeps lo+hi (blocksort.c:129) and lo+unLo (blocksort.c:169) from overflowing, given nblock < 900000. fallbackSimpleSort's files and record are unchanged. Checks: `sh -c 'projects/bzip2/bridge/check-task.sh fallbackSimpleSort && projects/bzip2/bridge/check-task.sh fallbackQSort3'`, run as its two parts, printed 'check-task: fallbackSimpleSort: ok (L1)' and 'check-task: fallbackQSort3: ok (L1)', both exit 0. git status is clean. git diff --stat origin/master...HEAD lists only files under fn/fallbackQSort3/ and fn/fallbackSimpleSort/ and the two results records. I re-read the cited C lines (blocksort.c:107-180, 236-241, 267-271, 297, 1045, 1079; bzlib.c:160, 177-178, 194) and Oracle lines (FallbackSort.lean:45, 94-101; Quick.lean:302).",
-    "worker": "imlvts/corey-trial2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T10:35:40Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T10:35:40Z",
-    "kind": "review",
-    "nonce": "3aed26482c9dd429",
-    "spec": "88de8ae2a2f886f7",
-    "spec_rev": "93b573a111d6a82db97b98af669d491748e72d56",
+    "at": "2026-12-26T10:38:26Z",
+    "comments": [],
+    "epoch": 5,
+    "outcome": "approve",
+    "reviewed_sha": "57dccab48cf51cca6c5bee6c345d30952a3c5c4d",
+    "summary": "Approve. fallbackQSort3 goes from L0 to L1 with terminates = true, and fallbackSimpleSort goes from L0 to L1 inside this task's allowed files. Both records are honest.\n\nChecks run: `projects/bzip2/bridge/check-task.sh fallbackSimpleSort` printed `check-task: fallbackSimpleSort: ok (L1)`, and `check-task.sh fallbackQSort3` printed `check-task: fallbackQSort3: ok (L1)`. Both exited 0. `git diff --stat origin/master...HEAD` touches only fn/fallbackQSort3/*, fn/fallbackSimpleSort/* and the two results records. Lifted.lean is unchanged.\n\nWhat the check cannot judge:\n- The theorems are about the C function. fallbackQSort3_run and fallbackQSort3_safe (Safe.lean) are about `lifted E (fuel + k) (.mem bf 0) (.mem be 0) (ofInt loSt) (ofInt hiSt)`, the generated lifting of blocksort.c:92-180. They give `.ok` for every extra fuel, and the final memory is given up to fmap's bytes: Win and Out on [loSt, hiSt], everything else unchanged, stack arrays killed. So `terminates = true` is backed by the proof.\n- The level is right. The statement does not mention the Oracle, so L1 is correct. `uses = []` is also correct: the callee hypothesis is exactly `fallbackSimpleSort.Spec E (E.call \"fallbackSimpleSort\")`, but that callee is only L1 and has an Oracle function, so it cannot count for L3. Nothing is assumed about BZ2_bz__AssertH__fail. Inv.len (n <= 28) is kept by the loop: a popped size of at least 11, 2^k * size <= hiSt - loSt + 1 and hiSt < 2^30 give k + 2 <= 28 at the pushes. So the AssertH at blocksort.c:111 is never reached.\n- The preconditions are complete and fallbackSort can meet them. They are: StackRoom 832, Hyps (arr1 and arr2 are distinct live objects, fmap is writable with room for words 0..hiSt, and N <= 2^31 eclass words are defined), Win on [loSt, hiSt], eclass words < 2^31, and 0 <= loSt <= hiSt + 1 with hiSt < 2^30. I checked each against fallbackSort: fmap is a permutation from blocksort.c:236-241; eclass[k] = j < nblock is set for every k by blocksort.c:267-271, and eclass is not written again inside the bucket loop; the call at blocksort.c:297 has l < r < nblock; nblockMAX = 100000 * blockSize100k - 19 with blockSize100k <= 9 (bzlib.c:160, 194); arr1 and arr2 come from bzlib.c:177-178. The record lists every hypothesis of the top theorem. fallbackSimpleSort's own preconditions (hi + 4 < 2^31, possibly empty ranges, Hyps, Win) are met at the blocksort.c:115 call and are true of the library's use.\n- The blocked text is accurate. No toolchain feature is claimed to be missing. The claim that the Oracle never pushes empty ranges and C does holds: FallbackSort.lean:94-101 builds `left`/`right` as `Option`s, while blocksort.c:169-177 pushes n = lo - 1 or m = hi + 1 unconditionally. The claim that fallbackSimpleSort's Spec says nothing about fmap's final contents also holds (Spec.lean: only Win and Out). The missing fuel bound for a Spec/entry_spec is a real gap: loop's k is existential.\n\nNon-blocking remarks: Proof.lean still holds the superseded fallbackQSort3_small, fallbackQSort3_empty_zero and fallbackQSort3_small_spec, which could be dropped. The follow-up to move the word-array lemmas (Mem.lean, Words.lean, State.lean) into bridge/Bzip2/Bridge/Proofs/ is reasonable.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/fallbackQSort3/e1",
     "draft": false,
