@@ -3,32 +3,26 @@
   "epoch": 5,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-5",
-      "reason": "exit",
-      "session": "4e862b9f-d490-4e58-b955-6b4572c929fe",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-26T10:35:32Z",
-    "epoch": 4,
-    "outcome": "success",
-    "progress": "Nothing is left for the levels. What remains is outside this task's files, in the record's follow-ups: move the generic Oracle facts (Cnt, flushRun_cnt, generateMtf_eq, runDigits_length_le, mfinal_length_le, usedOf_eq_used) into proofs/Bzip2/Proofs/Rle/MtfEncode.lean or MtfFacts.lean, and the BitVec/op helpers into bridge/Bzip2/Bridge/Proofs/Ops.lean. The dead yy's bytes beyond the first nInUse are not stated (the object is dead and nothing can load from it).",
-    "spec": "8f68377231de63cf",
-    "summary": "generateMTFValues (compress.c:119-231) is proved to L4 on the bridge track, building on the earlier L1 proof. (1) OracleLoop.lean (new, pure Lean): mstep/mfold describe one pass of the Oracle's loop on lists; oracle_loop and generateMtf_eq prove Bzip2.Oracle.Compress.Mtf.generateMtf's syms are mfinal of mfold over the column's sequence numbers and its freq are their counts (Cnt: new, since MtfEncode covers syms only). (2) The C-side invariants were made exact: PR now records mtfv's contents, flush_loop/flush_loop2 write out ++ runDigits zPend, iter steps the state by mstep, main_loop gives the fold, eob_block/final_block give the final bytes, and every lemma bounds its fuel (k <= fuelBound = 2^72). (3) generateMTFValues_refines (L2, Proof.lean): under makeMaps_e.Spec (L3 use), StackRoom E c.m 272 and Hyps E c, the lifted run returns ((), killStack c.m.size (memA c Y P B)) with mtfv[0..nMTF) = generateMtf(bwtOf c, inUse).syms, nMTF = syms.size, mtfFreq[x] = freq[x] for x < nInUse+2, nInUse = r.nInUse, every other byte unchanged, yy dead. generateMTFValues_safe is now a corollary. (4) Spec.lean: Spec/CallPre/CallPost/Leaves and entry_spec (fuel >= fuelBound), exporting the three facts sendMTFValues needs: mtfFreq = counts of mtfv, 1 <= nMTF <= nblock+1, every symbol < nInUse+2. (5) Encode.lean, generateMTFValues_encode (L4): with the extra precondition hexact (every marked byte occurs in the column; callers meet it once ptr is a permutation), mtfv holds Bzip2.Spec.MtfRle2.encode of the column, chained through MtfEncode.generateMtf_syms and usedOf_eq_used. Example.lean also instantiates refines and encode on the 'abba' call. Record: level L4, oracle generateMtf, uses [makeMaps_e], theorems [encode, refines, entry_spec, safe, stack], blocked empty, preconditions and follow-ups updated. Checks: `sh -c 'projects/bzip2/bridge/check-task.sh generateMTFValues'` printed `check-task: generateMTFValues: ok (L4)` with exit 0 on the committed state; #print axioms on generateMTFValues_encode, generateMTFValues_refines and entry_spec gives [propext, Classical.choice, Quot.sound]; no build warnings in the function's files; git status clean; git diff --stat origin/master...HEAD touches only projects/bzip2/bridge/fn/generateMTFValues/*.lean (Lifted.lean unchanged) and projects/bzip2/bridge/results/generateMTFValues.toml. C line citations in the new docs and record were re-read against upstream.",
-    "worker": "imlvts/corey-trial1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T10:40:40Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T10:40:40Z",
-    "kind": "review",
-    "nonce": "37b0e64d732871b5",
-    "spec": "8f68377231de63cf",
-    "spec_rev": "6f2b624b2a8da065f435e1f1207ac2152e279720",
+    "at": "2026-12-26T10:42:54Z",
+    "comments": [
+      {
+        "body": "`Hyps` permits `c.po > 0`, but `PR` constrains only the written `mtfv` bytes and bytes at or after `c.po + 2 * out.length`. It says nothing about `P[p]` for `p < c.po`, although the C function leaves that prefix unchanged. Because `generateMTFValues_refines`, `generateMTFValues_encode`, and `Leaves` all use `PR`, their existential final memory is not exact for the stated preconditions, contrary to AGENTS.md's L2 memory requirement and the record's claim that every other arr1 byte is unchanged. Strengthen `PR` to preserve the prefix as well, and carry that invariant through `PR_write` and the top theorems.",
+        "line": 343,
+        "path": "projects/bzip2/bridge/fn/generateMTFValues/Mem.lean"
+      }
+    ],
+    "epoch": 5,
+    "outcome": "changes",
+    "reviewed_sha": "6ebb5002a3ca2504a237818d60b89b6314843e68",
+    "summary": "The required check passes at L4, and the Oracle and callee-spec links are present. The L2/L4 postcondition still leaves part of arr1 unspecified, so it does not establish the exact memory result required by the bridge rules.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/generateMTFValues/e1",
     "draft": false,
@@ -40,7 +34,7 @@
     "spec": "8f68377231de63cf",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/263"
   },
-  "rounds": 0,
+  "rounds": 1,
   "strikes": 0,
   "task": "bzip2/verify/bridge/generateMTFValues",
   "v": 1
