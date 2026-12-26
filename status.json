@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -25,7 +25,16 @@
     "summary": "Changes requested: one gap in the rule, with a false comment about it, and one inaccurate statement in PLAN.md. The rest holds up.\n\n**1. libpng's `iCCP: duplicate` can be libpng's alone, and it is still compared.** `png_handle_iCCP` ignores the result of `png_crc_finish` on its success path (`pngrutil.c:1466`). So an iCCP with a wrong CRC (default action: warning) and a valid profile returns `handled_ok`, and libpng counts it as seen. `handleSkipped` returns `error` for it and does not count it. With `SETBENIGN 0`, a second iCCP is then `iCCP: duplicate` in libpng only, and the harness reports `AFE-FUZZ: push-vm: the traces differ in an error`. The same input with a good CRC on the first chunk passes. This comes from the content of a skipped chunk, and `vm.c` says the opposite (\"the oracle counts every chunk as seen that libpng does\"). Details and the fix are in the comment on `vm.c`.\n\n**2. PLAN.md names one effect outside the rule; there is at least one more.** See the comment on `docs/PLAN.md`.\n\n**Checked**\n- The verify command (`verify.sh`, `check_fuzz.py --build`, `run.sh push_vm 60 -runs=0`) exits 0. `vmprog.py --check` (54 seeds) and `vmcheck.py` are ok.\n- The three task inputs, decoded from TASK.md, run without a finding, and each is byte-identical to a committed seed.\n- I ran `run.sh push_vm 150 -fork=16 -ignore_crashes=1 -max_len=2048`. It left two artifacts. Both replay as `the traces differ in a warning` (`Image width exceeds user limit in IHDR` on libpng's side only), which is not from a skipped chunk.\n- I spot-checked the libpng claims about chunk-name and header-flag timing, the table checks, the iCCP `too short` split (below 14 bytes from the table, otherwise from the handler), the chunks that may repeat, and the CRC handling.\n- The changed files are all within \"Files\", and PLAN.md changes only \"Normalisation\".\n- I did not rerun the three throwaway-mutation checks.\n\n**Not requested:** `note_content` also sets `uncounted` for complaints after which libpng does count the chunk, such as `Ignoring invalid time value` (`pngset.c:1170`). I found no case where that hides a difference, because libpng then raises the same `duplicate`.\n\n**Follow-up (oracle, outside this task):** `Png/Oracle/Dispatch.lean` says a CRC error makes the result `error` \"as in every one of those handlers\". That is wrong for iCCP (`pngrutil.c:1466`), so the oracle and libpng disagree on whether such a chunk is seen.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T05:53:29Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T05:53:29Z",
+    "kind": "work",
+    "nonce": "23a8b4140d4b5328",
+    "spec": "868a7449bd4d84c5",
+    "spec_rev": "f7a41f50729265a5a878f8b776369cde70dbf544",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/libpng/fuzz/push-vm-skipped/e1",
