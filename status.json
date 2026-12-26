@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-6"
-    },
-    "at": "2026-12-26T11:55:00Z",
-    "comments": [],
+    "at": "2026-12-26T11:55:30Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "9424ac3b4a2404425f4ab1dcd2e77829f75f58e5",
-    "summary": "The change does what the task asks. I found nothing to correct.\n\n**`simpleSort`.** The check now runs only when `(i - (lo + h)) % 3 == 2`, i.e. after \"copy 3\" (`blocksort.c:552`). The three `i > hi` breaks (`blocksort.c:511`, `:525`, `:539`) leave the pass without it, and the next gap follows, as in C.\n\n**The rest of the file, read line by line against `blocksort.c`.** I agree with the PR that nothing else needs changing:\n- `gt` (347-469): 12 uncharged bytes, then `k = nblock + 8`, and one charge per full round of 8, after the wrap. A return inside a round is not charged.\n- `med3` (581-592): the same median.\n- `quickSort` (620-717): the thresholds are `hi - lo < 20` and `d > 14` (`BZ_N_RADIX + BZ_N_QSORT` = 2 + 12). The budget check directly after the Shell sort, the `gtHi < ltLo` re-push at `d+1`, the three exchanges with strict `<`, and the push order all match.\n- `sort?` (758-1017, 1053-1080): the budget is checked after each `mainQSort3` call (902). The ascending quadrant loop gives the same result as C's descending one, because the `ptr` entries are distinct.\n\n**Proofs.** The diff changes no theorem statement and adds no hypothesis. Only `insertStep` and one case split in `insertLoop_spec` changed, plus doc text. `ShellModel.lean`'s header no longer describes a difference.\n\n**Tests.** I compiled `upstream/blocksort.c` with tracing added and reproduced all nine expected arrays and budgets. The trace also confirms the comments: which insertion exhausts the budget in each `simpleSort` case, and that places 0 to 31 (depth 2) are still on the stack in the budget-30 `quickSort` case. All the cases the task lists are covered.\n\n**Extra check.** I ran 400 random 40-byte cases of `simpleSort` and `quickSort` (some with nonzero `quadrant`; 78 end with a negative budget). The Oracle's array and budget equal the C's in every one. A deliberately wrong extra case was reported, so mismatches do show.\n\n**`tools/verify.sh`.** Exit 0: packages, sources, build, style, axioms, lint and test all ok (53 golden tests passed). Only files the task allows are changed.\n\nRemark, no change requested: the \"third insertion\" `#guard` would also pass with the old per-insertion check, as the PR's result notes. That is inherent to the case, and the first, second and ended-early cases are the ones that tell the two apart.",
-    "worker": "imlvts/corey-opus"
+    "merged_sha": "9424ac3b4a2404425f4ab1dcd2e77829f75f58e5",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/oracle/compress/mainsort-budget/e1",
     "draft": false,
