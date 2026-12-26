@@ -1,19 +1,43 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T12:16:25Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T12:16:25Z",
-    "kind": "work",
-    "nonce": "893ec2c55dbdb7b5",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b248-1648-7013-8ed2-3decd9554463",
+      "turns": 1
+    },
+    "at": "2026-12-26T12:21:05Z",
+    "debug": {
+      "detail": "The stack and early-return theorems are proved, but they do not establish general safety or termination; the results record honestly remains at L0.",
+      "kind": "task",
+      "verify_log": "check-task: copy_input_until_stop: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "L1 remains: prove safe termination for both input loops under caller-usable memory conditions, including the add_pair_to_block spec at calls. L2 through L4 then remain.",
     "spec": "bb66c200b6ea3644",
-    "spec_rev": "675fc1588400fcb521413faf061e7cfad7b0b819",
+    "summary": "Committed 77a1f9ca: proved the zero-byte stack bound for copy_input_until_stop and a concrete full-block return. Checked the committed state with sh -c 'projects/bzip2/bridge/check-task.sh copy_input_until_stop': 'check-task: copy_input_until_stop: ok (L0)'. Git status was clean, and git diff --stat origin/master...HEAD listed only the three allowed files.",
     "worker": "imlvts/corey-daybreak1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/copy_input_until_stop/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "77a1f9cab45220fd0576ba02797efeb68680411d",
+    "number": 282,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "bb66c200b6ea3644",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/282"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/copy_input_until_stop",
