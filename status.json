@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T20:04:34Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T20:34:48Z",
-    "kind": "work",
-    "nonce": "408d89ef5e617bd5",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-6",
+      "reason": "exit",
+      "session": "005c5562-4eb4-4d17-a8c0-dd785f2aa7ee",
+      "turns": 1
+    },
+    "at": "2026-12-26T20:36:46Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing left for this task. L4 is not reachable as the record explains: no Bzip2.Spec constant states that one bucket is sorted by a key array. Follow-ups outside the task: fallbackSort's call_qsort does not yet use the exact words (needed for fallbackSort L2); the general word-array and stack-array lemmas belong in bridge/Bzip2/Bridge/Proofs/; the Oracle step equations of Oracle.lean belong with proofs/Bzip2/Proofs/Compress/Fallback/; a Linked/fallbackQSort3.lean can now be built.",
     "spec": "4aee2d89d23ad4dd",
-    "spec_rev": "2cb8359e1f13fcb072bf064028dc1e8bdf46823e",
+    "summary": "fallbackQSort3 is at L3 (was L1). Proved for every bucket the lifted function is called with: the words of fmap after the call are exactly those of the Oracle's FallbackSort.quickSort on the arrays the memory holds, a permutation of the old ones and unchanged outside the bucket. The theorem is Bzip2.Bridge.Fn.fallbackQSort3.fallbackQSort3_refines (fn/fallbackQSort3/Safe.lean). Spec (Spec.lean) keeps everything it said, adds that conclusion quantified over the held arrays, and adds no hypothesis; entry_spec proves it of the lifted entry. No listed theorem is missing. fallbackSimpleSort.Spec is used unchanged. New file Oracle.lean holds the one-iteration equations of the Oracle's loops; Part.lean and Loop.lean carry the Oracle's array through scanLo, scanHi, part, vswap1, vswap2 and the stack (empty pushes dropped). Outside fallbackQSort3: one pattern in fn/fallbackSort/Loop.lean discards the new conjunct, and results/fallbackSort.toml has its statements that this change made false corrected (its level stays L1). Checked: ran the task's four-function check command; output: 'check-task: fallbackSimpleSort: ok (L3)', 'check-task: fallbackQSort3: ok (L3)', 'check-task: fallbackSort: ok (L1)', 'check-task: mainSort: ok (L4)', exit 0. The check's theorems.log shows fallbackQSort3_refines resting on [propext, Classical.choice, Quot.sound]. git status is clean; git diff --stat origin/master...HEAD lists 8 files, all in the allowed paths. Commit b45936d5.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/bridge-compress/fallback-quick/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "b45936d5c09df59011a59c79942cb30ee84eea73",
+    "number": 293,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "4aee2d89d23ad4dd",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/293"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/bridge-compress/fallback-quick",
