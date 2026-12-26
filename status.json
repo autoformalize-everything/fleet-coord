@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sol1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T08:33:20Z",
-    "comments": [],
+    "at": "2026-12-26T08:33:32Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "5e19e4531dc4898450e9e51055152a652297411d",
-    "summary": "The required check passes (L1). The proof runs the lifted bsPutUInt32 block, applies the proved bsW specification at all four calls, and shows return with an exact resulting memory. The recorded preconditions and termination claim match the theorems; the L2 blocker accurately identifies the missing equality with Oracle writeUInt32. The staged Chain precondition is usable by the library callers, though deriving it from one initial writer state and capacity bound would make future caller proofs easier.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "5e19e4531dc4898450e9e51055152a652297411d",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/bsPutUInt32/e1",
     "draft": false,
