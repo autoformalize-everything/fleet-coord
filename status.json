@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sol2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-26T08:26:44Z",
-    "comments": [],
+    "at": "2026-12-26T08:27:19Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "e9c64cbac4661bc6ff955fb81ee9607a96f5e91f",
-    "summary": "`projects/bzip2/bridge/check-task.sh BZ2_bsInitWrite` passes (`ok (L4)`, exit 0). I ran it myself in the image after `tools/use-image-packages.sh`.\n\nWhat the check cannot see:\n\n- **About the C as compiled.** Every theorem is about the generated `lifted`/`entry` of `Lifted.lean`. That is the two stores of compress.c:39-40: `store i32 0` at offset 644 (bsLive, align 4), then at offset 640 (bsBuff, align 8). `bsInitWrite_returns` gives the exact final memory `after`: `m.set! sb` with only those two 4-byte ranges rewritten. The old field bytes are unrestricted, so the statement is not narrowed to defined inputs.\n\n- **L2.** `bsInitWrite_refines` proves `bsW.Holds (after ..) sb so zb zo [] 0 0` and `bsW.writer [] 0 0 = Bzip2.Oracle.BitIO.BitWriter.empty`, so it applies the oracle named in `oracle`. `bsW.Holds` and `bsW.writer` are the C-to-Oracle writer representation that the already-merged `bsW` task defined and that the writer's callers use. They are not a relation made up for this proof. `Spec.lean` exports `Spec` in AGENTS.md's form, with `StackRoom E m 0` and an exact `Post`. `entry_spec` proves it for fuel >= 1.\n\n- **L3** is vacuous: the lifted function makes no calls, and `uses = []` is correct.\n\n- **L4.** `bsInitWrite_correct` chains L2 with `Bzip2.Proofs.Compress.Writer.view_empty`, ending in `Bzip2.Spec.Format.bits []`. That is an existing `Oracle \u2291 Spec` theorem.\n\n- **Preconditions.** Every hypothesis of the top theorems is listed: `StackRoom E m 0`, `Writable` (live, writable, 8-aligned, `so + 648 <= size`), `EmptySource`'s numZ = 0 and the zbits pointer, object, `zb != sb` and `zo <= size`, and the `callArgs`/fuel >= 1 of `entry_spec`. The task says numZ = 0 must be assumed, since `BZ2_bsInitWrite` does not clear it. The library's only caller meets every one:\n  - compress.c:622-623 runs only for `blockNo == 1`, after `prepare_new_block` set `numZ = 0` (bzlib.c:121).\n  - compress.c:619 has just set `zbits = &arr2[nblock]`, and `arr2` is BZALLOC'd separately from the EState (bzlib.c:178), so `zb != sb` and `zo <= size` hold.\n  - The EState is a BZALLOC'd heap object of `sizeof(EState)` > 648 bytes, so `so = 0` is aligned and fits.\n\n  The L1 and Spec preconditions (just `Writable`) are weaker still.\n\n- **`terminates = true`** is justified: `bsInitWrite_returns` shows `.ok` after one block for any extra fuel.\n\n- **Stack.** `stack = 0` is right: no alloca, no call. `BZ2_bsInitWrite_stack` has no argument or memory hypotheses. `Example.lean` returns with exactly zero stack bytes, both by a theorem and by `#guard`.\n\n- **Files.** The change touches only the task's own directory and results record. `blocked = \"\"` is right at L4.\n\nNot required, for the summary only: `Spec.lean` imports `fn.bsW.Layout` from a function that is not a callee, to reuse `bsW.Holds` and its byte lemmas. That is reasonable here. Moving `Holds`/`writer` and the `readBytes`/`writeBytes` lemmas into the shared library (`Bzip2/Bridge/Proofs/`) would be a natural follow-up; the notes could name it.",
-    "worker": "imlvts/corey-trial2"
+    "merged_sha": "e9c64cbac4661bc6ff955fb81ee9607a96f5e91f",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bsInitWrite/e1",
     "draft": false,
