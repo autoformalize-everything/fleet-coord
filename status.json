@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "copy_output_until_stop is at L1, its highest level (oracle-map.tsv gives it no Oracle function), with terminates = true and stack = 0. copy_output_until_stop_safe: under Hyps the lifted code returns without UB, for every fuel >= 5*n+4 with n = min (numZ - state_out_pos) avail_out, the byte 1 if n > 0 and 0 otherwise, and leaves exactly `after` (the n bytes copied, state_out_pos, next_out, avail_out and total_out with its carry; all other bytes unchanged; the memory itself when n = 0). Spec.lean has Spec, entry_spec and the readback lemmas after_out, after_state, after_stream and after_same for handle_compress. The preconditions are byte-range disjointness, not distinct objects, because BZ2_bzWrite points next_out into the bzFile that holds the bz_stream (bzlib.c:989); nothing about zbits, next_out or total_out is assumed when n = 0. Example.lean runs that layout with zero stack, an undefined byte and a carry, and proves the hypotheses hold there. The two early-exit theorems of the previous attempt were removed: the new theorem replaces them for callers, though they assumed less on their own paths (no_space_returns did not read state_out_pos or numZ; block_done_returns allowed negative values). Checked on the committed tree: `check-task: copy_output_until_stop: ok (L1)`, exit 0; git status clean; git diff --stat origin/master...HEAD lists only fn/copy_output_until_stop/{Example,Layout,Proof,Spec,Stack}.lean and results/copy_output_until_stop.toml. bridge/verify.sh (the whole track) was not run. Follow-up: the general byte, 32-bit and field-access lemmas in Layout.lean and Proof.lean belong in bridge/Bzip2/Bridge/Proofs/.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T12:14:49Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T12:14:49Z",
+    "kind": "review",
+    "nonce": "d19520e76dc1fd50",
+    "spec": "93bfd0c163bb0ed8",
+    "spec_rev": "bd151751e80d568bb00ab864d2a189e69ad028d3",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/copy_output_until_stop/e1",
