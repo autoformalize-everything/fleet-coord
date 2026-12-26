@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 7,
+  "epoch": 8,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Addressed the open review comment (item 4 assumed that the read run succeeded). (1) Stdio.read_ends: for a file with no read failure whose remaining bytes start with a stream that decompressStream reads, with no allocation to fail, readUntilEnd succeeds for every list of positive sizes longer than the decompressed bytes; read_reads then gives what is delivered. (2) Stdio.write_then_read now concludes that the read open gives a handle r and that every such list longer than (joined chunks).length reads the chunks back, with readGetUnused empty and nothing left in the file. It assumes, as before, that the writes and close answered BZ_OK, plus verbosity' <= 4, small <= 1 and alloc'.failIn = none. (3) The module doc is updated. The supporting proofs are new: Stdio/Accept/* (the streaming parser accepts every stream the one-shot decoder reads, Accept.Run.whole_ends), Stdio/Leftover.lean (a parse holds over fewer than 8 bits, so the decompressor's loop limit is never reached) and Stdio/Progress.lean (a chunked call on a valid stream answers BZ_OK or BZ_STREAM_END, never an error; BZ_OK from BZ2_bzRead delivers exactly len bytes). Checked: `sh -c 'test -f projects/bzip2/proofs/Bzip2/Proofs/Stdio.lean && projects/bzip2/tools/verify.sh'` on the final commit 326cfe6f gave 'verify: packages: ok', 'verify: sources: ok', 'verify: build: ok', 'verify: style: ok', 'verify: axioms: ok', 'verify: lint: ok', 'verify: test: ok', 'verify: ok', exit 0. git status is clean, and `git diff --stat origin/master...HEAD` lists 15 files, all Stdio.lean or under Stdio/.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T10:51:44Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T10:51:44Z",
+    "kind": "review",
+    "nonce": "864d0b3b49853ebc",
+    "spec": "41ff99097e7db479",
+    "spec_rev": "d59b8e891581b6a1ca96f8be7986c8cb1655cdf2",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/stdio/proofs/e1",
