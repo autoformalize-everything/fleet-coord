@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 4,
+  "epoch": 5,
   "failed_at": "2026-12-26T08:47:52Z",
   "last": {
     "agent": {
@@ -19,7 +19,16 @@
     "summary": "mainSimpleSort goes from L0 to L4, with terminates = true. This takes option 2 of the review (prove a higher level), so `blocked` is now empty. mainSimpleSort_refines (L2, L3): the lifted function returns with no undefined behaviour, and the memory changes only in ptr's words and *budget, which are the Oracle simpleSort's; the only hypothesis about the callee is mainGtU.Spec, and its precondition is proved at every call. mainSimpleSort_correct (L4): chained with Shell.simpleSort_spec, the places lo..hi are rearranged and, unless the budget is negative, in the order of Spec.Bwt.le. entry_spec: entry meets the exported Spec. mainSimpleSort_stack (0 bytes) is unchanged. The review's four points are preconditions of the theorems, listed in the record: the incs table and hi - lo + 1 <= 2391484, separation of ptr's and budget's objects from the others, ptr entries < n and d <= 15, and -2^31 <= the Oracle's final budget. That last one is not proved for the library's own callers: the notes say so and give a paper argument, with a count made by a script, that they meet it. Checked: `bridge/check-task.sh mainSimpleSort` printed `check-task: mainSimpleSort: ok (L4)` (29 s). #print axioms gives only propext, Classical.choice and Quot.sound for all four theorems. The #guards of Example.lean run the lifted code with the lifted mainGtU and the generated incs, with no stack, and compare the memory with the Oracle's. git diff --stat origin/master...HEAD shows only fn/mainSimpleSort/* and results/mainSimpleSort.toml, and nothing is untracked. bridge/verify.sh (the whole track) was not run.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T13:26:35Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T13:26:35Z",
+    "kind": "review",
+    "nonce": "57b703411e685cf1",
+    "spec": "272b6ea10d9eedb7",
+    "spec_rev": "3751918da95c6158d6a169de23e8a4e41bed02f2",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/mainSimpleSort/e2",
