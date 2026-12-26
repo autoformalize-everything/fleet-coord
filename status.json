@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed f74fe9ff: proved the 5312-byte stack bound for all lifted BZ2_compressBlock paths and recorded L0. Required checks: check-task: BZ2_blockSort: ok (L4); check-task: generateMTFValues: ok (L4); check-task: sendMTFValues: ok (L4); check-task: BZ2_compressBlock: ok (L0). Git status clean; diff from origin/master changes only two allowed files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T22:23:29Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T22:23:29Z",
+    "kind": "work",
+    "nonce": "02f1c8417815bd86",
+    "spec": "dc57c69191ee66b1",
+    "spec_rev": "6ec83b5a19a87b83d4e23c8c3c192678871e2d0b",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_compressBlock/e1",
