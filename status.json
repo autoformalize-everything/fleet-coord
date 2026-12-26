@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-26T19:38:41Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T19:38:41Z",
+    "kind": "work",
+    "nonce": "ff2e9531949478fd",
+    "spec": "b1a3fe15efed1f4f",
+    "spec_rev": "500a287d25ec587687739a74a0a088e2cec9eb1a",
+    "worker": "imlvts/corey-astra1"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/bridge-compress/fallback-simple",
+  "v": 1
+}
