@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 38ab4877: three theorems extract the needInput, streamEnd, and block suspended states from BZ2_decompress CallPost, preserving layout, saved locals, and readable combined CRC after pos dies. Checked: \"check-task: BZ2_decompress: ok (L3)\" and \"check-task: BZ2_bzDecompress: ok (L0)\". git status is clean; git diff --stat origin/master...HEAD contains only allowed paths.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T07:07:33Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T07:07:33Z",
+    "kind": "work",
+    "nonce": "3b689c57fe1794d1",
+    "spec": "6dde31641ca3309a",
+    "spec_rev": "60cdc6e04f9caec73ba9271dace782465eda78d5",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompress/e1",
