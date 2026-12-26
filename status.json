@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed d14b4aeb. Added calculatedCombinedCRC to BZ2_decompress Ghost/Core, proved Between.combinedCRC for memory between calls, and carried the field through parser frame proofs and initialization. Checked exact combined command: check-task: BZ2_decompress: ok (L3); check-task: BZ2_bzDecompress: ok (L0). git status is clean; origin/master...HEAD changes only allowed paths.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T06:11:15Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T06:11:15Z",
+    "kind": "work",
+    "nonce": "0d31e3d8b35c54eb",
+    "spec": "6dde31641ca3309a",
+    "spec_rev": "f7a41f50729265a5a878f8b776369cde70dbf544",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompress/e1",
