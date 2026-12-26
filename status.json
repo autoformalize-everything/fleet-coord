@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 36c77595: proved nonfinal_return and final_return terminal path lemmas and updated the BZ2_compressBlock blocker record. Required check results: 'check-task: BZ2_blockSort: ok (L4)'; 'check-task: generateMTFValues: ok (L4)'; 'check-task: sendMTFValues: ok (L4)'; 'check-task: BZ2_compressBlock: ok (L0)'. Git status clean; diff from origin/master changes only three allowed BZ2_compressBlock files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T22:44:27Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T22:44:27Z",
+    "kind": "work",
+    "nonce": "901befc1bbadc517",
+    "spec": "dc57c69191ee66b1",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_compressBlock/e1",
