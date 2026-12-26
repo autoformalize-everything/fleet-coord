@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed cf27b8ac. Proved Placed.fresh_of_empty_heap, CallPost.fresh_workspaces, and the lifted-call theorem BZ2_decompress_fresh_workspaces: with empty allocator arena and positive returned capacity, every present array after an early parser call has a fresh object index, including errors. Earlier commits prove BZ2_decompress_preserves_owned and BZ2_bzDecompress_preserves_owned for arrays present on entry. Checked: 'check-task: BZ2_decompress: ok (L3)' and 'check-task: BZ2_bzDecompress: ok (L3)'. New and existing ownership theorems use only propext, Classical.choice, and Quot.sound. Git status is clean; all changed paths are allowed.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T20:19:21Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T20:19:21Z",
+    "kind": "work",
+    "nonce": "80475551f341b328",
+    "spec": "56cb1e29704ec1e4",
+    "spec_rev": "2cb8359e1f13fcb072bf064028dc1e8bdf46823e",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/owned-blocks/e1",
