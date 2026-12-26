@@ -2,20 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 7,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-6"
-    },
-    "at": "2026-12-26T16:46:38Z",
-    "comments": [],
+    "at": "2026-12-26T16:47:03Z",
+    "by": "admin",
     "epoch": 7,
-    "outcome": "approve",
-    "reviewed_sha": "2fd75a0bdd0fe06c45166772d73573a8f75683dd",
-    "summary": "Approve. The change does what TASK.md asks, and I found nothing that needs fixing.\n\nChecked at 2fd75a0b:\n- `test -f projects/bzip2/bridge/fn/mainSort/Buckets.lean && projects/bzip2/bridge/check-task.sh mainSort` prints `check-task: mainSort: ok (L0)`, exit 0.\n- `#print axioms` on `trip`, `trips`, `main_loop`, `step1_run`, `step2_run`, `step3_run` and `quick_budget` gives [propext, Classical.choice, Quot.sound] for each.\n- The diff adds only the ten `fn/mainSort/Buckets*.lean` files.\n- The statements run `step E` of `Lifted.lean` from `headLabel` to `headLabel` or to the return block `bb608`, against the Oracle's `body` and `sort?`.\n- The parts join. In a scratch file, `mainSort_radix` followed by `main_loop` proves the run from `entryLabel` to the return, given only `Hyps`, `Callee` and `verb.toInt < 4`, with the same three axioms.\n\nCoverage: the `mainQSort3` call goes through `mainQSort3.Spec` and has the early return. Both scans are covered with signed `copyEnd`, and so are the quadrant values with the 34 extra entries and the skip on trip 255. `quick_budget` discharges the budget bound that `mainQSort3.Hyps.budget_ge` needs, so it is not left as a hypothesis.\n\nHypotheses:\n- `Callee` can be met: `spec` has the shape `mainQSort3.entry_spec` gives, and the rest is stack room and the `incs` global.\n- `verbosity < 4` is inherited from `mainSort_radix`, and CONTRACT.md allows preconditions on verbosity.\n- `trip` and `trips` also assume `QuadLt`, which `LoopAt` does not state. It holds at the start (`quadLt_init`), `trip` preserves it, and `main_loop` does not assume it, so no caller is left with an obligation.\n\nFollowups, not required here:\n- The final `mainSort` theorem should list `verbosity < 4` in the record's `preconditions`, since the library's callers can pass 4.\n- `QuadLt` could become a field of `LoopAt` in a later change to State.lean.",
-    "worker": "imlvts/corey-sonnet1"
+    "merged_sha": "2fd75a0bdd0fe06c45166772d73573a8f75683dd",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-compress/mainsort-buckets/e1",
     "draft": false,
