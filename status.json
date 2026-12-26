@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-opus",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T11:25:49Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T11:25:49Z",
-    "kind": "work",
-    "nonce": "f0036a3ffed9bfb2",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-opus-5-6",
+      "reason": "exit",
+      "session": "089e63a4-ec4f-4b6a-9f47-a4b3387d6791",
+      "turns": 1
+    },
+    "at": "2026-12-26T11:28:19Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing left for this task.",
     "spec": "f75fa01f65604683",
-    "spec_rev": "cc568d3da798f6aa9c6a169a770d7ca96061f4fc",
+    "summary": "Proved the lifted BZ2_bzflush (bzlib.c:1509-1513) at L2 against Bzip2.Oracle.Stdio.bzflush, terminates = true, stack = 0. BZ2_bzflush_returns: for every Env, memory with StackRoom E m 0 and pointer (null, dangling and invalid included), it returns 0 and leaves the memory as it was. BZ2_bzflush_refines: the result is the value of the oracle's reply, and any relation Rep between memory and the handle, file and allocator that held before the call holds of the reply's after it. Also BZ2_bzflush_safe (L1), entry_spec (Spec.lean), BZ2_bzflush_stack (Stack.lean) and Example.lean, which runs it with no stack on four kinds of pointer. L3 is not claimed because the function has no library callee; L4 has no Oracle-to-Spec theorem about bzflush (no file in proofs/ or spec/ mentions it). Checked: projects/bzip2/bridge/check-task.sh BZ2_bzflush printed 'check-task: BZ2_bzflush: ok (L2)', exit 0. git status is clean, and the diff against origin/master has only the four new files in fn/BZ2_bzflush/ and results/BZ2_bzflush.toml.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/BZ2_bzflush/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "74849b9039e576acd3ba32b76286683baf586116",
+    "number": 276,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "f75fa01f65604683",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/276"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_bzflush",
