@@ -1,46 +1,31 @@
 {
-  "author": null,
+  "author": "imlvts/corey-opus",
   "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 143,
-      "model": "claude-opus-5-5",
-      "reason": "cancelled",
-      "session": "833f3843-c706-47ec-baba-449e05272b0f",
-      "turns": 0
+      "exit": 0,
+      "model": "claude-opus-5-6",
+      "reason": "exit",
+      "session": "b908c895-9c0d-4344-80c7-d350bf80cb03",
+      "turns": 1
     },
-    "at": "2026-12-26T11:26:30Z",
-    "debug": {
-      "detail": null,
-      "kind": "task",
-      "verify_log": "not run: the worker was shutting down",
-      "verify_ok": false
-    },
-    "epoch": 3,
-    "outcome": "partial",
-    "progress": null,
+    "at": "2026-12-26T11:50:31Z",
+    "epoch": 4,
+    "outcome": "success",
+    "progress": "L2 is left: that fmap ends as Bzip2.Oracle.Compress.FallbackSort.sort of the block, and that the block is restored. It needs fallbackSimpleSort and then fallbackQSort3 at L2 first (their Specs do not say which words end up in fmap), then the exact values through this function's loops. The record's `blocked` gives the details.",
     "spec": "9f300fb07149915a",
-    "summary": "",
-    "worker": "imlvts/corey-trial2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T11:28:22Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T11:48:33Z",
-    "kind": "work",
-    "nonce": "fda98f0503256573",
-    "spec": "9f300fb07149915a",
-    "spec_rev": "cc568d3da798f6aa9c6a169a770d7ca96061f4fc",
+    "summary": "fallbackSort is proved at L1 with terminates = true on the bridge track (it was L0). New theorems in projects/bzip2/bridge/fn/fallbackSort/: fallbackSort_run and fallbackSort_safe (Proof.lean), and Spec with entry_spec (Spec.lean, uniform fuel bound). For verb < 4 and nblock < 2^30 the lifted function has no undefined behaviour, returns, and leaves fmap[0..nblock-1] defined and below nblock, the first 4*nblock bytes of eclass defined, and every other object of the caller unchanged. The only callee hypothesis is fallbackQSort3.Spec, whose preconditions are met at every call; BZ2_bz__AssertH__fail is shown never to be called. This attempt added the part of the run after the radix sort (blocksort.c:243-328): Bits.lean (bhtab bit by bit, with definedness), State.lean, Setup.lean, Scan.lean, Loop.lean, Rebuild.lean, and Example.lean, which shows that the 2912-byte stack bound is tight. Preconditions the reviewer may want to look at: when nblock % 32 != 0 the sentinel loop reads and writes one word of bhtab that nothing zeroes; the proof lets it be undefined and only asks that it hold no pointer bytes. Checked: on the committed tree, `check-task.sh fallbackQSort3 && check-task.sh fallbackSort` printed `check-task: fallbackQSort3: ok (L1)`, `check-task: fallbackSort: ok (L1)`, exit 0. #print axioms of fallbackSort_run and entry_spec: propext, Classical.choice, Quot.sound. git diff --stat origin/master...HEAD lists only files under fn/fallbackSort, fn/fallbackQSort3 and their two records, no Lifted.lean; git status is clean. The #guard runs in Example.lean (blocks of 0, 6, 32, 40 and 64 bytes, with the lifted callees) give the Oracle's order and the block back; these are single runs, not a proof of L2.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/fallbackSort/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "54ef35daa319131c60f0b673daf2fc9439ce73f7",
+    "head_sha": "358954b2335ac48b3c3834308bf4a77df1b5b656",
     "number": 274,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "9f300fb07149915a",
