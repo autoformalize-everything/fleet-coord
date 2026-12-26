@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 060cbe00: proved search_tail_returns for the lifted final assertion path and updated the L1 blocker. Required checks: check-task: mainSort: ok (L4); check-task: fallbackSort: ok (L1); check-task: BZ2_blockSort: ok (L0). Git worktree clean; only allowed BZ2_blockSort files differ from origin/master.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T17:43:39Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T17:43:39Z",
+    "kind": "work",
+    "nonce": "4a094cb3a9f13bc6",
+    "spec": "6607b98021e862ee",
+    "spec_rev": "4b9d4c48985e89c90517b2bef99249b3c7aa038b",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_blockSort/e1",
