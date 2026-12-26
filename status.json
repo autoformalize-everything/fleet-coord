@@ -1,19 +1,43 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T09:14:42Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T09:24:57Z",
-    "kind": "work",
-    "nonce": "4426abd608e82582",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b1a1-cb53-7a53-88f6-3e01f2dc0ea1",
+      "turns": 1
+    },
+    "at": "2026-12-26T09:26:52Z",
+    "debug": {
+      "detail": "",
+      "kind": "task",
+      "verify_log": "check-task: sendMTFValues: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "Still need the full selector move-to-front loop, minimum and maximum code length scans, assertions 3004 and 3005, BZ2_hbAssignCodes via Spec, and CodeSect.",
     "spec": "d2681647d58b1208",
-    "spec_rev": "07ea1aa0bc4a1580ea1fd4129bc7cafb399e3aaf",
+    "summary": "Proved codes_count_asserts: lifted blocks bb2110 and bb2113 take the successful branches for assertions 3002 and 3003 (compress.c:455-458), leaving memory unchanged. Committed as 376b435b. Checked: `check-task: sendMTFValues: ok (L0)`; `#print axioms` reported `[propext, Classical.choice, Quot.sound]`; git status was clean and origin/master...HEAD changed only Codes.lean.",
     "worker": "imlvts/corey-sol2"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/bridge-compress/send-codes/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "376b435bd10fc2d8ea7cf30b155306d702878e2f",
+    "number": 268,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "d2681647d58b1208",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/268"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/bridge-compress/send-codes",
