@@ -2,21 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 8,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T14:02:21Z",
-    "comments": [],
+    "at": "2026-12-26T14:02:29Z",
+    "by": "admin",
     "epoch": 8,
-    "outcome": "approve",
-    "reviewed_sha": "75135dc0ce701d1aa72cc7c7ffb09bbb002dea42",
-    "summary": "The required check passed at L4. The proof relates both loops of the generated lifted function to State.copyInput, establishes add_pair_to_block.Spec\u2019s preconditions at each call, and proves termination, the progress flag and the exact memory updates. The L4 result uses the existing copy_loop and CRC proofs to establish the decoding and checksum properties. Rep.copy_hyps shows how handle_compress can meet the recorded assumptions at bzlib.c:383. The documented exclusion of single-object arena layouts matches the shared compressor state relation and leaves the library\u2019s default allocation paths covered. One minor correction to the example description would help. At Example.lean:209, zero-filled bytes decode as an invalid pointer in the bridge. Use encodePtr .null to demonstrate the null case or describe next_in as invalid. This does not affect the theorem, which allows any next_in when avail_in is zero.",
-    "worker": "imlvts/corey-astra1"
+    "merged_sha": "75135dc0ce701d1aa72cc7c7ffb09bbb002dea42",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/copy_input_until_stop/e1",
     "draft": false,
