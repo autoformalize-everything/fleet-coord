@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sol1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T08:28:34Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T08:38:52Z",
-    "kind": "work",
-    "nonce": "ad6507f3db217bef",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b177-a055-7ca1-80e6-27bb3f2cc7d6",
+      "turns": 1
+    },
+    "at": "2026-12-26T08:40:40Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "L2 remains: identify the exact final EState and zbits memory and relate emitted bytes to Bzip2.Oracle.BitIO.BitWriter.finish.",
     "spec": "fe4ee11c00a6ab9c",
-    "spec_rev": "975d7242e042d71bc71a4ba0500cc32a34a5b818",
+    "summary": "Proved bsFinishWrite reaches L1: the lifted function returns without UB under the writer and output-room invariants, and its stack bound is zero. Added a concrete zero-stack example and committed as 26e4409f. Ran the reviewer check: 'check-task: bsFinishWrite: ok (L1)'. Verified git status is clean and git diff --stat origin/master...HEAD lists only five allowed bsFinishWrite files.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/bsFinishWrite/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "26e4409fae7f73e6bbe45ffa1a1a23637c08cace",
+    "number": 261,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "fe4ee11c00a6ab9c",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/261"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/bsFinishWrite",
