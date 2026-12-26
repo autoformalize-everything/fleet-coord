@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Defined Inv and Rep for input, active writing and output. Proved the pending-run bound through a final flush, both callees' Hyps and restoration of Rep on their exact after memories, the two lifted entry results, teardown reads, and independence from the four stream window fields. Proved that every Oracle closing prefix and the final padded bytes fit in arr2 starting at nblock (compress.c:619). The layout uses separate objects with arbitrary aligned offsets. The required clean check returned \"check-task: BZ2_compressBlock: ok (L0)\". #print axioms on all 23 public theorems showed at most [propext, Classical.choice, Quot.sound]. git status reported \"nothing to commit, working tree clean\" and git diff --stat origin/master...HEAD listed only the four allowed State*.lean files. git diff --check passed.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T08:19:39Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T08:19:39Z",
+    "kind": "review",
+    "nonce": "efd710486dd7bb6f",
+    "spec": "0025aa9c2ed60cbb",
+    "spec_rev": "fdb667e84c121061bd024fe64ebdb4b61dc7213b",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-compress/state/e1",
