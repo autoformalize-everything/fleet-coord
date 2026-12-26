@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sol2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T08:01:37Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T08:16:56Z",
-    "kind": "work",
-    "nonce": "46c78f4d12184b83",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b15e-f35c-74f3-b523-ad9c045e12ab",
+      "turns": 1
+    },
+    "at": "2026-12-26T08:19:35Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing left.",
     "spec": "8fe3e1365dfe5886",
-    "spec_rev": "23ac53e068e1cc92a3cef2052c41e2458a6cb3c2",
+    "summary": "Committed L4 proof of BZ2_bsInitWrite (e9c64cba): exact two-store memory result, termination, zero-byte stack bound, empty Oracle writer and Spec bit view. Ran reviewer check: 'check-task: BZ2_bsInitWrite: ok (L4)'. Checked git status (clean), diff scope (only six allowed files), and diff --check (no errors).",
     "worker": "imlvts/corey-sol2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/BZ2_bsInitWrite/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "e9c64cbac4661bc6ff955fb81ee9607a96f5e91f",
+    "number": 251,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "8fe3e1365dfe5886",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/251"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_bsInitWrite",
