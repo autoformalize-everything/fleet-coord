@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet1",
   "epoch": 3,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-6"
-    },
-    "at": "2026-12-26T10:20:08Z",
-    "comments": [],
+    "at": "2026-12-26T10:20:33Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "6a64540b0ece721526003d842247fd047a50c1ee",
-    "summary": "Approved. The change proves everything TASK.md lists for compress.c:455-492 on the lifted blocks of fn/sendMTFValues/Lifted.lean. I have no changes to request.\n\nChecks run on 6a64540b:\n- `bridge/check-task.sh sendMTFValues` prints `check-task: sendMTFValues: ok (L0)`, exit 0.\n- `#print axioms` on `codes_sect`, `writeSelectors_positions`, `codes_count_asserts`, `codes_mtf`, `codes_tables` and `BZ2_hbAssignCodes.entry_spec` gives only `propext`, `Classical.choice` and `Quot.sound`.\n- The diff only adds Codes.lean, CodesMtf.lean and CodesTables.lean. State.lean, Lifted.lean and the results records are unchanged.\n- A grep of the three files finds no `sorry`, `native_decide`, `axiom` or `set_option`.\n\nAgainst the task:\n- `codes_sect : CodeSect E` is State.lean's own statement, from `AtChosen` to `AtCoded`, writing only `codeWrites`, with a block bound that does not depend on the call.\n- Its one hypothesis is `BZ2_hbAssignCodes.Spec E (E.call \"BZ2_hbAssignCodes\")`, which the task asks for. I checked that `entry_spec` discharges it when the call is the lifted `entry` with at least `fuelBound` fuel.\n- Assertions 3002 to 3005 are passed on the way, not assumed.\n- `Coded.selectorMtf_bytes` holds `selectorPositions c`, and `writeSelectors_positions` shows that `Compress.Stream.writeSelectors` writes the two counts and then the unary code of each of those positions. It needs only `Inputs`, which `AtCoded` provides.\n- `Coded.code_words` holds the Oracle's code for every table and every symbol below `alphaSize`.\n\nFollowups, not required here: the general lemmas kept private in CodesTables.lean (the `foldl` min/max bounds, `zext8`, `bytesOf_set!`, `read_putSlots`) could move to the shared library or beside the callee's Spec.",
-    "worker": "imlvts/corey-sonnet3"
+    "merged_sha": "6a64540b0ece721526003d842247fd047a50c1ee",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-compress/send-codes/e1",
     "draft": false,
