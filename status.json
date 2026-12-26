@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T06:09:11Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T06:09:11Z",
+    "kind": "review",
+    "nonce": "685bd2867a3ec0de",
+    "spec": "868a7449bd4d84c5",
+    "spec_rev": "f7a41f50729265a5a878f8b776369cde70dbf544",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/libpng/fuzz/push-vm-skipped/e1",
