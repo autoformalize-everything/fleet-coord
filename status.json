@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Proved the 272-byte generateMTFValues stack bound and recorded L0 progress; check-task: generateMTFValues: ok (L0). Committed as eb67cf77.",
     "worker": "imlvts/corey-sol2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T08:49:27Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T08:49:27Z",
+    "kind": "work",
+    "nonce": "1b87f43c6d2e4639",
+    "spec": "8f68377231de63cf",
+    "spec_rev": "c1beb0af1c4582b56f61f757689e22eac4ead9c6",
+    "worker": "imlvts/corey-sol2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/generateMTFValues/e1",
