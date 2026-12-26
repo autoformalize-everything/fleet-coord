@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-trial1",
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "cli": "codex",
@@ -21,7 +21,16 @@
     "summary": "The required check passes at L4, and the Oracle and callee-spec links are present. The L2/L4 postcondition still leaves part of arr1 unspecified, so it does not establish the exact memory result required by the bridge rules.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T10:42:57Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T10:42:57Z",
+    "kind": "work",
+    "nonce": "7c6c6b6654cf1e59",
+    "spec": "8f68377231de63cf",
+    "spec_rev": "d59b8e891581b6a1ca96f8be7986c8cb1655cdf2",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/generateMTFValues/e1",
