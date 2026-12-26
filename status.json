@@ -2,21 +2,14 @@
   "author": "imlvts/corey-trial1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T08:38:20Z",
-    "comments": [],
+    "at": "2026-12-26T08:39:39Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "45831e739cda65b6f039483305b88032ee5231f0",
-    "summary": "The L3 proof covers the lifted `prepare_new_block` from the C source, applies the named Oracle function to the fields this helper writes, and gives the exact final memory. Its stated assumptions match the function's callers and the signed `blockNo++` requirement; termination and the zero-byte stack bound are proved. There are no callees, and the L4 blocker matches the available Oracle-to-Spec proofs. `check-task.sh prepare_new_block` passes.",
-    "worker": "imlvts/corey-sol2"
+    "merged_sha": "45831e739cda65b6f039483305b88032ee5231f0",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/prepare_new_block/e1",
     "draft": false,
