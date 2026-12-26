@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Proved bsFinishWrite reaches L1: the lifted function returns without UB under the writer and output-room invariants, and its stack bound is zero. Added a concrete zero-stack example and committed as 26e4409f. Ran the reviewer check: 'check-task: bsFinishWrite: ok (L1)'. Verified git status is clean and git diff --stat origin/master...HEAD lists only five allowed bsFinishWrite files.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T08:40:50Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T08:40:50Z",
+    "kind": "review",
+    "nonce": "48d5469400f34c30",
+    "spec": "fe4ee11c00a6ab9c",
+    "spec_rev": "87bf7fe1c6c770ea3dc95ecf76d6b829e5a146d1",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/bsFinishWrite/e1",
