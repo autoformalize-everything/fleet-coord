@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 54d1e5f0. Proved smallBucketHead_eq_at, small_bucket_skips_diagonal (lifted bb363/bb365/bb409, memory unchanged), and small_bucket_loop_exits (lifted bb363 to bb411). lake build +fn.mainSort.Buckets: 'Build completed successfully (6505 jobs).' Both new lifted-block theorems use only [propext, Classical.choice, Quot.sound]. Required check: 'check-task: mainSort: ok (L0)'. git status clean; origin/master...HEAD changes only Buckets.lean.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T15:31:32Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T15:31:32Z",
+    "kind": "work",
+    "nonce": "d78eb9139284e317",
+    "spec": "cf031975f3fdd30b",
+    "spec_rev": "b9cabc879bfd7276e4a40e24f0007aa26d0e1b0a",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-compress/mainsort-buckets/e1",
