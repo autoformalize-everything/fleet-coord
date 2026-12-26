@@ -3,32 +3,20 @@
   "epoch": 2,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-6",
-      "reason": "exit",
-      "session": "a244dc5e-94b8-4c7e-9b32-aeb95a7f31cc",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-26T17:10:54Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing is left for the task. Follow-ups are in the record's notes: Linked/mainSort.lean, verb >= 4 (fprintf), general lemmas to move to the shared library, and Exact.MainSortSorts for every work factor.",
-    "spec": "54c4a49f051a2cbf",
-    "summary": "mainSort is proved at L4 on the bridge track, for verb < 4, with mainQSort3.Spec as the only assumption about a callee. mainSort_refines: the lifted function returns within 2^44 blocks, with no UB and no failed assertion, and leaves the result of Oracle sort? for every work factor: the rotation map in ptr, or a negative Int32 budget where sort? gives none. In both cases the block's nblock bytes are unchanged and ptr, block, ftab and budget are still live, writable and as large. mainSort_correct (L4): a map it leaves lists the rotations as Bzip2.Spec.Bwt.sortedRotations. entry_spec: entry meets Spec from fuel 2^44. mainSort_stack: 4688 bytes (3392 for its arrays, 1296 for mainQSort3). Caller.lean proves that what is left meets fallbackSort's preconditions on its arrays (Args, Input), given that the block's object has 4 * nblock bytes, as arr2 has. To get a uniform fuel bound I changed the existing modules: Rank.lean gives each label a number that every step lowers, and Reach (RadixMem.lean) carries it; Gone, Spent and Ends now also say that the budget is an Int32 and the map has nblock entries. Two helper theorems that nothing uses any more (mainSort_radix_lifted, bucket_loop_returns) were removed. Checked: projects/bzip2/bridge/check-task.sh mainSort printed 'check-task: mainSort: ok (L4)', exit 0, in about 3 minutes. Example.lean takes about 1 minute of that: three interpreted runs on 10000-byte blocks, one sorted and one with the budget spent, both with exactly 4688 bytes of stack, and one with 4672 that stops with Stop.stack. git diff --stat origin/master...HEAD lists only fn/mainSort/* and results/mainSort.toml, and git status is clean.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T17:10:58Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T17:10:58Z",
-    "kind": "review",
-    "nonce": "51b38c74cd252a6e",
-    "spec": "54c4a49f051a2cbf",
-    "spec_rev": "f9627cbc82acc9b223cdb3a9c3815f4bbc89eeda",
+    "at": "2026-12-26T17:15:34Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "35f3c1691d4fafa5e33b0bda1d23af1dd610fbc7",
+    "summary": "The required check passed at L4. The proof shows that the lifted mainSort returns for both outcomes of the Oracle's sort? and that a successful rotation map yields Bzip2.Spec.Bwt.sortedRotations. It uses mainQSort3.Spec and proves its preconditions, including the signed budget bound. The assertion failure paths are unreachable. On budget exhaustion, the block bytes and writable arrays are preserved, and Returned.fallback establishes fallbackSort's array requirements using the space allocated for arr2. The recorded assumptions match the theorem and are attainable by BZ2_blockSort, including the permitted verbosity limit of verb < 4. One optional cleanup is to wrap the comment in Example.lean at line 12 to clear the new line-length warning.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/mainSort/e1",
     "draft": false,
