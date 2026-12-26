@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 15,
+  "epoch": 16,
   "last": {
     "agent": {
       "effort": "high",
@@ -24,7 +24,16 @@
     "summary": "Committed aebfb5e8, which closes the header-call case (a) of step 2. (1) fn/BZ2_decompress/RunCall.lean: CallPost now also gives `\u2203 addr, Mem.Same (m.push (posObj addr)) m3`, beside m.size \u2264 m3.size. This strengthens the conclusion and adds no hypothesis. call_run proves it from the entry's Frame (Fsave), go_run's GrowingFrame (GF.same, which includes Allocates.frame) and the exit's save (F3). So no object the call created is a live stack object, a block array allocated at magic4 included. (2) fn/BZ2_bzDecompress/Renew.lean adds three lemmas. Reg.killStack_same: a region of more than 6 bytes survives killStack m.size under that Mem.Same, because it is neither the 6-byte pos nor a newer stack object. Inv.cap_of_arrays: a state with a block array has cap \u2265 100000 (from Inv.noArrays and Inv.level). CallPost.needInput_renew: after any needInput result, header calls included, it gives Inv and Between for the next BZ2_decompress call. It uses the layout L' the call left, with L' = L past the header, a caller GrowingFrame apart from Held L', and a new window and pos; it needs no Between or Inv of the previous call. (3) The results records were updated: BZ2_bzDecompress.toml (blocked and notes) and BZ2_decompress.toml (notes, about the new CallPost clause). BZ2_bzDecompress stays at L0, since none of its record's theorems changed, and BZ2_decompress stays at L3. Checks: `sh -c 'check-task.sh BZ2_decompress && check-task.sh BZ2_bzDecompress'` printed 'check-task: BZ2_decompress: ok (L3)' and 'check-task: BZ2_bzDecompress: ok (L0)', exit 0, from a cold rebuild of BZ2_decompress. git status is clean, and git diff --stat origin/master...HEAD touches only fn/BZ2_bzDecompress/*, fn/BZ2_decompress/* (not Lifted.lean) and the two results records.",
     "worker": "imlvts/corey-trial1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T13:27:08Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T13:27:08Z",
+    "kind": "work",
+    "nonce": "0dcbc8cfa7886db7",
+    "spec": "581a618f39f171e6",
+    "spec_rev": "ed95a5ed9ec99c66e4765eaeff83219e5b79d44d",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompress/e1",
