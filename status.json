@@ -4,31 +4,29 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-6",
-      "reason": "exit",
-      "session": "67b2d70d-18f9-45fe-9ddb-1ee4cb4d0682",
-      "turns": 1
+      "model": "claude-sonnet-5-6"
     },
-    "at": "2026-12-26T05:42:16Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "868a7449bd4d84c5",
-    "summary": "push_vm_diff no longer reports what the oracle does not model in the 19 skipped chunks.\n\nRule. (1) libpng's side (vm.c, skipped_chunk) drops a warning when libpng is inside png_process_data, PNG_HAVE_CHUNK_HEADER is set and chunk_name is one of the 19, whatever the text. The two extra conditions keep SETCRC's warning between two FEEDs, and `PNG unsigned integer out of range` (raised while chunk_name is still the previous chunk's, pngrutil.c:197-198). (2) vm_run returns a vm_unmodelled: the trace positions of libpng's errors over the content of such a chunk, and the chunks libpng complained about and so may not have counted, which makes a later `duplicate` the oracle's alone. The comparison ends without a finding only when the next event of one side is such an error and the other's is not the same. Still compared: CRC error, png_handle_chunk's own checks (missing IHDR, out of place, libpng's duplicate, too short, too long, length exceeds libpng limit) and `Not enough compressed data` (pngpread.c:425, raised when chunk_name is already the next chunk). `iCCP: too short` is compared from the table (< 14 bytes) and exempt from the handler (pngrutil.c:1360-1365).\n\nTexts: PLAN.md \"Normalisation\", vm.h, vm.c, push_vm_diff.c, PushVm.lean. Seeds: the three inputs (skipped-found-*) and 12 more, written by fuzz/vm/vmprog.py.\n\nChecked:\n- The three inputs, decoded from TASK.md, gave `differ in an error`, `differ in a warning`, `the oracle's trace ends early` before the change; all exit 0 now.\n- The verify command exits 0: `verify: ok`, `libpng_tests: ok: 271 vectors (240 png, 31 vm): 271 passed, 0 failed`, `check_fuzz: ok (8 programs: ...)`, `Done 1073 runs in 1 second(s)`. vmprog.py --check: `ok (54 seeds)`; vmcheck.py: `vmcheck: ok`.\n- run.sh push_vm 300 -fork=4 -ignore_crashes=1 -max_len=2048 on the final commit, last status line: `#7643719: cov: 16993 ft: 14924 corp: 996 exec/s 4645 oom/timeout/crash: 0/0/0 time: 305s job: 46 dft_time: 0`; no AFE-FUZZ line.\n- An earlier identical run on the same C and Lean code (one seed fewer), last status line: `#17718271: cov: 10002 ft: 14056 corp: 1057 exec/s 12563 oom/timeout/crash: 0/0/2 time: 306s job: 47 dft_time: 0`. libFuzzer does not print the AFE-FUZZ line in fork mode, so the two artifacts were replayed: both give `AFE-FUZZ: push-vm: the traces differ in a warning`, with one cause that is not a skipped chunk (followup 1).\n- 13,500 generated inputs (scratch, not committed) of the 19 chunks with good and bad content and CRCs and random settings: 0 findings.\n- Throwaway changes to a scratch copy of the oracle, each reported (unchanged copy: no finding): wrong byte in a row after a skipped chunk: `AFE-FUZZ: push-vm: the traces differ in a row event`; CRC error in a skipped tEXt ignored under SETCRC with the error action: `AFE-FUZZ: push-vm: the traces differ in an error`; tRNS warning dropped: `AFE-FUZZ: push-vm: the traces differ in a warning`.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T05:43:22Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T05:48:38Z",
-    "kind": "review",
-    "nonce": "6b46aa4d0eb4479c",
-    "spec": "868a7449bd4d84c5",
-    "spec_rev": "f7a41f50729265a5a878f8b776369cde70dbf544",
+    "at": "2026-12-26T05:53:23Z",
+    "comments": [
+      {
+        "body": "The claim \"the oracle counts every chunk as seen that libpng does\" is false for iCCP. `png_handle_iCCP` calls `png_crc_finish(png_ptr, length)` at `pngrutil.c:1466` without looking at the result. With a wrong CRC that only warns and a valid profile, it returns `handled_ok` and `png_handle_chunk` counts the chunk (`pngrutil.c:3219-3223`). The oracle does not count it (`handleSkipped` returns `error`). A later `iCCP: duplicate` is therefore an error only libpng can reach, because of what the chunk contains, so by the task's rule it is unmodelled.\n\nReproducer (`SETBENIGN 0`, `FEEDALL`; IHDR, iCCP with bad CRC, the same iCCP with good CRC, IDAT, IEND), which gives `differ in an error` on this head:\n\n```\nBAUAAgCJUE5HDQoaCgAAAA1JSERSAAAAAgAAAAIIAgAAAP3UmnMAAACVaUNDUG5hbWUAAHgBAYQAe/8AAACEAAAAAAIAAABtbnRyUkdCIFhZWiAAAAAAAAAAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABGlAji73+aywAAAJVpQ0NQbmFtZQAAeAEBhAB7/wAAAIQAAAAAAgAAAG1udHJSR0IgWFlaIAAAAAAAAAAAAAAAAGFjc3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD21gABAAAAANMtAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEaUCOK1JcCRAAAAGUlEQVR4AQEOAPH/AAAAAAAAAAAAAAAAAAAADgAB4NMOewAAAABJRU5ErkJggg==\n```\n\nExpected fix:\n- In `vm_warning`, note when `iCCP: CRC error` is raised while `png_ptr->zowner == png_iCCP`. That identifies the ignored check at `pngrutil.c:1466`; the handler's other CRC checks run without the stream.\n- After that, treat libpng's `iCCP: duplicate` as unmodelled. Keep it compared otherwise.\n- Add a seed for this case through `vmprog.py`.\n- Correct this comment, and the matching statements in `docs/PLAN.md` (\"`duplicate` of libpng's\" is listed as always compared), `vm.h` and `push_vm_diff.c`.",
+        "line": 351,
+        "path": "projects/libpng/fuzz/vm/vm.c"
+      },
+      {
+        "body": "\"One effect of these chunks is outside this rule\" is not right: there is at least one more, by the same route (a skipped chunk's handler using the zlib stream, which `handleSkipped` never does). The push reader raises `Not enough compressed data` while the IDAT still owns the stream. With `RESUME`, a zTXt that follows claims it (`png_inflate_claim`, `pngrutil.c:426`), which resets it, and the rest of the image data then gets a different warning from libpng. The harness reports `differ in a warning` (libpng: `Extra compression data in IDAT`; the oracle: a row). The same input with a tEXt in place of the zTXt passes.\n\n```\nBwkBAToAAgCJUE5HDQoaCgAAAA1JSERSAAAAAgAAAAIIAgAAAP3UmnMAAAAFSURBVHgBAQ4AotPSGwAAABB6VFh0awAAeJzLSM3JyQcABiwCFXKIz38AAAAUSURBVPH/AAAAAAAAAAAAAAAAAAAADgABvrQfaAAAAABJRU5ErkJggg==\n```\n\nExpected fix: say here that iCCP, zTXt and iTXt claim the zlib stream, and give both consequences (the stream left owned after iCCP's CRC error, and the stream reset under an unfinished IDAT after `RESUME`), so that whoever sees the finding recognises it. No harness change is needed for this comment; both need libpng to be resumed after `png_error`. Please list this input under followups too.",
+        "line": 311,
+        "path": "projects/libpng/docs/PLAN.md"
+      }
+    ],
+    "epoch": 2,
+    "outcome": "changes",
+    "reviewed_sha": "349d0a430e13d6ceb6777558f9ff370c46205ead",
+    "summary": "Changes requested: one gap in the rule, with a false comment about it, and one inaccurate statement in PLAN.md. The rest holds up.\n\n**1. libpng's `iCCP: duplicate` can be libpng's alone, and it is still compared.** `png_handle_iCCP` ignores the result of `png_crc_finish` on its success path (`pngrutil.c:1466`). So an iCCP with a wrong CRC (default action: warning) and a valid profile returns `handled_ok`, and libpng counts it as seen. `handleSkipped` returns `error` for it and does not count it. With `SETBENIGN 0`, a second iCCP is then `iCCP: duplicate` in libpng only, and the harness reports `AFE-FUZZ: push-vm: the traces differ in an error`. The same input with a good CRC on the first chunk passes. This comes from the content of a skipped chunk, and `vm.c` says the opposite (\"the oracle counts every chunk as seen that libpng does\"). Details and the fix are in the comment on `vm.c`.\n\n**2. PLAN.md names one effect outside the rule; there is at least one more.** See the comment on `docs/PLAN.md`.\n\n**Checked**\n- The verify command (`verify.sh`, `check_fuzz.py --build`, `run.sh push_vm 60 -runs=0`) exits 0. `vmprog.py --check` (54 seeds) and `vmcheck.py` are ok.\n- The three task inputs, decoded from TASK.md, run without a finding, and each is byte-identical to a committed seed.\n- I ran `run.sh push_vm 150 -fork=16 -ignore_crashes=1 -max_len=2048`. It left two artifacts. Both replay as `the traces differ in a warning` (`Image width exceeds user limit in IHDR` on libpng's side only), which is not from a skipped chunk.\n- I spot-checked the libpng claims about chunk-name and header-flag timing, the table checks, the iCCP `too short` split (below 14 bytes from the table, otherwise from the handler), the chunks that may repeat, and the CRC handling.\n- The changed files are all within \"Files\", and PLAN.md changes only \"Normalisation\".\n- I did not rerun the three throwaway-mutation checks.\n\n**Not requested:** `note_content` also sets `uncounted` for complaints after which libpng does count the chunk, such as `Ignoring invalid time value` (`pngset.c:1170`). I found no case where that hides a difference, because libpng then raises the same `duplicate`.\n\n**Follow-up (oracle, outside this task):** `Png/Oracle/Dispatch.lean` says a CRC error makes the result `error` \"as in every one of those handlers\". That is wrong for iCCP (`pngrutil.c:1466`), so the oracle and libpng disagree on whether such a chunk is seen.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/libpng/fuzz/push-vm-skipped/e1",
     "draft": false,
@@ -40,7 +38,7 @@
     "spec": "868a7449bd4d84c5",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/248"
   },
-  "rounds": 0,
+  "rounds": 1,
   "strikes": 0,
   "task": "libpng/fuzz/push-vm-skipped",
   "v": 1
