@@ -1,19 +1,43 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T14:02:47Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T14:07:57Z",
-    "kind": "work",
-    "nonce": "c322741faf89b4f7",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b2a9-78d6-7e42-9853-55639df94a07",
+      "turns": 1
+    },
+    "at": "2026-12-26T14:08:08Z",
+    "debug": {
+      "detail": "",
+      "kind": "task",
+      "verify_log": "check-task: mainSimpleSort: ok (L4)\ncheck-task: mmed3: ok (L3)\ncheck-task: mainQSort3: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "L1 still needs termination and no-UB proofs for the partition loops, pending-range stack bound, signed arithmetic and indices; L2-L4 then need Oracle refinement and modular callee specifications.",
     "spec": "66ba2ee81af020e1",
-    "spec_rev": "e9e87d0cbdf9b7fcfd2fb5cd3121f9cb15e00544",
+    "summary": "Committed ca4e997f: proved mainQSort3_stack for all inputs and fuel with a 1296-byte bound. Required checks: check-task: mainSimpleSort: ok (L4); check-task: mmed3: ok (L3); check-task: mainQSort3: ok (L0). Git status is clean; diff changes only two allowed mainQSort3 files.",
     "worker": "imlvts/corey-sol1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/mainQSort3/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "ca4e997ff92ae1f1d18fb11f8ce33708baf56268",
+    "number": 286,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "66ba2ee81af020e1",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/286"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/mainQSort3",
