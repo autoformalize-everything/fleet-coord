@@ -1,5 +1,5 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial2",
   "epoch": 4,
   "last": {
     "agent": {
@@ -7,40 +7,25 @@
       "exit": 0,
       "model": "claude-opus-5-5",
       "reason": "exit",
-      "session": "5b1eacb3-6c3a-4c7b-8a51-337b8eba565c",
+      "session": "9e841ee9-d035-4cea-b2a5-67d015ea9c78",
       "turns": 1
     },
-    "at": "2026-12-26T09:48:58Z",
-    "debug": {
-      "detail": "No toolchain blocker. fallbackQSort3's partition, push and stack-depth proofs are large (37 blocks) and were not attempted in this round. The time went into taking fallbackSimpleSort to L1 and giving it a Spec.",
-      "kind": "task",
-      "verify_log": "check-task: fallbackSimpleSort: ok (L1)\ncheck-task: fallbackQSort3: ok (L0)\n",
-      "verify_ok": true
-    },
-    "epoch": 3,
-    "outcome": "partial",
-    "progress": "Proved and usable by the next attempt: fallbackSimpleSort.Spec and entry_spec (the callee contract fallbackQSort3's L1 needs), the window lemmas of Words.lean (also what fallbackQSort3's partition needs for fmap and eclass), and fallbackQSort3's run_bb, run_pop_small (any sp, any memory), run_empty and fallbackQSort3_small_spec. Still missing for fallbackQSort3 L1: (1) the three-way partition loops (blocksort.c:126-162) with their fmap swaps, keeping Win on [loSt, hiSt]; (2) the two fvswap loops (blocksort.c:166-167), the n and m arithmetic and the fpush stores (blocksort.c:169-178); (3) a measure for the outer loop that decreases at each pop; (4) a stack-depth bound showing sp < 99 at blocksort.c:111, so that BZ2_bz__AssertH__fail is never called. For L2 or higher, fallbackSimpleSort needs L2 (exact words against the Oracle's simpleSort), and fallbackQSort3 needs the simulation of quickSort.",
+    "at": "2026-12-26T10:21:27Z",
+    "epoch": 4,
+    "outcome": "success",
+    "progress": "L2 and up are not proved; the record's blocked says why. (1) fallbackSimpleSort needs L2: its Spec says nothing about which words it leaves. (2) A simulation of the Oracle's quickSort has to carry the exact fmap words through the partition and fvswap loops. It also has to match the C stack, which holds empty ranges the Oracle never pushes. (3) A Spec and entry_spec for fallbackQSort3 need an explicit fuel bound; loop's block count exists but is not given in closed form. Follow-ups outside this task's files: move the Mem.lean, Words.lean and State.lean word-array lemmas into bridge/Bzip2/Bridge/Proofs/.",
     "spec": "88de8ae2a2f886f7",
-    "summary": "Commits 6863d599, 4aec3862, 4c6b4d16. fallbackSimpleSort goes from L0 to L1 with terminates = true; its record is results/fallbackSimpleSort.toml. New files fn/fallbackSimpleSort/Words.lean, Loops.lean and Spec.lean. Words.lean models the run's memory as fm m bf of bs, fmap's object with its bytes replaced. Win means every word fmap[lo..hi] is defined and below N. It also has gep, load and store lemmas for fmap and eclass, and win_store. Loops.lean proves inner4, inner1, outer4 and outer1, one per loop of blocksort.c:42-58, by induction, with explicit bounds on the number of blocks. Proof.lean proves fallbackSimpleSort_run and fallbackSimpleSort_safe. They cover every 0 <= lo <= hi + 1 with hi + 4 < 2^31, empty ranges included. The run returns and changes only the bytes of fmap[lo..hi], which still hold values below N. Spec.lean defines Spec, and entry_spec proves that the lifted entry meets it given fuelBound blocks of fuel. All the preconditions can be met by the library's callers: fmap and eclass are s->arr1 and s->arr2 (blocksort.c:1045, 1079; bzlib.c:177-178), and eclass[k] is set for every k < nblock (blocksort.c:267-271). For fallbackQSort3, which stays at L0: fallbackQSort3_small_spec proves that a small initial range returns with fallbackSimpleSort.Spec as its only assumption about the callee. Its proof meets that Spec's preconditions at the call (stk_room, stk_hyps). Records updated: preconditions, blocked, notes, follow-ups. Checks: `sh -c 'projects/bzip2/bridge/check-task.sh fallbackSimpleSort && projects/bzip2/bridge/check-task.sh fallbackQSort3'` printed 'check-task: fallbackSimpleSort: ok (L1)' and 'check-task: fallbackQSort3: ok (L0)' on the final commit. git status is clean, and git diff --stat origin/master...HEAD lists only files under fn/fallbackQSort3/, fn/fallbackSimpleSort/ and the two results records. I re-read the cited C and Lean lines (blocksort.c:40-58, 109-117, 165-180, 297, 1045, 1079; FallbackSort.lean:21, 45, 94-95; Quick.lean:302; Insertion.lean:58; oracle-map.tsv:20-21).",
+    "summary": "fallbackQSort3 goes from L0 to L1 with terminates = true (commits 906d5b97..57dccab4). New files are fn/fallbackQSort3/State.lean, Part.lean, Loop.lean and Safe.lean; Proof.lean only has a docstring update. The top theorem fallbackQSort3_safe (with fallbackQSort3_run, which also gives the final memory) proves that the lifted function returns without UB for every bucket with 0 <= loSt <= hiSt + 1 and hiSt < 2^30. Its only callee hypothesis is fallbackSimpleSort.Spec, whose preconditions it meets at every call. It assumes nothing about BZ2_bz__AssertH__fail, because it proves the call never happens: Inv keeps sp <= 28 < 99 at blocksort.c:111. The final memory has fmap changed only in words loSt..hiSt, which still hold values below N. Part.lean has one lemma per loop: scanLo, scanHi, part, vswap1 and vswap2. part proves through the invariant Piv that a word equal to the pivot reaches an end (lo < ltLo or gtHi < hi). It also proves that the final swap is of two different words, so the partition ends with unHi = unLo - 1. Loop.lean has run_pivot, run_157, run_184, run_212, run_222, run_233 and run_after. Its loop lemma works by strong induction on the measure mu = sum of 2^size over the stack entries. The invariant Inv bounds entry i to 2^i * size <= hiSt - loSt + 1, which gives the depth bound. Preconditions, all in the record with the callers' evidence: StackRoom E m 832; fallbackSimpleSort.Hyps and Win for fmap and eclass (s->arr1 and s->arr2); eclass words below 2^31 (eclass[k] = j < nblock, blocksort.c:270), which keeps the sub nsw at blocksort.c:138/149 from overflowing; hiSt < 2^30, which keeps lo+hi (blocksort.c:129) and lo+unLo (blocksort.c:169) from overflowing, given nblock < 900000. fallbackSimpleSort's files and record are unchanged. Checks: `sh -c 'projects/bzip2/bridge/check-task.sh fallbackSimpleSort && projects/bzip2/bridge/check-task.sh fallbackQSort3'`, run as its two parts, printed 'check-task: fallbackSimpleSort: ok (L1)' and 'check-task: fallbackQSort3: ok (L1)', both exit 0. git status is clean. git diff --stat origin/master...HEAD lists only files under fn/fallbackQSort3/ and fn/fallbackSimpleSort/ and the two results records. I re-read the cited C lines (blocksort.c:107-180, 236-241, 267-271, 297, 1045, 1079; bzlib.c:160, 177-178, 194) and Oracle lines (FallbackSort.lean:45, 94-101; Quick.lean:302).",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": {
-    "claimed_at": "2026-12-26T09:49:06Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T10:19:23Z",
-    "kind": "work",
-    "nonce": "eedd5a1fb8dc9187",
-    "spec": "88de8ae2a2f886f7",
-    "spec_rev": "07ea1aa0bc4a1580ea1fd4129bc7cafb399e3aaf",
-    "worker": "imlvts/corey-trial2"
-  },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/fallbackQSort3/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "4c6b4d16e701b05090e1c8c4da4f2b79ade4d241",
+    "head_sha": "57dccab48cf51cca6c5bee6c345d30952a3c5c4d",
     "number": 266,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "88de8ae2a2f886f7",
