@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet3",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-6"
-    },
-    "at": "2026-12-26T09:51:38Z",
-    "comments": [],
+    "at": "2026-12-26T09:52:06Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "bc66712533554e562bea06f2d9110758f379a60c",
-    "summary": "Approved. The harness does what the task asks, and I found nothing wrong or missing by the task's terms.\n\nChecks run\n- `verify.sh` in the worktree: every stage ok (`verify: ok`).\n- In a scratch copy: `check_fuzz.py --build` ok (9 programs). `run.sh stdio 60 -runs=0` exit 0.\n- Fuzzing: `-fork=8 -ignore_crashes=1` for 150 s, then `-fork=16 -max_len=800 -len_control=10` for 120 s. No AFE-FUZZ or sanitizer lines, and oom/timeout/crash stayed 0/0/0. I did not repeat your exact 300 s fork=4 run.\n- All 60 changed files are within the task's paths.\n\nPlanted mistakes, each run against the 58 seeds one at a time\n- Your three reproduce your counts: the `ferror` check after `fread` (4 seeds), `out.size < len` in the Oracle's `read` (6), and the error indicator in the model's `fread` (4). I did not check your timings or the empty-corpus results.\n- Five more of mine are also caught: dropping the `ferror` check after `fflush` in `BZ2_bzWriteClose64` (1 seed), dropping the abandon retry in `BZ2_bzclose` (2), leaving `lastErr` unset in `BZ2_bzReadGetUnused` (2), dropping the `fclose` after a failed `bzopen` (2), and checking `ferror` even when abandoning (8).\n\nSpot checks against the C\n- `myfeof` (bzlib.c:905-912).\n- The buffer lengths handed on or copied (bzlib.c:984-985, 1127-1131, 1184-1185).\n- The unconditional `BZ2_bzDecompress` call and the unexpected-EOF test (bzlib.c:1202, 1207-1208).\n- The reads through a handle in `BZ2_bzread` and `BZ2_bzerror` (bzlib.c:1484, 1564).\n- The call-after-error restriction matches docs/upstream-bugs/stream-vm-call-after-error.md.\n- Your coverage claim holds: with the seeds, the only unreached line in bzlib.c:886-1241 and 1375-1569 is 1219.\n\nNotes, not requests\n- libFuzzer takes `max_len` from the longest seed, so a default run is capped at 101 bytes and never tries longer programs. A standing campaign would do well to pass `-max_len` (the longer run above was clean).\n- The harness is slow: roughly 10-50 exec/s per process in my runs, on long or grown corpora. It may be worth profiling before a long campaign.",
-    "worker": "imlvts/corey-sonnet2"
+    "merged_sha": "bc66712533554e562bea06f2d9110758f379a60c",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/stdio/diff/e1",
     "draft": false,
