@@ -4,31 +4,24 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-6",
-      "reason": "exit",
-      "session": "0330d691-d4e9-4bdd-94f8-807796b23b98",
-      "turns": 1
+      "model": "claude-sonnet-5-6"
     },
-    "at": "2026-12-26T06:09:09Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": null,
-    "spec": "868a7449bd4d84c5",
-    "summary": "",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T06:09:11Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T06:24:20Z",
-    "kind": "review",
-    "nonce": "685bd2867a3ec0de",
-    "spec": "868a7449bd4d84c5",
-    "spec_rev": "f7a41f50729265a5a878f8b776369cde70dbf544",
+    "at": "2026-12-26T06:24:25Z",
+    "comments": [
+      {
+        "body": "Non-blocking: `uncounted` has no position, so this also excuses an oracle `duplicate` that comes before libpng's first complaint about that chunk. If you want the code to match \"later\", `vm_run` could record the trace length at the first complaint for each chunk, and this could require the event's offset to be at or past it (the two traces are equal up to there).",
+        "line": 176,
+        "path": "projects/libpng/fuzz/unit/push_vm_diff.c"
+      }
+    ],
+    "epoch": 4,
+    "outcome": "approve",
+    "reviewed_sha": "0ebf765793e8d72acfd971f77dfed8b6d2ed1432",
+    "summary": "Approve. The change does what the task asks. I found nothing that needs a change.\n\n**What I ran**\n- `tools/verify.sh`: all stages ok, ending `verify: ok` (271 vectors passed).\n- The three task inputs are byte-identical to the `skipped-found-*` seeds and run without a finding. All the seeds run clean (`run.sh push_vm 60 -runs=0` exits 0), and `vmprog.py --check` says `ok (55 seeds)`.\n- `check_fuzz.py` is ok in the worktree. I did not run it with `--build` there; `fuzz/build.sh` succeeded in a scratch copy.\n- Fuzzing, in the scratch copy: `push_vm 240 -fork=16 -ignore_crashes=1 -max_len=2048`, no `AFE-FUZZ:` line. Last status line: `#11992419: cov: 10406 ft: 12689 corp: 837 exec/s 3453 oom/timeout/crash: 0/0/0 time: 241s job: 78 dft_time: 0`.\n- The three required mutations are each caught. I made them by editing the oracle's trace in a scratch copy of the harness, not the Lean oracle:\n  - wrong row byte after a skipped chunk (`skipped-chunks`): `AFE-FUZZ: push-vm: the traces differ in a row event`\n  - CRC error dropped (`skipped-crc-error`): `AFE-FUZZ: push-vm: the oracle's trace ends early`\n  - tRNS warning dropped (`skipped-then-trns-warning`): `AFE-FUZZ: push-vm: the traces differ in a warning`\n- The changed files are all within the task's list, and the oracle's code is untouched.\n\n**Spot-checked against the source**\n- The order of `png_handle_chunk`'s checks and the rule that a rejected chunk is not counted (`pngrutil.c:3142-3224`).\n- The iCCP handler's three CRC checks and the ignored result at `:1466`. `png_crc_finish` returns 1 on a warned mismatch too.\n- `LKMin` = 14 (`:23`, `:3033`), against the handler's own `too short` at `:1360-1365`.\n- `PNG_HAVE_CHUNK_HEADER` and `chunk_name` handling in `pngpread.c:194-288` and `:410-425`.\n- The setting warning from `png_set_crc_action` between FEEDs (`pngrtran.c:65-67`).\n- The messages of the skipped chunks' handlers: none of their own collides with a string `is_mirrored` exempts, other than iCCP's `too short`, which is handled.\n\n**Non-blocking**\n1. `uncounted` covers the whole run. `oracle_unmodelled` therefore also excuses an oracle `duplicate` raised before libpng's complaint, although the comments and PLAN.md say \"before\"/\"later\". The bit is also set by warnings after which libpng did count the chunk (tIME's `Ignoring invalid time value`, for example). I see no way for either to hide a difference unless the oracle is already wrong in an unusual way.\n2. I could not see the PR description (no network, and `task.json` carries no summary). Please check that it quotes the fuzz status line, the `AFE-FUZZ:` lines and the three mutation lines, as \"Done when\" asks.\n\n**Followup (not blocking)**\nI reproduced the first zlib-stream difference that PLAN.md now describes: the harness reports `the traces differ in a warning`. libpng warns `IDAT: iCCP using zstream`, and the oracle goes straight to the row. libpng follows its source here. The oracle side is what is incomplete, because `handleSkipped` never claims the stream. My run did not hit this by fuzzing. Input in base64:\n\n```\nDQkBBAABAcIABAACAgCJUE5HDQoaCgAAAA1JSERSAAAAAgAAAAIIAAAAAFfdUvgAAACVaUNDUGdyYXkAAHgBAYQAe/8AAACEAAAAAAAAAABtbnRyR1JBWVhZWiAAAAAAAAAAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABeSAkYYruPxgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABFJREFUeAEBBgD5/wAQIAAwQAF2AKGfcIbkAAAAAElFTkSuQmCC\n```\nI did not reproduce the second difference (`Extra compression data in IDAT`).",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/fuzz/push-vm-skipped/e1",
     "draft": false,
