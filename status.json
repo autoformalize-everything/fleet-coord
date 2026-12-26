@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 3682e091. Updated the wrapper's allocation proof for the merged ownership contract and proved held_of_heapArrays, which supplies teardown's live heap bases. The wrapper remains honestly recorded at L0. Ran the required four-check command: 'default_bzfree: ok (L1)', 'BZ2_decompress: ok (L3)', 'BZ2_bzDecompress: ok (L3)', 'BZ2_bzBuffToBuffDecompress: ok (L0)'. Git status is clean; all eight files in origin/master...HEAD are within the allowed paths.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T23:02:03Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T23:02:03Z",
+    "kind": "work",
+    "nonce": "bd677afdc116032a",
+    "spec": "0eb4e2ef0220bbd5",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffDecompress/e1",
