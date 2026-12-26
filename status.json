@@ -1,43 +1,32 @@
 {
-  "author": "imlvts/corey-daybreak1",
+  "author": "imlvts/corey-opus",
   "epoch": 4,
   "failed_at": "2026-12-26T08:47:52Z",
   "last": {
     "agent": {
       "effort": "high",
-      "model": "claude-opus-5-6"
+      "exit": 0,
+      "model": "claude-opus-5-6",
+      "reason": "exit",
+      "session": "77ffdeda-e2f6-4cfe-8832-d281feaf3e17",
+      "turns": 1
     },
-    "at": "2026-12-26T12:09:27Z",
-    "comments": [
-      {
-        "body": "`blocked` has to say exactly what stops L1 and why that proof is hard (TASK.md, \"Done when\"). It currently says which invariants are needed and that nobody has proved them here. Please correct these points:\n\n1. **The gap table is missing.** Before the insertion loops, `while (incs[hp] < bigN) hp++` (`blocksort.c:501`) loads from the global `incs` (`Lifted.lean:271`, and again at `:306`). So L1 also needs `E.glob \"blocksort.c:incs\"` to point to a live object that holds the 14 gaps (the global is writable), kept through the run, and `bigN <= 2391484`. Without that bound the search reads past the table. \"The three insertion loops\" does not cover this.\n\n2. **Separation is missing.** The loops store into `ptr` and `mainGtU` writes `*budget`. The invariant therefore needs `ptr`'s object to be distinct from those of `block`/`quadrant`, `budget` and `incs`. \"Live and aligned\" is not enough. It also needs the bounds that `mainGtU`'s `Pre` asks for: `ptr` entries below `nblock`, and `d <= 15`.\n\n3. **The budget: say what is hard.** `mainGtU` needs its final budget to be at least -2^31. A call can cost up to `(n + 8) / 8 + 1`, and the budget is checked only after a group of three insertions (`blocksort.c:552`), and not at all when `i > hi` leaves the pass early. `mainQSort3` passes ranges of any length once `d > 14` (`blocksort.c:649-651`). For `n = 899981` (`bzlib.c:194`) a call can cost 112499, so about 19088 maximal calls reach 2^31, while three gap-1 insertions over a long range could make up to about 3n calls by simple counting. Counting calls therefore does not prove the bound for the real callers. A proof from the callers' facts would have to use how far entries can still move after the larger gaps' passes.\n   This need not block L1, though. The budget never rises (`gt_budget`), so `-2^31 <= (simpleSort p block quadrant n lo hi d budget).2` covers every call. It has the same form as `mainGtU`'s accepted `budget_ge` precondition. If you use it, list it in `preconditions` and say in `notes` that the callers still have to discharge it. If you stay at L0, say whether this route was tried and what stopped it.\n\n4. **State the kind of blocker.** Say plainly that no toolchain feature is missing and the proof is unwritten, as `results/fallbackSimpleSort.toml` does, and name the existing lemmas the next attempt should start from (`mainGtU`'s `Spec` and `gt_budget`, `fallbackSimpleSort`'s loop proofs, `ShellModel.simpleSort_eq`).\n\nExpected fix: rewrite this field to cover points 1 to 4, or prove L1 or higher and describe what stops the level after it.",
-        "line": 11,
-        "path": "projects/bzip2/bridge/results/mainSimpleSort.toml"
-      }
-    ],
-    "epoch": 3,
-    "outcome": "changes",
-    "reviewed_sha": "2d171e910be72717774b96b9253c6a1b9a5a08a2",
-    "summary": "I ran `projects/bzip2/bridge/check-task.sh mainSimpleSort`: `ok (L0)`, 30 s. Only the three allowed files change.\n\n**What is right.**\n- `mainSimpleSort_stack` is about the generated `entry`, for every argument list, memory and fuel. It has the exact form AGENTS.md (\"The stack\") asks for: one `CallsFit [(\"mainGtU\", 0)]` hypothesis, which matches the only callee and its recorded bound, and `StackRoom E m 0`.\n- Both hypotheses are in `preconditions`, and callers can meet them.\n- `Example.lean` returns with exactly 0 bytes free, so the bound is tight.\n- L0 is the honest level, `terminates` is rightly absent, and nothing is weakened.\n\n**What is missing.** The level is the one setup had already recorded, so apart from the stack bound the result of this task is `blocked`. TASK.md requires it to say exactly what stops the next level: a missing toolchain feature, or \"the proof that is missing and why it is hard\". It names no toolchain feature. It lists some invariants, says the proof \"has not been established here\", and does not say why it is hard. The list also omits things L1 needs, and it presents the budget bound as an obstacle without saying which part is open. See the comment on the line.\n\n**To be accepted, either of these is enough:**\n1. Correct `blocked` as the comment describes and stay at L0. An L0 with an exact blocker is an accepted result.\n2. Prove a higher level, and write `blocked` for the level after it.\n\n**Recommendation (not a condition): try 2.** I did not attempt the proof, but I see no toolchain obstacle, and much of the material exists:\n- `fn/mainGtU/Spec.lean` has the callee's `Spec`, and `gt_budget` (`fn/mainGtU/Oracle.lean:214`) bounds the budget on both sides of a call.\n- `fn/fallbackSimpleSort/{Words,Loops,Proof}.lean` is a finished L1 proof of a similar insertion sort on the same semantics.\n- `simpleSort_eq` (`proofs/Bzip2/Proofs/Compress/MainSort/ShellModel.lean:121`) splits the Oracle function into loops, for L2/L3.\n- `simpleSort_spec` (`proofs/Bzip2/Proofs/Compress/MainSort/Shell.lean:476`) is the correctness theorem to chain with for L4.\n",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T12:09:31Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T12:24:41Z",
-    "kind": "work",
-    "nonce": "539718ff34492c14",
+    "at": "2026-12-26T12:24:43Z",
+    "epoch": 4,
+    "outcome": "success",
+    "progress": "Nothing is left for this task. Follow-ups outside its files, in the record's notes: prove the budget bound from the facts mainQSort3 has; add Linked/mainSimpleSort.lean; move the general lemmas into the shared library.",
     "spec": "272b6ea10d9eedb7",
-    "spec_rev": "bd151751e80d568bb00ab864d2a189e69ad028d3",
+    "summary": "mainSimpleSort goes from L0 to L4, with terminates = true. This takes option 2 of the review (prove a higher level), so `blocked` is now empty. mainSimpleSort_refines (L2, L3): the lifted function returns with no undefined behaviour, and the memory changes only in ptr's words and *budget, which are the Oracle simpleSort's; the only hypothesis about the callee is mainGtU.Spec, and its precondition is proved at every call. mainSimpleSort_correct (L4): chained with Shell.simpleSort_spec, the places lo..hi are rearranged and, unless the budget is negative, in the order of Spec.Bwt.le. entry_spec: entry meets the exported Spec. mainSimpleSort_stack (0 bytes) is unchanged. The review's four points are preconditions of the theorems, listed in the record: the incs table and hi - lo + 1 <= 2391484, separation of ptr's and budget's objects from the others, ptr entries < n and d <= 15, and -2^31 <= the Oracle's final budget. That last one is not proved for the library's own callers: the notes say so and give a paper argument, with a count made by a script, that they meet it. Checked: `bridge/check-task.sh mainSimpleSort` printed `check-task: mainSimpleSort: ok (L4)` (29 s). #print axioms gives only propext, Classical.choice and Quot.sound for all four theorems. The #guards of Example.lean run the lifted code with the lifted mainGtU and the generated incs, with no stack, and compare the memory with the Oracle's. git diff --stat origin/master...HEAD shows only fn/mainSimpleSort/* and results/mainSimpleSort.toml, and nothing is untracked. bridge/verify.sh (the whole track) was not run.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/mainSimpleSort/e2",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "2d171e910be72717774b96b9253c6a1b9a5a08a2",
+    "head_sha": "359a731a2faa6ad36df50b335a8a6ca23d5ee5fe",
     "number": 281,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "272b6ea10d9eedb7",
