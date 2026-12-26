@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 458280a1. Proved fallbackSimpleSort's array-free empty-range path for lo=0, hi=-1 (empty_guard, empty_zero, empty_zero_ge) and connected it to fallbackQSort3's small-range run (fallbackQSort3_empty_zero). Both records honestly remain L0. Ran the required check after committing; it printed 'check-task: fallbackSimpleSort: ok (L0)' and 'check-task: fallbackQSort3: ok (L0)' with exit code 0. The worktree is clean and git diff --stat origin/master...HEAD contains only allowed files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T09:26:15Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T09:26:15Z",
+    "kind": "work",
+    "nonce": "16b99c284bfa7e13",
+    "spec": "88de8ae2a2f886f7",
+    "spec_rev": "07ea1aa0bc4a1580ea1fd4129bc7cafb399e3aaf",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/fallbackQSort3/e1",
