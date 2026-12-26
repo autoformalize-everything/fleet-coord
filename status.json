@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-6",
-      "reason": "exit",
-      "session": "e131d5cf-50d5-4a7c-a67e-9e7b22e1c59c",
-      "turns": 1
+      "model": "claude-sonnet-5-6"
     },
-    "at": "2026-12-26T16:42:08Z",
-    "epoch": 6,
-    "outcome": "success",
-    "progress": "Nothing is left of this task. Followups: (a) the final mainSort theorem can join `mainSort_radix_lifted` (Radix.lean) with `main_loop`; it has to supply `Callee` from mainQSort3's entry_spec, the stack room and the incs global. (b) QuadLt could become a field of LoopAt in State.lean. (c) General lemmas that belong in Bzip2/Bridge/Proofs: the Int32 lemmas and Has-based loads and stores of BucketsMem.lean, and sshiftRight_ofNat and run_ashrN of BucketsQuad.lean. (d) Lemmas that belong in proofs/: fwdRel_step, bwdRel_step, scanned_rel and scan_1007 (BucketsRel.lean), and gt_iff, sorted_of_counts and PInv.keeps (BucketsShell.lean).",
-    "spec": "cf031975f3fdd30b",
-    "summary": "The main loop of mainSort (blocksort.c:868-1010) is proved on the lifted blocks: one trip from LoopAt i to LoopAt (i + 1), then all 256, then the return. Main theorems, in projects/bzip2/bridge/fn/mainSort/: BucketsTrip.lean: `trip` (from LoopAt i the code reaches LoopAt (i + 1) with the Oracle's next state, or the return block with a negative budget where the Oracle's loop ends with none), `trips` (every trip from i on), `main_loop` (from LoopAt 0 the function returns ok, and memory holds what the Oracle's sort? returns: the rotation map with budget >= 0, or none with budget < 0). (1) BucketsSmall.lean `step1_run`: the small buckets, with mainQSort3 only through mainQSort3.Spec (`sort_call`, BucketsCall.lean) and the early return. (2) BucketsScan.lean `step2_run`: copyStart, signed copyEnd, both scans; assertions 1006 and 1007 hold. 1007 uses the sortedness facts of proofs/ (BucketsRel.lean `scan_1007`). (3) BucketsQuad.lean `step3_run`: the marks, shifts, quadrant values with the 34 extra entries, the skip on trip 255; assertion 1002 holds. (4) BucketsShell.lean and BucketsBudget.lean `quick_budget`: the budget mainQSort3 leaves is at least -2^31, which its Hyps.budget_ge needs. Proved for every block up to 900000 bytes, not assumed: each Shell pass keeps the array sorted with the previous gap, so one insertion makes at most 3276 comparisons, and at most five insertions run between two looks at the budget. Hypotheses of the theorems: State.lean's Hyps; verbosity < 4 (as in mainSort_radix); `Callee` (mainQSort3 meets its Spec, stack room for its frame, and the global incs is a live object of its own holding the gaps); and for `trip` and `trips` also `QuadLt`, that quadrant values are below 2^16. LoopAt does not state QuadLt, and mainQSort3.Hyps.quad_lt needs it. State.lean is unchanged: `trip` proves QuadLt is kept, `quadLt_init` that it holds at the start, and `main_loop` does not assume it. Checked on the final commit 2fd75a0b: `sh -c 'test -f projects/bzip2/bridge/fn/mainSort/Buckets.lean && projects/bzip2/bridge/check-task.sh mainSort'` printed `check-task: mainSort: ok (L0)`, exit 0. #print axioms on trip, trips, main_loop, quick_budget, step1_run, step2_run and step3_run gives [propext, Classical.choice, Quot.sound] for each. git status is clean, and git diff --stat origin/master...HEAD lists only the ten files fn/mainSort/Buckets*.lean. The blocksort.c line references in the nine new files were compared with the source, and four wrong ones were fixed.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T16:42:40Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T16:42:40Z",
-    "kind": "review",
-    "nonce": "367b959e00c53fed",
-    "spec": "cf031975f3fdd30b",
-    "spec_rev": "b9cabc879bfd7276e4a40e24f0007aa26d0e1b0a",
+    "at": "2026-12-26T16:46:38Z",
+    "comments": [],
+    "epoch": 7,
+    "outcome": "approve",
+    "reviewed_sha": "2fd75a0bdd0fe06c45166772d73573a8f75683dd",
+    "summary": "Approve. The change does what TASK.md asks, and I found nothing that needs fixing.\n\nChecked at 2fd75a0b:\n- `test -f projects/bzip2/bridge/fn/mainSort/Buckets.lean && projects/bzip2/bridge/check-task.sh mainSort` prints `check-task: mainSort: ok (L0)`, exit 0.\n- `#print axioms` on `trip`, `trips`, `main_loop`, `step1_run`, `step2_run`, `step3_run` and `quick_budget` gives [propext, Classical.choice, Quot.sound] for each.\n- The diff adds only the ten `fn/mainSort/Buckets*.lean` files.\n- The statements run `step E` of `Lifted.lean` from `headLabel` to `headLabel` or to the return block `bb608`, against the Oracle's `body` and `sort?`.\n- The parts join. In a scratch file, `mainSort_radix` followed by `main_loop` proves the run from `entryLabel` to the return, given only `Hyps`, `Callee` and `verb.toInt < 4`, with the same three axioms.\n\nCoverage: the `mainQSort3` call goes through `mainQSort3.Spec` and has the early return. Both scans are covered with signed `copyEnd`, and so are the quadrant values with the 34 extra entries and the skip on trip 255. `quick_budget` discharges the budget bound that `mainQSort3.Hyps.budget_ge` needs, so it is not left as a hypothesis.\n\nHypotheses:\n- `Callee` can be met: `spec` has the shape `mainQSort3.entry_spec` gives, and the rest is stack room and the `incs` global.\n- `verbosity < 4` is inherited from `mainSort_radix`, and CONTRACT.md allows preconditions on verbosity.\n- `trip` and `trips` also assume `QuadLt`, which `LoopAt` does not state. It holds at the start (`quadLt_init`), `trip` preserves it, and `main_loop` does not assume it, so no caller is left with an obligation.\n\nFollowups, not required here:\n- The final `mainSort` theorem should list `verbosity < 4` in the record's `preconditions`, since the library's callers can pass 4.\n- `QuadLt` could become a field of `LoopAt` in a later change to State.lean.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-compress/mainsort-buckets/e1",
     "draft": false,
