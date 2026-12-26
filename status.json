@@ -3,32 +3,20 @@
   "epoch": 2,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-6",
-      "reason": "exit",
-      "session": "93199210-f946-4b54-89b3-25dc0217d7da",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-26T12:58:49Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "L3 is left. It needs fn/default_bzfree/Spec.lean, which that function's directory does not have. L4 would then need an Oracle-to-Spec theorem for Stream.Compress.init, and proofs/ has none.",
-    "spec": "60b7e3a40e6cfa31",
-    "summary": "Proved BZ2_bzCompressInit (bzlib.c:148-211) at L2 with termination and stack bound 0. BZ2_bzCompressInit_returns: for accepted parameters and any combination of failures of the four allocations, it returns within 20 blocks with BZ_OK or BZ_MEM_ERROR and the exact memory, and after a failure everything obtained is freed. BZ2_bzCompressInit_refines: status, state and allocator view equal Bzip2.Oracle.Stream.Compress.init when the calls fail where the Oracle's allocator does (it can have only one failure pending). After success, provided the stream, state, three workspaces and CRC table are six different objects and BZ2_crc32Table holds the Oracle's table (Rep requires both; status, memory and ledger do not), Opened gives BZ2_compressBlock.Rep for the Oracle's first state, its invariant Inv, the pointer fields BZ2_bzCompressEnd reads (EndFields) and its four allocations, owned once each. BZ2_bzCompressInit_param_error covers the parameter errors. entry_spec exports Spec for callers. bz_config_ok, default_bzalloc, init_RL and prepare_new_block are used through their Specs. Default.lean proves the allocator premises for null callbacks and any malloc that returns null or a new block, assuming default_bzfree ends a live block's lifetime, and default_opens reaches Opened when no allocation fails; Example.lean runs the lifted code on its lifted callees with zero stack bytes. Checked on the committed tree: projects/bzip2/bridge/check-task.sh BZ2_bzCompressInit printed 'check-task: BZ2_bzCompressInit: ok (L2)', exit 0. git status is clean and git diff --stat origin/master...HEAD lists only fn/BZ2_bzCompressInit/* and results/BZ2_bzCompressInit.toml. bridge/verify.sh (the whole track) was not run.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T13:29:20Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T13:29:20Z",
-    "kind": "review",
-    "nonce": "e9d00be0a6826b03",
-    "spec": "60b7e3a40e6cfa31",
-    "spec_rev": "ed95a5ed9ec99c66e4765eaeff83219e5b79d44d",
+    "at": "2026-12-26T13:31:37Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "ceac7b4ac07c453dc02abd9d8caaaca464ad1eed",
+    "summary": "The required check passes at L2. The proof runs the lifted BZ2_bzCompressInit, applies the named Oracle init, proves return within 20 blocks, and gives exact memory and allocation results for every failure combination. Preconditions are recorded and feasible for the library's callers. The Oracle equality covers its single-failure allocator model; the separate return theorem covers multiple failures. The L3 blocker is accurate: default_bzfree has no exported Spec.lean.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzCompressInit/e1",
     "draft": false,
