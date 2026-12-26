@@ -1,49 +1,34 @@
 {
-  "author": null,
+  "author": "imlvts/corey-opus",
   "epoch": 16,
   "last": {
     "agent": {
       "effort": "high",
       "exit": 0,
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "reason": "exit",
-      "session": "82942c55-f55f-4e57-940c-0e0472c686bc",
+      "session": "9e270b5c-b94f-4e78-8407-f7e06cca4ecf",
       "turns": 1
     },
-    "at": "2026-12-26T11:29:36Z",
-    "debug": {
-      "detail": "No toolchain blocker. Case (a) from the last attempt is fixed by strengthening CallPost. The block case is just unfinished proof work.",
-      "kind": "task",
-      "verify_log": "check-task: BZ2_decompress: ok (L3)\ncheck-task: BZ2_bzDecompress: ok (L0)\n",
-      "verify_ok": true
-    },
-    "epoch": 15,
-    "outcome": "partial",
-    "progress": "Step 2 still lacks the block case. After BZ2_decompress returns a block, the output stage (unRLE_obuf_to_output_FAST/SMALL, whose Spec gives the exact memory `after m L o A lo hi`) and bzlib.c:836 write DState bytes that Held counts as the decompressor's: state_out_*, calculatedBlockCRC at 3184, and s->state. Rep at blkhdr1 needs a finer Held that leaves out BZ2_decompress's DSw output fields, plus a frame lemma for `after` against it. After that: one relation for the stages parsing, output and idle, with its instance after BZ2_bzDecompressInit (from between_initialized). Then step 3: one pass, all passes against Decompress.loop with fuel 2 * (inEnd - start) + 4, and the currBlockNo bound. Then step 4: Spec, entry_spec, and the record at L3.",
-    "spec": "6dde31641ca3309a",
-    "summary": "Committed aebfb5e8, which closes the header-call case (a) of step 2. (1) fn/BZ2_decompress/RunCall.lean: CallPost now also gives `\u2203 addr, Mem.Same (m.push (posObj addr)) m3`, beside m.size \u2264 m3.size. This strengthens the conclusion and adds no hypothesis. call_run proves it from the entry's Frame (Fsave), go_run's GrowingFrame (GF.same, which includes Allocates.frame) and the exit's save (F3). So no object the call created is a live stack object, a block array allocated at magic4 included. (2) fn/BZ2_bzDecompress/Renew.lean adds three lemmas. Reg.killStack_same: a region of more than 6 bytes survives killStack m.size under that Mem.Same, because it is neither the 6-byte pos nor a newer stack object. Inv.cap_of_arrays: a state with a block array has cap \u2265 100000 (from Inv.noArrays and Inv.level). CallPost.needInput_renew: after any needInput result, header calls included, it gives Inv and Between for the next BZ2_decompress call. It uses the layout L' the call left, with L' = L past the header, a caller GrowingFrame apart from Held L', and a new window and pos; it needs no Between or Inv of the previous call. (3) The results records were updated: BZ2_bzDecompress.toml (blocked and notes) and BZ2_decompress.toml (notes, about the new CallPost clause). BZ2_bzDecompress stays at L0, since none of its record's theorems changed, and BZ2_decompress stays at L3. Checks: `sh -c 'check-task.sh BZ2_decompress && check-task.sh BZ2_bzDecompress'` printed 'check-task: BZ2_decompress: ok (L3)' and 'check-task: BZ2_bzDecompress: ok (L0)', exit 0, from a cold rebuild of BZ2_decompress. git status is clean, and git diff --stat origin/master...HEAD touches only fn/BZ2_bzDecompress/*, fn/BZ2_decompress/* (not Lifted.lean) and the two results records.",
-    "worker": "imlvts/corey-trial1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T13:27:08Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T13:47:18Z",
-    "kind": "work",
-    "nonce": "0dcbc8cfa7886db7",
+    "at": "2026-12-26T13:47:36Z",
+    "epoch": 16,
+    "outcome": "success",
+    "progress": null,
     "spec": "581a618f39f171e6",
-    "spec_rev": "ed95a5ed9ec99c66e4765eaeff83219e5b79d44d",
+    "summary": "",
     "worker": "imlvts/corey-opus"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompress/e1",
-    "draft": true,
+    "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "aebfb5e88e6dca7d7cb2dbf71ded0e13dcd7765e",
+    "head_sha": "31ea8ce960c925e8a9686d47a299af4ef6abe2dc",
     "number": 247,
     "repo": "autoformalize-everything/afe-oss",
-    "spec": "6dde31641ca3309a",
+    "spec": "581a618f39f171e6",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/247"
   },
   "rounds": 0,
