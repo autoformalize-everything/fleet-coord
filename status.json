@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "All three points of the task are proved (commit 6c264744), with the task's own design: Layout has a new field, owns, over (block, offset, kind, size, address), so it cannot depend on an object's bytes. Allocates has a new field, owned: the object of a returned region meets L.owns.\n\n1. BZ2_decompress. CallPost, so Spec, now has Blocks for the memory left on every return, errors and a failed second allocation included: each array present is a region of a live, writable object that meets L.owns, and ll16 and ll4 share no byte. For arrays that were there before the call this is given that Blocks held before it; a call that starts before the level byte has none (blocks_early). Main theorem: BZ2_decompress_blocks (Spec.lean).\n2. BZ2_bzDecompress. Closeable has the field blocks, so CallPost.close and Handle carry the same facts from call to call and after every error.\n3. It is enough (fn/BZ2_bzDecompress/HeapArrays.lean). With L.owns saying offset 0 and kind heap, and L.heap empty, each array present is the base of a live heap object, and no two of the arrays, the DState and the stream are the same object: Closeable.heapArrays, and BZ2_bzDecompress_heapArrays for a call of the lifted function. HeapObject.free: Libc.free is defined on such an array. These take Distinct (the DState and the stream are two objects, no array is in either, the arrays are not empty, tt is present only without the other two). CallPost.distinct shows every call passes it on; Distinct.initial gives it for the first call from L.db != L.sb, which Distinct.of_new derives when the allocator returned the DState while the stream existed.\n\nArena allocators: with owns true of everything, Allocates.owned is trivial, and Blocks follows from what was already asked (Between.blocks, blocks_of_arrays).\n\nThe partial theorems of the earlier attempts on this branch (BZ2_decompress_preserves_owned, BZ2_decompress_fresh_workspaces*, BZ2_bzDecompress_preserves_owned) are replaced by these and removed.\n\nChecked on the committed tree: \"check-task: BZ2_decompress: ok (L3)\" and \"check-task: BZ2_bzDecompress: ok (L3)\", the same levels as before. #print axioms on BZ2_decompress_refines, BZ2_decompress_blocks, BZ2_bzDecompress_refines, BZ2_bzDecompress_heapArrays and both entry_spec: propext, Classical.choice, Quot.sound only. git status is clean; git diff --stat origin/master...HEAD lists only allowed paths and no Lifted.lean.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T22:23:24Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T22:23:24Z",
+    "kind": "review",
+    "nonce": "6a891955023e4a67",
+    "spec": "56cb1e29704ec1e4",
+    "spec_rev": "6ec83b5a19a87b83d4e23c8c3c192678871e2d0b",
+    "worker": "imlvts/corey-sonnet3"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/owned-blocks/e1",
