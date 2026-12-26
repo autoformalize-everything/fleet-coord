@@ -2,21 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 3,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T12:16:21Z",
-    "comments": [],
+    "at": "2026-12-26T12:16:43Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "1cce72fc7cc542988aa2c7b3f6f2ceb0b8a12d49",
-    "summary": "The required check passes at L1, the highest available level because the Oracle map has no standalone function. The theorem runs the generated lift, proves return without UB, and describes the copied bytes, stream fields, carry, and unchanged memory. The recorded preconditions match the theorem and are consistent with the library caller; the Spec and entry_spec provide the requested caller interface. No changes requested.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "1cce72fc7cc542988aa2c7b3f6f2ceb0b8a12d49",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/copy_output_until_stop/e1",
     "draft": false,
