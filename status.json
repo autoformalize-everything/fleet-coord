@@ -2,21 +2,14 @@
   "author": "imlvts/corey-trial1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T08:23:24Z",
-    "comments": [],
+    "at": "2026-12-26T08:23:33Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "8cb5a5610a9d506cd39cc9451445d0368bbc14de",
-    "summary": "The required check passed at L4. The proof runs the generated lift of bsPutUChar (compress.c:93\u201397), establishes the arguments and preconditions for bsW, and uses its proved Spec to show return and the exact final memory. The refinement applies BitWriter.writeByte directly, and the L4 theorem uses writes_writeByte to show that the new state appends the byte in the Spec\u2019s bit order. The recorded assumptions match the proof and are compatible with the header, block, and trailer calls in BZ2_compressBlock. The termination and zero-byte stack claims are supported.",
-    "worker": "imlvts/corey-astra1"
+    "merged_sha": "8cb5a5610a9d506cd39cc9451445d0368bbc14de",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/bsPutUChar/e1",
     "draft": false,
