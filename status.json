@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 17efd577: proved nonempty_entry_to_crc and entry_split for the lifted nblock test at compress.c:604. Ran the required four-check command: 'check-task: BZ2_blockSort: ok (L4)'; 'check-task: generateMTFValues: ok (L4)'; 'check-task: sendMTFValues: ok (L4)'; 'check-task: BZ2_compressBlock: ok (L0)'. Git status is clean; git diff --stat origin/master...HEAD lists five allowed BZ2_compressBlock files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T23:50:25Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T23:50:25Z",
+    "kind": "work",
+    "nonce": "69327b6f995459ee",
+    "spec": "dc57c69191ee66b1",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_compressBlock/e1",
