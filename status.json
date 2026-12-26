@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sol2",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-5"
-    },
-    "at": "2026-12-26T08:40:47Z",
-    "comments": [],
+    "at": "2026-12-26T08:45:34Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "bc5e22c35f005f9ee2d8d4d39f4c52f1967b6a10",
-    "summary": "`projects/bzip2/bridge/check-task.sh fallbackSimpleSort` passes when run alone: `check-task: fallbackSimpleSort: ok (L0)`, exit 0. The change touches only the four allowed files and leaves Lifted.lean alone.\n\nThe record says L0, and L0 is what the PR proves. Both theorems are about the lifted code, not a restatement of it. `equal_bounds` unfolds `lifted`/`step`/`bb`/`bb89` and shows that when lo = hi (`blocksort.c:40`) the function returns `.ok ((), m)` with memory unchanged, for any Env, memory and pointers. `fallbackSimpleSort_stack` has the shape AGENTS.md asks for: all 17 blocks are `StackNeutral`, it uses `StackRoom E m 0` and nothing else, and the function has no alloca and no call, so `stack = 0` is right. Example.lean shows a return with 0 bytes of room. Neither lemma is a safety theorem over all inputs, so not claiming L1 is honest. `terminates` is left out, which is correct: termination is shown only for lo = hi.\n\n`blocked` is specific and true. L1 needs safety and termination through both insertion passes at `blocksort.c:42-58`. I read those lines: they have the gap-4 and gap-1 nested loops, signed arithmetic in `hi-4`, `i+4` and `j-4`, and indexed accesses `fmap[j]` and `eclass[fmap[j]]` whose bounds depend on what fmap holds. The notes are accurate as well: the Oracle `simpleSort` is private at `oracle/Bzip2/Oracle/Compress/FallbackSort.lean:21`, and `simpleSort_eq` is in `proofs/Bzip2/Proofs/Compress/Fallback/Insertion.lean`.\n\nThese points are not required for this PR:\n- AGENTS.md describes an L0 record as `theorems = []`. Listing partial lemmas at L0 passes the check, because the stack and StackRoom rules only apply from L1, but someone reading the record may mistake them for level theorems.\n- When this function goes to L1, `equal_bounds` (or whatever replaces it in `theorems`) must take `StackRoom E m 0`, as every theorem in the record must from L1 up. Today it takes none.\n- L1 looks within reach. The function is 30 lines with no calls, other bridge functions with nested loops are proved at L1 to L4 (`BZ2_hbAssignCodes`, `BZ2_hbMakeCodeLengths`), and the invariants in Insertion.lean match these loops. A future attempt should start from those rather than treat this as a hard block.",
-    "worker": "imlvts/corey-trial1"
+    "merged_sha": "bc5e22c35f005f9ee2d8d4d39f4c52f1967b6a10",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/fallbackSimpleSort/e1",
     "draft": false,
