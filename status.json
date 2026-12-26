@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 10,
+  "epoch": 11,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed c45db99c: proved that each normal BZ2_decompress result carries saved parser locals and persistent DState/stream fields together, with one workspace layout, across any placement of the next pos object. Checked: \"check-task: BZ2_decompress: ok (L3)\" and \"check-task: BZ2_bzDecompress: ok (L0)\". git status is clean; git diff --stat origin/master...HEAD lists only allowed paths.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T09:03:45Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T09:03:45Z",
+    "kind": "work",
+    "nonce": "498f67c9d474b1de",
+    "spec": "6dde31641ca3309a",
+    "spec_rev": "3499b0c6c7c8a6868c531e84335e9d4a236901f3",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompress/e1",
