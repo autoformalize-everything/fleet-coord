@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -24,7 +24,16 @@
     "summary": "",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T11:28:22Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T11:28:22Z",
+    "kind": "work",
+    "nonce": "fda98f0503256573",
+    "spec": "9f300fb07149915a",
+    "spec_rev": "cc568d3da798f6aa9c6a169a770d7ca96061f4fc",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/fallbackSort/e1",
