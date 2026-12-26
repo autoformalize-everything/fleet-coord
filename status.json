@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T11:38:55Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T11:49:04Z",
-    "kind": "work",
-    "nonce": "65a9535c145d624d",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-6",
+      "reason": "exit",
+      "session": "25081c5a-f018-4cad-bcdd-42424a656506",
+      "turns": 1
+    },
+    "at": "2026-12-26T11:49:11Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "eccf221553b98835",
-    "spec_rev": "a90d40511397d82ea435afce268fdd08a11dbc8e",
+    "summary": "simpleSort now checks the budget where mainSimpleSort does: after the third insertion of a group only (blocksort.c:552). A group that i > hi ends early (blocksort.c:511, 525, 539) leaves the pass without the check. It is written as a test on the place, (i - (lo + h)) % 3 == 2, in the existing for loop. Names, types and private marks are unchanged.\n\nPer function, against blocksort.c:\n- gt / mainGtU (347-469): agrees (12 bytes without charge; then k = nblock + 8, 8 places with quadrant, wrap, k -= 8, one charge per round, while k >= 0). Unchanged.\n- simpleSort / mainSimpleSort (484-555): changed, as above.\n- med3 / mmed3 (581-592): agrees. Unchanged.\n- quickSort / mainQSort3 (620-717): agrees on pop order, the small-range and depth tests, the check right after the Shell sort with the array left as it is, the median, both scans, the block exchanges, the three ranges, their ordering and push order. Unchanged. The AssertH on the stack depth (blocksort.c:646) is not modelled; it charges nothing.\n- sort? / mainSort (758-1017) with BZ2_blockSort (1053-1080): agrees. The budget is charged only inside quickSort and checked after each call (blocksort.c:902), and a negative budget gives none. Step 3 writes quadrant in ascending j where C goes down (blocksort.c:996), with the same result as the ptr entries are distinct. Unchanged.\n\nsort? returns none in the same cases as before (the budget only goes down), so only the partial array and budget of simpleSort and quickSort differ.\n\nProofs: only insertStep in ShellModel.lean and one case split in insertLoop_spec (Shell.lean) changed. simpleSort_spec, quickSort_spec and what is built on them keep their statements, with no new hypothesis. ShellModel.lean's header no longer describes a difference. StreamInvariance/Sort.lean needed no change.\n\nTests: new tests/Bzip2/Test/MainSort.lean. The expected arrays and budgets were printed by a scratch gcc program that #includes upstream/blocksort.c and calls mainSimpleSort and mainQSort3; the header says so. It covers running out after the first, second and third insertion of a group, in a group ended early by i > hi, and not running out, plus quickSort cases. For the first, second and ended-early cases a C copy that checks after every insertion (the old behaviour) gives a different result. The claim that a range is still on quickSort's stack in the budget-30 case was checked with a scratch copy of the C with a printf added.\n\nChecked: sh -c 'test -f projects/bzip2/tests/Bzip2/Test/MainSort.lean && sh projects/bzip2/tools/verify.sh' gave 'verify: packages: ok', 'sources: ok', 'build: ok', 'style: ok', 'axioms: ok', 'lint: ok', 'test: ok', 'verify: ok', exit 0. git diff --stat origin/master...HEAD lists 4 files, all in the task's paths; git status is clean.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/oracle/compress/mainsort-budget/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "9424ac3b4a2404425f4ab1dcd2e77829f75f58e5",
+    "number": 278,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "eccf221553b98835",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/278"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/oracle/compress/mainsort-budget",
