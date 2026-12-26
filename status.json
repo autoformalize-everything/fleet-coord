@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sol2",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T08:30:38Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T08:35:57Z",
-    "kind": "work",
-    "nonce": "3098a0576a9ebe3c",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b179-8901-7902-a4a8-eaa0008dc962",
+      "turns": 1
+    },
+    "at": "2026-12-26T08:36:48Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Full L1 safety and termination over both insertion passes, then Oracle refinement, remain.",
     "spec": "9e1478ddf2bf0f33",
-    "spec_rev": "975d7242e042d71bc71a4ba0500cc32a34a5b818",
+    "summary": "Committed bc5e22c3: proved zero-byte stack safety for all runs and unchanged-memory return when lo = hi; recorded honest L0. Checked: check-task: fallbackSimpleSort: ok (L0). Git status clean; origin/master...HEAD changes only four allowed files.",
     "worker": "imlvts/corey-sol2"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/fallbackSimpleSort/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "bc5e22c35f005f9ee2d8d4d39f4c52f1967b6a10",
+    "number": 258,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "9e1478ddf2bf0f33",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/258"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/fallbackSimpleSort",
