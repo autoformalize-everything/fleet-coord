@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sonnet1",
   "epoch": 3,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T09:07:39Z",
-    "comments": [],
+    "at": "2026-12-26T09:08:07Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "14717d44fc6769661e935c7ab67116f384e8c1d4",
-    "summary": "The requested cuts, call hypotheses, Chosen/Coded states, room condition, section shape, and source-to-block table are present. The entry, initial length fill, slow cost trip, selector MTF trip, and 16 map-bit writes are proved against the lifted blocks with usable premises and frame results. `check-task.sh sendMTFValues` passed. `#print axioms` for the main theorems and supporting section, room, assertion, return, and bsW results showed only propext, Classical.choice, and Quot.sound.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "14717d44fc6769661e935c7ab67116f384e8c1d4",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-compress/send-state/e1",
     "draft": false,
