@@ -3,32 +3,20 @@
   "epoch": 2,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-6",
-      "reason": "exit",
-      "session": "6bc01b73-f359-4882-8c8a-276e182b07c9",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-26T12:23:36Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": null,
-    "spec": "bdd497699252f434",
-    "summary": "",
-    "worker": "imlvts/corey-sonnet3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T12:23:41Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T12:28:49Z",
-    "kind": "review",
-    "nonce": "dc76b923dadf8707",
-    "spec": "bdd497699252f434",
-    "spec_rev": "1502f87ba1457293eca7ba5f6f74567053693d63",
+    "at": "2026-12-26T12:30:52Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "87ef665ee104ade8d3d465de597e1f0438245d4c",
+    "summary": "The change proves the requested transitions, including header calls that allocate, partial output in both modes, return to blkhdr1 after the CRC update, and teardown after parser errors. The parser\u2019s block result is stronger and its preconditions are unchanged. Both check-task.sh runs passed at the recorded levels. I checked 87 theorems with #print axioms and found only propext, Classical.choice and Quot.sound. Scratch Lean proofs also confirmed that the parser and both output lemmas compose with the exported Specs and that replacing all four window fields preserves Handle.\n\nFor the next part, use handle_initialized, Handle.frame and Handle.idle_parser at call boundaries, Handle.between and Handle.parsed with the parser Spec, then Handle.output_fast or Handle.output_small. Handle.blockCrc covers the lifted quiet path, and Handle.nextBlock gives the memory transition at any verbosity. Handle.closePre and Failed.closePre cover teardown under the allocator\u2019s FreesSpare condition.\n\nMinor documentation note. BetweenCall.lean calls the initializer theorem between_initialized_handle in its module comment. The declaration is handle_initialized.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-bzdecompress/between/e1",
     "draft": false,
