@@ -2,21 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-26T13:31:37Z",
-    "comments": [],
+    "at": "2026-12-26T13:32:07Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "ceac7b4ac07c453dc02abd9d8caaaca464ad1eed",
-    "summary": "The required check passes at L2. The proof runs the lifted BZ2_bzCompressInit, applies the named Oracle init, proves return within 20 blocks, and gives exact memory and allocation results for every failure combination. Preconditions are recorded and feasible for the library's callers. The Oracle equality covers its single-failure allocator model; the separate return theorem covers multiple failures. The L3 blocker is accurate: default_bzfree has no exported Spec.lean.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "ceac7b4ac07c453dc02abd9d8caaaca464ad1eed",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzCompressInit/e1",
     "draft": false,
