@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -24,7 +24,16 @@
     "summary": "Commits 6863d599, 4aec3862, 4c6b4d16. fallbackSimpleSort goes from L0 to L1 with terminates = true; its record is results/fallbackSimpleSort.toml. New files fn/fallbackSimpleSort/Words.lean, Loops.lean and Spec.lean. Words.lean models the run's memory as fm m bf of bs, fmap's object with its bytes replaced. Win means every word fmap[lo..hi] is defined and below N. It also has gep, load and store lemmas for fmap and eclass, and win_store. Loops.lean proves inner4, inner1, outer4 and outer1, one per loop of blocksort.c:42-58, by induction, with explicit bounds on the number of blocks. Proof.lean proves fallbackSimpleSort_run and fallbackSimpleSort_safe. They cover every 0 <= lo <= hi + 1 with hi + 4 < 2^31, empty ranges included. The run returns and changes only the bytes of fmap[lo..hi], which still hold values below N. Spec.lean defines Spec, and entry_spec proves that the lifted entry meets it given fuelBound blocks of fuel. All the preconditions can be met by the library's callers: fmap and eclass are s->arr1 and s->arr2 (blocksort.c:1045, 1079; bzlib.c:177-178), and eclass[k] is set for every k < nblock (blocksort.c:267-271). For fallbackQSort3, which stays at L0: fallbackQSort3_small_spec proves that a small initial range returns with fallbackSimpleSort.Spec as its only assumption about the callee. Its proof meets that Spec's preconditions at the call (stk_room, stk_hyps). Records updated: preconditions, blocked, notes, follow-ups. Checks: `sh -c 'projects/bzip2/bridge/check-task.sh fallbackSimpleSort && projects/bzip2/bridge/check-task.sh fallbackQSort3'` printed 'check-task: fallbackSimpleSort: ok (L1)' and 'check-task: fallbackQSort3: ok (L0)' on the final commit. git status is clean, and git diff --stat origin/master...HEAD lists only files under fn/fallbackQSort3/, fn/fallbackSimpleSort/ and the two results records. I re-read the cited C and Lean lines (blocksort.c:40-58, 109-117, 165-180, 297, 1045, 1079; FallbackSort.lean:21, 45, 94-95; Quick.lean:302; Insertion.lean:58; oracle-map.tsv:20-21).",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T09:49:06Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T09:49:06Z",
+    "kind": "work",
+    "nonce": "eedd5a1fb8dc9187",
+    "spec": "88de8ae2a2f886f7",
+    "spec_rev": "07ea1aa0bc4a1580ea1fd4129bc7cafb399e3aaf",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/fallbackQSort3/e1",
