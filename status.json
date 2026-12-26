@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 13,
+  "epoch": 14,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed e4c6dbca: proved CallPost.block_after_window, carrying persistent parser fields and saved locals across a new stream window and fresh pos object, and updated the results record. Required checks passed: 'check-task: BZ2_decompress: ok (L3)' and 'check-task: BZ2_bzDecompress: ok (L0)'. Git status is clean; diff against origin/master changes only allowed paths.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T10:38:29Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T10:38:29Z",
+    "kind": "work",
+    "nonce": "7fac94403396a369",
+    "spec": "6dde31641ca3309a",
+    "spec_rev": "93b573a111d6a82db97b98af669d491748e72d56",
+    "worker": "imlvts/corey-trial1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompress/e1",
