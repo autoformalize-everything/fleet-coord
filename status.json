@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-26T05:17:33Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T05:17:33Z",
+    "kind": "work",
+    "nonce": "bf162de10b9b2a0c",
+    "spec": "868a7449bd4d84c5",
+    "spec_rev": "f7a41f50729265a5a878f8b776369cde70dbf544",
+    "worker": "imlvts/corey-opus"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "libpng/fuzz/push-vm-skipped",
+  "v": 1
+}
