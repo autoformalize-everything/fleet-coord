@@ -5,31 +5,18 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2b15e-afbd-7ae1-a92e-cb009906823e",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-26T08:26:57Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "L2 remains: prove the four bsW writer updates equal Bzip2.Oracle.Compress.Stream.writeUInt32, including shifted-byte identities; derive staged writer preconditions from one initial state and a capacity bound.",
-    "spec": "5b7cc48e5b2c05dd",
-    "summary": "Committed 5e19e453: proved L1 termination of lifted bsPutUInt32 under the staged bsW writer preconditions, its zero-byte stack bound, and a zero-stack example. Checked upstream compress.c:82-89, git diff --check, allowed-file scope, and reviewer command: 'check-task: bsPutUInt32: ok (L1)'.",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T08:29:58Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T08:29:58Z",
-    "kind": "review",
-    "nonce": "98284a8908250a4c",
-    "spec": "5b7cc48e5b2c05dd",
-    "spec_rev": "975d7242e042d71bc71a4ba0500cc32a34a5b818",
+    "at": "2026-12-26T08:33:20Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "5e19e4531dc4898450e9e51055152a652297411d",
+    "summary": "The required check passes (L1). The proof runs the lifted bsPutUInt32 block, applies the proved bsW specification at all four calls, and shows return with an exact resulting memory. The recorded preconditions and termination claim match the theorems; the L2 blocker accurately identifies the missing equality with Oracle writeUInt32. The staged Chain precondition is usable by the library callers, though deriving it from one initial writer state and capacity bound would make future caller proofs easier.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/bsPutUInt32/e1",
     "draft": false,
