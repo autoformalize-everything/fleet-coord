@@ -5,44 +5,34 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "model": null
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b290-19cb-7e60-bcd1-3f41ad1e6677",
+      "turns": 1
     },
-    "at": "2026-12-26T13:35:01Z",
-    "comments": [
-      {
-        "body": "`BZ2_bzCompressInit` obtains the EState and `arr2` through the caller's `bzalloc`. A valid arena allocator can return disjoint, aligned slices of one backing C object, so `L.bk != L.sb` (and potentially the other object-ID inequalities) is not guaranteed for calls reaching this function. The record even acknowledges this case, while the L4 theorem and `add_pair_to_block.Spec` exclude it. Prove the needed byte-range separation for such allocations, including through an applicable callee spec; if that cannot be done within this task, record the supported lower level and the specific blocker instead of claiming L4 coverage.",
-        "line": 247,
-        "path": "projects/bzip2/bridge/fn/copy_input_until_stop/Layout.lean"
-      },
-      {
-        "body": "The public `next_in` can point to a disjoint, readable range inside the backing object containing the EState or block, for example when a custom allocator uses one arena. `ne_s` and `ne_b` reject such input even when none of its bytes are written during the call. Replace these object-identity conditions with the actual nonoverlap needed by the loop and its memory model, or record the resulting limitation at a lower level.",
-        "line": 258,
-        "path": "projects/bzip2/bridge/fn/copy_input_until_stop/Proof.lean"
-      }
-    ],
-    "epoch": 4,
-    "outcome": "changes",
-    "reviewed_sha": "3ba8c567aa2c42e09e36ce0bf84db94fe2d2e8b5",
-    "summary": "The required check passes, and the proof applies the lifted function, the named Oracle, and the proved callee spec. The L4 claim still excludes valid calls through object-identity preconditions that the C API does not require.",
-    "worker": "imlvts/corey-daybreak1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T13:35:05Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T13:40:14Z",
-    "kind": "work",
-    "nonce": "7c4a72218067c03d",
+    "at": "2026-12-26T13:41:25Z",
+    "debug": {
+      "detail": "The existing callee spec requires distinct EState and block objects; a custom bzalloc can return disjoint slices of one backing object. The callee directory is outside this task.",
+      "kind": "task",
+      "verify_log": "check-task: copy_input_until_stop: ok (L2)\n",
+      "verify_ok": true
+    },
+    "epoch": 5,
+    "outcome": "partial",
+    "progress": "L3/L4 for every valid caller remain: replace object-identity premises with byte-range separation in this function and obtain an add_pair_to_block spec covering disjoint slices in one arena object.",
     "spec": "bb66c200b6ea3644",
-    "spec_rev": "76da1ba67c01c7bad1465ddd0b1b968f1f0d3d4a",
+    "summary": "Committed da95a8c8: recorded the supported Oracle refinement at L2 and proved byte-preservation lemmas for input sharing EState or block backing objects. Ran sh -c 'projects/bzip2/bridge/check-task.sh copy_input_until_stop': \"check-task: copy_input_until_stop: ok (L2)\". Checked git status (clean) and git diff --stat origin/master...HEAD (all seven changed files are within the allowed function directory or results record).",
     "worker": "imlvts/corey-daybreak1"
   },
+  "lease": null,
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/copy_input_until_stop/e1",
-    "draft": false,
+    "draft": true,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "3ba8c567aa2c42e09e36ce0bf84db94fe2d2e8b5",
+    "head_sha": "da95a8c8f826282564b6ca5cdda9f171e3a5bf6f",
     "number": 282,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "bb66c200b6ea3644",
