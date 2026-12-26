@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "effort": "high",
@@ -29,7 +29,16 @@
     "summary": "The task cannot get past L0 with its allowed paths: fallbackQSort3.Spec is too weak even for L1, and fn/fallbackQSort3 is outside the task (TASK.md asks for spec_broken in this case). fallbackSort.Spec cannot be strengthened to repair it, because fallbackSort's proof rests on fallbackQSort3.Spec. Proved and committed in fn/BZ2_blockSort: (1) Gap.lean, zero_not_kept: a callee can meet fallbackQSort3.Spec and turn the bucket 0,1 into 1,1; a #guard runs the lifted BZ2_blockSort and fallbackSort on one two-byte block with such a callee and it ends in BZ2_bz__AssertH__fail. (2) MainPath.lean, main_path: for nblock >= 10000, verbosity < 3 and a main sort whose budget lasts (sort? w wf = some p), the function returns without UB or a failed assertion, with p in ptr and the first row of 0 in s->origPtr, assuming only mainSort.Spec about callees. Its lemma run_search covers blocksort.c:1083-1088 for any path that leaves a 0 in ptr. (3) MainOracle.lean, main_path_oracle: on that path the last column is ExactBwt.bwt's, origPtr is valid for the Spec, and it is the Oracle's pointer when the block repeats a shorter one. The level stays L0, because (2) and (3) cover one path only. Also corrected the record: the 16-byte local is budget (blocksort.c:1040), not i. Checked with the task's command, exit 0: \"check-task: mainSort: ok (L4)\", \"check-task: fallbackSort: ok (L1)\", \"check-task: BZ2_blockSort: ok (L0)\". Only fn/BZ2_blockSort/* and results/BZ2_blockSort.toml changed.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T21:23:57Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T21:23:57Z",
+    "kind": "work",
+    "nonce": "0b8846d2ba1182f9",
+    "spec": "619980e38805e623",
+    "spec_rev": "53aa9953e9555f0ed8f96b273f305538015a178a",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_blockSort/e1",
