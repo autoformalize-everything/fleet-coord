@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 6f3de5e4. Proved bucket_range_skips_sort and bucket_range_enters_sort for both lifted bb375 signed ftab range branches, and bucket_sort_quiet for the bb387 transition. lake build +fn.mainSort.Buckets: \"Build completed successfully (6513 jobs).\" Required check: \"check-task: mainSort: ok (L0)\". #print axioms on all three found only propext, Classical.choice, Quot.sound. git status is clean; origin/master...HEAD changes only projects/bzip2/bridge/fn/mainSort/Buckets.lean.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T16:02:08Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T16:02:08Z",
+    "kind": "work",
+    "nonce": "92e5d3ca885d81b3",
+    "spec": "cf031975f3fdd30b",
+    "spec_rev": "b9cabc879bfd7276e4a40e24f0007aa26d0e1b0a",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-compress/mainsort-buckets/e1",
