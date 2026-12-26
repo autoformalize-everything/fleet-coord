@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 7,
+  "epoch": 8,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Committed 75135dc0. copy_input_until_stop (bzlib.c:288-329) is recorded at L4, with termination and a 0-byte stack bound. New in this attempt: (1) next_in may point into the block's object too, as well as the EState's and the stream's, if the input shares no byte with what the loop writes (Input, input_object, input_load in Proof.lean), with an example run (Example.lean, input_in_block). (2) Rep.copy_hyps (Caller.lean) proves the function's preconditions from BZ2_compressBlock.Rep and Inv, the state relation the compressor's functions share and which BZ2_bzCompressInit establishes; only avail_in and next_in, the user's part, are left as hypotheses. (3) The record goes from L2 back to L4. This reverses the previous attempt's downgrade, so please check it: the L3/L4 theorem was already proved through add_pair_to_block.Spec alone, under the same memory preconditions as the L2 theorem (plus RInv, the history invariant, for L4), so the level did not express the limitation; the preconditions do. Remaining limitation, stated in the record: the EState, the stream and the block must be in three different C objects, so a user bzalloc that carves the EState and arr2 from one arena object is not covered. add_pair_to_block's Spec requires the EState/block part of this, and Rep.apart requires all of it. Checked: sh -c 'projects/bzip2/bridge/check-task.sh copy_input_until_stop' on the committed tree: \"check-task: copy_input_until_stop: ok (L4)\"; Rep.copy_hyps, which is not in the record's theorems, depends only on propext, Classical.choice and Quot.sound (#print axioms); git status is clean; git diff --stat origin/master...HEAD shows 8 files, all in the allowed paths.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T13:59:34Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T13:59:34Z",
+    "kind": "review",
+    "nonce": "73e2448134103ae4",
+    "spec": "bb66c200b6ea3644",
+    "spec_rev": "76da1ba67c01c7bad1465ddd0b1b968f1f0d3d4a",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/copy_input_until_stop/e1",
