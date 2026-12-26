@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-trial1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-26T08:14:01Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T08:34:23Z",
-    "kind": "work",
-    "nonce": "82fb5e811f822557",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-opus-5-5",
+      "reason": "exit",
+      "session": "b0adcc0e-079a-4f58-a5a3-892d1082bd3a",
+      "turns": 1
+    },
+    "at": "2026-12-26T08:36:49Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "L4 is not reached. The record's blocked says why: proofs/ has no Oracle-to-Spec theorem for State.prepareNewBlock. The only theorems about it, core_prepare (RunChunks/Core.lean:125) and sInv_prepare (Roundtrip/Ops.lean:61), are invariant steps about Oracle state the C function does not touch. Follow-ups in the record: move the generic lemmas in Mem.lean into Bzip2.Bridge.Proofs.Ops, and consider a trial/bugs.toml entry for the signed overflow of blockNo++ after 2^31-1 blocks.",
     "spec": "4b9627f0fe31c9a9",
-    "spec_rev": "fdb667e84c121061bd024fe64ebdb4b61dc7213b",
+    "summary": "prepare_new_block (bzlib.c:116-126) is proved at L3 on the bridge track, with terminates = true and stack = 0. The top theorem, Bzip2.Bridge.Fn.prepare_new_block.prepare_new_block_refines (fn/prepare_new_block/Proof.lean), covers any Env with StackRoom E m 0. If s points at a multiple-of-8 offset of a live, writable object of at least so+664 bytes, blockNo holds the Oracle's S.blockNo, and S.blockNo + 1 < 2^31, then the lifted function returns after exactly fuel + 515 blocks. It hits no UB and leaves m.set! sb {os with bytes := est os.bytes so S.prepareNewBlock}: nblock, numZ, state_out_pos, inUse[0..255], blockCRC and blockNo hold those of the Oracle's S.prepareNewBlock, and every other byte is unchanged. s->state is neither assumed nor written; the Oracle's outputting := false is the caller's bzlib.c:376. Also proved: entry_spec (Spec.lean, the caller-facing Spec) and prepare_new_block_stack (Stack.lean, a 0-byte bound). Example.lean #guards a concrete run against the theorem's memory, shows that blockNo = 2^31-1 stops with 'add nsw overflow' (so that precondition is needed), and shows the run returns with no stack at all. The function has no callees, so uses = [] and L2 is L3. Checked: `sh -c 'projects/bzip2/bridge/check-task.sh prepare_new_block'` printed `check-task: prepare_new_block: ok (L3)` with exit 0. `git diff --stat origin/master...HEAD` lists only fn/prepare_new_block/{Example,Layout,Mem,Proof,Spec,Stack}.lean and results/prepare_new_block.toml, and `git status` is clean.",
     "worker": "imlvts/corey-trial1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/prepare_new_block/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "45831e739cda65b6f039483305b88032ee5231f0",
+    "number": 259,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "4b9627f0fe31c9a9",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/259"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/prepare_new_block",
