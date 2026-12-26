@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 57a96f09. Proved BZ2_decompress_preserves_owned and BZ2_bzDecompress_preserves_owned: each array present before a lifted call retains a live writable region and allocator metadata on every return, including errors. Both records remain L3. Required checks: 'check-task: BZ2_decompress: ok (L3)' and 'check-task: BZ2_bzDecompress: ok (L3)'. Both new theorems use only propext, Classical.choice, and Quot.sound; git status is clean.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T20:00:09Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T20:00:09Z",
+    "kind": "work",
+    "nonce": "5964adc48931732c",
+    "spec": "56cb1e29704ec1e4",
+    "spec_rev": "500a287d25ec587687739a74a0a088e2cec9eb1a",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/owned-blocks/e1",
