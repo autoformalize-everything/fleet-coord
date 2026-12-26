@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Proved Bzip2.Bridge.Fn.sendMTFValues.choose_sect (fn/sendMTFValues/Choose.lean): given BZ2_hbMakeCodeLengths' Spec, ChooseSect E, the choice of the tables (compress.c:267-452). Covers the number of tables and initial lengths (ChooseInit.lean), the clears and len_pack (ChooseClear.lean), the fast and slow costs with no carry between the packed 16-bit sums (ChooseCost.lean), the choice of bt and the loop over the groups (ChooseGroup.lean), fast and slow counts (ChooseCount.lean), the calls of BZ2_hbMakeCodeLengths and the four iterations (Choose.lean), with the Oracle-side folds in ChooseOracle.lean and shared helpers in ChooseBase.lean. The only hypothesis is the callee's Spec. Checked: check-task.sh sendMTFValues printed 'check-task: sendMTFValues: ok (L0)', EXIT 0, at 459a8444; a rerun at d2fef3b8 (which only rewords one doc comment in ChooseOracle.lean) had not finished when this was written. #print axioms choose_sect: [propext, Classical.choice, Quot.sound]. No sorry, admit or axiom in Choose*.lean. Only Choose*.lean files are added; the results record is unchanged.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T09:51:48Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T09:51:48Z",
+    "kind": "review",
+    "nonce": "eefb01bdb54cc057",
+    "spec": "7b431f9253dd93a9",
+    "spec_rev": "07ea1aa0bc4a1580ea1fd4129bc7cafb399e3aaf",
+    "worker": "imlvts/corey-sonnet2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-compress/send-choose/e1",
