@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Commit 14717d44, all in projects/bzip2/bridge/fn/sendMTFValues/State*.lean. DEFINED: the four cuts (entry bb, compress.c:455 bb2110, compress.c:494 bb2218 with i=0, return bb3027) with their live values and a source-line-to-block table (State.lean); Call, Inputs and Hyps (Inputs plus bsW.Holds for the bit writer), Room with Room.at_call (the z_room/numZ_lt form bsW.Hyps needs), Chosen, Coded, AtEntry/AtCut/AtChosen/AtCoded, the written-byte sets, Sect with Sect.trans, and the section statements ChooseSect, CodeSect, WriteSect for the follow-up parts (these three are statements to be proved by send-choose/codes/write, not theorems). PROVED, about step of Lifted.lean: entry_reaches (the four stack objects, 2 blocks, to the first section); fill_len (the whole fill of len, compress.c:267-269, any alphaSize <= 258); cost_trip (one trip of the slow cost loop, compress.c:389-392); mtf_trip (one trip of the selectorMtf loop, compress.c:465-477); map16 (the 16 bits of compress.c:504-505 through bsW.Spec, via call_bsW); return_block; assert_bounds (the bounds of AssertH 3001-3007 from Inputs); and the frame lemmas AtCut.unchanged, AtCut.of_chooseWrites, AtCut.of_codeWrites, Chosen.of_codeWrites. The previous attempt's fill_first_outer and fill_first_inner are removed, subsumed by fill_len. CHECKED on the committed files: `sh -c 'test -f .../State.lean && bridge/check-task.sh sendMTFValues'` gave 'check-task: sendMTFValues: ok (L0)', exit 0. #print axioms (run before a final line-wrapping and docstring edit) on the theorems above gave [propext, Classical.choice, Quot.sound] for each. git status is clean and the diff against origin/master is the 8 State*.lean files. Room is not proved for the real caller; by reading compress.c:619 (zbits = arr2 + nblock) and bzlib.c:178 (arr2 is (n+BZ_N_OVERSHOOT) UInt32s) there is at least 3n+136 bytes, above writeBound/8 for n = 100000..900000.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T09:02:50Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T09:02:50Z",
+    "kind": "review",
+    "nonce": "167343967c49e0f0",
+    "spec": "db39c4c359c1d282",
+    "spec_rev": "3499b0c6c7c8a6868c531e84335e9d4a236901f3",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-compress/send-state/e1",
