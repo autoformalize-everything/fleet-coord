@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet2",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Fixed the review finding on LoopAt. LoopAt.memory is now `\u2203 X dead, mm = mem E m A X ++ dead \u2227 DeadStack dead \u2227 Holds O w A s X`, so the dead local arrays that mainQSort3 leaves no longer break it; mainSort_radix supplies #[] for dead, and the module docstring of State.lean describes the new form. New fn/mainSort/StateCall.lean proves that the form survives a call with a frame (killStack_call: after pushing stack objects and killStack at the entry size, memory has the same form) and that during the loop the stack in use is the caller's plus frameBytes (stackUse_mem, LoopAt.stackUse, LoopAt.stackRoom). Checked on the committed tree: the task's verify command prints `check-task: mainSort: ok (L0)`, exit 0 (the mainSort record lists no theorems, so the check does not check theorem statements or axioms itself). `#print axioms`: mainSort_radix, mainSort_radix_lifted, sort?_eq_rest, LoopAt.stackUse and LoopAt.stackRoom use only propext, Classical.choice, Quot.sound; killStack_call only propext, Quot.sound. git status is clean, and origin/master...HEAD changes only State*.lean and Radix*.lean under fn/mainSort.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T08:58:32Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T08:58:32Z",
+    "kind": "review",
+    "nonce": "1ec5266af09a15fa",
+    "spec": "eecd2708062e3790",
+    "spec_rev": "47a2ee7182804a974d9c2f71331bf066c62de47c",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-compress/mainsort-radix/e1",
