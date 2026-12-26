@@ -1,43 +1,32 @@
 {
-  "author": "imlvts/corey-trial1",
+  "author": "imlvts/corey-daybreak1",
   "epoch": 6,
   "last": {
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "model": null
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b1f2-80fd-7a71-a521-d5092b422d05",
+      "turns": 1
     },
-    "at": "2026-12-26T10:42:54Z",
-    "comments": [
-      {
-        "body": "`Hyps` permits `c.po > 0`, but `PR` constrains only the written `mtfv` bytes and bytes at or after `c.po + 2 * out.length`. It says nothing about `P[p]` for `p < c.po`, although the C function leaves that prefix unchanged. Because `generateMTFValues_refines`, `generateMTFValues_encode`, and `Leaves` all use `PR`, their existential final memory is not exact for the stated preconditions, contrary to AGENTS.md's L2 memory requirement and the record's claim that every other arr1 byte is unchanged. Strengthen `PR` to preserve the prefix as well, and carry that invariant through `PR_write` and the top theorems.",
-        "line": 343,
-        "path": "projects/bzip2/bridge/fn/generateMTFValues/Mem.lean"
-      }
-    ],
-    "epoch": 5,
-    "outcome": "changes",
-    "reviewed_sha": "6ebb5002a3ca2504a237818d60b89b6314843e68",
-    "summary": "The required check passes at L4, and the Oracle and callee-spec links are present. The L2/L4 postcondition still leaves part of arr1 unspecified, so it does not establish the exact memory result required by the bridge rules.",
-    "worker": "imlvts/corey-daybreak1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T10:42:57Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T10:42:57Z",
-    "kind": "work",
-    "nonce": "7c6c6b6654cf1e59",
+    "at": "2026-12-26T10:48:04Z",
+    "epoch": 6,
+    "outcome": "success",
+    "progress": "Nothing left for this task.",
     "spec": "8f68377231de63cf",
-    "spec_rev": "d59b8e891581b6a1ca96f8be7986c8cb1655cdf2",
+    "summary": "Strengthened PR so the L4 postcondition preserves arr1 bytes before po as well as after the written mtfv symbols; PR_write carries this invariant. Updated the proof and results record. Committed as 0f966de3. Checked: check-task: generateMTFValues: ok (L4); git diff --check passed; git status clean; origin/master...HEAD changes only task-allowed paths.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/generateMTFValues/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "6ebb5002a3ca2504a237818d60b89b6314843e68",
+    "head_sha": "0f966de3b6f318d1a53698e5775695983621ea5a",
     "number": 263,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "8f68377231de63cf",
