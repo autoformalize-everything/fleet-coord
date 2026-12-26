@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 2e4897b2: proved the 4704-byte BZ2_blockSort stack bound and recorded the L1 blocker. Required checks: mainSort: ok (L4); fallbackSort: ok (L1); BZ2_blockSort: ok (L0). Final BZ2_blockSort recheck: ok (L0). Git worktree clean; only two allowed files changed.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T17:29:19Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T17:29:19Z",
+    "kind": "work",
+    "nonce": "dc272caa99825763",
+    "spec": "6607b98021e862ee",
+    "spec_rev": "4b9d4c48985e89c90517b2bef99249b3c7aa038b",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_blockSort/e1",
