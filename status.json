@@ -4,31 +4,18 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-6",
-      "reason": "exit",
-      "session": "fc205c20-35aa-4ef5-a548-ab32e76bba5a",
-      "turns": 1
+      "model": "claude-sonnet-5-6"
     },
-    "at": "2026-12-26T21:13:59Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing the task asks for is left. Not stated by the theorems: what the other bytes of fmap, eclass and bhtab hold (those outside fmap's words and the block). Follow-ups outside this task's files: (1) move the general lemmas listed in results/fallbackSort.toml's notes into bridge/Bzip2/Bridge/Proofs/; (2) add Linked/fallbackSort.lean from entry_spec and fallbackQSort3's linked_spec once that exists.",
-    "spec": "7711fc0fe404cafd",
-    "summary": "fallbackSort is now at L4 (was L1). New theorems, both about the lifted function, with fallbackQSort3.Spec as the only callee assumption and no new precondition: fallbackSort_refines (for verb < 4 and a block w in the first nblock bytes of eclass, fmap[0..nblock-1] is Bzip2.Oracle.Compress.FallbackSort.sort w, the first nblock bytes of eclass are w again, and Left still holds) and fallbackSort_correct (chains it with fallbackSortSorts and eq_sortedRotations to Bzip2.Spec.Bwt.sortedRotations). Spec keeps Left, adds both facts for every w the memory holds, and entry_spec proves it. Changes are only under bridge/fn/fallbackSort/ (new Oracle.lean; Lifted.lean untouched) and results/fallbackSort.toml; the two callees and mainSort/Caller.lean needed no change. Checked: the task's four-function command on commit bcef9574 exited 0 with 'check-task: fallbackSimpleSort: ok (L3)', 'check-task: fallbackQSort3: ok (L3)', 'check-task: fallbackSort: ok (L4)', 'check-task: mainSort: ok (L4)'. Commit 7915853c then changed one sentence of the record, and 'check-task.sh fallbackSort --no-rebuild' again gave 'ok (L4)'. git status is clean, and git diff --stat origin/master...HEAD lists 9 files, all allowed.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T21:14:31Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T21:19:39Z",
-    "kind": "review",
-    "nonce": "1f05efd1848d6505",
-    "spec": "7711fc0fe404cafd",
-    "spec_rev": "b67b196329c65c5ec17ef958edcb6187dcfced9a",
+    "at": "2026-12-26T21:22:57Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "7915853c6e5b2fa6214a44a634deba7378fd53b1",
+    "summary": "Approved. The change does what TASK.md asks, and I found nothing wrong or missing.\n\nChecks run on 7915853c:\n- `check-task.sh`: fallbackSimpleSort ok (L3), fallbackQSort3 ok (L3), fallbackSort ok (L4), mainSort ok (L4).\n- `#print axioms` on fallbackSort_refines, fallbackSort_correct, fallbackSort_safe, fallbackSort_run and entry_spec: propext, Classical.choice and Quot.sound only.\n- The diff touches only fn/fallbackSort/ and results/fallbackSort.toml. No Lifted.lean changes, and `git status` is clean.\n\nStatements (checked with pp.fullNames):\n- They are about the lifted `lifted`/`entry` of fallbackSort and the real `Bzip2.Oracle.Compress.FallbackSort.sort`.\n- Both required facts are proved for every block `w` in the first `nblock` bytes of eclass: fmap[0..nblock-1] is `sort w`, and eclass holds `w` again.\n- `Spec` keeps `Left` and adds no hypothesis. `block_exists` shows the quantification over `w` is never vacuous, and `block_unique` that `w` is determined.\n- `Args`, `Input`, `StackRoom 2912` and `verb < 4` are the preconditions the previous record already had. The only callee assumption is `fallbackQSort3.Spec`.\n- `fallbackSort_correct` chains to `Bzip2.Spec.Bwt.sortedRotations` using `fallbackSortSorts`, and covers the empty block separately.\n- Oracle.lean builds on `sort_eq` and `sortM_spec` rather than proving them again.\n\nThe record states L4 with the Oracle function and the preconditions; `blocked` is empty. The follow-ups it lists (moving the general lemmas to the shared library, and a Linked/fallbackSort.lean) are outside this task's files.",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-compress/fallback-sort/e1",
     "draft": false,
