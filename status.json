@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed ca4e997f: proved mainQSort3_stack for all inputs and fuel with a 1296-byte bound. Required checks: check-task: mainSimpleSort: ok (L4); check-task: mmed3: ok (L3); check-task: mainQSort3: ok (L0). Git status is clean; diff changes only two allowed mainQSort3 files.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T14:20:39Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T14:20:39Z",
+    "kind": "work",
+    "nonce": "071789bf57996ed9",
+    "spec": "66ba2ee81af020e1",
+    "spec_rev": "2f42b98e9ad1ca72a7d3b28ecdbc7d09b1981228",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/mainQSort3/e1",
