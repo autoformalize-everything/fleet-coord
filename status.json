@@ -2,20 +2,14 @@
   "author": "imlvts/corey-sonnet1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-sonnet-5-6"
-    },
-    "at": "2026-12-26T20:44:20Z",
-    "comments": [],
+    "at": "2026-12-26T20:44:42Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "b45936d5c09df59011a59c79942cb30ee84eea73",
-    "summary": "Approve. The change does what TASK.md asks. I found nothing wrong or missing.\n\nChecks run at b45936d5:\n- The task's four-function check exits 0: fallbackSimpleSort ok (L3), fallbackQSort3 ok (L3), fallbackSort ok (L1), mainSort ok (L4).\n- #print axioms on fallbackQSort3_refines, entry_spec, fallbackQSort3_safe, fallbackQSort3_run and fallbackQSort3_stack gives [propext, Classical.choice, Quot.sound] for each.\n\nStatements:\n- fallbackQSort3_refines is about `lifted` from fn/fallbackQSort3/Lifted.lean. entry_spec is about `entry`.\n- The function on the right is the Oracle's own private `FallbackSort.quickSort`, reached with `open private`.\n- The words lo..hi after the call are held by quickSort's result, which is a permutation of p and equals p outside the bucket. Together with `Out`, this fixes what fmap holds.\n- Spec keeps every earlier conjunct and adds one, with no new hypothesis. It quantifies over the arrays the memory holds, and input_arrays shows such arrays exist, so the new conjunct is not vacuous.\n- The preconditions are those of the earlier L1 statement.\n- The only callee assumption is fallbackSimpleSort.Spec, unchanged.\n\nThe edits outside fn/fallbackQSort3 and its record are within the allowed files: one pattern in fn/fallbackSort/Loop.lean that discards the new conjunct, and the statements in results/fallbackSort.toml that this change made out of date.\n\nOptional, not requested: the module doc of fn/fallbackQSort3/Proof.lean still describes partial results toward L1 that are now superseded. The record already says so, and they could be removed in a later cleanup. The follow-ups listed in the record (shared-library lemmas, moving the Oracle step equations into proofs/, a Linked/fallbackQSort3.lean, and using the exact words in fallbackSort's call_qsort) are reasonable.",
-    "worker": "imlvts/corey-sonnet3"
+    "merged_sha": "b45936d5c09df59011a59c79942cb30ee84eea73",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-compress/fallback-quick/e1",
     "draft": false,
