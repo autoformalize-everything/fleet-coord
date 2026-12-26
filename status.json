@@ -4,31 +4,24 @@
   "last": {
     "agent": {
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-6",
-      "reason": "exit",
-      "session": "8b07e8b5-285f-4087-a4fa-ac9356b784c9",
-      "turns": 1
+      "model": "claude-sonnet-5-6"
     },
-    "at": "2026-12-26T08:33:15Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing left in this task. For the second half: that LoopAt suffices for every index in bounds in the three steps was checked by reading them against the invariant, not proved. It will still need (a) stack room for its callees on top of the 3392 bytes in Hyps, with a lemma that Mem.stackUse of `mem` is 3392 above the entry's, and (b) QuickSortSpec and Step2Spec from the proofs library to apply MainSort.Sort.main_step.\n\nFollowups: move the general lemmas in RadixMem.lean (writeBytes_size, writeBytes_getElem?, writeBytes_get!_outside, readBytes_writeBytes_disjoint, readBytes_writeBytes_same, encode_length, the Cell lemmas, set!_eq_upd) to Bzip2/Bridge/Proofs/. results/mainSort.toml is outside this task's files and still says L0.",
-    "spec": "eecd2708062e3790",
-    "summary": "Defined and proved the first half of mainSort; everything the task lists is proved.\n\nState.lean defines Hyps (ptr, block with the 34 extra bytes, quadrant at an even offset of the same object, ftab, budget = n * budgetPerByte workFactor, stack room for the 3392 bytes of the four local arrays), the Oracle's loop restated by trips for every work factor (rest, sort?_eq_rest, rest_yield, rest_done, rest_end), and LoopAt i. LoopAt i gives the exact memory, ties it to the Oracle state (ftab = counts plus SETMASK from smallDone, p, quadrant, order, bigDone, budget), and carries MainSort.Sort.MainInv, OrderPerm, Counts, i <= 256, numQSorted <= i * n and budget <= its initial value. The loop locals are in headLabel.\n\nRadix.lean proves mainSort_radix (the blocks of Lifted.lean run from the entry to bb357 and LoopAt 0 holds there) and mainSort_radix_lifted (the same about mainSort.lifted). Hypotheses are Hyps and verbosity.toInt < 4; no callee is reached, so there is none about callees. Hyps assumes 10000 <= n <= 900000: BZ2_blockSort calls mainSort only from 10000 (blocksort.c:1044), and nblockMAX = 100000 * blockSize100k - 19 (bzlib.c:194). It also has ptr, block, ftab and budget at offset 0 of four different objects.\n\nChecked: `sh -c 'test -f .../State.lean && test -f .../Radix.lean && projects/bzip2/bridge/check-task.sh mainSort'` on the final tree printed `check-task: mainSort: ok (L0)`, exit 0. The check verifies no theorem here, because the results record lists none, so I ran #print axioms: mainSort_radix, mainSort_radix_lifted and sort?_eq_rest each depend on [propext, Classical.choice, Quot.sound]. git status is clean; git diff --stat origin/master...HEAD shows 6 files (2988 insertions), all State*.lean or Radix*.lean under fn/mainSort. No Lifted.lean or results record changed.",
-    "worker": "imlvts/corey-sonnet3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T08:33:12Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T08:38:30Z",
-    "kind": "review",
-    "nonce": "cf1b6480eda1f2fb",
-    "spec": "eecd2708062e3790",
-    "spec_rev": "cce1ea6551e94112a6b987e63e11e3d183693178",
+    "at": "2026-12-26T08:39:41Z",
+    "comments": [
+      {
+        "body": "`memory : \u2203 X, mm = mem E m A X \u2227 \u2026` pins the memory to exactly `allocs E m` with some bytes replaced, i.e. `m.size + 4` objects. In the second half, any trip that reaches `E.call \"mainQSort3\"` (Lifted.lean:1752) gets back a memory that also holds that call's six dead stack objects (`frame` / `killStack` keep them in the array). So no `X` satisfies this for the next trip, or for any later one, and `LoopAt` is not an invariant of the main loop.\n\nFix: let dead stack objects follow the four local arrays, for example\n\n```lean\nmemory : \u2203 X dead, mm = mem E m A X ++ dead \u2227\n  (\u2200 o \u2208 dead, o.kind = .stack \u2227 o.live = false) \u2227 Holds O w A s X\n```\n\n`dead` being all dead keeps `Mem.stackUse` what it is for `mem E m A X`, which the next call's stack room needs. `mainSort_radix` then supplies `#[]` for `dead` (Radix.lean:139). Please also update the module docstring's description of the memory (State.lean, from line 20). While there, check that the form survives a call: from a memory of this form, pushing stack objects and then `killStack mm.size` gives a memory of this form again.",
+        "line": 263,
+        "path": "projects/bzip2/bridge/fn/mainSort/State.lean"
+      }
+    ],
+    "epoch": 2,
+    "outcome": "changes",
+    "reviewed_sha": "d8c538c28e41ad5acafdaae13249505d59f13984",
+    "summary": "One change is needed, in `LoopAt`. The first-half theorems themselves are fine.\n\n**Checked**\n- The task's check passes: `check-task: mainSort: ok (L0)`, exit 0. The record lists no theorems, so the check verifies none of them itself.\n- `#print axioms` on `mainSort_radix`, `mainSort_radix_lifted` and `sort?_eq_rest` gives only `propext`, `Classical.choice`, `Quot.sound`.\n- `mainSort_radix` runs the blocks of `Lifted.lean` from the entry to `bb357`, and `mainSort_radix_lifted` is about `lifted`.\n- The hypotheses are ones `BZ2_blockSort` can meet (the four objects, the quadrant offset, the budget, `10000 <= n <= 900000`).\n\n**To fix: `LoopAt` cannot hold again after a trip that calls `mainQSort3`**\n`LoopAt.memory` says `mm = mem E m A X`, so `mm.size = m.size + 4`. `mainQSort3` is a `frame` with six `alloca`s. `killStack` marks them dead but leaves them in memory, so memory grows by 6 on every call. The second half therefore cannot prove `LoopAt (i+1)` from `LoopAt i`. `LoopAt 0` is true, which is why nothing in this PR fails. Details and the fix are in the comment.\n\nI checked this with a scratch file outside the repository:\n- `LoopAt ... mm \u2192 mm.size = m.size + 4` is provable.\n- Running the real `mainQSort3.lifted` with `lo = 0`, `hi = 1` and a stubbed `mainSimpleSort`, on a memory of 1 object, returns ok with 7 objects, the 6 new ones dead.\n\n**Not required**\n`Hyps.stack` covers only `mainSort`'s own 3392 bytes. `mainQSort3`'s six arrays take another 1296 (3 \u00d7 416 + 3 \u00d7 16), so the second half will need `StackRoom E m (3392 + 1296)`. It can add that as its own hypothesis, since it implies this one. Putting it in `Hyps` now would also be reasonable, since `BZ2_blockSort`'s proof will have to supply it either way.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-compress/mainsort-radix/e1",
     "draft": false,
@@ -40,7 +33,7 @@
     "spec": "eecd2708062e3790",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/257"
   },
-  "rounds": 0,
+  "rounds": 1,
   "strikes": 0,
   "task": "bzip2/bridge-compress/mainsort-radix",
   "v": 1
