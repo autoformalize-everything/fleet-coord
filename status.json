@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "failed_at": "2026-12-26T08:47:52Z",
   "last": {
     "agent": {
@@ -30,7 +30,16 @@
     "summary": "Verified an exact-refinement counterexample: with ptr=[0,1,2], zero block and quadrant arrays of length 42, nblock=8, lo=0, hi=2, d=0, budget=0, upstream C returns ptr=[0,1,2], budget=-6 while Oracle simpleSort returns (#[0,1,2], -3). Ran sh -c 'projects/bzip2/bridge/check-task.sh mainSimpleSort': check-task: mainSimpleSort: ok (L0). Git status and origin/master...HEAD diff were empty; no repository files were changed.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T11:56:27Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T11:56:27Z",
+    "kind": "work",
+    "nonce": "96a804d6f994e0b1",
+    "spec": "272b6ea10d9eedb7",
+    "spec_rev": "9a617a2db51a17f8865726f72e6f0fd7108a203c",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": null,
   "rounds": 0,
