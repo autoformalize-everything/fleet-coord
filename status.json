@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 45b4c8a1. Proved small_bucket_non_diagonal (lifted bb363/bb365), bucket_selected_not_done from LoopAt, bucket_assert_1006_passes (lifted bb411/bb417), and bucket_1006_from_loop. lake build +fn.mainSort.Buckets: 'Build completed successfully (6505 jobs).' Required check: 'check-task: mainSort: ok (L0)'. #print axioms on all four new theorems: [propext, Classical.choice, Quot.sound]. git status clean; origin/master...HEAD changes only projects/bzip2/bridge/fn/mainSort/Buckets.lean.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T15:40:04Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T15:40:04Z",
+    "kind": "work",
+    "nonce": "d9b8c5f2511b2ce5",
+    "spec": "cf031975f3fdd30b",
+    "spec_rev": "b9cabc879bfd7276e4a40e24f0007aa26d0e1b0a",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-compress/mainsort-buckets/e1",
