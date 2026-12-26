@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Verified the lifted isempty_RL (bzlib.c:138-144) at L3 against Bzip2.Oracle.Stream.Compress.State.rlEmpty. Proved termination within four blocks, unchanged memory, a zero-byte stack bound and the caller specification. Checked all three paths in Lean and re-read the C, Oracle and proof references. The required clean check returned \"check-task: isempty_RL: ok (L3)\". git status reported \"nothing to commit, working tree clean\" and git diff --stat origin/master...HEAD showed only the five allowed files.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T08:33:24Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T08:33:24Z",
+    "kind": "review",
+    "nonce": "d68a7cd4cf7cfab5",
+    "spec": "5cb05f36981a111d",
+    "spec_rev": "cce1ea6551e94112a6b987e63e11e3d183693178",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/isempty_RL/e1",
