@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 7,
+  "epoch": 8,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed bbe48b37: strengthened the suspended stream-end result and proved that BZ2_decompress CallPost supplies the live DState, verbosity, and CRC fields for the lifted wrapper end-of-stream CRC comparison. Checked: \"check-task: BZ2_decompress: ok (L3)\" and \"check-task: BZ2_bzDecompress: ok (L0)\". git status is clean; git diff --stat origin/master...HEAD contains only allowed paths.",
     "worker": "imlvts/corey-sol3"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T07:26:05Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T07:26:05Z",
+    "kind": "work",
+    "nonce": "9f5fa7b76df74b40",
+    "spec": "6dde31641ca3309a",
+    "spec_rev": "60cdc6e04f9caec73ba9271dace782465eda78d5",
+    "worker": "imlvts/corey-sol3"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzDecompress/e1",
