@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -24,7 +24,16 @@
     "summary": "fallbackSort stays at L0. This attempt adds proved theorems that the next one can build on. (1) fallbackQSort3, within this task's files: every loop lemma of Part.lean and Loop.lean now bounds its block count. The outer loop is bounded by 8 * phi + 2, phi being the sum of size^2 + 1 over the stack of ranges (push_bound, cont_bound). fallbackQSort3_run now also states k <= fuelBound = 8 * (2^30 * 2^30 + 1) + 3. The new Spec.lean exports Spec (what a caller may assume of E.call \"fallbackQSort3\", with the memory left given exactly) and entry_spec (entry meets Spec for fuel >= fuelBound). This clears the earlier blocker at blocksort.c:297. The record stays L1, with entry_spec added to theorems; no conclusion was weakened and no hypothesis added. (2) fallbackSort: Mem.lean (the ftab/ftabCopy memory model fs E m F C, and run_bb, the entry block for verb < 4); Radix.lean (loop_zero, loop_count, loop_copy, loop_cum for blocksort.c:231-234); Fill.lean (loop_fill for blocksort.c:236-241, with pos_lt and pos_ne); Phase1.lean (run_radix from the entry to bb94, and pos_surj/fmap_perm: fmap[0..nblock-1] is a permutation of 0..nblock-1). These are proved but not listed in theorems, because they are about Step.run from a label, not lifted/entry. Checked: sh -c 'projects/bzip2/bridge/check-task.sh fallbackQSort3 && projects/bzip2/bridge/check-task.sh fallbackSort' printed \"check-task: fallbackQSort3: ok (L1)\" and \"check-task: fallbackSort: ok (L0)\", exit 0. No sorry/admit under either directory. git status is clean, and git diff --stat origin/master...HEAD touches only fn/fallbackQSort3/*, fn/fallbackSort/*, results/fallbackQSort3.toml and results/fallbackSort.toml.",
     "worker": "imlvts/corey-trial2"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T11:26:12Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T11:26:12Z",
+    "kind": "work",
+    "nonce": "8642972c21434a7e",
+    "spec": "9f300fb07149915a",
+    "spec_rev": "cc568d3da798f6aa9c6a169a770d7ca96061f4fc",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/fallbackSort/e1",
