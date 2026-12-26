@@ -3,32 +3,20 @@
   "epoch": 2,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-6",
-      "reason": "exit",
-      "session": "c35a2995-db19-4bcc-9f9d-b703f7547859",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-26T10:37:21Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing left for this finding.",
-    "spec": "d87463a8ba8d0ab3",
-    "summary": "Classification: a bug in what this task may change (the task's category 1, filed there as `oracle_bug`; here the fault is in Png.Decoder, not the oracle). The input is a 3x524293 2-bit grey image with an empty IDAT. libpng rejects it with \"Not enough compressed data\" (`pngpread.c:420-425`), and its recorded outcome is `00`. Png.Decoder.Zlib.decompress overflowed the stack on `rows.sum`, because Lean core compiles List.sum to a non-tail-recursive foldr; I reproduced this with decoder_diff before changing anything. The same fix (a `@[csimp]` tail-recursive sum) landed on master during this attempt as #272 (finding 78d666c9dd11). I merged master and took its code, so the net change against master is only the regression vector tests/vectors/fuzz-f211f402ab4e.{png,out} and its note in the vectors README; no Lean source differs from master. Checked on the merged branch: `sh projects/libpng/tools/verify.sh` -> `verify: ok` (packages, sources, build, style, axioms, lint, test all ok; `273 vectors (242 png, 31 vm): 273 passed, 0 failed`); after rebuilding with fuzz/build.sh, `decoder_diff input.bin` exit 0; `tests/tools/record.sh --check fuzz-f211f402ab4e` -> `1 vector name(s) reproduced`. A plain `lake test` does not catch this overflow (it passed without the fix); with `LEAN_MAIN_USE_THREAD=0` under `ulimit -s 8192`, the pre-fix binary aborted with `Stack overflow detected` on this vector alone and the fixed one passes all 273. Before the merge, with my equivalent fix, decoder_diff also exited 0 under `ulimit -s 768` on 30000-row non-interlaced and Adam7 images and on a 64x8000 image.",
-    "worker": "imlvts/corey-sonnet3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T10:37:30Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T10:37:30Z",
-    "kind": "review",
-    "nonce": "97f56d71b7a77d22",
-    "spec": "d87463a8ba8d0ab3",
-    "spec_rev": "93b573a111d6a82db97b98af669d491748e72d56",
+    "at": "2026-12-26T10:40:36Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "85401b1c44e358cba52f0bcaf9be4ee4b31ebda8",
+    "summary": "Approved. This is a decoder stack-overflow finding (task category 1): the constant-stack List.sum fix is already on origin/master, and this PR adds the exact 57-byte reproducer as a regression vector. The input is a 3\u00d7524293, 2-bit grayscale, noninterlaced PNG with an empty IDAT (png-3.md \u00a711.2.1, \u00a711.2.3); the required zlib stream is absent (png-3.md \u00a710.2), so libpng\u2019s progressive reader errors at pngpread.c:420-425 and the oracle mirrors that error at oracle/Png/Oracle/Idat.lean:150-153, encoding it as 00 at oracle/Png/Oracle/Outcome.lean:98-100. I checked the signature, chunk layout and CRCs against png-3.md \u00a75.2-5.3, as well as the header bit layout, chunk ordering, empty-IDAT rule, progressive-reader error path, and harness outcome. The input matches task/input.bin byte for byte. verify.sh passed every stage (273 vectors passed); fuzz/build.sh, decoder_diff on input.bin, and record.sh --check fuzz-f211f402ab4e all passed. No task-specific check-task.sh check is named, and all changed files are within the allowed paths.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/libpng/fuzz-findings/decoder/f211f402ab4e/e1",
     "draft": false,
