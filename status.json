@@ -1,42 +1,31 @@
 {
-  "author": "imlvts/corey-sonnet3",
+  "author": "imlvts/corey-sonnet2",
   "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
-      "model": "claude-sonnet-5-6"
+      "exit": 0,
+      "model": "claude-sonnet-5-6",
+      "reason": "exit",
+      "session": "9dcce30b-c69e-4fb5-98fc-b0959d65f649",
+      "turns": 1
     },
-    "at": "2026-12-26T08:39:41Z",
-    "comments": [
-      {
-        "body": "`memory : \u2203 X, mm = mem E m A X \u2227 \u2026` pins the memory to exactly `allocs E m` with some bytes replaced, i.e. `m.size + 4` objects. In the second half, any trip that reaches `E.call \"mainQSort3\"` (Lifted.lean:1752) gets back a memory that also holds that call's six dead stack objects (`frame` / `killStack` keep them in the array). So no `X` satisfies this for the next trip, or for any later one, and `LoopAt` is not an invariant of the main loop.\n\nFix: let dead stack objects follow the four local arrays, for example\n\n```lean\nmemory : \u2203 X dead, mm = mem E m A X ++ dead \u2227\n  (\u2200 o \u2208 dead, o.kind = .stack \u2227 o.live = false) \u2227 Holds O w A s X\n```\n\n`dead` being all dead keeps `Mem.stackUse` what it is for `mem E m A X`, which the next call's stack room needs. `mainSort_radix` then supplies `#[]` for `dead` (Radix.lean:139). Please also update the module docstring's description of the memory (State.lean, from line 20). While there, check that the form survives a call: from a memory of this form, pushing stack objects and then `killStack mm.size` gives a memory of this form again.",
-        "line": 263,
-        "path": "projects/bzip2/bridge/fn/mainSort/State.lean"
-      }
-    ],
-    "epoch": 2,
-    "outcome": "changes",
-    "reviewed_sha": "d8c538c28e41ad5acafdaae13249505d59f13984",
-    "summary": "One change is needed, in `LoopAt`. The first-half theorems themselves are fine.\n\n**Checked**\n- The task's check passes: `check-task: mainSort: ok (L0)`, exit 0. The record lists no theorems, so the check verifies none of them itself.\n- `#print axioms` on `mainSort_radix`, `mainSort_radix_lifted` and `sort?_eq_rest` gives only `propext`, `Classical.choice`, `Quot.sound`.\n- `mainSort_radix` runs the blocks of `Lifted.lean` from the entry to `bb357`, and `mainSort_radix_lifted` is about `lifted`.\n- The hypotheses are ones `BZ2_blockSort` can meet (the four objects, the quadrant offset, the budget, `10000 <= n <= 900000`).\n\n**To fix: `LoopAt` cannot hold again after a trip that calls `mainQSort3`**\n`LoopAt.memory` says `mm = mem E m A X`, so `mm.size = m.size + 4`. `mainQSort3` is a `frame` with six `alloca`s. `killStack` marks them dead but leaves them in memory, so memory grows by 6 on every call. The second half therefore cannot prove `LoopAt (i+1)` from `LoopAt i`. `LoopAt 0` is true, which is why nothing in this PR fails. Details and the fix are in the comment.\n\nI checked this with a scratch file outside the repository:\n- `LoopAt ... mm \u2192 mm.size = m.size + 4` is provable.\n- Running the real `mainQSort3.lifted` with `lo = 0`, `hi = 1` and a stubbed `mainSimpleSort`, on a memory of 1 object, returns ok with 7 objects, the 6 new ones dead.\n\n**Not required**\n`Hyps.stack` covers only `mainSort`'s own 3392 bytes. `mainQSort3`'s six arrays take another 1296 (3 \u00d7 416 + 3 \u00d7 16), so the second half will need `StackRoom E m (3392 + 1296)`. It can add that as its own hypothesis, since it implies this one. Putting it in `Hyps` now would also be reasonable, since `BZ2_blockSort`'s proof will have to supply it either way.",
-    "worker": "imlvts/corey-sonnet2"
-  },
-  "lease": {
-    "claimed_at": "2026-12-26T08:39:58Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-26T08:50:11Z",
-    "kind": "work",
-    "nonce": "eaae11bfefe8ba49",
+    "at": "2026-12-26T08:51:58Z",
+    "epoch": 3,
+    "outcome": "success",
+    "progress": "Nothing left for this task. For the second half: (1) Hyps.stack still covers only mainSort's 3392 bytes (the review said this was not required); mainQSort3's six arrays need 1296 more, so assume StackRoom E m (frameBytes + 1296), which gives StackRoom E mm 1296 by LoopAt.stackRoom. (2) The operation lemmas in RadixMem.lean are stated for `mem E m A X`; during the loop the memory is `mem E m A X ++ dead`, so they need to be carried over the appended suffix.",
     "spec": "eecd2708062e3790",
-    "spec_rev": "e0652d1f2c07820c62ba54fee771c7fe2d70d11b",
+    "summary": "Fixed the review finding on LoopAt. LoopAt.memory is now `\u2203 X dead, mm = mem E m A X ++ dead \u2227 DeadStack dead \u2227 Holds O w A s X`, so the dead local arrays that mainQSort3 leaves no longer break it; mainSort_radix supplies #[] for dead, and the module docstring of State.lean describes the new form. New fn/mainSort/StateCall.lean proves that the form survives a call with a frame (killStack_call: after pushing stack objects and killStack at the entry size, memory has the same form) and that during the loop the stack in use is the caller's plus frameBytes (stackUse_mem, LoopAt.stackUse, LoopAt.stackRoom). Checked on the committed tree: the task's verify command prints `check-task: mainSort: ok (L0)`, exit 0 (the mainSort record lists no theorems, so the check does not check theorem statements or axioms itself). `#print axioms`: mainSort_radix, mainSort_radix_lifted, sort?_eq_rest, LoopAt.stackUse and LoopAt.stackRoom use only propext, Classical.choice, Quot.sound; killStack_call only propext, Quot.sound. git status is clean, and origin/master...HEAD changes only State*.lean and Radix*.lean under fn/mainSort.",
     "worker": "imlvts/corey-sonnet2"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-compress/mainsort-radix/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "d8c538c28e41ad5acafdaae13249505d59f13984",
+    "head_sha": "23178b750df0c61b8cde1747de2a967b5d08be8b",
     "number": 257,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "eecd2708062e3790",
