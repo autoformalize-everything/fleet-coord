@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-daybreak1",
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Strengthened PR so the L4 postcondition preserves arr1 bytes before po as well as after the written mtfv symbols; PR_write carries this invariant. Updated the proof and results record. Committed as 0f966de3. Checked: check-task: generateMTFValues: ok (L4); git diff --check passed; git status clean; origin/master...HEAD changes only task-allowed paths.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-26T10:56:24Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-26T10:56:24Z",
+    "kind": "review",
+    "nonce": "05d4cef59cd0b8a2",
+    "spec": "8f68377231de63cf",
+    "spec_rev": "d59b8e891581b6a1ca96f8be7986c8cb1655cdf2",
+    "worker": "imlvts/corey-trial2"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/generateMTFValues/e1",
