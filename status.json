@@ -2,21 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 3,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-27T17:31:14Z",
-    "comments": [],
+    "at": "2026-12-27T17:31:22Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "1654cb176f5158dbdedf0cacaf6b925b18b43365",
-    "summary": "The required check passes: `check-task: BZ2_bzerror: ok (L2)`. The top theorem runs the generated lift of BZ2_bzerror, applies Bzip2.Oracle.Stdio.bzerror itself, proves termination after one block, and gives the exact four-byte store and returned error string. The index bound comes from the read and write handle representations. The recorded preconditions cover the theorem's assumptions and can be met by callers; the example constructs a read-open case. The L2 level and stated blockers are accurate. The repository remains unchanged.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "1654cb176f5158dbdedf0cacaf6b925b18b43365",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzerror/e1",
     "draft": false,
