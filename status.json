@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Verified BZ2_bzCompress at L4 with termination, using the proved handle_compress and isempty_RL contracts. The proof refines Bzip2.Oracle.Stream.Compress.step for every action and mode, covers pointer errors separately, preserves the next state and teardown fields, and proves ValidCompression at stream end. The requested reviewer run printed \"checking: BZ2_bzCompress\" and \"check-task: BZ2_bzCompress: ok (L4)\". The executable examples passed at 5312 stack bytes and confirmed Stop.stack at 5296. git diff --check passed, git diff --stat origin/master...HEAD showed only the allowed function and result files, and git status reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T23:34:40Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T23:34:40Z",
+    "kind": "review",
+    "nonce": "1b248a80723f26d0",
+    "spec": "9bb5dc06f56be5af",
+    "spec_rev": "94c125494552e88686fce375e98b4d0fbad124f8",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzCompress/e1",
