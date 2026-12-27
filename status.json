@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-daybreak1",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -25,7 +25,16 @@
     "summary": "The proof is right and L3 is the level proved. I ask for one change, to the wording of `preconditions` in results/BZ2_bzopen.toml. No Lean needs to change.\n\n**Check.** `projects/bzip2/bridge/check-task.sh BZ2_bzopen` passes: `check-task: BZ2_bzopen: ok (L3)`, about 6 minutes.\n\n**What I checked beyond it**\n- **The C function:** the theorems are about `lifted` and `entry` of the generated Lifted.lean, whose one block calls `bzopen_or_bzdopen(path, -1, mode, 0)`, as bzlib.c:1463-1468 does.\n- **L2 and L3:** the statement applies `Bzip2.Oracle.Stdio.bzopen` itself. The only hypothesis about the library callee is `bzopen_or_bzdopen.Spec` on `E.call \"bzopen_or_bzdopen\"`, at the length of the caller's mode string, so no mode string is excluded.\n- **Real callers:** `Pre` is the callee's own, with fd -1 and open_mode 0. It covers null and empty paths, a null mode, failed opens and failed allocations. I found nothing in it that a real caller cannot meet.\n- **`terminates = true`:** justified. The run returns for every fuel from 1 block up.\n- **Stack:** 5040 is 0 of its own plus the callee's 5040. Example.lean returns with 5040 bytes and stops with `Stop.stack` at 5024.\n- **`blocked`:** true. No file under proofs/ mentions `bzopen`, `bzdopen` or `openMode`; the theorems in proofs/Bzip2/Proofs/Stdio.lean are not about this call.\n- **Files:** only paths the task allows are changed, and Lifted.lean is not among them.\n\n**What to change.** The task and the review rules ask for every assumption in words. The entry for `Pre` omits that the strings are apart from the C library's memory and that the standard stream holds the host's file. It also misstates when the conditions apply. The fuel bound of `entry_spec` is not listed. The two comments give the text I expect.\n\n**Optional, not requested:** `BZ2_bzopen_refines` could state `k = 1` instead of `\u2203 k`, since the proof gives it.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T16:33:11Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T16:33:11Z",
+    "kind": "work",
+    "nonce": "3769f1548b5f0c7b",
+    "spec": "9187de038e782b6f",
+    "spec_rev": "7b9bc967e43cb26f47b1bd139887945f595e9922",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzopen/e1",
