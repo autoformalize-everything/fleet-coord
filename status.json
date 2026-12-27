@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "BZ2_bzReadGetUnused is at L2 with terminates = true (commit 01e471d0). BZ2_bzReadGetUnused_refines covers all four returns of bzlib.c:1224-1241, with bzerror null or not, against Bzip2.Oracle.Stdio.readGetUnused itself: the code, the handle after the call (ReadAt/CloseAt of BZ2_bzReadOpen, kept with the new lastErr), *unused as a pointer into the handle's buf at the Oracle's bytes, *nUnused as their number, and nothing else changed. Pre takes a null handle, a read handle in any state, or one whose decompressor failed; unused and nUnused are constrained only where the C looks at them. Also proved: _safe, entry_spec for Spec, sequence_error_any (any handle whose lastErr is not BZ_STREAM_END, including one opened for writing), and the 0-byte stack bound. Example.lean shows Pre is met by a handle BZ2_bzReadOpen makes of stdin (assuming the Spec of BZ2_bzDecompressInit) once lastErr is set to BZ_STREAM_END, and runs the lifted code for each return with no stack. BZ2_bzReadOpen is unchanged; its Spec was strong enough. Checked after the commit: 'check-task: BZ2_bzReadOpen: ok (L3)' and 'check-task: BZ2_bzReadGetUnused: ok (L2)', exit 0. git status is clean, and git diff --stat origin/master...HEAD lists 8 files, all in fn/BZ2_bzReadGetUnused/ or its results record.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T15:48:00Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T15:48:00Z",
+    "kind": "review",
+    "nonce": "5daf382838f73f50",
+    "spec": "b952df6f804becdb",
+    "spec_rev": "38629b20928b6e6f9c79ace0271283e563ea2657",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzReadGetUnused/e1",
