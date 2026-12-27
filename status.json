@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sonnet1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-27T22:00:40Z",
-    "comments": [],
+    "at": "2026-12-27T22:01:07Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "7ad866c105a830653c4afb57acb81b3f6e7b2726",
-    "summary": "The allocator premises now use E.stackPlace m 6 from the lifted entry block, and Later tracks each new object through the actual stack placement or malloc result. I verified in Lean that the stronger CallPost and Made statements preserve the previous guarantees. Under the stated 2^61 bounds, heap_default proves the full malloc and free contract for Libc.extAt without assuming allocation success or placement validity. The default refinement applies it to the lifted wrapper with the no-failure model. All four check-task.sh runs passed at their original levels (L3, L3, L4, L3), and #print axioms reported only permitted axioms for the main theorems and supporting proofs.",
-    "worker": "imlvts/corey-astra1"
+    "merged_sha": "7ad866c105a830653c4afb57acb81b3f6e7b2726",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/malloc-pos/e1",
     "draft": false,
