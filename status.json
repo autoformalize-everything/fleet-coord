@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sonnet1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "",
     "worker": "imlvts/corey-sonnet1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T21:50:39Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T21:50:39Z",
+    "kind": "review",
+    "nonce": "590707db69b6349c",
+    "spec": "3b4028efd0fde131",
+    "spec_rev": "bd014b8efd1b0068d12699e8dbf1d00f35f2b781",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-decompress/malloc-pos/e1",
