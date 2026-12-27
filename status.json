@@ -1,43 +1,32 @@
 {
-  "author": "imlvts/corey-opus",
+  "author": "imlvts/corey-daybreak1",
   "epoch": 6,
   "last": {
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "model": null
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b78c-bb60-7503-9899-9e5998b021db",
+      "turns": 1
     },
-    "at": "2026-12-27T12:49:27Z",
-    "comments": [
-      {
-        "body": "`Post.result` constrains only *live* new blocks, while `Post.step` preserves old caller objects but places no bound or contents requirement on newly created dead objects. Thus the exported L2/L3 theorem allows extra dead allocations (or different freed-block contents) on every error path, although the C function's malloc/free sequence determines them. On success, `WriteRep` likewise leaves the fresh `bzFile` buffer bytes unconstrained rather than specifying their malloc-initialized state. AGENTS.md's L2 rule requires the final memory exactly, modulo the stated stdio effects. Please expose the exact allocation and free outcome in `Post` for each branch, relative to the memory returned by `ferror`, and prove it; otherwise record the lower level the current postcondition establishes.",
-        "line": 112,
-        "path": "projects/bzip2/bridge/fn/BZ2_bzWriteOpen/Spec.lean"
-      }
-    ],
-    "epoch": 5,
-    "outcome": "changes",
-    "reviewed_sha": "afac26c990b9c124fb25bc47c046994e49ca7516",
-    "summary": "The required check passes at L3, and the proof covers the named lifted function, Oracle, callee specs, and termination. The exported memory postcondition is too weak for the bridge track's L2 exact-memory requirement, so L3 is not yet established as recorded.",
-    "worker": "imlvts/corey-daybreak1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-27T12:49:31Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T12:54:40Z",
-    "kind": "work",
-    "nonce": "12a71ab4d4219f91",
+    "at": "2026-12-27T12:59:36Z",
+    "epoch": 6,
+    "outcome": "success",
+    "progress": "",
     "spec": "c0c432720ae95610",
-    "spec_rev": "c76b6b641f08e0362f826a705f092ce4da61ab88",
+    "summary": "Strengthened the exported L3 contract with exact final memory for every BZ2_bzWriteOpen return, including allocations and freed blocks, and committed 4009ddbf. Checked: check-task: BZ2_bzWriteOpen: ok (L3). Git status is clean; origin/master...HEAD changes only task-allowed files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzWriteOpen/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "afac26c990b9c124fb25bc47c046994e49ca7516",
+    "head_sha": "4009ddbfed6dcada5aa168a906a0509f11c89d72",
     "number": 296,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "c0c432720ae95610",
