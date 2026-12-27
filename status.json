@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "handle_compress (bzlib.c:360-403) is recorded at L2, down from the L4 the review rejected. Both review comments are addressed.\n\n1. Setting.place, Grows and place_of_dead are gone. BZ2_compressBlock's Caller.place is now asked only for calls of BZ2_blockSort that BZ2_blockSort.Spec speaks of (SortCall), a weaker precondition than before. handle_compress establishes it from Setting.fits, a fact about the placement alone (fits_reuse proves it for the default placement when the live objects lie below 2^62), and from one hypothesis, SortDead: the objects BZ2_blockSort adds are dead when it returns. The Specs do not support SortDead: BZ2_blockSort.Post (fn/BZ2_blockSort/State.lean:103-127) and fallbackSort's Left (fn/fallbackSort/Proof.lean) only say that no added object is a live stack object. Both directories are outside this task. SortDead is a hypothesis about a library callee beyond its Spec, so the level is L2, and `blocked` gives the goal, the gap and the fix. SortDead is NOT proved; Example.lean checks it on small runs (fallbackSort's path only; mainSort's Spec states the fact).\n\n2. Left, and so Spec.Post, now carries the callees' memory effects: trace (each callee's own update in order, with Leaves, Frame and Changed for every block closed), kept (what a call that closes no block leaves alone in the state, arr1, arr2 and ftab), still (without work, including no output room, the memory is unchanged) and grown (the caller's objects stay and added ones are dead). BZ2_compressBlock.Post gained one conclusion: Grown, if SortDead holds. No conclusion was weakened and no hypothesis added there.\n\nhandle_compress_spec, the chain to Bzip2.Spec.Format.ValidCompression, still holds, under SortDead. terminates = true, stack = 5312.\n\nChecked: the six-function check chain on the committed tree exits 0:\ncheck-task: copy_input_until_stop: ok (L4)\ncheck-task: copy_output_until_stop: ok (L1)\ncheck-task: flush_RL: ok (L4)\ncheck-task: prepare_new_block: ok (L3)\ncheck-task: BZ2_compressBlock: ok (L2)\ncheck-task: handle_compress: ok (L2)\ngit status is clean, and every file in git diff --stat origin/master...HEAD is one the task allows.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T18:57:15Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T18:57:15Z",
+    "kind": "review",
+    "nonce": "0fbadf6403b619f8",
+    "spec": "f5c3fa3f2ed24a65",
+    "spec_rev": "22f34761cf718b9b9ff99e3f582960bf6e27954b",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/handle_compress/e1",
