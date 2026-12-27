@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed a6ab68cb: recorded handle_compress at L0 because its conditional L2 proof needs an extra stack-placement premise, and proved a counterexample to deriving that premise from stack capacity. Checked: 'Build completed successfully (6377 jobs)' for fn.handle_compress.PlacementGap; the required combined check reported 'check-task: copy_input_until_stop: ok (L4)', 'check-task: copy_output_until_stop: ok (L1)', 'check-task: flush_RL: ok (L4)', and 'check-task: prepare_new_block: ok (L3)'. TOML parsed, git diff --check passed, and all 27 changed files are allowed with a clean status.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T19:22:50Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T19:22:50Z",
+    "kind": "work",
+    "nonce": "6bd46fbd4707b76f",
+    "spec": "f5c3fa3f2ed24a65",
+    "spec_rev": "22f34761cf718b9b9ff99e3f582960bf6e27954b",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/handle_compress/e1",
