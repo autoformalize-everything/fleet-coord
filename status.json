@@ -2,21 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 10,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-27T23:38:52Z",
-    "comments": [],
+    "at": "2026-12-27T23:39:00Z",
+    "by": "admin",
     "epoch": 10,
-    "outcome": "approve",
-    "reviewed_sha": "4ea5f98d6e607128b3a41a9d056568c4abfb5c17",
-    "summary": "The L3 theorem runs the lifted BZ2_bzRead, applies the named Oracle read, uses both callees through their Specs, proves termination and the required return, buffer, and handle properties. The recorded preconditions and L4 blocker match the proof. All seven required check-task checks passed.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "4ea5f98d6e607128b3a41a9d056568c4abfb5c17",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzRead/e1",
     "draft": false,
