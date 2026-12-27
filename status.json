@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 10,
+  "epoch": 11,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed a5871755: proved empty_nonfirst_final_from_zbits and empty_nonfirst_final_to_trailer, showing the lifted empty nonfirst final path reaches the trailer writer after the exact zbits pointer store. Checked: Build completed successfully (6589 jobs); check-task: BZ2_blockSort: ok (L4); check-task: generateMTFValues: ok (L4); check-task: sendMTFValues: ok (L4); check-task: BZ2_compressBlock: ok (L0). Git status is clean; git diff --stat origin/master...HEAD lists six allowed BZ2_compressBlock files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T01:42:56Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T01:42:56Z",
+    "kind": "work",
+    "nonce": "5304bfe3dad08a5a",
+    "spec": "dc57c69191ee66b1",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_compressBlock/e1",
