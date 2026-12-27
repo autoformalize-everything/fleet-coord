@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "effort": "high",
@@ -29,7 +29,16 @@
     "summary": "The review of e5 is right, and it cannot be fixed inside this task's files. BZ2_decompress's Spec asks for the block arrays' allocations (CallEnv.alloc) with its local `pos` at every address, though alloca puts it at one. New file fn/BZ2_bzRead/DefaultMalloc.lean proves that, when the Oracle's next allocation succeeds, no call from the stream's header has a reading (Reads) with a malloc that places above every live object (no_reading_above; above_fresh shows Libc.malloc is one) nor with one that does not look at stack addresses (no_reading_blind). So the first read of an ordinary handle cannot meet BZ2_bzDecompress's precondition with such a malloc. The record of BZ2_bzRead goes from L3 to L2, with the clause in `blocked` and the fix in `followups`; its Spec.lean and Contract.lean docs and the allocator item in BZ2_bzDecompress's record say the same. The theorems about BZ2_bzRead are unchanged. Checked: the task's whole check command exits 0 on the committed tree: `check-task: BZ2_bzReadOpen: ok (L3)`, `BZ2_bzDecompress: ok (L3)`, `myfeof: ok (L2)`, `BZ2_bzRead: ok (L2)`. The two new theorems rest only on propext, Classical.choice and Quot.sound. git status is clean and every changed file is one the task allows.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T22:02:23Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T22:02:23Z",
+    "kind": "work",
+    "nonce": "cc2095ca6a7ec87e",
+    "spec": "80ba344d9a03d7a8",
+    "spec_rev": "268050ef45c9eee95f2277fb0276f3ebe6593dc8",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzRead/e1",
