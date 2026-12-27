@@ -1,19 +1,43 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-27T11:16:39Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T11:21:48Z",
-    "kind": "work",
-    "nonce": "791b2717bf18ef5f",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b737-b49d-7c11-9a41-f73a49ba7308",
+      "turns": 1
+    },
+    "at": "2026-12-27T11:22:18Z",
+    "debug": {
+      "detail": "The completed stack theorem establishes only the resource bound. The all-path functional proof, including the 0-to-5000-byte copy and allocation and initializer outcomes, remains open.",
+      "kind": "task",
+      "verify_log": "check-task: BZ2_bzReadOpen: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "Prove termination and no undefined behavior on all ordinary return paths for L1; then define ReadRep, prove Oracle refinement and compose the BZ2_bzDecompressInit spec for L2/L3.",
     "spec": "9ca461fdcbb086ff",
-    "spec_rev": "60827611e43f8eafe0154d5e6872e722995fc495",
+    "summary": "Committed 54946942: proved the zero-byte stack bound for BZ2_bzReadOpen on arbitrary inputs and added a zero-stack null-file run. Reviewer check: 'check-task: BZ2_bzReadOpen: ok (L0)'. Git status is clean; the three changed files are within the allowed paths.",
     "worker": "imlvts/corey-daybreak1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/BZ2_bzReadOpen/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "549469429a1c890f0d052b154047d4ca9594beb2",
+    "number": 297,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "9ca461fdcbb086ff",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/297"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_bzReadOpen",
