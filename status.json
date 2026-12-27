@@ -3,32 +3,31 @@
   "epoch": 21,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-6",
-      "reason": "exit",
-      "session": "bffb4d47-af40-485b-9ab3-c81dda587ca0",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-27T11:47:36Z",
-    "epoch": 20,
-    "outcome": "success",
-    "progress": "L3 and L4 are left. L3 needs bsPutUInt32 to export a Spec at L2. It is at L1 with no Spec.lean, trial/oracle-map.tsv gives it the Oracle function writeUInt32, and its directory is outside this task's files. This proof assumes PutUInt32 of it instead (Writes.lean), which putUInt32_entry proves of the lifted bsPutUInt32. With a Spec, putUInt32_call and the statements that name PutUInt32 change, and the record can list its eight callees in uses. BZ2_compressBlock_spec is already chained to the Spec, so L4 should then follow. Two preconditions to know about: verbosity < 2, as the callees' Specs need, and Caller.place, that the stack array yy of generateMTFValues lies in the address space. The second cannot be derived yet, because BZ2_blockSort's Spec says nothing of the dead stack objects it leaves.",
-    "spec": "dc57c69191ee66b1",
-    "summary": "BZ2_compressBlock is proved at L2 (it was L0). BZ2_compressBlock_refines: from Rep, Inv, s->state = BZ_S_INPUT, StackRoom E m 5312 and the caller's facts (Caller), the lifted function returns within 13 blocks, without undefined behaviour, and leaves what Bzip2.Oracle.Stream.Compress.Block.closeBlock returns, for any is_last_block byte, an empty or full block, and the first or a later block. It also says which of the caller's objects are unchanged. BZ2_compressBlock_spec chains this to Bzip2.Spec.Format.bits. Spec.lean exports Spec, with entry_spec. After.lean gives the caller Rep and Inv of State.compressBlock back once it has set s->state. Example.lean runs the lifted code on ten cases against closeBlock and shows that 5312 bytes of stack are enough and 5296 are not. L3 is not reached, because bsPutUInt32 has no Spec (see progress), and the record says so. Checked: the four check-task runs in the task's order, exit 0: check-task: BZ2_blockSort: ok (L4) / check-task: generateMTFValues: ok (L4) / check-task: sendMTFValues: ok (L4) / check-task: BZ2_compressBlock: ok (L2). BZ2_bzCompressInit.Proof and copy_input_until_stop.Caller, which import this state, still build. git diff --stat origin/master...HEAD lists only fn/BZ2_compressBlock/* and results/BZ2_compressBlock.toml, and git status is clean. No callee's Spec was changed.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-27T12:10:30Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T12:15:39Z",
-    "kind": "review",
-    "nonce": "2cfd932c48e42434",
-    "spec": "dc57c69191ee66b1",
-    "spec_rev": "60827611e43f8eafe0154d5e6872e722995fc495",
+    "at": "2026-12-27T12:17:22Z",
+    "comments": [
+      {
+        "body": "For `last = true` this field is vacuous, so `BZ2_compressBlock_refines` does not relate the C post-call `bsBuff`/`bsLive` to `Closed.bits`. The task explicitly requires that part of the EState-to-Oracle bridge for both last-block values. This matters concretely: `bsFinishWrite` can leave a negative `bsLive` after padding (`compress.c:48-53` and its proved `after`), while `closeBlock` returns an empty `bits` value. Give a faithful, explicit last-block buffer relation and prove it, or lower the recorded level and describe this mismatch as the blocker; the current L2 claim cannot omit it.",
+        "line": 38,
+        "path": "projects/bzip2/bridge/fn/BZ2_compressBlock/Closed.lean"
+      },
+      {
+        "body": "Bridge AGENTS.md requires an L2 theorem to give the post-run memory exactly, including what is unchanged. `Leaves` fixes selected EState and zbits fields, while `Frame.other` excludes the whole EState, arr1, arr2, and ftab objects; `Frame.clean` only constrains the kind of ftab bytes. Thus the theorem leaves the rest of these objects unconstrained, even though the run mutates them. Provide an exact post-memory description (including unchanged bytes and scratch writes), using sufficiently strong callee specs where permitted, or record only the level supported by this partial postcondition.",
+        "line": 49,
+        "path": "projects/bzip2/bridge/fn/BZ2_compressBlock/Closed.lean"
+      }
+    ],
+    "epoch": 21,
+    "outcome": "changes",
+    "reviewed_sha": "6f3762037bbf39376fedd92d58b14c318f48e981",
+    "summary": "The required check passes with --no-rebuild (L2). The theorem runs the lifted BZ2_compressBlock and proves return, and the L3 blocker concerning bsPutUInt32 is accurate. The claimed L2 bridge is incomplete in two respects required by the task and bridge rules. Strengthen the postcondition and proof, or record the lower level actually established with a precise blocker.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_compressBlock/e1",
     "draft": false,
@@ -40,7 +39,7 @@
     "spec": "dc57c69191ee66b1",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/295"
   },
-  "rounds": 0,
+  "rounds": 1,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_compressBlock",
   "v": 1
