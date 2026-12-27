@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 10,
+  "epoch": 11,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed ddee14b0: proved that initialization and the wrapper window stores preserve a separate destLen object and its bb27 load. Level remains L0. Checked: focused Input build reported \"Build completed successfully (6419 jobs)\"; lift reported \"lift_llvm: 1 file(s) ok\"; TOML parsed, git diff --check passed, git status was clean, and git diff --stat origin/master...HEAD listed only allowed paths. The required combined check reported \"check-task: default_bzfree: ok (L1)\" before the BZ2_decompress rebuild was stopped after about two minutes.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T01:57:55Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T01:57:55Z",
+    "kind": "work",
+    "nonce": "28a10c02b9307085",
+    "spec": "0eb4e2ef0220bbd5",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffDecompress/e1",
