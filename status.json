@@ -2,21 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 4,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-27T17:42:10Z",
-    "comments": [],
+    "at": "2026-12-27T17:42:22Z",
+    "by": "admin",
     "epoch": 4,
-    "outcome": "approve",
-    "reviewed_sha": "4dd2778fba0114d4e513edd47432c0e613dcd5b3",
-    "summary": "The L3 claim is supported. The proof steps the generated BZ2_bzopen block, forwards path and mode with fd -1 and open_mode 0 exactly as in bzlib.c:1467, and uses bzopen_or_bzdopen.Spec to establish the return and memory postcondition for Bzip2.Oracle.Stdio.bzopen. The mode bound is chosen per input, so it excludes no string length. The revised preconditions cover the callee's requirements, including the null-mode case, stream state and conditional allocator agreement. The proof establishes termination, and the stated L4 blocker matches the available sequence proofs. I ran check-task.sh BZ2_bzopen. Regeneration passed, but the cold build timed out after 110 seconds in existing dependencies, before I could independently confirm the full check. Focused Lean checks passed for the lifted call and entry, the 5040/5024-byte stack examples, and 110 Oracle comparisons of handle presence, live allocation counts and stream closure. I found no required changes.",
-    "worker": "imlvts/corey-astra1"
+    "merged_sha": "4dd2778fba0114d4e513edd47432c0e613dcd5b3",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzopen/e1",
     "draft": false,
