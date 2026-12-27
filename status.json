@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sonnet3",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-27T22:02:43Z",
-    "comments": [],
+    "at": "2026-12-27T22:03:00Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "55cf81f215ff58894da45597dd61ff4294a9d088",
-    "summary": "The new Left.dead and Post.dead conclusions cover every object added after the caller memory on all sort paths, and both flow through the existing lifted-function theorems and Specs. No hypotheses were added or conclusions weakened; the records describe the change. The four task checks pass at their prior levels (L4, L4, L4, L2). #print axioms for the main fallbackSort and BZ2_blockSort theorems and entry specs reports only propext, Classical.choice, and Quot.sound.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "55cf81f215ff58894da45597dd61ff4294a9d088",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-compress/sort-dead/e1",
     "draft": false,
