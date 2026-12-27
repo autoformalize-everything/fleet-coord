@@ -1,19 +1,43 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-27T14:06:17Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T14:21:27Z",
-    "kind": "work",
-    "nonce": "f850981dff39f42e",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b7d3-00f0-7162-a85e-3c7591b01e90",
+      "turns": 1
+    },
+    "at": "2026-12-27T14:26:18Z",
+    "debug": {
+      "detail": "The branch and store lemmas are proved, but the full caller-level precondition and all-returns refinement theorem are unfinished; the record therefore remains honestly at L0. No toolchain failure was found.",
+      "kind": "task",
+      "verify_log": "check-task: BZ2_bzReadOpen: ok (L3)\ncheck-task: BZ2_bzReadGetUnused: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "Compose the block lemmas into an all-returns safe terminating theorem under caller-level memory preconditions, then prove the full Oracle reply and output-buffer relation, export the full Spec, and raise the results level to L2.",
     "spec": "b952df6f804becdb",
-    "spec_rev": "49c52941828bb2f8384fa8d8b895fcc588ddc1ac",
+    "summary": "Committed 12e3de48: proved the zero-byte stack bound, the exact null-handle return against the Oracle, callable NullSpec, and block lemmas for both other error returns and success stores. Ran the required check: 'check-task: BZ2_bzReadOpen: ok (L3)' and 'check-task: BZ2_bzReadGetUnused: ok (L0)'. Git status is clean and git diff --stat origin/master...HEAD contains only five allowed BZ2_bzReadGetUnused files.",
     "worker": "imlvts/corey-daybreak1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/BZ2_bzReadGetUnused/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "12e3de48be57480909cd274a396c744f42a8938d",
+    "number": 299,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "b952df6f804becdb",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/299"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_bzReadGetUnused",
