@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet3",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-27T21:21:36Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T21:41:46Z",
-    "kind": "work",
-    "nonce": "d83e70443f5d315e",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-6",
+      "reason": "exit",
+      "session": "b341731b-bc63-4004-9990-1aa00a2d1734",
+      "turns": 1
+    },
+    "at": "2026-12-27T21:45:47Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "0947600676be8382",
-    "spec_rev": "bd014b8efd1b0068d12699e8dbf1d00f35f2b781",
+    "summary": "Both new conclusions are proved. `fallbackSort.Left` (so `fallbackSort_refines`, `_correct`, `_run` and `Spec`) and `BZ2_blockSort.Post` (so `BZ2_blockSort_refines`, `_correct` and `Spec`, on all paths) have a new field `dead : \u2200 b o, m.size \u2264 b \u2192 m'[b]? = some o \u2192 o.live = false`. No hypothesis of a listed theorem was added and no conclusion weakened. The internal states `St` and `Held` carry the matching invariant. `mainSort.Returned.memory` and `fallbackQSort3.Spec` gave what was needed of the callees, so `mainSort` and `BZ2_compressBlock` are unchanged. Both records say in words what is new.\n\nChecked: the task's verify command (the four check-task.sh runs) exited 0 with `check-task: fallbackSort: ok (L4)`, `check-task: mainSort: ok (L4)`, `check-task: BZ2_blockSort: ok (L4)`, `check-task: BZ2_compressBlock: ok (L2)`; each level equals the one in origin/master's record. `#print axioms` on fallbackSort_refines, _correct, _safe, _run, entry_spec and BZ2_blockSort_refines, _correct, _safe, entry_spec gives [propext, Classical.choice, Quot.sound] for each. git status is clean and `git diff --stat origin/master...HEAD` lists 9 files, all under fn/fallbackSort, fn/BZ2_blockSort and their two records.\n\nNot checked: the consumer `Grown.lean` (`SortDead`, `SortCall.grown`). It is not in the refs available in this worktree (the local handle_compress/e1 branch has no such file), so the statement follows TASK.md's wording.",
     "worker": "imlvts/corey-sonnet3"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/bridge-compress/sort-dead/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "55cf81f215ff58894da45597dd61ff4294a9d088",
+    "number": 306,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "0947600676be8382",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/306"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/bridge-compress/sort-dead",
