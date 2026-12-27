@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 8c669cfd: valid_prefix proves the lifted valid-parameter entry path reaches bb20 with a fresh stack stream; stack_stream_pre proves the three null callback stores establish BZ2_bzDecompressInit.StreamPre. Checks: lake build +fn.BZ2_bzBuffToBuffDecompress.Prelude reported 'Build completed successfully (6387 jobs)'; lake build +fn.BZ2_bzBuffToBuffDecompress.Init reported 'Build completed successfully (6421 jobs)'; required combined check reported 'check-task: default_bzfree: ok (L1)' before the time cap. Result TOML parsed; git diff --check passed; git status is clean and all 11 changed files versus origin/master are allowed.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T00:26:35Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T00:26:35Z",
+    "kind": "work",
+    "nonce": "becb55ab477c01a6",
+    "spec": "0eb4e2ef0220bbd5",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffDecompress/e1",
