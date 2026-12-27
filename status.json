@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed bfd4b5ec: proved BZ2_bzerror exact one-block return and memory effect, L1 safety and termination, a caller contract, zero stack bound, and a concrete example. Checked with sh -c 'projects/bzip2/bridge/check-task.sh BZ2_bzerror': \"check-task: BZ2_bzerror: ok (L1)\". Git status is clean; origin/master...HEAD changes only the five allowed files.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T16:41:01Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T16:41:01Z",
+    "kind": "work",
+    "nonce": "e87e2b922e3ec961",
+    "spec": "86e969d539e86779",
+    "spec_rev": "7b9bc967e43cb26f47b1bd139887945f595e9922",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzerror/e1",
