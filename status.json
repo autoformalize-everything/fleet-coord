@@ -3,24 +3,21 @@
   "epoch": 9,
   "failed_at": "2026-12-27T22:53:28Z",
   "last": {
-    "at": "2026-12-27T22:53:28Z",
-    "by": "admin",
-    "epoch": 8,
-    "outcome": "expired",
-    "reason": "no heartbeat",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-27T23:03:59Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T23:14:09Z",
-    "kind": "review",
-    "nonce": "49d0cc3b43d55a5e",
-    "spec": "fa6104b7d182bbba",
-    "spec_rev": "4884aaa2d34ee8a2f0876b6484e1d8a1879c5e33",
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "model": null
+    },
+    "at": "2026-12-27T23:15:19Z",
+    "comments": [],
+    "epoch": 9,
+    "outcome": "approve",
+    "reviewed_sha": "39c937416ca1023675b62ff4c63068ed78b20190",
+    "summary": "The change proves the named lifted handle_compress against State.handleCompress, uses the six recorded callee Specs, derives the former SortDead fact from BZ2_blockSort.Post.dead, and chains the Oracle result to ValidCompression for L4. Its stack placement premise is the task's permitted address condition and is included in Spec; the other stated preconditions match the theorem and are feasible for the library's callers. The proof establishes return, and all five required check-task checks passed: handle_compress (L4), BZ2_compressBlock (L2), BZ2_bzCompressInit (L2), BZ2_bzWriteOpen (L3), and copy_input_until_stop (L4).",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/handle_compress/e1",
     "draft": false,
