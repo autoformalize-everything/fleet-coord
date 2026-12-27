@@ -2,21 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-27T17:38:48Z",
-    "comments": [],
+    "at": "2026-12-27T17:38:59Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "94aa1223feca42c32c7a3be587d39d924b5a8553",
-    "summary": "The task check passed at L3. The proof follows the lifted call at bzlib.c:1476, establishes the exact preconditions of bzopen_or_bzdopen.Spec, and relates the returned pointer and memory directly to Bzip2.Oracle.Stdio.bzdopen. The arbitrary length bound covers every finite mode string, and null mode and every 32-bit descriptor are included. The record accounts for the assumptions, termination, the 5040-byte stack bound and the absence of an L4 theorem.\n\nOne optional example has a limitation. I verified in Lean that the callee premise of Example.lean:57\u201358 is impossible under on_model\u2019s other hypotheses. The bare libc environment returns UB for bzopen_or_bzdopen. Using the dispatcher from env in that theorem would make the example useful. This does not affect the recorded theorems or the required stack examples, which run the lifted helper with 5040 and 5024 bytes.",
-    "worker": "imlvts/corey-astra1"
+    "merged_sha": "94aa1223feca42c32c7a3be587d39d924b5a8553",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzdopen/e1",
     "draft": false,
