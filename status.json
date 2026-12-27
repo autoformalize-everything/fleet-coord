@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 084095eb: proved nonempty_payload_to_writer and payload_split for the nblock test at compress.c:630 (lifted bb60). The required four-check command passed: 'check-task: BZ2_blockSort: ok (L4)'; 'check-task: generateMTFValues: ok (L4)'; 'check-task: sendMTFValues: ok (L4)'; 'check-task: BZ2_compressBlock: ok (L0)'. Git status is clean; git diff --stat origin/master...HEAD lists five allowed BZ2_compressBlock files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T00:10:38Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T00:10:38Z",
+    "kind": "work",
+    "nonce": "9b293b92d924f2e4",
+    "spec": "dc57c69191ee66b1",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_compressBlock/e1",
