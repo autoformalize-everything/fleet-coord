@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-opus",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-27T17:39:20Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T18:19:34Z",
-    "kind": "work",
-    "nonce": "bf4cd5e72b6256ae",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-opus-5-6",
+      "reason": "exit",
+      "session": "14a66224-380f-473a-86b3-183b06639256",
+      "turns": 1
+    },
+    "at": "2026-12-27T18:23:01Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing is left for this task. Preconditions a reviewer may want to look at, all in the record: (1) Setting.place, BZ2_compressBlock's Caller.place for every block the call closes: the placement keeps generateMTFValues' yy inside the address space. place_of_dead derives it once the callees' Specs say that the objects they add are dead. (2) The block number after the call is below 2^31, so that s->blockNo++ (bzlib.c:125) does not overflow. (3) verbosity below 2, as BZ2_compressBlock requires. No example run fills a block (99981 bytes at level 1); only the theorem covers that case. Of the hypotheses, only Windows is proved of a concrete memory. Follow-ups outside this task's files: a Spec for bsPutUInt32 (BZ2_compressBlock's L3, then linking), dead-object facts in the sorting functions' Specs, shared-library lemmas, and Linked/handle_compress.lean.",
     "spec": "f5c3fa3f2ed24a65",
-    "spec_rev": "6c1c5fecb5824f2221daf7fbfdf8481cffe60e67",
+    "summary": "handle_compress (bzlib.c:360-403) is at L4 against Bzip2.Oracle.Stream.Compress.State.handleCompress, with its termination and its stack bound (5312 bytes, those of BZ2_compressBlock).\n\nTheorems (projects/bzip2/bridge/fn/handle_compress/):\n- handle_compress_refines (L3): stated with Rep from fn/BZ2_compressBlock; the six callees are known only by their proved Specs, and none of those Specs had to change. The lifted function returns within 28*avail_in+30 blocks, without UB, whether the Oracle made progress. It leaves the Oracle's state (Rep, Inv), the output bytes, and the window pointers, counts and 64-bit totals moved on; the rest of the caller's memory is unchanged.\n- handle_compress_spec (L4): the same run, and when a finish is done (the test of bzlib.c:458-459), the bytes handed out since the stream was opened are, by Bzip2.Spec.Format.ValidCompression, one complete stream that decodes to all its input.\n- entry_spec gives BZ2_bzCompress its Spec; handle_compress_safe (L1); handle_compress_stack.\n\nMeasure of the loop: twice the input left, plus 1 unless the block being copied out was closed at the end of a flush or a finish. The Oracle's loop has no fuel of its own, so there was no fuel bound to match; the proof follows its unfolding pass by pass.\n\nChecked:\n- The six-function check command from the task exits 0. Output: 'copy_input_until_stop: ok (L4)', 'copy_output_until_stop: ok (L1)', 'flush_RL: ok (L4)', 'prepare_new_block: ok (L3)', 'BZ2_compressBlock: ok (L2)', 'handle_compress: ok (L4)'.\n- #print axioms on the spec, refines, entry_spec and stack theorems lists only propext, Classical.choice and Quot.sound.\n- Example.lean runs the lifted function with lifted callees over whole streams (a finish in one call and in 7-byte pieces of output, a flush between two blocks, the empty stream, calls without progress) and compares each call with the Oracle. 5312 bytes of stack are enough; with 16 less the run stops with Stop.stack.\n- git diff against origin/master touches only fn/handle_compress/* (Lifted.lean unchanged) and results/handle_compress.toml; nothing is untracked.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/handle_compress/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "46a8592c25655fdeb75250cc468e3b1b63bcaf4e",
+    "number": 304,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "f5c3fa3f2ed24a65",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/304"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/handle_compress",
