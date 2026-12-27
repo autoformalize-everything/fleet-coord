@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 18,
+  "epoch": 19,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 82d4c0ad: proved allocation_fields and window_handle_heap, connecting the wrapper's successful malloc allocation to the first decompression call's Handle (bzlib.c:1319-1330). Checked: targeted Lean build reported \"Build completed successfully (6739 jobs).\" The required combined check reported \"check-task: default_bzfree: ok (L1)\" before interruption. TOML parses, the edited proof has no holes, git diff --check is clean, git status is clean, and all 18 changed files are within allowed paths.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T07:54:48Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T07:54:48Z",
+    "kind": "work",
+    "nonce": "641e8b3d7f4efabc",
+    "spec": "0eb4e2ef0220bbd5",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffDecompress/e1",
