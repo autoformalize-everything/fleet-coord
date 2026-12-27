@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "BZ2_bzopen (bzlib.c:1463-1468) is at L3 against Bzip2.Oracle.Stdio.bzopen, as in the previous round. This round answers the review and changes only `preconditions` in projects/bzip2/bridge/results/BZ2_bzopen.toml (commit 4dd2778f); no Lean changed. The single entry for Pre is now one item per assumption, worded after reading the fields of Pre, StringArg, Pending and mallocFailure in fn/bzopen_or_bzdopen/Contract.lean and Lib.Buf/CStr in Bzip2/Bridge/Stdio.lean. Added: no byte of mode or path, the 0 included, is the C library's; the standard stream selected by the mode holds the host's file, not closed; entry_spec needs fuel of at least 1. Corrected: the allocator item applies only if there is a stream and its error indicator is clear; with a null mode only the ready and mode items say anything. The contradictory last sentence is gone. The malloc/free, stdio contract and callee Spec items are also spelled out. Checked: projects/bzip2/bridge/check-task.sh BZ2_bzopen on the committed record printed `check-task: BZ2_bzopen: ok (L3)`, exit 0. git diff --stat origin/master...HEAD lists only the four files in fn/BZ2_bzopen/ (Example, Proof, Spec, Stack) and results/BZ2_bzopen.toml, and git status is clean. No .lean file under proofs/ mentions bzopen, bzdopen or openMode, which supports `blocked` for L4. The reviewer's optional suggestion (state k = 1 in BZ2_bzopen_refines) was not taken.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T17:38:51Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T17:38:51Z",
+    "kind": "review",
+    "nonce": "311efb23b4906872",
+    "spec": "9187de038e782b6f",
+    "spec_rev": "6c1c5fecb5824f2221daf7fbfdf8481cffe60e67",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzopen/e1",
