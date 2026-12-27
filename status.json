@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 17,
+  "epoch": 18,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 04207e04: proved reset_numZ_verbosity, later_block_reset_noop, later_block_reset_quiet_to_sort, and later_block_input_to_sort. The represented input block reaches BZ2_blockSort through the later-block reset and quiet branch with its original memory (compress.c:609-616). Checked: \"check-task: BZ2_compressBlock: ok (L0)\"; git diff --check passed; git status is clean; git diff --stat origin/master...HEAD contains only six allowed BZ2_compressBlock files. The required four-check command was run but stopped after over four minutes in the unchanged BZ2_blockSort cold build; a subsequent --no-rebuild BZ2_blockSort check was also stopped after its final build step exceeded the task time guidance.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T09:38:51Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T09:38:51Z",
+    "kind": "work",
+    "nonce": "c3dc7ae53374c5f4",
+    "spec": "dc57c69191ee66b1",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_compressBlock/e1",
