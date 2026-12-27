@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "BZ2_bzerror is at L2 against Bzip2.Oracle.Stdio.bzerror (commit 1654cb17). BZ2_bzerror_refines: for an open handle at b (ReadRep's ReadAt, CloseRep's CloseAt, or WriteRep) and an int at errnum, the lifted function returns after one block; *errnum is the reply's code and those four bytes are the only change to memory; the returned pointer is to a live read-only C string that reads the reply's string; and b still represents the reply's handle if *errnum is apart from it. The table index is in bounds because lastErr is a library Code, taken from the representations (Open.lastErr). BZ2_bzerror_reading and BZ2_bzerror_writing state it directly from ReadRep and WriteRep for an errnum outside the heap. The table of names is proved from the initializers in Lifted/Globals.lean (NameTable.of_globals). BZ2_bzerror_safe (L1, terminates), entry_spec and BZ2_bzerror_stack (0 bytes) are also recorded. Example.lean proves that a BZ2_bzReadOpen on stdin leaves a memory meeting the preconditions (given BZ2_bzDecompressInit's Spec), and a #guard compares the lifted run with the Oracle for all 12 codes. Checked on the committed tree: sh -c 'projects/bzip2/bridge/check-task.sh BZ2_bzerror' printed \"check-task: BZ2_bzerror: ok (L2)\", exit 0. git status is clean, and git diff --stat origin/master...HEAD lists only fn/BZ2_bzerror/ (Contract, Example, Memory, Proof, Run, Spec, Stack) and results/BZ2_bzerror.toml. bridge/verify.sh (the whole track) was not run.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T17:25:10Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T17:25:10Z",
+    "kind": "review",
+    "nonce": "9ac5bbd7fc0f70ef",
+    "spec": "86e969d539e86779",
+    "spec_rev": "7b9bc967e43cb26f47b1bd139887945f595e9922",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzerror/e1",
