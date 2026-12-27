@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 8,
+  "epoch": 9,
   "last": {
     "agent": {
       "effort": "high",
@@ -25,7 +25,16 @@
     "summary": "The proof is sound and the L3 level is right. One thing the task asks for by name is missing: a proof that the bridge's own `malloc` meets the allocation premise for an ordinary handle. `first_heap` replaces that premise with another unproved one of the same shape.\n\n**Checked**\n- I ran `check-task.sh` on the functions the task lists. All seven pass: `BZ2_bzRead` (L3), `BZ2_bzReadOpen` (L3), `BZ2_bzReadGetUnused` (L2), `BZ2_bzDecompress` (L3), `BZ2_bzBuffToBuffDecompress` (L4), `BZ2_bzerror` (L2) and `bzopen_or_bzdopen` (L3).\n- `BZ2_bzRead_refines` is about the lifted `BZ2_bzRead` and applies `Oracle.Stdio.read` itself. The proof uses the callees only through `myfeof.Spec` and `BZ2_bzDecompress.Spec`.\n- `terminates = true` is proved: `loop_run` is an induction on the Oracle's fuel, with `Left` as the measure.\n- `Pre` and `Post` cover every return and a null `bzerror`. The `preconditions` list matches `Pre`, `PreRead` and the theorem's own hypotheses.\n- `Mallocs` and `header_call` now take `pos` at `E.stackPlace`, and this directory's `DefaultMalloc.lean` is gone.\n- `BZ2_bzReadOpen` and `BZ2_bzDecompress` keep every conclusion they had. `ReadRep` gains `ParserOk`, which `BZ2_bzReadOpen` and `BZ2_bzRead` both establish. `blocked` for L4 is specific and true.\n\n**To change: the premise `PreRead.heap` is not shown to hold for any handle**\n- `PreRead.heap` asks for `Mallocs` in every `Reached` memory that is still in the header. `mallocs_default` proves `Mallocs` in one memory, given `Mem.top <= 2^61` there. That lemma is fine.\n- `first_heap` then assumes `Mem.top 4096 m1 m1.size <= 2^61` for every such `Reached` memory `m1`. That is a claim about any number of runs of the lifted decompressor, not about the caller's memory. `heap_default` and `BZ2_bzBuffToBuffDecompress_refines_default`, which the task gives as the model, ask for a bound on the caller's memory only.\n- `headerSpace` tests the bound in one memory per file, just before the first call of the decompressor.\n- The bound does look true, but it needs an argument. After `BZ2_bzReadOpen` on `hi` I called `BZ2_bzDecompress` six times with `avail_in` 0, which is a `Reached` path. Each call returned 0, stayed in the header and added a dead `pos` object (memory went from 56 to 62 objects). `Mem.top` stayed at 80208 only because `Placement.reuse` gives each `pos` the same address. So `Reached` has no bound on its length, and this reuse is the fact to prove.\n\nThis matters because an allocation premise that no usual `malloc` could meet is what held the last attempt at L2. The fix I expect is in the comment on `first_heap`.\n\n**Not required**\n- There is no run of a handle opened for writing. The record says so.\n",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T22:37:13Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T22:37:13Z",
+    "kind": "work",
+    "nonce": "360fbad43718abb6",
+    "spec": "80ba344d9a03d7a8",
+    "spec_rev": "4884aaa2d34ee8a2f0876b6484e1d8a1879c5e33",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzRead/e1",
