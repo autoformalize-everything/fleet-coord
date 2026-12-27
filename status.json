@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Proved the null-handle, null-bzerror return of lifted BZ2_bzRead and its entry point; committed cc8eea40. Required checks: check-task: BZ2_bzReadOpen: ok (L3); check-task: BZ2_bzDecompress: ok (L3); check-task: myfeof: ok (L2); check-task: BZ2_bzRead: ok (L0). Git status clean; only the permitted proof and result record changed.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T13:26:06Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T13:26:06Z",
+    "kind": "work",
+    "nonce": "a4afd21d82d21af2",
+    "spec": "ee596c5a88d29d94",
+    "spec_rev": "c76b6b641f08e0362f826a705f092ce4da61ab88",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzRead/e1",
