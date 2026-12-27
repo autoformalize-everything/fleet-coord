@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 18,
+  "epoch": 19,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed efc9df35: proved the two represented input CRC field loads in bb4 (compress.c:606-608) and updated the L0 record. Checked: \"check-task: BZ2_compressBlock: ok (L0)\"; lake build +fn.BZ2_compressBlock.Entry completed successfully; git diff --check passed; git status is clean; origin/master...HEAD changes only six allowed compressBlock files.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T10:40:53Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T10:40:53Z",
+    "kind": "work",
+    "nonce": "02ff695841560546",
+    "spec": "dc57c69191ee66b1",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_compressBlock/e1",
