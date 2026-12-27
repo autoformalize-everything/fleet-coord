@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 3,
+  "epoch": 4,
   "failed_at": "2026-12-27T16:20:12Z",
   "last": {
     "at": "2026-12-27T16:20:12Z",
@@ -10,7 +10,16 @@
     "reason": "no heartbeat",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T17:18:51Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T17:18:51Z",
+    "kind": "review",
+    "nonce": "a1d115d433088f3a",
+    "spec": "b952df6f804becdb",
+    "spec_rev": "7b9bc967e43cb26f47b1bd139887945f595e9922",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzReadGetUnused/e1",
