@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-daybreak1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-27T16:13:42Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T16:23:53Z",
-    "kind": "work",
-    "nonce": "826137a6986fb3c8",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b847-ad8d-7342-b628-50a161e718f3",
+      "turns": 1
+    },
+    "at": "2026-12-27T16:24:34Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "L4 is not expected; no single-call Oracle-to-Spec theorem for bzopen exists in proofs/Bzip2/Proofs/Stdio.lean.",
     "spec": "9187de038e782b6f",
-    "spec_rev": "7b9bc967e43cb26f47b1bd139887945f595e9922",
+    "summary": "Proved BZ2_bzopen at L3 using bzopen_or_bzdopen.Spec; added public Spec, stack theorem, tight stack example, and results record. Checked sh -c 'projects/bzip2/bridge/check-task.sh BZ2_bzopen': check-task: BZ2_bzopen: ok (L3). git status is clean; git diff --stat origin/master...HEAD lists only the five allowed files. Commit 09fbfbee.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/BZ2_bzopen/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "09fbfbeeed087d3abd15906f1675e60f0af40ef0",
+    "number": 303,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "9187de038e782b6f",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/303"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_bzopen",
