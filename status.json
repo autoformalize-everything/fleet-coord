@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "cli": "codex",
@@ -21,7 +21,16 @@
     "summary": "The required check passes at L3, and the proof covers the named lifted function, Oracle, callee specs, and termination. The exported memory postcondition is too weak for the bridge track's L2 exact-memory requirement, so L3 is not yet established as recorded.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T12:49:31Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T12:49:31Z",
+    "kind": "work",
+    "nonce": "12a71ab4d4219f91",
+    "spec": "c0c432720ae95610",
+    "spec_rev": "c76b6b641f08e0362f826a705f092ce4da61ab88",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzWriteOpen/e1",
