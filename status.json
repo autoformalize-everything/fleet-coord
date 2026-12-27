@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 12,
+  "epoch": 13,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 3683a7e7: decompress_block_spec uses BZ2_bzDecompress.Spec and CallPre to run the wrapper's bb27 call and return the callee's Oracle CallPost for every status (bzlib.c:1325-1332). Checked: lake env lean bridge/fn/BZ2_bzBuffToBuffDecompress/DecompressSpecCall.lean exited 0 with no output; TOML parsed; hole scan and git diff --check had no findings; git status --short was empty; git diff --stat origin/master...HEAD listed only allowed paths. The required combined check reported \"check-task: default_bzfree: ok (L1)\" before its BZ2_decompress clean rebuild was interrupted after about two minutes; the other three check gates remain unconfirmed.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T02:49:45Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T02:49:45Z",
+    "kind": "work",
+    "nonce": "7e06c75a4076c374",
+    "spec": "0eb4e2ef0220bbd5",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffDecompress/e1",
