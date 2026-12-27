@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 23,
+  "epoch": 24,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "BZ2_compressBlock is proved and recorded at L2 (it was L1). BZ2_compressBlock_refines says the lifted function returns without UB and leaves what the Oracle's closeBlock returns, for both values of is_last_block, an empty block and the first block. The two gaps that held the last attempt at L1 are closed. (1) The bit buffer after the last block is now stated: bsBuff = 0 and bsLive = -pad, with pad < 8 fixed by closeBlock's own lengths (Drained in Closed.lean). (2) The new Scratch.lean accounts for every byte the call changes. For an empty block the final memory is exact. For a block with data it names the bytes that may change and gives, in the Oracle's terms, blockCRC, origPtr, nInUse, unseqToSeq, nMTF, mtfFreq, the four coding tables and arr1. It gives no value for ftab, arr2 from zbits[numZ] on, arr1 past nblock words, rfreq, len_pack and unused table entries, because the callees' Specs give none; the record lists them. No precondition was added. BZ2_compressBlock_spec also chains the result to Bzip2.Spec.Format.bits. The example runs check the new claims against the lifted code on nine cases. Required checks: 'check-task: BZ2_blockSort: ok (L4)', 'check-task: generateMTFValues: ok (L4)', 'check-task: sendMTFValues: ok (L4)', 'check-task: BZ2_compressBlock: ok (L2)', exit 0. The three main theorems rest only on propext, Classical.choice and Quot.sound. git status is clean and origin/master...HEAD changes only fn/BZ2_compressBlock/* and results/BZ2_compressBlock.toml.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T13:56:22Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T13:56:22Z",
+    "kind": "review",
+    "nonce": "06a523d250a7cd3d",
+    "spec": "dc57c69191ee66b1",
+    "spec_rev": "c76b6b641f08e0362f826a705f092ce4da61ab88",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_compressBlock/e1",
