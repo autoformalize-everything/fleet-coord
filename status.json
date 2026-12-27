@@ -1,19 +1,43 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-27T12:41:08Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T12:56:18Z",
-    "kind": "work",
-    "nonce": "73000dffd5a0a45d",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b785-0e0e-7662-bdcd-4f6d794bd25b",
+      "turns": 1
+    },
+    "at": "2026-12-27T12:56:47Z",
+    "debug": {
+      "detail": "",
+      "kind": "task",
+      "verify_log": "check-task: BZ2_bzReadOpen: ok (L3)\ncheck-task: BZ2_bzDecompress: ok (L3)\ncheck-task: myfeof: ok (L2)\ncheck-task: BZ2_bzRead: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "Full L1 safety and termination, L2 Oracle refinement, L3 use of callee Specs, and the function Spec.lean, Stack.lean, and Example.lean remain.",
     "spec": "ee596c5a88d29d94",
-    "spec_rev": "c76b6b641f08e0362f826a705f092ce4da61ab88",
+    "summary": "Proved the null-handle, null-bzerror return of lifted BZ2_bzRead and its entry point; committed cc8eea40. Required checks: check-task: BZ2_bzReadOpen: ok (L3); check-task: BZ2_bzDecompress: ok (L3); check-task: myfeof: ok (L2); check-task: BZ2_bzRead: ok (L0). Git status clean; only the permitted proof and result record changed.",
     "worker": "imlvts/corey-sol1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/BZ2_bzRead/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "cc8eea4073b823f030eba82716dadd90ea66bfcb",
+    "number": 298,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "ee596c5a88d29d94",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/298"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_bzRead",
