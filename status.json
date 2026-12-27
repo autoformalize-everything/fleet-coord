@@ -3,32 +3,20 @@
   "epoch": 9,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-6",
-      "reason": "exit",
-      "session": "2843f333-dc06-4280-bba9-a5e325b08572",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-27T13:25:55Z",
-    "epoch": 8,
-    "outcome": "success",
-    "progress": "Nothing left for this task. Follow-ups are in the results record.",
-    "spec": "c0c432720ae95610",
-    "summary": "Addressed the review of epoch 7. (1) Spec.lean: new structure Callees E Lb (ferror spelled with callExt, holds_ready, holds_usable, own_lt, own_globals, frame) and Callees.of_contract; Spec, entry_spec, BZ2_bzWriteOpen_refines and the lemmas of Refines.lean assume it instead of the whole stdio Contract. (2) Handle.lean: new structure Framed Lb (holds_ready and frame only) with Framed.of_contract; WriteRep.frame, WriteRep.store and Changed.lib take it, and Callees extends it, so any other write function can supply it. (3) The record names the six clauses, says Contract gives them, and that both theorems take Callees. Also the optional points: on success Result now gives L.verbosity = the call's verbosity, and the unused simp argument, the deprecated if_neg and the over-long lines are gone. Checked: projects/bzip2/bridge/check-task.sh BZ2_bzWriteOpen printed 'check-task: BZ2_bzWriteOpen: ok (L3)', exit 0 (it builds Example.lean too). Only files under fn/BZ2_bzWriteOpen/ and results/BZ2_bzWriteOpen.toml differ from origin/master; Lifted.lean is unchanged.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-27T14:03:19Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T14:03:19Z",
-    "kind": "review",
-    "nonce": "162bec8ded57324d",
-    "spec": "c0c432720ae95610",
-    "spec_rev": "c76b6b641f08e0362f826a705f092ce4da61ab88",
+    "at": "2026-12-27T14:06:13Z",
+    "comments": [],
+    "epoch": 9,
+    "outcome": "approve",
+    "reviewed_sha": "71c4e1d6089e397246b4bfd5aaa83e40f03402a0",
+    "summary": "The L3 proof covers the lifted BZ2_bzWriteOpen, applies the named Oracle function, uses the listed callee Specs, and proves termination and the requested return paths. The preconditions and L4 blocker are accurately recorded. The required check passed: check-task: BZ2_bzWriteOpen: ok (L3).",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzWriteOpen/e1",
     "draft": false,
