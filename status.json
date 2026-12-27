@@ -2,21 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 3,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-27T12:22:53Z",
-    "comments": [],
+    "at": "2026-12-27T12:23:07Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "487f12c6ea38d89246cea2f6ec81df038857248e",
-    "summary": "The L3 theorem applies the named Oracle readOpen to the lifted BZ2_bzReadOpen, uses BZ2_bzDecompressInit through its Spec, and proves termination across the C return paths. The stated preconditions cover the real callers, including undefined unused bytes when nUnused is zero. ReadRep and CloseRep provide the requested handle relations. The L4 blocker matches the available proofs. I ran check-task.sh BZ2_bzReadOpen; it passed at L3.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "487f12c6ea38d89246cea2f6ec81df038857248e",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzReadOpen/e1",
     "draft": false,
