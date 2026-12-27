@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 20,
+  "epoch": 21,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed b05299ec: proved that original caller ranges are disjoint from the fresh stream and DState and that first-call source and output windows satisfy the decompressor Outside clauses under the fresh-layout, no-workspace, empty-heap conditions (bzlib.c:1310,1322-1330). Checked: the required combined command reported \"check-task: default_bzfree: ok (L1)\", \"check-task: BZ2_decompress: ok (L3)\", \"check-task: BZ2_bzDecompress: ok (L3)\", and \"check-task: BZ2_bzBuffToBuffDecompress: ok (L0)\". The wrapper check passed again after the final edit; git status is clean and all 19 files in origin/master...HEAD are within allowed paths.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T09:28:04Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T09:28:04Z",
+    "kind": "work",
+    "nonce": "9bcf186b6a7dec2a",
+    "spec": "0eb4e2ef0220bbd5",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffDecompress/e1",
