@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-astra1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-27T23:16:40Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T23:31:51Z",
-    "kind": "work",
-    "nonce": "d82c97e51c2b74e3",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b9ca-e997-7a42-9078-f7d1e39f4bcf",
+      "turns": 1
+    },
+    "at": "2026-12-27T23:32:58Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "All requested work is committed in six commits. The results record documents the domain, including verbosity below 2, the signed block number bound and the permitted yy placement premise. No changes to callees were needed.",
     "spec": "9bb5dc06f56be5af",
-    "spec_rev": "94c125494552e88686fce375e98b4d0fbad124f8",
+    "summary": "Verified BZ2_bzCompress at L4 with termination, using the proved handle_compress and isempty_RL contracts. The proof refines Bzip2.Oracle.Stream.Compress.step for every action and mode, covers pointer errors separately, preserves the next state and teardown fields, and proves ValidCompression at stream end. The requested reviewer run printed \"checking: BZ2_bzCompress\" and \"check-task: BZ2_bzCompress: ok (L4)\". The executable examples passed at 5312 stack bytes and confirmed Stop.stack at 5296. git diff --check passed, git diff --stat origin/master...HEAD showed only the allowed function and result files, and git status reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/BZ2_bzCompress/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "67a037615b31d0ebeebbf9dfb65b1d55b45fb64a",
+    "number": 307,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "9bb5dc06f56be5af",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/307"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_bzCompress",
