@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "BZ2_bzRead stays at L3 (terminates = true, stack = 16). This round answers the review of ff5806f9 and re-checks the branch after the merge of origin/master.\n\n1. Stdio assumptions: Spec and entry_spec now assume Callees E L (new fn/BZ2_bzRead/Callees.lean) instead of the whole Stdio.Contract: ferror and fread through callExt, myfeof.Callees, and holds_ready, own_lt, own_globals and frame. Callees.of_contract derives it for the public refinement theorem.\n2. Frame of a refused call: Post has a new field, frame. A return before the loop (null b, parameter error, handle opened for writing, len 0) changes only *bzerror and lastErr, makes no object, and leaves every other byte of memory the same, the C library's included. Post.quiet now covers all these returns, and Post.refused gives both for a handle opened for writing.\n3. malloc premise: the record now spells out the quantifiers (Reached, InHeader, Later, all levels and all three sizes in both modes), and separates this abstract assumption from the concrete runs. I confirmed the reviewer's counterexample by evaluation: with the 6-byte stack object at 2^64 - 16, Libc.malloc returns null for all three sizes at level 1; at 10000000 all three succeed. So the bridge's default placement does not meet Mallocs. The cause, BZ2_decompress.CallEnv.alloc quantifying over every address, is outside this task's files and is a follow-up.\n4. Notes and example: 11 blocks for a pass that goes on, 16 for the one that returns; a BZ_DATA_ERROR run (wrong block CRC); pre_first now asks for malloc only in the memories the call can reach, not in all memories.\n\nChecked with the task's command, exit 0:\ncheck-task: BZ2_bzReadOpen: ok (L3)\ncheck-task: BZ2_bzDecompress: ok (L3)\ncheck-task: myfeof: ok (L2)\ncheck-task: BZ2_bzRead: ok (L3)\nAll files changed against origin/master are within the allowed paths, no Lifted.lean is changed, and nothing is untracked.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T15:37:11Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T15:37:11Z",
+    "kind": "review",
+    "nonce": "01bc59676887da5d",
+    "spec": "ee596c5a88d29d94",
+    "spec_rev": "38629b20928b6e6f9c79ace0271283e563ea2657",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzRead/e1",
