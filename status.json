@@ -5,44 +5,34 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "model": null
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b774-6ada-7841-8c48-5bfd80907299",
+      "turns": 1
     },
-    "at": "2026-12-27T12:17:22Z",
-    "comments": [
-      {
-        "body": "For `last = true` this field is vacuous, so `BZ2_compressBlock_refines` does not relate the C post-call `bsBuff`/`bsLive` to `Closed.bits`. The task explicitly requires that part of the EState-to-Oracle bridge for both last-block values. This matters concretely: `bsFinishWrite` can leave a negative `bsLive` after padding (`compress.c:48-53` and its proved `after`), while `closeBlock` returns an empty `bits` value. Give a faithful, explicit last-block buffer relation and prove it, or lower the recorded level and describe this mismatch as the blocker; the current L2 claim cannot omit it.",
-        "line": 38,
-        "path": "projects/bzip2/bridge/fn/BZ2_compressBlock/Closed.lean"
-      },
-      {
-        "body": "Bridge AGENTS.md requires an L2 theorem to give the post-run memory exactly, including what is unchanged. `Leaves` fixes selected EState and zbits fields, while `Frame.other` excludes the whole EState, arr1, arr2, and ftab objects; `Frame.clean` only constrains the kind of ftab bytes. Thus the theorem leaves the rest of these objects unconstrained, even though the run mutates them. Provide an exact post-memory description (including unchanged bytes and scratch writes), using sufficiently strong callee specs where permitted, or record only the level supported by this partial postcondition.",
-        "line": 49,
-        "path": "projects/bzip2/bridge/fn/BZ2_compressBlock/Closed.lean"
-      }
-    ],
-    "epoch": 21,
-    "outcome": "changes",
-    "reviewed_sha": "6f3762037bbf39376fedd92d58b14c318f48e981",
-    "summary": "The required check passes with --no-rebuild (L2). The theorem runs the lifted BZ2_compressBlock and proves return, and the L3 blocker concerning bsPutUInt32 is accurate. The claimed L2 bridge is incomplete in two respects required by the task and bridge rules. Strengthen the postcondition and proof, or record the lower level actually established with a precise blocker.",
-    "worker": "imlvts/corey-daybreak1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-27T12:22:57Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T12:43:07Z",
-    "kind": "work",
-    "nonce": "53906073e3eb1496",
+    "at": "2026-12-27T12:43:53Z",
+    "debug": {
+      "detail": "The earlier L2 claim omitted changed scratch bytes and made the final-block buffer condition vacuous, so it was lowered to the proved L1 result.",
+      "kind": "task",
+      "verify_log": "check-task: BZ2_blockSort: ok (L4)\ncheck-task: generateMTFValues: ok (L4)\ncheck-task: sendMTFValues: ok (L4)\ncheck-task: BZ2_compressBlock: ok (L1)\n",
+      "verify_ok": true
+    },
+    "epoch": 22,
+    "outcome": "partial",
+    "progress": "L2 still needs an exact whole-call post-memory description, including scratch writes and an explicit final buffer relation; L3 then needs an L2 bsPutUInt32 Spec.",
     "spec": "dc57c69191ee66b1",
-    "spec_rev": "60827611e43f8eafe0154d5e6872e722995fc495",
+    "summary": "Recorded BZ2_compressBlock at L1 safety and termination, and proved finish_call_exact for the final writer memory. Required checks: check-task: BZ2_blockSort: ok (L4); check-task: generateMTFValues: ok (L4); check-task: sendMTFValues: ok (L4); check-task: BZ2_compressBlock: ok (L1). Git status is clean and the origin/master...HEAD diff contains only allowed files.",
     "worker": "imlvts/corey-daybreak1"
   },
+  "lease": null,
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_compressBlock/e1",
-    "draft": false,
+    "draft": true,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "6f3762037bbf39376fedd92d58b14c318f48e981",
+    "head_sha": "944342017ccccc3b8f4e4363a0e88c98aea30604",
     "number": 295,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "dc57c69191ee66b1",
