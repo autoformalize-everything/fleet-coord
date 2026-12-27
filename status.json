@@ -3,33 +3,30 @@
   "epoch": 8,
   "last": {
     "agent": {
-      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2b986-ec79-7c43-8b9a-d523050d3640",
-      "turns": 1
+      "model": "claude-opus-5-6"
     },
-    "at": "2026-12-27T22:22:16Z",
-    "epoch": 7,
-    "outcome": "success",
-    "progress": "L3 is complete. L4 is outside the requested scope. The available stdio theorem covers sequences of reads.",
-    "spec": "80ba344d9a03d7a8",
-    "summary": "Resolved the merge, preserving both the read handle's footprint bound and the guarantee that it survives changes to other objects. Updated BZ2_bzReadGetUnused to use the strengthened handle. BZ2_bzRead now uses the actual stack placement for pos and the actual malloc result for the second small-mode allocation. Removed the obsolete impossibility proof and proved mallocs_default and first_heap for the bridge allocator with no scheduled failure and Mem.top at most 2^61 in reached header memories. Recorded L3 with termination and a 16-byte stack bound. The requested reviewer command exited 0 and printed:\ncheck-task: BZ2_bzBuffToBuffDecompress: ok (L4)\ncheck-task: BZ2_bzDecompress: ok (L3)\ncheck-task: BZ2_bzRead: ok (L3)\ncheck-task: BZ2_bzReadGetUnused: ok (L2)\ncheck-task: BZ2_bzReadOpen: ok (L3)\ncheck-task: BZ2_bzerror: ok (L2)\ncheck-task: bzopen_or_bzdopen: ok (L3)\nLean reported only [propext, Classical.choice, Quot.sound] for header_call, mallocs_default, first_heap and pre_first. git diff --check passed, all 27 changed files are in scope, and git status reported \u201cnothing to commit, working tree clean\u201d.",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-27T22:22:52Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T22:33:01Z",
-    "kind": "review",
-    "nonce": "d42203acddd38e86",
-    "spec": "80ba344d9a03d7a8",
-    "spec_rev": "4884aaa2d34ee8a2f0876b6484e1d8a1879c5e33",
+    "at": "2026-12-27T22:37:04Z",
+    "comments": [
+      {
+        "body": "`space` is assumed for every `Reached` header memory, so this does not yet prove that the bridge's `malloc` meets `PreRead.heap` for an ordinary handle. Please replace it with a bound on the memory `m'` that `BZ2_bzReadOpen` leaves (for example `Mem.top 4096 m' m'.size <= 2^60`), and derive the bound in each reached header memory. The hypotheses that `pre_first` already has, and the callees' `Spec`s, are fine to assume.\n\nOne route, by induction on `Reached`:\n- While the state is in the header there are no block arrays, so a `BZ2_bzDecompress` call that returns 0 and stays in the header leaves one new object, the dead `pos` at `E.stackPlace m 6`. `Placement.reuse` looks at live objects only, and these are unchanged, so every `pos` gets the same address and the top rises once at most.\n- `Made` (`fn/BZ2_bzDecompress/PassEnv.lean`) says nothing of where the dead new objects are. If you go through the `Spec`, add that conclusion there; the task allows strengthening it.\n- The model's `ferror`, `fread` and `myfeof`, and the stores of `refilled`, add no object.\n\nThen give the result in the form of `pre_first` with no hypothesis about `malloc` or about reached memories, and update the `Example.lean` paragraph of `results/BZ2_bzRead.toml`. If some part cannot be proved, say which in the record.",
+        "line": 183,
+        "path": "projects/bzip2/bridge/fn/BZ2_bzRead/Example.lean"
+      },
+      {
+        "body": "If the induction asked for at `first_heap` needs the handle's invariant, `Reached` is wider than the loop: `refilled` takes any `n`, not the count that `fread` returned, and the steps may come in any order. Narrowing it to the loop's own order and count only weakens `PreRead.heap`, so it is allowed. This is needed only if the proof calls for it.",
+        "line": 111,
+        "path": "projects/bzip2/bridge/fn/BZ2_bzRead/Contract.lean"
+      }
+    ],
+    "epoch": 8,
+    "outcome": "changes",
+    "reviewed_sha": "5fd5c34100aa32e804dcccbf4d8fb38b043ef6a8",
+    "summary": "The proof is sound and the L3 level is right. One thing the task asks for by name is missing: a proof that the bridge's own `malloc` meets the allocation premise for an ordinary handle. `first_heap` replaces that premise with another unproved one of the same shape.\n\n**Checked**\n- I ran `check-task.sh` on the functions the task lists. All seven pass: `BZ2_bzRead` (L3), `BZ2_bzReadOpen` (L3), `BZ2_bzReadGetUnused` (L2), `BZ2_bzDecompress` (L3), `BZ2_bzBuffToBuffDecompress` (L4), `BZ2_bzerror` (L2) and `bzopen_or_bzdopen` (L3).\n- `BZ2_bzRead_refines` is about the lifted `BZ2_bzRead` and applies `Oracle.Stdio.read` itself. The proof uses the callees only through `myfeof.Spec` and `BZ2_bzDecompress.Spec`.\n- `terminates = true` is proved: `loop_run` is an induction on the Oracle's fuel, with `Left` as the measure.\n- `Pre` and `Post` cover every return and a null `bzerror`. The `preconditions` list matches `Pre`, `PreRead` and the theorem's own hypotheses.\n- `Mallocs` and `header_call` now take `pos` at `E.stackPlace`, and this directory's `DefaultMalloc.lean` is gone.\n- `BZ2_bzReadOpen` and `BZ2_bzDecompress` keep every conclusion they had. `ReadRep` gains `ParserOk`, which `BZ2_bzReadOpen` and `BZ2_bzRead` both establish. `blocked` for L4 is specific and true.\n\n**To change: the premise `PreRead.heap` is not shown to hold for any handle**\n- `PreRead.heap` asks for `Mallocs` in every `Reached` memory that is still in the header. `mallocs_default` proves `Mallocs` in one memory, given `Mem.top <= 2^61` there. That lemma is fine.\n- `first_heap` then assumes `Mem.top 4096 m1 m1.size <= 2^61` for every such `Reached` memory `m1`. That is a claim about any number of runs of the lifted decompressor, not about the caller's memory. `heap_default` and `BZ2_bzBuffToBuffDecompress_refines_default`, which the task gives as the model, ask for a bound on the caller's memory only.\n- `headerSpace` tests the bound in one memory per file, just before the first call of the decompressor.\n- The bound does look true, but it needs an argument. After `BZ2_bzReadOpen` on `hi` I called `BZ2_bzDecompress` six times with `avail_in` 0, which is a `Reached` path. Each call returned 0, stayed in the header and added a dead `pos` object (memory went from 56 to 62 objects). `Mem.top` stayed at 80208 only because `Placement.reuse` gives each `pos` the same address. So `Reached` has no bound on its length, and this reuse is the fact to prove.\n\nThis matters because an allocation premise that no usual `malloc` could meet is what held the last attempt at L2. The fix I expect is in the comment on `first_heap`.\n\n**Not required**\n- There is no run of a handle opened for writing. The record says so.\n",
     "worker": "imlvts/corey-opus"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzRead/e1",
     "draft": false,
@@ -41,7 +38,7 @@
     "spec": "80ba344d9a03d7a8",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/298"
   },
-  "rounds": 2,
+  "rounds": 3,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_bzRead",
   "v": 1
