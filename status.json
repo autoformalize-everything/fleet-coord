@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 7,
+  "epoch": 8,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 8561aee0: proved init_block and init_after_prefix, taking the valid wrapper path through BZ2_bzDecompressInit.Spec to bb27 under its allocation premises; updated the L0 result record. Checked: \"Build completed successfully (6423 jobs)\" for InitCall; \"check-task: default_bzfree: ok (L1)\" in the required combined check. TOML parsed, git diff --check passed, git status was clean, and all changed files versus origin/master are allowed.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T00:46:06Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T00:46:06Z",
+    "kind": "work",
+    "nonce": "49722f55dac9f21b",
+    "spec": "0eb4e2ef0220bbd5",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffDecompress/e1",
