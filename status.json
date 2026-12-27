@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 12e3de48: proved the zero-byte stack bound, the exact null-handle return against the Oracle, callable NullSpec, and block lemmas for both other error returns and success stores. Ran the required check: 'check-task: BZ2_bzReadOpen: ok (L3)' and 'check-task: BZ2_bzReadGetUnused: ok (L0)'. Git status is clean and git diff --stat origin/master...HEAD contains only five allowed BZ2_bzReadGetUnused files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T15:13:42Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T15:13:42Z",
+    "kind": "work",
+    "nonce": "65201bd9fff82907",
+    "spec": "b952df6f804becdb",
+    "spec_rev": "38629b20928b6e6f9c79ace0271283e563ea2657",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzReadGetUnused/e1",
