@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 17,
+  "epoch": 18,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed ab82d13c: proved window_handle_from_init, carrying Init\u2019s parser Handle through the wrapper\u2019s four window stores (bzlib.c:1322-1330). Checked: lake build reported \u2018Build completed successfully (6685 jobs).\u2019 The required combined check reported \u2018check-task: default_bzfree: ok (L1)\u2019 before interruption. TOML parses at L0; git status is clean, git diff --check has no findings, and git diff --stat origin/master...HEAD contains only allowed paths.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T07:34:31Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T07:34:31Z",
+    "kind": "work",
+    "nonce": "7612a17a53e86511",
+    "spec": "0eb4e2ef0220bbd5",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffDecompress/e1",
