@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-daybreak1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Proved BZ2_bzopen at L3 using bzopen_or_bzdopen.Spec; added public Spec, stack theorem, tight stack example, and results record. Checked sh -c 'projects/bzip2/bridge/check-task.sh BZ2_bzopen': check-task: BZ2_bzopen: ok (L3). git status is clean; git diff --stat origin/master...HEAD lists only the five allowed files. Commit 09fbfbee.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T16:25:51Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T16:25:51Z",
+    "kind": "review",
+    "nonce": "bdef1a0fae4b3189",
+    "spec": "9187de038e782b6f",
+    "spec_rev": "7b9bc967e43cb26f47b1bd139887945f595e9922",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzopen/e1",
