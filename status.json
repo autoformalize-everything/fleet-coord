@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 21,
+  "epoch": 22,
   "last": {
     "agent": {
       "cli": "codex",
@@ -26,7 +26,16 @@
     "summary": "The required check passes with --no-rebuild (L2). The theorem runs the lifted BZ2_compressBlock and proves return, and the L3 blocker concerning bsPutUInt32 is accurate. The claimed L2 bridge is incomplete in two respects required by the task and bridge rules. Strengthen the postcondition and proof, or record the lower level actually established with a precise blocker.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T12:22:57Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T12:22:57Z",
+    "kind": "work",
+    "nonce": "53906073e3eb1496",
+    "spec": "dc57c69191ee66b1",
+    "spec_rev": "60827611e43f8eafe0154d5e6872e722995fc495",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_compressBlock/e1",
