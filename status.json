@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "cli": "codex",
@@ -21,7 +21,16 @@
     "summary": "All four required check-task runs pass. The proof applies the lifted BZ2_bzRead to the Oracle read, uses the named callee specs, and establishes termination. Changes are needed because the L3 theorem's heap precondition cannot be met by the library's default allocator for an ordinary read handle.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T15:49:42Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T15:49:42Z",
+    "kind": "work",
+    "nonce": "9fde07ba10c3b212",
+    "spec": "ee596c5a88d29d94",
+    "spec_rev": "38629b20928b6e6f9c79ace0271283e563ea2657",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzRead/e1",
