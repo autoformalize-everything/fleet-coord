@@ -2,21 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 9,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-27T14:06:13Z",
-    "comments": [],
+    "at": "2026-12-27T14:06:36Z",
+    "by": "admin",
     "epoch": 9,
-    "outcome": "approve",
-    "reviewed_sha": "71c4e1d6089e397246b4bfd5aaa83e40f03402a0",
-    "summary": "The L3 proof covers the lifted BZ2_bzWriteOpen, applies the named Oracle function, uses the listed callee Specs, and proves termination and the requested return paths. The preconditions and L4 blocker are accurately recorded. The required check passed: check-task: BZ2_bzWriteOpen: ok (L3).",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "71c4e1d6089e397246b4bfd5aaa83e40f03402a0",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzWriteOpen/e1",
     "draft": false,
