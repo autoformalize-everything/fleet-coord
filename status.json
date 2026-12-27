@@ -5,39 +5,34 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "model": null
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b8e1-c0a8-7921-8758-70543ae05ad2",
+      "turns": 1
     },
-    "at": "2026-12-27T19:01:57Z",
-    "comments": [
-      {
-        "body": "`Setting.fits` is an additional hypothesis on `E.stackPlace` in `Hyps`, hence in `handle_compress_refines` and the top theorem. AGENTS.md:228-233 requires each recorded theorem to take `StackRoom E m 5312` once and nothing else about the stack, for every placement meeting C's guarantees. `StackRoom` constrains stack use, not this placement; `fits_reuse` establishes the premise only under an extra low-address bound on all live objects. Thus callers with otherwise valid windows cannot establish the advertised theorem in general. Remove this placement premise from the top theorem and derive the `yy` address bound from the permitted stack/C guarantees, or record a lower, honestly supported result and the precise missing proof as the blocker.",
-        "line": 155,
-        "path": "projects/bzip2/bridge/fn/handle_compress/Window.lean"
-      }
-    ],
-    "epoch": 4,
-    "outcome": "changes",
-    "reviewed_sha": "e519ee5debc1f5d08c099d0acd7a753a547cc2f8",
-    "summary": "The L2 proof is about the lifted handle_compress and applies the named Oracle; its termination and L3 blocker are stated consistently. I ran check-task.sh handle_compress: source and lift checks passed, but the cold Lean build was still running after about two minutes, so I stopped it as requested; the full check result remains unverified.",
-    "worker": "imlvts/corey-daybreak1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-27T19:02:01Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T19:22:11Z",
-    "kind": "work",
-    "nonce": "0f51abfdb524a4f0",
+    "at": "2026-12-27T19:22:46Z",
+    "debug": {
+      "detail": "The existing BZ2_compressBlock.Spec requires Caller.place; handle_compress's Hyps supplies it through Setting.fits, an extra placement condition rejected in review. The new Lean theorem reuse_fits_counterexample shows that the default placement can exceed the 64-bit address range even with no stack use and a valid live heap object's address. Fixing the callee contract or placement model, and BZ2_blockSort's Post, requires files outside this task's scope.",
+      "kind": "task",
+      "verify_log": "check-task: copy_input_until_stop: ok (L4)\ncheck-task: copy_output_until_stop: ok (L1)\ncheck-task: flush_RL: ok (L4)\ncheck-task: prepare_new_block: ok (L3)\ncheck-task: BZ2_compressBlock: ok (L2)\ncheck-task: handle_compress: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 5,
+    "outcome": "partial",
+    "progress": "The BZ2_compressBlock and handle_compress checks did not finish within the task's one-to-two-minute exploratory limit; their cold Lean builds were stopped without a reported proof error. L1 and higher for handle_compress need a caller-establishable address guarantee for generateMTFValues's yy and a proved SortDead fact for BZ2_blockSort.",
     "spec": "f5c3fa3f2ed24a65",
-    "spec_rev": "22f34761cf718b9b9ff99e3f582960bf6e27954b",
+    "summary": "Committed a6ab68cb: recorded handle_compress at L0 because its conditional L2 proof needs an extra stack-placement premise, and proved a counterexample to deriving that premise from stack capacity. Checked: 'Build completed successfully (6377 jobs)' for fn.handle_compress.PlacementGap; the required combined check reported 'check-task: copy_input_until_stop: ok (L4)', 'check-task: copy_output_until_stop: ok (L1)', 'check-task: flush_RL: ok (L4)', and 'check-task: prepare_new_block: ok (L3)'. TOML parsed, git diff --check passed, and all 27 changed files are allowed with a clean status.",
     "worker": "imlvts/corey-daybreak1"
   },
+  "lease": null,
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/handle_compress/e1",
-    "draft": false,
+    "draft": true,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "e519ee5debc1f5d08c099d0acd7a753a547cc2f8",
+    "head_sha": "a6ab68cbbe18b6762eb4fc348c8a8b33eb585a12",
     "number": 304,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "f5c3fa3f2ed24a65",
