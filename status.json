@@ -1,47 +1,31 @@
 {
-  "author": "imlvts/corey-daybreak1",
+  "author": "imlvts/corey-opus",
   "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
-      "model": "claude-opus-5-6"
+      "exit": 0,
+      "model": "claude-opus-5-6",
+      "reason": "exit",
+      "session": "bcbbecdd-9bd5-4b4e-9207-15626a4e8c81",
+      "turns": 1
     },
-    "at": "2026-12-27T16:33:01Z",
-    "comments": [
-      {
-        "body": "This entry is the wording of the main hypothesis (`Pre E L ok place m a.inner`), and it leaves out assumptions that `Pre` makes (fn/bzopen_or_bzdopen/Contract.lean). The task asks for every precondition of the top theorem in words.\n\nMissing:\n- **The strings are apart from the C library's memory.** `StringArg` is `L.CStr`, whose `Buf.apart` says that no byte of `mode` or `path`, the 0 included, is in `L.Own`. The record says only \"a C string\".\n- **The standard stream holds the host's file.** `Pre.stream` asks that `stdin` or `stdout` (whichever the mode's direction selects) satisfies `L.Holds a.dir f F m` for the host's file `F`, and that `F` is not closed. The record says only that the stream \"is open\", which drops the link between the C stream and the Oracle's `host`.\n\nMisstated:\n- **The allocator clause is conditional.** `Pre.alloc` applies only if `mode` is nonnull and there is a stream whose error indicator is clear. The record states it without the condition.\n- **The last sentence**, \"These conditions apply for every path and mode\", contradicts \"when mode is nonnull\" earlier in the entry. With a null `mode`, only `ready` and `mode` say anything.\n\nExpected fix (record only, no Lean change): word the fields of `Pre` as results/bzopen_or_bzdopen.toml does, specialised to open_mode 0, and delete the last sentence. For example:\n- \"L.Ready m. If mode is null, only this and the mode item say anything.\"\n- \"mode is null, or points to a zero-terminated string of any length and any bytes, none of them the C library's; the same of path when mode is nonnull.\"\n- \"The literals \\\"w\\\", \\\"r\\\", \\\"b\\\", \\\"\\\" and BZ2_crc32Table hold their initial values.\"\n- \"stdin and stdout hold usable pointers, also when another file is opened.\"\n- \"If path is null or empty, the standard stream of the mode's direction holds the host's file, open in that direction and not closed; its error indicator may be set. If not, opening path in that direction gives what the host says.\"\n- \"Only if there is a stream and its error indicator is clear: a.alloc has its failure where malloc first fails (Pending); alloc_exists shows there is always such an allocator.\"",
-        "line": 17,
-        "path": "projects/bzip2/bridge/results/BZ2_bzopen.toml"
-      },
-      {
-        "body": "`entry_spec` is listed in `theorems`, and its hypothesis `hfuel : 0 < fuel` (Proof.lean) is not in `preconditions`. Add an item such as \"For entry_spec, fuel is at least 1. BZ2_bzopen_refines has no such bound: it says that some number of blocks is enough.\" The records of bzopen_or_bzdopen and myfeof list theirs the same way.",
-        "line": 18,
-        "path": "projects/bzip2/bridge/results/BZ2_bzopen.toml"
-      }
-    ],
-    "epoch": 2,
-    "outcome": "changes",
-    "reviewed_sha": "09fbfbeeed087d3abd15906f1675e60f0af40ef0",
-    "summary": "The proof is right and L3 is the level proved. I ask for one change, to the wording of `preconditions` in results/BZ2_bzopen.toml. No Lean needs to change.\n\n**Check.** `projects/bzip2/bridge/check-task.sh BZ2_bzopen` passes: `check-task: BZ2_bzopen: ok (L3)`, about 6 minutes.\n\n**What I checked beyond it**\n- **The C function:** the theorems are about `lifted` and `entry` of the generated Lifted.lean, whose one block calls `bzopen_or_bzdopen(path, -1, mode, 0)`, as bzlib.c:1463-1468 does.\n- **L2 and L3:** the statement applies `Bzip2.Oracle.Stdio.bzopen` itself. The only hypothesis about the library callee is `bzopen_or_bzdopen.Spec` on `E.call \"bzopen_or_bzdopen\"`, at the length of the caller's mode string, so no mode string is excluded.\n- **Real callers:** `Pre` is the callee's own, with fd -1 and open_mode 0. It covers null and empty paths, a null mode, failed opens and failed allocations. I found nothing in it that a real caller cannot meet.\n- **`terminates = true`:** justified. The run returns for every fuel from 1 block up.\n- **Stack:** 5040 is 0 of its own plus the callee's 5040. Example.lean returns with 5040 bytes and stops with `Stop.stack` at 5024.\n- **`blocked`:** true. No file under proofs/ mentions `bzopen`, `bzdopen` or `openMode`; the theorems in proofs/Bzip2/Proofs/Stdio.lean are not about this call.\n- **Files:** only paths the task allows are changed, and Lifted.lean is not among them.\n\n**What to change.** The task and the review rules ask for every assumption in words. The entry for `Pre` omits that the strings are apart from the C library's memory and that the standard stream holds the host's file. It also misstates when the conditions apply. The fuel bound of `entry_spec` is not listed. The two comments give the text I expect.\n\n**Optional, not requested:** `BZ2_bzopen_refines` could state `k = 1` instead of `\u2203 k`, since the proof gives it.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-27T16:33:11Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T16:38:20Z",
-    "kind": "work",
-    "nonce": "3769f1548b5f0c7b",
+    "at": "2026-12-27T16:40:51Z",
+    "epoch": 3,
+    "outcome": "success",
+    "progress": "Nothing is left for L3. L4 is not expected by the task.",
     "spec": "9187de038e782b6f",
-    "spec_rev": "7b9bc967e43cb26f47b1bd139887945f595e9922",
+    "summary": "BZ2_bzopen (bzlib.c:1463-1468) is at L3 against Bzip2.Oracle.Stdio.bzopen, as in the previous round. This round answers the review and changes only `preconditions` in projects/bzip2/bridge/results/BZ2_bzopen.toml (commit 4dd2778f); no Lean changed. The single entry for Pre is now one item per assumption, worded after reading the fields of Pre, StringArg, Pending and mallocFailure in fn/bzopen_or_bzdopen/Contract.lean and Lib.Buf/CStr in Bzip2/Bridge/Stdio.lean. Added: no byte of mode or path, the 0 included, is the C library's; the standard stream selected by the mode holds the host's file, not closed; entry_spec needs fuel of at least 1. Corrected: the allocator item applies only if there is a stream and its error indicator is clear; with a null mode only the ready and mode items say anything. The contradictory last sentence is gone. The malloc/free, stdio contract and callee Spec items are also spelled out. Checked: projects/bzip2/bridge/check-task.sh BZ2_bzopen on the committed record printed `check-task: BZ2_bzopen: ok (L3)`, exit 0. git diff --stat origin/master...HEAD lists only the four files in fn/BZ2_bzopen/ (Example, Proof, Spec, Stack) and results/BZ2_bzopen.toml, and git status is clean. No .lean file under proofs/ mentions bzopen, bzdopen or openMode, which supports `blocked` for L4. The reviewer's optional suggestion (state k = 1 in BZ2_bzopen_refines) was not taken.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzopen/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "09fbfbeeed087d3abd15906f1675e60f0af40ef0",
+    "head_sha": "4dd2778fba0114d4e513edd47432c0e613dcd5b3",
     "number": 303,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "9187de038e782b6f",
