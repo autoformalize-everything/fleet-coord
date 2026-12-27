@@ -3,32 +3,20 @@
   "epoch": 2,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-6",
-      "reason": "exit",
-      "session": "19e1837c-6a93-4dd6-90b9-364085178800",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-27T14:57:14Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Nothing is left for L3. L4 is not expected: no theorem under proofs/ is about openMode (the record's blocked field). Followups (linking, lemmas for the shared library, BZ2_bzopen and BZ2_bzdopen) are in results/bzopen_or_bzdopen.toml.",
-    "spec": "a3408d6120c39766",
-    "summary": "bzopen_or_bzdopen (bzlib.c:1386-1454) is at L3 against Bzip2.Oracle.Stdio.openMode, for every zero-terminated mode string of any length and both open_mode values. bzopen_or_bzdopen_refines, _safe and entry_spec use BZ2_bzReadOpen and BZ2_bzWriteOpen only through their Specs, the C library only through Stdio.Contract, and malloc/free through BZ2_bzWriteOpen's Heap (BZ2_bzBuffToBuffDecompress's contract with failure added). Proved: the parse agrees with the Oracle's (last digit wins, 0 becomes 1 when writing); mode2 is \"rb\" or \"wb\" within its 10 bytes when fopen/fdopen is called (mode_string); stdin/stdout for a null or empty path; null when opening fails; after a failed inner open the file is closed, but not stdin or stdout; no byte of the caller's changes and nothing stays allocated but the handle. bzopen_or_bzdopen_stack: 5040 bytes; Example.lean shows runs return with 5040 and stop with Stop.stack at 5024, that Pre can be met (pre_model), and that runs of each kind of return agree with openMode. BZ2_bzReadOpen's Spec was strengthened, with no conclusion weakened and no hypothesis added: Post.handle also says that the handle is one of the function's own allocations and survives the end of any other object (Rests, needed because the bzerror it is given is a stack object that dies on return); malloc/free are assumed only when the file's error indicator is clear, and with nUnused 0 the second malloc only in the one memory where it is called. Its record is updated. BZ2_bzWriteOpen is unchanged. Checked: the task's check command printed 'check-task: BZ2_bzReadOpen: ok (L3)', 'check-task: BZ2_bzWriteOpen: ok (L3)', 'check-task: bzopen_or_bzdopen: ok (L3)' and exited 0. git status is clean, and git diff --stat origin/master...HEAD lists only files under bridge/fn/bzopen_or_bzdopen, bridge/fn/BZ2_bzReadOpen and their two results records; no Lifted.lean is changed.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-27T15:59:53Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T16:05:02Z",
-    "kind": "review",
-    "nonce": "810df72edbc7dc7a",
-    "spec": "a3408d6120c39766",
-    "spec_rev": "38629b20928b6e6f9c79ace0271283e563ea2657",
+    "at": "2026-12-27T16:08:10Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "24a4b28dd73d052591fd841f454d029afa5c16c0",
+    "summary": "Approved. All three required check-task runs pass at L3. The refinement runs the lifted bzopen_or_bzdopen and applies Bzip2.Oracle.Stdio.openMode directly; its inner calls use the listed read and write Specs. The proof covers arbitrary zero-terminated mode strings, both open modes, binary fopen/fdopen modes, standard streams, opening failure, and conditional close, and shows return. The recorded preconditions and L4 blocker match the proof and project rules.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/bzopen_or_bzdopen/e1",
     "draft": false,
