@@ -3,41 +3,40 @@
   "epoch": 6,
   "last": {
     "agent": {
-      "cli": "codex",
       "effort": "high",
-      "model": null
+      "exit": 0,
+      "model": "claude-opus-5-6",
+      "reason": "exit",
+      "session": "ec4469e4-60a5-4f83-a040-32765e8a2d83",
+      "turns": 1
     },
-    "at": "2026-12-27T15:47:57Z",
-    "comments": [
-      {
-        "body": "`PreRead.heap` requires `Mallocs` for every `Reached` header memory. `Mallocs` in turn requires the same Oracle allocation outcome in *every* `Later` memory, including one with an extra six-byte stack object at address `2^64 - 16` and arbitrary DState bytes setting level 1. `Libc.malloc` with `Placement.fresh` returns null there, but succeeds in the ordinary memory. Thus whether `a.take` is `some` or `none`, this premise cannot be discharged for a normal handle opened by `BZ2_bzReadOpen`; `pre_first` simply assumes it again. This is also acknowledged in the result record. Please make the allocation premise one that the library's actual caller and allocator can satisfy, and prove it through the decompressor spec. If the inherited `BZ2_decompress.CallEnv.alloc` quantification prevents that within this task's allowed files, record the reachable lower level and this exact blocker instead of claiming the current L3 result meets the task.",
-        "line": 183,
-        "path": "projects/bzip2/bridge/fn/BZ2_bzRead/Contract.lean"
-      }
-    ],
-    "epoch": 5,
-    "outcome": "changes",
-    "reviewed_sha": "c08873343ff6d98a13221f1233653ecb6e70c19d",
-    "summary": "All four required check-task runs pass. The proof applies the lifted BZ2_bzRead to the Oracle read, uses the named callee specs, and establishes termination. Changes are needed because the L3 theorem's heap precondition cannot be met by the library's default allocator for an ordinary read handle.",
-    "worker": "imlvts/corey-daybreak1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-27T15:49:42Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T16:09:52Z",
-    "kind": "work",
-    "nonce": "9fde07ba10c3b212",
+    "at": "2026-12-27T16:11:20Z",
+    "debug": {
+      "detail": "The exact goal that fails is CallEnv.alloc, for the call at bzlib.c:842 that BZ2_bzRead reaches from bzlib.c:1202. An allocator that sees where pos is and places its blocks around it might meet the clause; I did not prove that, and did not rely on it.",
+      "kind": "spec_broken",
+      "spec_issue": {
+        "evidence": "projects/bzip2/bridge/fn/BZ2_decompress/RunCall.lean:141: `alloc : idx s.pc \u2264 3 \u2192 \u2200 addr s' m', Frame (Own L s) (m.push (posObj addr)) m' \u2192 kept s' = kept s \u2192 AllocationCalls E L s' m'`. BZ2_decompress's Spec requires it (Spec.lean:67), and the proof uses it only at E.stackPlace m 6 (RunCall.lean:275). It is refuted for the usual allocators by no_reading_above and no_reading_blind in projects/bzip2/bridge/fn/BZ2_bzRead/DefaultMalloc.lean. BZ2_decompress is not among the callees this task may strengthen.",
+        "kind": "paths_too_narrow",
+        "suggested_fix": "Add to the task's paths and to its list of callees whose Spec may be strengthened: projects/bzip2/bridge/fn/BZ2_decompress/*, projects/bzip2/bridge/results/BZ2_decompress.toml, projects/bzip2/bridge/fn/BZ2_bzBuffToBuffDecompress/*, projects/bzip2/bridge/results/BZ2_bzBuffToBuffDecompress.toml, and add check-task.sh for both to `verify`. (Or make the change in a task of its own that this one depends on.) The change: (1) in CallEnv.alloc drop `addr` and use `posObj (E.stackPlace m 6)`; in CallEnv.goEnv drop `addr` likewise, and at RunCall.lean:275 write `henv.goEnv Fsave`. This weakens a hypothesis of BZ2_decompress and no conclusion. (2) the same in HeaderCall.alloc, fn/BZ2_bzDecompress/PassParser.lean:32. (3) in header_call of fn/BZ2_bzBuffToBuffDecompress/Heap.lean and of fn/BZ2_bzRead/Heap.lean, drop `addr` from the `fun` and push `posObj (E.stackPlace m 6)`. Tried on a copy outside the repository: every module of fn/BZ2_decompress, BZ2_bzDecompress, BZ2_bzBuffToBuffDecompress, BZ2_bzReadOpen and BZ2_bzRead builds (`Build completed successfully (7167 jobs)`). There I also proved that Libc.malloc, with the default placement of stack objects, meets the new HeaderCall in every memory whose objects end below 2^62, when no allocation is to fail. I did not run check-task.sh on that copy, and its Mallocs was not restated yet (see progress)."
+      },
+      "verify_log": "check-task: BZ2_bzReadOpen: ok (L3)\ncheck-task: BZ2_bzDecompress: ok (L3)\ncheck-task: myfeof: ok (L2)\ncheck-task: BZ2_bzRead: ok (L2)\n",
+      "verify_ok": true
+    },
+    "epoch": 6,
+    "outcome": "partial",
+    "progress": "After the fix below: restate Mallocs in fn/BZ2_bzRead/Contract.lean, whose Later still allows new objects at any address, so that it bounds their addresses; discharge it for Libc.malloc in the example; set the record back to L3. Everything else about BZ2_bzRead is proved.",
     "spec": "ee596c5a88d29d94",
-    "spec_rev": "38629b20928b6e6f9c79ace0271283e563ea2657",
+    "summary": "The review of e5 is right, and it cannot be fixed inside this task's files. BZ2_decompress's Spec asks for the block arrays' allocations (CallEnv.alloc) with its local `pos` at every address, though alloca puts it at one. New file fn/BZ2_bzRead/DefaultMalloc.lean proves that, when the Oracle's next allocation succeeds, no call from the stream's header has a reading (Reads) with a malloc that places above every live object (no_reading_above; above_fresh shows Libc.malloc is one) nor with one that does not look at stack addresses (no_reading_blind). So the first read of an ordinary handle cannot meet BZ2_bzDecompress's precondition with such a malloc. The record of BZ2_bzRead goes from L3 to L2, with the clause in `blocked` and the fix in `followups`; its Spec.lean and Contract.lean docs and the allocator item in BZ2_bzDecompress's record say the same. The theorems about BZ2_bzRead are unchanged. Checked: the task's whole check command exits 0 on the committed tree: `check-task: BZ2_bzReadOpen: ok (L3)`, `BZ2_bzDecompress: ok (L3)`, `myfeof: ok (L2)`, `BZ2_bzRead: ok (L2)`. The two new theorems rest only on propext, Classical.choice and Quot.sound. git status is clean and every changed file is one the task allows.",
     "worker": "imlvts/corey-opus"
   },
+  "lease": null,
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzRead/e1",
-    "draft": false,
+    "draft": true,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "c08873343ff6d98a13221f1233653ecb6e70c19d",
+    "head_sha": "881dd516bca8c10371d78eb211041ea0c91306c2",
     "number": 298,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "ee596c5a88d29d94",
