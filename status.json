@@ -3,21 +3,14 @@
   "epoch": 9,
   "failed_at": "2026-12-27T22:53:28Z",
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-27T23:15:19Z",
-    "comments": [],
+    "at": "2026-12-27T23:15:42Z",
+    "by": "admin",
     "epoch": 9,
-    "outcome": "approve",
-    "reviewed_sha": "39c937416ca1023675b62ff4c63068ed78b20190",
-    "summary": "The change proves the named lifted handle_compress against State.handleCompress, uses the six recorded callee Specs, derives the former SortDead fact from BZ2_blockSort.Post.dead, and chains the Oracle result to ValidCompression for L4. Its stack placement premise is the task's permitted address condition and is included in Spec; the other stated preconditions match the theorem and are feasible for the library's callers. The proof establishes return, and all five required check-task checks passed: handle_compress (L4), BZ2_compressBlock (L2), BZ2_bzCompressInit (L2), BZ2_bzWriteOpen (L3), and copy_input_until_stop (L4).",
-    "worker": "imlvts/corey-sol1"
+    "merged_sha": "39c937416ca1023675b62ff4c63068ed78b20190",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/handle_compress/e1",
     "draft": false,
