@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-27T21:22:15Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T21:22:15Z",
+    "kind": "work",
+    "nonce": "4d8c77d730fd38cc",
+    "spec": "3b4028efd0fde131",
+    "spec_rev": "bd014b8efd1b0068d12699e8dbf1d00f35f2b781",
+    "worker": "imlvts/corey-sonnet1"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/bridge-decompress/malloc-pos",
+  "v": 1
+}
