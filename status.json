@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 15,
+  "epoch": 16,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed e85b4df9: proved windows_frame for the four bz_stream window stores (bzlib.c:1325-1328), run_window_eq for arbitrary sourceLen, and status-code classifiers for the wrapper branches (bzlib.c:1331-1337). Checked: lake build fn.BZ2_bzBuffToBuffDecompress.OracleSpec reported Build completed successfully (2533 jobs); lake build fn.BZ2_bzBuffToBuffDecompress.CallPre reported Build completed successfully (6741 jobs); check-task --no-rebuild BZ2_bzBuffToBuffDecompress reported check-task: BZ2_bzBuffToBuffDecompress: ok (L0); the required combined check reported check-task: default_bzfree: ok (L1) before its BZ2_decompress rebuild exceeded two minutes. TOML parsed, git diff --check had no findings, git status was clean, and git diff --stat origin/master...HEAD showed only allowed paths.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T06:07:37Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T06:07:37Z",
+    "kind": "work",
+    "nonce": "731dbb061280968d",
+    "spec": "0eb4e2ef0220bbd5",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffDecompress/e1",
