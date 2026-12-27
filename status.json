@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "cli": "codex",
@@ -30,7 +30,16 @@
     "summary": "Committed c1109fd2, correcting handle_compress's L0 blocker to name the missing SortDead goal. The required combined check was stopped during a long cold build after 'check-task: copy_input_until_stop: ok (L4)', 'check-task: copy_output_until_stop: ok (L1)', 'check-task: flush_RL: ok (L4)', and 'check-task: prepare_new_block: ok (L3)'. Separate cached checks reported 'check-task: BZ2_compressBlock: ok (L2)' and 'check-task: handle_compress: ok (L0)'. TOML parsed, git diff --check passed, all changed paths are allowed, and git status is clean.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T22:03:32Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T22:03:32Z",
+    "kind": "work",
+    "nonce": "ec4c40e2cdc39795",
+    "spec": "fa6104b7d182bbba",
+    "spec_rev": "4884aaa2d34ee8a2f0876b6484e1d8a1879c5e33",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/handle_compress/e1",
