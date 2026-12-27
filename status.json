@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 8,
+  "epoch": 9,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "Addressed the review of epoch 7. (1) Spec.lean: new structure Callees E Lb (ferror spelled with callExt, holds_ready, holds_usable, own_lt, own_globals, frame) and Callees.of_contract; Spec, entry_spec, BZ2_bzWriteOpen_refines and the lemmas of Refines.lean assume it instead of the whole stdio Contract. (2) Handle.lean: new structure Framed Lb (holds_ready and frame only) with Framed.of_contract; WriteRep.frame, WriteRep.store and Changed.lib take it, and Callees extends it, so any other write function can supply it. (3) The record names the six clauses, says Contract gives them, and that both theorems take Callees. Also the optional points: on success Result now gives L.verbosity = the call's verbosity, and the unused simp argument, the deprecated if_neg and the over-long lines are gone. Checked: projects/bzip2/bridge/check-task.sh BZ2_bzWriteOpen printed 'check-task: BZ2_bzWriteOpen: ok (L3)', exit 0 (it builds Example.lean too). Only files under fn/BZ2_bzWriteOpen/ and results/BZ2_bzWriteOpen.toml differ from origin/master; Lifted.lean is unchanged.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T14:03:19Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T14:03:19Z",
+    "kind": "review",
+    "nonce": "162bec8ded57324d",
+    "spec": "c0c432720ae95610",
+    "spec_rev": "c76b6b641f08e0362f826a705f092ce4da61ab88",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzWriteOpen/e1",
