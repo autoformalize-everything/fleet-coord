@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "cli": "codex",
@@ -21,7 +21,16 @@
     "summary": "The L2 proof is about the lifted handle_compress and applies the named Oracle; its termination and L3 blocker are stated consistently. I ran check-task.sh handle_compress: source and lift checks passed, but the cold Lean build was still running after about two minutes, so I stopped it as requested; the full check result remains unverified.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T19:02:01Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T19:02:01Z",
+    "kind": "work",
+    "nonce": "0f51abfdb524a4f0",
+    "spec": "f5c3fa3f2ed24a65",
+    "spec_rev": "22f34761cf718b9b9ff99e3f582960bf6e27954b",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/handle_compress/e1",
