@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 20,
+  "epoch": 21,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "BZ2_compressBlock is proved at L2 (it was L0). BZ2_compressBlock_refines: from Rep, Inv, s->state = BZ_S_INPUT, StackRoom E m 5312 and the caller's facts (Caller), the lifted function returns within 13 blocks, without undefined behaviour, and leaves what Bzip2.Oracle.Stream.Compress.Block.closeBlock returns, for any is_last_block byte, an empty or full block, and the first or a later block. It also says which of the caller's objects are unchanged. BZ2_compressBlock_spec chains this to Bzip2.Spec.Format.bits. Spec.lean exports Spec, with entry_spec. After.lean gives the caller Rep and Inv of State.compressBlock back once it has set s->state. Example.lean runs the lifted code on ten cases against closeBlock and shows that 5312 bytes of stack are enough and 5296 are not. L3 is not reached, because bsPutUInt32 has no Spec (see progress), and the record says so. Checked: the four check-task runs in the task's order, exit 0: check-task: BZ2_blockSort: ok (L4) / check-task: generateMTFValues: ok (L4) / check-task: sendMTFValues: ok (L4) / check-task: BZ2_compressBlock: ok (L2). BZ2_bzCompressInit.Proof and copy_input_until_stop.Caller, which import this state, still build. git diff --stat origin/master...HEAD lists only fn/BZ2_compressBlock/* and results/BZ2_compressBlock.toml, and git status is clean. No callee's Spec was changed.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T12:10:30Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T12:10:30Z",
+    "kind": "review",
+    "nonce": "2cfd932c48e42434",
+    "spec": "dc57c69191ee66b1",
+    "spec_rev": "60827611e43f8eafe0154d5e6872e722995fc495",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_compressBlock/e1",
