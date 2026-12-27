@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 54946942: proved the zero-byte stack bound for BZ2_bzReadOpen on arbitrary inputs and added a zero-stack null-file run. Reviewer check: 'check-task: BZ2_bzReadOpen: ok (L0)'. Git status is clean; the three changed files are within the allowed paths.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T11:47:46Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T11:47:46Z",
+    "kind": "work",
+    "nonce": "ab3b9e00abbcf5f5",
+    "spec": "9ca461fdcbb086ff",
+    "spec_rev": "60827611e43f8eafe0154d5e6872e722995fc495",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzReadOpen/e1",
