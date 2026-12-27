@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 7,
+  "epoch": 8,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Resolved the merge, preserving both the read handle's footprint bound and the guarantee that it survives changes to other objects. Updated BZ2_bzReadGetUnused to use the strengthened handle. BZ2_bzRead now uses the actual stack placement for pos and the actual malloc result for the second small-mode allocation. Removed the obsolete impossibility proof and proved mallocs_default and first_heap for the bridge allocator with no scheduled failure and Mem.top at most 2^61 in reached header memories. Recorded L3 with termination and a 16-byte stack bound. The requested reviewer command exited 0 and printed:\ncheck-task: BZ2_bzBuffToBuffDecompress: ok (L4)\ncheck-task: BZ2_bzDecompress: ok (L3)\ncheck-task: BZ2_bzRead: ok (L3)\ncheck-task: BZ2_bzReadGetUnused: ok (L2)\ncheck-task: BZ2_bzReadOpen: ok (L3)\ncheck-task: BZ2_bzerror: ok (L2)\ncheck-task: bzopen_or_bzdopen: ok (L3)\nLean reported only [propext, Classical.choice, Quot.sound] for header_call, mallocs_default, first_heap and pre_first. git diff --check passed, all 27 changed files are in scope, and git status reported \u201cnothing to commit, working tree clean\u201d.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T22:22:52Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T22:22:52Z",
+    "kind": "review",
+    "nonce": "d42203acddd38e86",
+    "spec": "80ba344d9a03d7a8",
+    "spec_rev": "4884aaa2d34ee8a2f0876b6484e1d8a1879c5e33",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzRead/e1",
