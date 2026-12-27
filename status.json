@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 21,
+  "epoch": 22,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 21ee8dc9: proved the first wrapper call starts at byte zero, has an unsigned bounded input window and no workspace arrays, and its original caller windows satisfy Outside (bzlib.c:1322-1330). Required combined check reported: check-task: default_bzfree: ok (L1); check-task: BZ2_decompress: ok (L3); check-task: BZ2_bzDecompress: ok (L3); check-task: BZ2_bzBuffToBuffDecompress: ok (L0). Git status is clean; all 20 branch-diff files are within allowed paths.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T10:01:40Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T10:01:40Z",
+    "kind": "work",
+    "nonce": "0c378df83fa0fe6d",
+    "spec": "0eb4e2ef0220bbd5",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffDecompress/e1",
