@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 22,
+  "epoch": 23,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "BZ2_bzBuffToBuffDecompress (bzlib.c:1302-1351) is proved at L3, and at L4 for BZ_OK. Steps 3 and 4 are done.\n\nTheorems (fn/BZ2_bzBuffToBuffDecompress/Spec.lean):\n- BZ2_bzBuffToBuffDecompress_refines (L3): from the API's preconditions (Pre, Contract.lean), with the callees only through their own Specs, lifted E (fuel + 8) returns, for every fuel. Stream.Decompress.run small source [(sourceLen, *destLen)] is stated in the theorem. Post gives the return code by the Oracle's status, the bytes at dest, *destLen on success and unchanged otherwise, and that nothing else in the caller's objects changes. sourceLen = 0 and *destLen = 0 are covered.\n- Every allocation is freed, on every return, errors included: no object that is new since the call began is live (Post.clean).\n- BZ2_bzBuffToBuffDecompress_decodes (L4): if it returns BZ_OK, the bytes at dest, with their number in *destLen, are what Spec.Format.readStream .upstream gives for source. It says nothing of what follows the first stream.\n- Spec and entry_spec, which include the parameter errors. Example.lean, on the lifted callees: runs return with exactly 112 bytes of stack and stop with Stop.stack with 16 fewer.\n\nTwo callee Specs were strengthened for \"every allocation is freed\", by conclusions only, with no new hypothesis: BZ2_decompress's CallPost has NewObjects and BZ2_bzDecompress's CallPost has made. A new live object is a block array of the next state, or something the caller's allocator made beside the blocks it returned.\n\nChecked, on the final commit, with the task's command (exit 0):\ncheck-task: default_bzfree: ok (L1)\ncheck-task: BZ2_decompress: ok (L3)\ncheck-task: BZ2_bzDecompress: ok (L3)\ncheck-task: BZ2_bzBuffToBuffDecompress: ok (L4)\n#print axioms on _refines, _decodes and entry_spec: propext, Classical.choice, Quot.sound. git status is clean, every file in git diff --name-only origin/master...HEAD is one the task allows, and no Lifted.lean is changed. The bzlib.c and decompress.c lines cited in the new files and in this function's record were re-read; two wrong line numbers were corrected.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T10:55:51Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T10:55:51Z",
+    "kind": "review",
+    "nonce": "1f8ca84471545c94",
+    "spec": "0eb4e2ef0220bbd5",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffDecompress/e1",
