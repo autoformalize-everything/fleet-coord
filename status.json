@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 9,
+  "epoch": 10,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 0cc4ea66 and 1d149b25: proved the wrapper's bb27 window stores and branch dispatch from a defined Decompress call result, plus preservation of the callee's 16-byte stack budget. Checked: isolated Lean build reported 'Build completed successfully (6387 jobs)'; lift reported 'lift_llvm: 1 file(s) ok'; TOML parsing, hole scan and git diff --check passed. The required combined check reported 'check-task: default_bzfree: ok (L1)' before interruption. Git status was clean and git diff --stat origin/master...HEAD listed only allowed files.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T01:34:17Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T01:34:17Z",
+    "kind": "work",
+    "nonce": "87c670ed56a3fabd",
+    "spec": "0eb4e2ef0220bbd5",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffDecompress/e1",
