@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -31,7 +31,16 @@
     "summary": "The main theorem runs the lifted BZ2_bzRead and applies Bzip2.Oracle.Stdio.read directly. Both library calls use their Specs. The proof tracks delivered bytes, restores ReadRep on success and CloseRep after decoding errors, and decreases Left against the Oracle's fuel. The L4 limitation is accurate. Please correct the exported stdio assumptions, the frame for a rejected write handle, and the description of the allocator premise.\n\nThe notes also overstate two details. The 11-block bound covers continuing passes, with 16 allowed for a returning pass. The examples cover BZ_DATA_ERROR_MAGIC but omit BZ_DATA_ERROR.\n\nAll four lifts regenerated successfully. The myfeof check passed at L2. The other three checks timed out during dependency builds at two minutes each, so I could not confirm their full results. The BZ2_bzRead stack theorem built with only the allowed axioms, and the executable guards passed separately.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T14:57:23Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T14:57:23Z",
+    "kind": "work",
+    "nonce": "7396d31389d1c2ba",
+    "spec": "ee596c5a88d29d94",
+    "spec_rev": "38629b20928b6e6f9c79ace0271283e563ea2657",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzRead/e1",
