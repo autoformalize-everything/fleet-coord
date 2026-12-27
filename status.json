@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-daybreak1",
-  "epoch": 7,
+  "epoch": 8,
   "last": {
     "agent": {
       "effort": "high",
@@ -30,7 +30,16 @@
     "summary": "The proof is right and close to done. I ask for one change, to how the exported statements assume the C library.\n\n**What I checked**\n- `projects/bzip2/bridge/check-task.sh BZ2_bzWriteOpen` passes: `ok (L3)`, about 2 minutes. Only files the task allows are changed.\n- The theorems are about the lifted C function: `BZ2_bzWriteOpen_refines` runs `lifted E (fuel + 17)`, and `entry_spec` runs `entry`. The postcondition applies `Oracle.Stdio.writeOpen` itself.\n- L3 is right. The only assumptions on library callees are `BZ2_bzCompressInit.Spec` (L2) and `default_bzfree.Spec` (L1, no Oracle function), and the proof meets their preconditions.\n- Every return is covered, with `bzerror` null or not: parameter errors, a file in error, `malloc` failing for the `bzFile`, the initializer failing in any combination (then `bzf` is freed), and success with `WriteRep`.\n- `terminates = true` is justified: the result holds for every fuel from 17 blocks on.\n- The record lists every precondition of the top theorem. The library's caller (`bzlib.c:1443`) and `bzip2.c:346` can meet them. Verbosity is not bounded. `Pending` excludes no behaviour of `malloc`.\n- The reason in `blocked` is true: `writeOpen_holds` and `writeOpen_succeeds` in `proofs/` are only steps towards theorems about whole sequences of calls.\n\n**Change needed**\n`Spec`, `WriteRep.frame` and `WriteRep.store` assume the whole stdio `Contract`. `bridge/AGENTS.md`, \"A function that calls stdio\", step 1, says that a `Spec` asks only for the clauses the function uses, through a `Callees` structure. This matters most in `Handle.lean`, which the other write functions share: one whose own `Spec` follows the rule has no `Contract`, so it cannot use `WriteRep.frame`. The merged `BZ2_bzReadOpen` follows the rule. I tried the change in a scratch copy: with `Callees` in place of `Contract`, `Handle`, `Allocator`, `Changes`, `Success`, `Spec`, `Run`, `Proof` and `Refines` all compile with no change to a proof. I did not rebuild `Example.lean` there. Details are in the comments.\n\n**Optional, not needed for approval**\n- `Result` gives `\u2203 L w, ... WriteRep ...` and does not say that `L.verbosity` is the `verbosity` passed in. A write function that needs `L.verbosity < 2` can then get it only by unpacking `ExactMemory`. Adding `L.verbosity = v` is cheap: in my scratch copy it was `verbosity := rfl` in `InitOk`, plus passing `v` through `Post` and `Result`. `ReadRep` of `BZ2_bzReadOpen` names the verbosity in the same way.\n- The build prints two linter warnings: an unused simp argument at `Proof.lean:51`, and the deprecated `if_neg` at `Refines.lean:211`.\n",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T13:20:32Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T13:20:32Z",
+    "kind": "work",
+    "nonce": "807aa2ff0337c159",
+    "spec": "c0c432720ae95610",
+    "spec_rev": "c76b6b641f08e0362f826a705f092ce4da61ab88",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzWriteOpen/e1",
