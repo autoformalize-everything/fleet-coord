@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "BZ2_bzdopen (bzlib.c:1472-1477) is at L3 against Bzip2.Oracle.Stdio.bzdopen, for every descriptor and mode (a null mode included), with termination. BZ2_bzdopen_refines, BZ2_bzdopen_safe and entry_spec assume of the one call only bzopen_or_bzdopen's own Spec, plus the stdio contract and the malloc/free contract that the callee's Spec takes. Pre is written for this function (no path, nothing about what stdin and stdout hold), and pre_iff proves it is exactly the callee's Pre at the arguments of bzlib.c:1476. BZ2_bzdopen_stack proves the 5040-byte stack bound, all of it the callee's. Example.lean proves that Pre can be met on the model C library, runs the lifted code on the lifted bzopen_or_bzdopen for each kind of return and compares it with the Oracle, and shows that 5040 bytes are enough and 5024 are not. Checked: projects/bzip2/bridge/check-task.sh BZ2_bzdopen printed 'check-task: BZ2_bzdopen: ok (L3)' and exited 0. The commit changes only fn/BZ2_bzdopen/{Proof,Spec,Stack,Example}.lean and results/BZ2_bzdopen.toml, and git status is clean. bridge/verify.sh (the whole track) was not run.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T17:31:11Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T17:31:11Z",
+    "kind": "review",
+    "nonce": "5351a7699fd3b782",
+    "spec": "f0758f378ed7b9b0",
+    "spec_rev": "a82838032b42a5fbe5d39eca4b12925c791f8745",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzdopen/e1",
