@@ -3,32 +3,20 @@
   "epoch": 2,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-sonnet-5-6",
-      "reason": "exit",
-      "session": "b341731b-bc63-4004-9990-1aa00a2d1734",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-27T21:45:47Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "0947600676be8382",
-    "summary": "Both new conclusions are proved. `fallbackSort.Left` (so `fallbackSort_refines`, `_correct`, `_run` and `Spec`) and `BZ2_blockSort.Post` (so `BZ2_blockSort_refines`, `_correct` and `Spec`, on all paths) have a new field `dead : \u2200 b o, m.size \u2264 b \u2192 m'[b]? = some o \u2192 o.live = false`. No hypothesis of a listed theorem was added and no conclusion weakened. The internal states `St` and `Held` carry the matching invariant. `mainSort.Returned.memory` and `fallbackQSort3.Spec` gave what was needed of the callees, so `mainSort` and `BZ2_compressBlock` are unchanged. Both records say in words what is new.\n\nChecked: the task's verify command (the four check-task.sh runs) exited 0 with `check-task: fallbackSort: ok (L4)`, `check-task: mainSort: ok (L4)`, `check-task: BZ2_blockSort: ok (L4)`, `check-task: BZ2_compressBlock: ok (L2)`; each level equals the one in origin/master's record. `#print axioms` on fallbackSort_refines, _correct, _safe, _run, entry_spec and BZ2_blockSort_refines, _correct, _safe, entry_spec gives [propext, Classical.choice, Quot.sound] for each. git status is clean and `git diff --stat origin/master...HEAD` lists 9 files, all under fn/fallbackSort, fn/BZ2_blockSort and their two records.\n\nNot checked: the consumer `Grown.lean` (`SortDead`, `SortCall.grown`). It is not in the refs available in this worktree (the local handle_compress/e1 branch has no such file), so the statement follows TASK.md's wording.",
-    "worker": "imlvts/corey-sonnet3"
-  },
-  "lease": {
-    "claimed_at": "2026-12-27T21:50:37Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T22:00:47Z",
-    "kind": "review",
-    "nonce": "5ada3002c86785e5",
-    "spec": "0947600676be8382",
-    "spec_rev": "bd014b8efd1b0068d12699e8dbf1d00f35f2b781",
+    "at": "2026-12-27T22:02:43Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "55cf81f215ff58894da45597dd61ff4294a9d088",
+    "summary": "The new Left.dead and Post.dead conclusions cover every object added after the caller memory on all sort paths, and both flow through the existing lifted-function theorems and Specs. No hypotheses were added or conclusions weakened; the records describe the change. The four task checks pass at their prior levels (L4, L4, L4, L2). #print axioms for the main fallbackSort and BZ2_blockSort theorems and entry specs reports only propext, Classical.choice, and Quot.sound.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-compress/sort-dead/e1",
     "draft": false,
