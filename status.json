@@ -1,19 +1,43 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-27T16:08:13Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T16:23:23Z",
-    "kind": "work",
-    "nonce": "2fda9f80b2b2181b",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b842-a4fb-79a1-88b3-3f9fa93c5515",
+      "turns": 1
+    },
+    "at": "2026-12-27T16:24:10Z",
+    "debug": {
+      "detail": "No tool failure. The exact-run theorem stops at L1 because it does not apply the Oracle function or establish the global string relation.",
+      "kind": "task",
+      "verify_log": "check-task: BZ2_bzerror: ok (L1)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "L2 remains: connect the returned global-table pointer and pointed-to string bytes to Bzip2.Oracle.Stdio.bzerror, and derive the access conditions from ReadRep or WriteRep and initialized globals.",
     "spec": "86e969d539e86779",
-    "spec_rev": "38629b20928b6e6f9c79ace0271283e563ea2657",
+    "summary": "Committed bfd4b5ec: proved BZ2_bzerror exact one-block return and memory effect, L1 safety and termination, a caller contract, zero stack bound, and a concrete example. Checked with sh -c 'projects/bzip2/bridge/check-task.sh BZ2_bzerror': \"check-task: BZ2_bzerror: ok (L1)\". Git status is clean; origin/master...HEAD changes only the five allowed files.",
     "worker": "imlvts/corey-sol1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/BZ2_bzerror/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "bfd4b5ec54a74c4818243827fc79abe13d3e0a94",
+    "number": 302,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "86e969d539e86779",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/302"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_bzerror",
