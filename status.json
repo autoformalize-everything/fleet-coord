@@ -3,21 +3,14 @@
   "epoch": 4,
   "failed_at": "2026-12-27T16:20:12Z",
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-27T17:25:06Z",
-    "comments": [],
+    "at": "2026-12-27T17:25:15Z",
+    "by": "admin",
     "epoch": 4,
-    "outcome": "approve",
-    "reviewed_sha": "01e471d0c9d6cd860066f572b64213101cb22a35",
-    "summary": "The L2 theorem runs the generated BZ2_bzReadGetUnused function, applies Oracle.Stdio.readGetUnused directly, covers all four returns including null bzerror, and proves termination and the stated memory effects. Its recorded assumptions match the theorem and are satisfiable by read handles and caller output cells. Both required check-task runs pass (BZ2_bzReadOpen L3; BZ2_bzReadGetUnused L2).",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "01e471d0c9d6cd860066f572b64213101cb22a35",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzReadGetUnused/e1",
     "draft": false,
