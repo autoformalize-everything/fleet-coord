@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 11,
+  "epoch": 12,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 9f33f0e4: proved installZbits_fixed, preserving all Fixed EState fields across the zbits pointer store. Checked: check-task: BZ2_blockSort: ok (L4); check-task: generateMTFValues: ok (L4); check-task: sendMTFValues: ok (L4); check-task: BZ2_compressBlock: ok (L0). Git status is clean; git diff --stat origin/master...HEAD lists six allowed BZ2_compressBlock files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T02:36:50Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T02:36:50Z",
+    "kind": "work",
+    "nonce": "409ac6614ad57921",
+    "spec": "dc57c69191ee66b1",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_compressBlock/e1",
