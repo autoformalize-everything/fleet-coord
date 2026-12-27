@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "BZ2_bzReadOpen is at L3. BZ2_bzReadOpen_refines (Spec.lean): in any environment that meets the stdio contract and in which BZ2_bzDecompressInit meets its own Spec, the lifted function returns within 10040 of its own blocks with what Oracle.Stdio.readOpen answers, on every return (parameter errors, ferror, either allocation failing, success), for null and non-null bzerror, 0 to 5000 unused bytes, and every verbosity. With nUnused 0 nothing is asked of the bytes at unused. It also states that nothing is leaked and that only *bzerror changes among the caller's bytes. BZ2_bzReadOpen_safe, Spec/entry_spec and the zero-byte stack theorem are recorded with it. Handle.lean defines ReadRep (the relation the other read functions take) and CloseRep (what BZ2_bzReadClose needs after a decoding error), with frame lemmas. Example.lean proves that Pre can be met (stdin of any host that is not closed) and runs the lifted code, with the lifted initializer linked in and 0 bytes of stack, once for each kind of return. Checked: `check-task.sh BZ2_bzReadOpen` printed `check-task: BZ2_bzReadOpen: ok (L3)`, exit 0; #print axioms on BZ2_bzReadOpen_refines and entry_spec gives only propext, Classical.choice, Quot.sound; git status is clean and git diff --stat origin/master...HEAD lists only fn/BZ2_bzReadOpen/* (Lifted.lean untouched) and results/BZ2_bzReadOpen.toml; the bzlib.c line references in the proofs were compared with the source and those that were a line off corrected.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T12:17:25Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T12:17:25Z",
+    "kind": "review",
+    "nonce": "ff88167358ff5828",
+    "spec": "9ca461fdcbb086ff",
+    "spec_rev": "60827611e43f8eafe0154d5e6872e722995fc495",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzReadOpen/e1",
