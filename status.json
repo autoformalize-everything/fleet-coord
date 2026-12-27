@@ -2,21 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 23,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-27T11:05:46Z",
-    "comments": [],
+    "at": "2026-12-27T11:05:57Z",
+    "by": "admin",
     "epoch": 23,
-    "outcome": "approve",
-    "reviewed_sha": "b3b5b9af65923394311d43de669ff79e1b0e3ced",
-    "summary": "Approved. All four required check-task runs pass (default_bzfree L1, BZ2_decompress L3, BZ2_bzDecompress L3, BZ2_bzBuffToBuffDecompress L4). The top proof runs the lifted C function, applies the named Oracle run, uses the listed callee Specs, proves termination and cleanup, and chains successful output to readStream. Its recorded preconditions match the theorem and are consistent with the task. The repository remains unchanged.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "b3b5b9af65923394311d43de669ff79e1b0e3ced",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffDecompress/e1",
     "draft": false,
