@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 16,
+  "epoch": 17,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 43085847: proved windowWrites_initial_free and windows_handle_initial, carrying the initialized decompressor Handle across the four bz_stream window stores (bzlib.c:1325-1328). Checked: lake build fn.BZ2_bzBuffToBuffDecompress.WindowHandle reported \"Build completed successfully (6681 jobs).\" The required combined check reported \"check-task: default_bzfree: ok (L1)\" before the BZ2_decompress cold rebuild exceeded two minutes and was interrupted. The results TOML parsed at L0; git diff --check had no findings; git status was clean and git diff --stat origin/master...HEAD contained only allowed paths.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T07:15:57Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T07:15:57Z",
+    "kind": "work",
+    "nonce": "37701c3f53e5197d",
+    "spec": "0eb4e2ef0220bbd5",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffDecompress/e1",
