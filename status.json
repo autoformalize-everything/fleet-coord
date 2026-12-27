@@ -2,21 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 24,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-27T14:03:15Z",
-    "comments": [],
+    "at": "2026-12-27T14:03:26Z",
+    "by": "admin",
     "epoch": 24,
-    "outcome": "approve",
-    "reviewed_sha": "dcf71ea8ddc1c1f145c13c79c52261dffda2b516",
-    "summary": "The L2 theorem applies the named Oracle closeBlock to the lifted BZ2_compressBlock, proves return for sufficient fuel, and states the output and changed memory for both final-block values, including empty and first blocks. The stated assumptions are recorded; the L3 blocker is accurate because bsPutUInt32 is only at L1 and has no exported Spec. I found no task-specific defect. I ran the required check and then its smaller --no-rebuild form, but stopped each after more than two minutes of Lean compilation as directed; the full check result was not observed. The build log showed no errors through the modules completed.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "dcf71ea8ddc1c1f145c13c79c52261dffda2b516",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_compressBlock/e1",
     "draft": false,
