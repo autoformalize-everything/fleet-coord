@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 9,
+  "epoch": 10,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed bedd85a2: proved installZbits_read, installZbits_nblock, empty_payload_after_zbits, empty_nonfirst_nonfinal_from_zbits, and empty_nonfirst_nonfinal_run. The full lifted function returns in five steps with the exact zbits pointer store for an empty, nonfirst, nonfinal block. Checked: lake build +fn.BZ2_compressBlock.Zbits: Build completed successfully (6589 jobs); check-task: BZ2_compressBlock: ok (L0); check-task: generateMTFValues: ok (L4). Git status is clean and git diff --stat origin/master...HEAD lists six allowed BZ2_compressBlock files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T01:20:36Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T01:20:36Z",
+    "kind": "work",
+    "nonce": "7b71dae4d1c16e2f",
+    "spec": "dc57c69191ee66b1",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_compressBlock/e1",
