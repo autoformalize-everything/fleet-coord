@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 13,
+  "epoch": 14,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed e2cf43ce. Proved windows_get_caller: successful initialization and all four window stores preserve each original caller object; proved decompress_block_spec_caller: the wrapper's actual destLen load reads the caller's original word and the callee Spec supplies its Oracle CallPost at the reached decompression call (bzlib.c:1322-1332). Checked: lake build fn.BZ2_bzBuffToBuffDecompress.Input reported 'Build completed successfully (6737 jobs)'; lake build fn.BZ2_bzBuffToBuffDecompress.DecompressSpecCall reported 'Build completed successfully (6739 jobs)'; TOML parsed; git diff --check had no findings; git status --short was empty after commit; git diff --stat origin/master...HEAD contained only allowed paths. The required combined check printed 'check-task: default_bzfree: ok (L1)' before its BZ2_decompress clean rebuild exceeded two minutes and was interrupted.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T03:59:17Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T03:59:17Z",
+    "kind": "work",
+    "nonce": "b6e16c2513775f72",
+    "spec": "0eb4e2ef0220bbd5",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffDecompress/e1",
