@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -26,7 +26,16 @@
     "summary": "`projects/bzip2/bridge/check-task.sh handle_compress` passed at L4. The proof runs the unchanged lifted function, applies `State.handleCompress`, proves termination with a decreasing measure, uses all six listed specs, and chains to `ValidCompression`. Two gaps prevent accepting the recorded level. The placement premise restricts callee behavior outside the calls covered by their specs, and the exported memory postcondition loses guarantees about untouched compressor memory.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T18:31:12Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T18:31:12Z",
+    "kind": "work",
+    "nonce": "77dce340adcf40c6",
+    "spec": "f5c3fa3f2ed24a65",
+    "spec_rev": "22f34761cf718b9b9ff99e3f582960bf6e27954b",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/handle_compress/e1",
