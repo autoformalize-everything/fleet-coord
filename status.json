@@ -2,21 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-27T16:08:10Z",
-    "comments": [],
+    "at": "2026-12-27T16:08:35Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "24a4b28dd73d052591fd841f454d029afa5c16c0",
-    "summary": "Approved. All three required check-task runs pass at L3. The refinement runs the lifted bzopen_or_bzdopen and applies Bzip2.Oracle.Stdio.openMode directly; its inner calls use the listed read and write Specs. The proof covers arbitrary zero-terminated mode strings, both open modes, binary fopen/fdopen modes, standard streams, opening failure, and conditional close, and shows return. The recorded preconditions and L4 blocker match the proof and project rules.",
-    "worker": "imlvts/corey-sol1"
+    "merged_sha": "24a4b28dd73d052591fd841f454d029afa5c16c0",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/bzopen_or_bzdopen/e1",
     "draft": false,
