@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "BZ2_bzWriteOpen is at L3 with termination. BZ2_bzWriteOpen_refines (Refines.lean) proves that the lifted function refines Bzip2.Oracle.Stdio.writeOpen on every return, with bzerror null or not: the parameter errors, a file already in error, malloc failing for the bzFile, BZ2_bzCompressInit failing (bzf is then freed), and success, which gives WriteRep. No malloc failure is left out, two or more in one call included, and no bound on verbosity is assumed. entry_spec exports Spec (Spec.lean). Handle.lean defines WriteRep for the other write functions; WriteRep.frame proves that it survives any change outside its six objects and the C library's footprint. Library callees are used only through BZ2_bzCompressInit.Spec and default_bzfree.Spec (the free callback Init installs). The malloc/free contract is the one of BZ2_bzBuffToBuffDecompress with failure added; heap_extAt proves the bridge's libc meets it, and Example.contract_and_heap that it holds together with the stdio Contract. Checked: `check-task: BZ2_bzWriteOpen: ok (L3)`; #print axioms on the main theorems gives only propext, Classical.choice and Quot.sound; Example.lean's #guards run the lifted code with zero stack bytes for success, each of the five malloc failures, a file error and the parameter errors; git status is clean, and origin/master...HEAD changes only fn/BZ2_bzWriteOpen/* (Lifted.lean unchanged) and results/BZ2_bzWriteOpen.toml. Two theorems of the earlier attempts that were special cases of the general parameter-error theorems, and the zero-block-size corollary, were removed.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T12:45:37Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T12:45:37Z",
+    "kind": "review",
+    "nonce": "7fabf43b82fd7231",
+    "spec": "c0c432720ae95610",
+    "spec_rev": "c76b6b641f08e0362f826a705f092ce4da61ab88",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzWriteOpen/e1",
