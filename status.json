@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 19,
+  "epoch": 20,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 8c65a155: proved that the API's disjoint source and destination ranges establish the decompressor's Caller.apart field, including empty windows (bzlib.c:1325-1330). Checked: the focused module build reported \"Build completed successfully (6447 jobs).\" The required combined check reported \"check-task: default_bzfree: ok (L1)\" before its BZ2_decompress cold build was interrupted at two minutes. The result TOML parses, git show --check passed, git status is clean, and all 19 files changed from origin/master are within allowed paths.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T09:00:58Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T09:00:58Z",
+    "kind": "work",
+    "nonce": "5793f0eac1ed76b5",
+    "spec": "0eb4e2ef0220bbd5",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffDecompress/e1",
