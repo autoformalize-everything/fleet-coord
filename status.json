@@ -3,32 +3,20 @@
   "epoch": 10,
   "last": {
     "agent": {
+      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": "claude-opus-5-6",
-      "reason": "exit",
-      "session": "7924eca9-40c8-4930-b850-a026054deb3d",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-27T23:19:56Z",
-    "epoch": 9,
-    "outcome": "success",
-    "progress": "L3 is complete. L4 is blocked, as the record says: it needs a theorem relating a single Oracle read to Bzip2.Spec. Followups are in results/BZ2_bzRead.toml, among them a clause in BZ2_bzReadOpen's Post that would give Placed.",
-    "spec": "80ba344d9a03d7a8",
-    "summary": "BZ2_bzRead (bzlib.c:1164-1220) stays at L3, and the reviewer's required item is done.\n\nWhat changed in this round:\n- first_heap, which assumed an address-space bound for every Reached header memory, is gone. heap_of_top (fn/BZ2_bzRead/HeaderHeap.lean) proves the premise about malloc (Pre.heap) by induction on Reached, from one bound on the caller's memory: Mem.top E.addrBase m m.size <= 2^60.\n- Example.lean: pre_first_ordinary has the form of pre_first, with no hypothesis about malloc calls or reached memories. It asks for the bound in the memory m' that BZ2_bzReadOpen leaves. ordinary_env proves that the environment of the runs is such an environment, and a #guard checks the bound on the memory BZ2_bzReadOpen leaves for two inputs.\n- Reached is now exactly the memories in which the call calls BZ2_bzDecompress (Refill, bzlib.c:1189-1200; Again, bzlib.c:1202-1215).\n- BZ2_bzDecompress's Spec has one more conclusion, Made.header: where the dead objects of a call that stays in the header are.\n- ModelCalls.lean (new) says what the model of stdio does to the objects. Its state object grows as the file is read, so the proof bounds that growth too.\n- Both results records are updated.\n\nStill assumed by pre_first_ordinary, and said in the record: Placed (the bzFile is at an address C allows; pre_first already assumed it, and BZ2_bzReadOpen's Post does not give it), the callees' Specs, StackRoom of 16 bytes, an environment that is Ordinary, and the caller's own part (buffer, tables, file size, verbosity below 2). The Oracle's allocator lets no allocation fail (failIn = none).\n\nChecked:\n- The task's multi-function check, on the final commit, exit 0:\n  check-task: BZ2_bzBuffToBuffDecompress: ok (L4)\n  check-task: BZ2_bzDecompress: ok (L3)\n  check-task: BZ2_bzRead: ok (L3)\n  check-task: BZ2_bzReadGetUnused: ok (L2)\n  check-task: BZ2_bzReadOpen: ok (L3)\n  check-task: BZ2_bzerror: ok (L2)\n  check-task: bzopen_or_bzdopen: ok (L3)\n- #print axioms of heap_of_top, pre_first_ordinary, ordinary_env and BZ2_bzRead_refines: [propext, Classical.choice, Quot.sound] for each. This was run one commit earlier; the last commit only rewraps a doc comment.\n- git status is clean, and every file in git diff origin/master...HEAD is under projects/bzip2/bridge/fn or projects/bzip2/bridge/results.\n- The bzlib.c, decompress.c and bzip2.c line references in BZ2_bzRead's record and new files were read against the sources.",
-    "worker": "imlvts/corey-opus"
-  },
-  "lease": {
-    "claimed_at": "2026-12-27T23:23:57Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T23:34:08Z",
-    "kind": "review",
-    "nonce": "1634db7977300ef5",
-    "spec": "80ba344d9a03d7a8",
-    "spec_rev": "94c125494552e88686fce375e98b4d0fbad124f8",
+    "at": "2026-12-27T23:38:52Z",
+    "comments": [],
+    "epoch": 10,
+    "outcome": "approve",
+    "reviewed_sha": "4ea5f98d6e607128b3a41a9d056568c4abfb5c17",
+    "summary": "The L3 theorem runs the lifted BZ2_bzRead, applies the named Oracle read, uses both callees through their Specs, proves termination and the required return, buffer, and handle properties. The recorded preconditions and L4 blocker match the proof. All seven required check-task checks passed.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzRead/e1",
     "draft": false,
