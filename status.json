@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 12,
+  "epoch": 13,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 2c5112f5: proved installZbits_input, preserving the represented input CRC, flags, block data, and pending writer across the zbits pointer store at compress.c:619. Checked: check-task: BZ2_blockSort: ok (L4); check-task: generateMTFValues: ok (L4); check-task: sendMTFValues: ok (L4); check-task: BZ2_compressBlock: ok (L0). Git status is clean; git diff --stat origin/master...HEAD lists six allowed BZ2_compressBlock files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-27T03:01:15Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-27T03:01:15Z",
+    "kind": "work",
+    "nonce": "6d117aa4047b9f9a",
+    "spec": "dc57c69191ee66b1",
+    "spec_rev": "078e3ceac8af9f18fa190b07abfec0d4186c4763",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_compressBlock/e1",
