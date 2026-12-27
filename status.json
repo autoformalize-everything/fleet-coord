@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sonnet1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-27T21:22:15Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T21:42:27Z",
-    "kind": "work",
-    "nonce": "4d8c77d730fd38cc",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-sonnet-5-6",
+      "reason": "exit",
+      "session": "1324059b-9c37-4c18-86b4-55d2f0408442",
+      "turns": 1
+    },
+    "at": "2026-12-27T21:44:45Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": null,
     "spec": "3b4028efd0fde131",
-    "spec_rev": "bd014b8efd1b0068d12699e8dbf1d00f35f2b781",
+    "summary": "",
     "worker": "imlvts/corey-sonnet1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/bridge-decompress/malloc-pos/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "7ad866c105a830653c4afb57acb81b3f6e7b2726",
+    "number": 305,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "3b4028efd0fde131",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/305"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/bridge-decompress/malloc-pos",
