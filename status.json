@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 7,
+  "epoch": 8,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 9f43a87f7. Proved valid_compression_nonempty and valid_compression_size_pos; roundtrip_closed now derives positive compressed output length from format validity. The existing 64 linked_spec theorems, compress_closed, decompress_closed, and conditional roundtrip_closed remain proved. The exact reviewer check printed 'checking:', 'linked specs ok', and 'closed theorems ok'. The expanded axiom audit reports only propext, Classical.choice, and Quot.sound for the new lemmas and roundtrip_closed. Git status is clean; all changed paths are allowed.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T20:16:33Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T20:16:33Z",
+    "kind": "work",
+    "nonce": "2d3c444d116d7fb5",
+    "spec": "f8965e0e6cb27918",
+    "spec_rev": "232dd6ba43383df4c71a98078301f5808375c5c0",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-link/closed/e1",
