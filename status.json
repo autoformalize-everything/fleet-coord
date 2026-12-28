@@ -8,40 +8,31 @@
       "exit": 0,
       "model": null,
       "reason": "exit",
-      "session": "01a2bda5-6a61-7421-8526-d8392427168e",
-      "turns": 3
+      "session": "01a2bddc-2f0b-7fe3-9d07-f5ae01d5cdde",
+      "turns": 2
     },
-    "at": "2026-12-28T18:13:57Z",
+    "at": "2026-12-28T18:36:20Z",
     "debug": {
-      "detail": "The sequential theorem still needs a proof that the post-compression memory and produced bytes meet the decompressor preconditions and allocation bounds.",
+      "detail": "The verifier passes, but the round-trip theorem currently has a stronger handoff hypothesis than the intended closed interface.",
       "kind": "task",
-      "verify_log": "checking:\nlinked specs ok\nno roundtrip_closed\n",
-      "verify_ok": false
+      "verify_log": "checking:\nlinked specs ok\nclosed theorems ok\n",
+      "verify_ok": true
     },
-    "epoch": 1,
+    "epoch": 2,
     "outcome": "partial",
-    "progress": "compress_closed and decompress_closed are proved. roundtrip_closed remains to be proved; the exact reviewer command ends with no roundtrip_closed.",
+    "progress": "Derive roundtrip_closed's handoff premise (decoder buffer validity and address bound in the memory after compression) solely from the initial caller buffer and address conditions, as the full task requests.",
     "spec": "f8965e0e6cb27918",
-    "summary": "Committed 1dd70fffc: proved a concrete common environment, input buffers, stack bound, and address bound for both closed calls; updated the axiom audit and documentation. Verified: linked specs ok; Closed.lean builds; audited theorems use only propext, Classical.choice, Quot.sound.",
+    "summary": "Committed 5c22343c5: proved decompress_closed_from for arbitrary memory with preserved generated tables, and roundtrip_closed composing linked compression and decompression under a post-compression decoder-buffer/address handoff premise. Checked exact reviewer command: 'linked specs ok' and 'closed theorems ok'. Axiom audit: 'Bzip2.Bridge.Closed.roundtrip_closed axioms: [propext, Classical.choice, Quot.sound]'. Git status is clean and all changed paths are allowed.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": {
-    "claimed_at": "2026-12-28T18:14:01Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-28T18:34:10Z",
-    "kind": "work",
-    "nonce": "e4b68ac064dbe8df",
-    "spec": "f8965e0e6cb27918",
-    "spec_rev": "232dd6ba43383df4c71a98078301f5808375c5c0",
-    "worker": "imlvts/corey-sol1"
-  },
+  "lease": null,
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-link/closed/e1",
     "draft": true,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "1dd70fffc31e38e3611d5befd3e463517cbdb6a5",
+    "head_sha": "5c22343c5130c501e71d165fcc5b4830f4344a2c",
     "number": 322,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "f8965e0e6cb27918",
