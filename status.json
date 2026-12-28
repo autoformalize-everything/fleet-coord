@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 43df65cbe: proved BZ2_bzReadClose_whole, which gives the bounded lifted run, Oracle Post, and preservation of every stdio stream when the footprint owns whole objects. The reviewer command reported: check-task: BZ2_bzReadClose: ok (L1). git status is clean; git diff --stat origin/master...HEAD lists only allowed bridge/fn and bridge/results files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T00:35:12Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T00:35:12Z",
+    "kind": "work",
+    "nonce": "5650b8adaed3f919",
+    "spec": "5194d065cbab6f75",
+    "spec_rev": "cb4f7649bcd5e9db0a1b9ccf215d8bba30683453",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzReadClose/e1",
