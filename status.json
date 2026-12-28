@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Proved and committed linked_spec for unRLE_obuf_to_output_SMALL, BZ2_decompress and BZ2_bzDecompress using the existing Specs, linked callees and symbolic fuel bounds. The proofs preserve allocator outcomes and object histories across positive link depths and require only the external Fprintf contract on base for the parser and stream. The required reviewer command returned \"linked specs ok\". The audit checked 49 linked theorems and reported \"[propext, Classical.choice, Quot.sound]\" for each new theorem. Git showed only the three new Linked modules and reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T16:41:09Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T16:41:09Z",
+    "kind": "review",
+    "nonce": "a9a1a6b5d4ee13c6",
+    "spec": "b40df2745a5968e1",
+    "spec_rev": "de6c215c0e0020302ba2c7abce243cb00aec0e2b",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-link/decompress/e1",
