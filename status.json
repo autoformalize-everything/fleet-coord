@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-daybreak1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-28T14:28:27Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-28T14:38:37Z",
-    "kind": "work",
-    "nonce": "4d3b4b9eaa35ac59",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2bd0d-aa2e-72a1-b85d-48950fdbdae1",
+      "turns": 1
+    },
+    "at": "2026-12-28T14:43:02Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "8b7f3ae09d00fb94",
-    "spec_rev": "af37b579ddb9ac1155e220f87033e58e4dedbec7",
+    "summary": "Proved linked_spec for all 15 requested functions and replaced the manual axiom list with module discovery. Checks: \"linked specs ok\"; \"run-checks: ok (46 cases)\". Committed as e1a9211d4.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/bridge-link/base/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "e1a9211d435b348a0dd63d61737646ca1fd28ced",
+    "number": 316,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "8b7f3ae09d00fb94",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/316"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/bridge-link/base",
