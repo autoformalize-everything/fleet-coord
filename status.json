@@ -2,21 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 4,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-28T03:48:26Z",
-    "comments": [],
+    "at": "2026-12-28T03:48:51Z",
+    "by": "admin",
     "epoch": 4,
-    "outcome": "approve",
-    "reviewed_sha": "1a40f4d87e96df32a69b4aa4f2852d7ffa81b059",
-    "summary": "The wrapper proof applies the lifted BZ2_bzWriteClose to the callee's L3 Spec and the Oracle's writeClose, carries the close64 postcondition with null high counters, and proves return. The inherited preconditions and 5312-byte stack bound are recorded; the L4 blocker is accurate. The generated lift check passed. I ran check-task.sh, but stopped its cold Lean dependency build after about 2.5 minutes under the task's time limit, before it reached a result; no failure appeared before interruption.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "1a40f4d87e96df32a69b4aa4f2852d7ffa81b059",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzWriteClose/e1",
     "draft": false,
