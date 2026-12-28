@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 10,
+  "epoch": 11,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "BZ2_bzReadClose (bzlib.c:1146-1160) is at L3 against Bzip2.Oracle.Stdio.readClose, up from L1. It covers a null handle, a handle opened for writing, and a read handle after any BZ2_bzRead, a failed one included, with bzerror null or not. What was missing before was that every stdio stream is preserved when a handle with block arrays is freed. That is now proved with no condition in the postcondition (Post.streams). New in Whole.lean: contract_whole shows that a C library meeting Stdio.Contract still meets it with its footprint rounded up to whole objects. Callers use the existing Specs of BZ2_bzReadOpen and BZ2_bzRead for that library and get this function's Pre (pre_after_open, pre_after_read). Pre has one new clause, Pre.apart: the C library owns nothing of the read handle's objects. It is listed in the record's preconditions, together with what it asks of callers: bzerror and the buffers must be in objects of which the C library owns no byte. The earlier special-case theorems (whole footprint, separate handle, no block arrays) are removed, since the general theorems replace them. No other function's directory was changed. Checked: the task's check command, run on the committed tree, printed 'checking: BZ2_bzReadClose' and 'check-task: BZ2_bzReadClose: ok (L3)', exit 0. git status is clean, and git diff --stat origin/master...HEAD lists only fn/BZ2_bzReadClose/ and results/BZ2_bzReadClose.toml. bridge/verify.sh was not run.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T01:45:02Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T01:45:02Z",
+    "kind": "review",
+    "nonce": "45656750c88268e0",
+    "spec": "5194d065cbab6f75",
+    "spec_rev": "2c8bcd3af5f89e11a3a02073655159b275f2c528",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzReadClose/e1",
