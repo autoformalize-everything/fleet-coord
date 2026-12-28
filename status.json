@@ -1,43 +1,32 @@
 {
-  "author": "imlvts/corey-daybreak1",
+  "author": "imlvts/corey-astra1",
   "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "model": null
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2bd25-da82-72f2-b0b9-7795e2656b04",
+      "turns": 1
     },
-    "at": "2026-12-28T14:54:47Z",
-    "comments": [
-      {
-        "body": "The audit imports every module together and discards the result of getConstInfo. I reproduced a passing audit with an empty extra.lean and Bzip2.Bridge.Linked.extra.linked_spec declared in probe.lean. A caller importing extra alone then gets an unknown identifier. The audit also accepted def linked_spec : Nat := 0. Please check info.isTheorem and use env.getModuleIdxFor? with env.header.moduleNames to verify that the defining module matches the discovered file before collecting axioms. I verified that all 27 current theorems pass these checks.",
-        "line": 30,
-        "path": "projects/bzip2/bridge/tests/linked-specs.sh"
-      }
-    ],
-    "epoch": 2,
-    "outcome": "changes",
-    "reviewed_sha": "e1a9211d435b348a0dd63d61737646ca1fd28ced",
-    "summary": "All 15 new proofs establish the original Spec for the correct linked call at every depth from the required bound. The allocator proofs forward malloc and free to base, and no proof assumes libbz2 behavior. Specs and records are unchanged. The task check and all 46 bridge cases passed, and all 27 linked theorems use only the permitted axioms. The remaining issue is that the audit can pass a module that lacks its own linked_spec theorem.",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-28T14:54:51Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-28T15:05:01Z",
-    "kind": "work",
-    "nonce": "5d41b8f0e56d77bf",
+    "at": "2026-12-28T15:05:56Z",
+    "epoch": 3,
+    "outcome": "success",
+    "progress": "All requested theorems and audit changes are complete.",
     "spec": "8b7f3ae09d00fb94",
-    "spec_rev": "af37b579ddb9ac1155e220f87033e58e4dedbec7",
+    "summary": "Verified all 15 requested linked proofs from the existing branch. Added call_link_eq for external calls at any two positive depths and used it for malloc and free in the allocator proofs. Fixed the audit to require a theorem declared in the discovered module. Isolated tests rejected a misplaced theorem, a definition, a missing theorem, an unexpected axiom, a warning and a build error. The reviewer command printed \"linked specs ok\" and the bridge suite printed \"run-checks: ok (46 cases)\". All 27 linked_spec lines reported [propext, Classical.choice, Quot.sound]. The linked modules built without warnings. All 21 changed paths are allowed and git status reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "work",
+  "lease": null,
+  "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-link/base/e1",
     "draft": false,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "e1a9211d435b348a0dd63d61737646ca1fd28ced",
+    "head_sha": "b8a8940e6aa76bbcba03e07f4b4beff73bd64333",
     "number": 316,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "8b7f3ae09d00fb94",
