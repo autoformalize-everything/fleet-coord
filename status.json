@@ -2,21 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 11,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-28T01:49:34Z",
-    "comments": [],
+    "at": "2026-12-28T01:49:57Z",
+    "by": "admin",
     "epoch": 11,
-    "outcome": "approve",
-    "reviewed_sha": "71b9758117077313c88db7b837bf1e75937b5a0a",
-    "summary": "The L3 theorem runs the generated lift of BZ2_bzReadClose, applies Oracle.Stdio.readClose, uses the recorded callee Specs, and proves termination and cleanup after reads, including failed reads, with null and writing handles and null bzerror covered. The preconditions are recorded and compatible with the documented callers. I found no task-level defect. I started check-task.sh BZ2_bzReadClose; its cold dependency build exceeded the review time limit and I stopped it without a result. The PR history records a completed passing check on this head.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "71b9758117077313c88db7b837bf1e75937b5a0a",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzReadClose/e1",
     "draft": false,
