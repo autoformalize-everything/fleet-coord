@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "failed_at": "2026-12-28T00:51:33Z",
   "last": {
     "at": "2026-12-28T00:51:33Z",
@@ -10,7 +10,16 @@
     "reason": "no heartbeat",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T01:02:24Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T01:02:24Z",
+    "kind": "work",
+    "nonce": "af23052c8ed621f9",
+    "spec": "9fd152bd1db94525",
+    "spec_rev": "bfff1b48fba9a3f7eb279c669ce8e0ce8b0f582b",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": null,
   "rounds": 0,
