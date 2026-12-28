@@ -2,21 +2,14 @@
   "author": "imlvts/corey-astra1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-28T17:12:44Z",
-    "comments": [],
+    "at": "2026-12-28T17:12:59Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "667567bed0b91488d76657a2500e341a0852b515",
-    "summary": "All 13 requested linked_spec theorems use the existing function Specs on calls in Library.link base n, with stated depth bounds. The added base witness meets the external and placement assumptions; no Specs or result levels changed, and I found no unsupported library-function hypothesis or added axiom. I ran the task check, but stopped its cold build after two minutes at 6,708/8,011 steps as instructed for long checks; the axiom audit was not reached. Static review found no task-required change.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "667567bed0b91488d76657a2500e341a0852b515",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-link/stdio/e1",
     "draft": false,
