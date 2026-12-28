@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 2,
+  "epoch": 3,
   "failed_at": "2026-12-28T00:51:33Z",
   "last": {
     "agent": {
@@ -19,7 +19,16 @@
     "summary": "BZ2_bzWrite (bzlib.c:964-1005) is at L3 against Bzip2.Oracle.Stdio.write, with termination. uses = [BZ2_bzCompress], through its Spec only.\n\nOrigin: attempt e1 expired without a result, but its branch had three complete commits. I cherry-picked them unchanged onto the current base (fn/BZ2_bzWrite/ and the record are identical to e1's), reviewed them, and ran the check on this base. I added no proof of my own.\n\nProved: BZ2_bzWrite_refines, entry_spec, BZ2_bzWrite_stack (5312 bytes, shown tight in Example.lean).\n- A handle opened for writing is in WriteRep before the call and after it, for the Oracle's next handle, on every return, errors included. bzerror null is covered. The bytes given to fwrite are defined (fwrite_call).\n- Measure: potRun of the compressor and the input left. A pass takes all the input or fills 5000 bytes, and potRun falls by as much (Runs.measure).\n- The permitted placement premise is PreLoop.fits. It speaks of the placement only, in the memories where this call calls BZ2_bzCompress and those Grown from them. fits_reuse derives it for the default placement with live objects below 2^62.\n- able_open shows that a handle from a successful BZ2_bzWriteOpen meets WriteRep, Able and Placed (verbosity below 2). Post.next gives the same after each call.\nNo other function's directory or Spec was changed.\n\nChecked: the task's check, run from a cold build, printed \"checking: BZ2_bzWrite\" and \"check-task: BZ2_bzWrite: ok (L3)\", exit 0. git status is clean. The 12 changed files are 11 in fn/BZ2_bzWrite/ and results/BZ2_bzWrite.toml. I read the statements of Pre, PreLoop, Post, Spec, Able, Runs and Reached against the C and the Oracle, compared the cited lines I opened in bzlib.c, compress.c and blocksort.c with the source, and confirmed that the main lemmas the record names exist.\n\nLimit, also in the record: the runs in Example.lean that close a block lower s->nblockMAX to 1, because a level 1 block of 99981 bytes is too large for a check. That memory is outside Pre, but inside the stack theorem.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T01:13:10Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T01:13:10Z",
+    "kind": "review",
+    "nonce": "97e854493b1bf58c",
+    "spec": "9fd152bd1db94525",
+    "spec_rev": "bfff1b48fba9a3f7eb279c669ce8e0ce8b0f582b",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzWrite/e2",
