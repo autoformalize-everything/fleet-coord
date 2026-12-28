@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 8,
+  "epoch": 9,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 321988c7c. Proved compress_done_initial_objects_below: a compressor call preserves an address bound for the five objects present when it begins, including its stream and four heap allocations; added it to the axiom audit. The existing 64 linked_spec theorems and compress_closed, decompress_closed, and conditional roundtrip_closed remain proved. The exact reviewer check printed 'checking:', 'linked specs ok', and 'closed theorems ok'. The new theorem's audit printed 'axioms: [propext, Classical.choice, Quot.sound]'. Git status is clean; all changed paths are allowed.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T20:42:37Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T20:42:37Z",
+    "kind": "work",
+    "nonce": "f0dd6c04900366a9",
+    "spec": "f8965e0e6cb27918",
+    "spec_rev": "232dd6ba43383df4c71a98078301f5808375c5c0",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-link/closed/e1",
