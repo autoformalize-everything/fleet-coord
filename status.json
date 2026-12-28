@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Verified all 15 requested linked proofs from the existing branch. Added call_link_eq for external calls at any two positive depths and used it for malloc and free in the allocator proofs. Fixed the audit to require a theorem declared in the discovered module. Isolated tests rejected a misplaced theorem, a definition, a missing theorem, an unexpected axiom, a warning and a build error. The reviewer command printed \"linked specs ok\" and the bridge suite printed \"run-checks: ok (46 cases)\". All 27 linked_spec lines reported [propext, Classical.choice, Quot.sound]. The linked modules built without warnings. All 21 changed paths are allowed and git status reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T15:07:18Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T15:07:18Z",
+    "kind": "review",
+    "nonce": "6633193ee9cf8a1a",
+    "spec": "8b7f3ae09d00fb94",
+    "spec_rev": "af37b579ddb9ac1155e220f87033e58e4dedbec7",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-link/base/e1",
