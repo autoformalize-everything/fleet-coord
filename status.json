@@ -2,20 +2,14 @@
   "author": "imlvts/corey-astra1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "effort": "high",
-      "model": "claude-opus-5-6"
-    },
-    "at": "2026-12-28T00:56:05Z",
-    "comments": [],
+    "at": "2026-12-28T00:56:14Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "cb69522bb8306b27bfc9900704462d459133510c",
-    "summary": "Approve. The change proves L4 with termination for BZ2_bzBuffToBuffCompress, and the record says what is proved.\n\nWhat I ran\n- projects/bzip2/bridge/check-task.sh BZ2_bzBuffToBuffCompress: \"ok (L4)\", exit 0. This is the only function the task's check covers: the diff touches only fn/BZ2_bzBuffToBuffCompress/ and its record.\n- #print axioms on _refines and entry_spec: propext, Classical.choice and Quot.sound only.\n- A scratch proof, outside the repository, that the extended Heap (level-nine arr2 and the ftab after it) holds for the bridge's malloc and free. It uses the hypotheses of heap_default: Placement.fresh or .reuse for the heap, .reuse for the stack, and the address base and all caller objects below 2^61. It compiles with the standard axioms, so the new `overshoot` and `last` premises can be met.\n\nWhat I judged by reading\n- Subject: the theorems are about `lifted` / `entry` from the generated Lifted.lean, which the check regenerates and compares.\n- L2: the statement applies Bzip2.Oracle.Stream.Compress.run itself to [(.finish, sourceLen, *destLen)]. The existential report r is fixed by that equation. Post gives every produced byte, *destLen, the caller's frame, the four frees and the dead stack object.\n- L3: Callees is exactly the exported Specs of Init, Compress, End and default_bzfree. The signed block counter premise of BZ2_bzCompress is derived from the 32-bit sourceLen (Number.lean), not passed on to the caller.\n- L4: when the result is BZ_OK, ValidCompression says readStream reads exactly the produced bytes back to the level and the whole input, with no bits left. finish_cases shows that BZ_OK arises only from BZ_STREAM_END with all input consumed.\n- Preconditions: all are in the record and real callers can meet them. Verbosity below 2 is allowed by CONTRACT.md section 8, and successful allocation by the task. Empty input and zero capacity are covered. Fits is the permitted yy premise: it speaks only of placement and addresses, is stated for memories with the call's live objects, is carried by Spec and the record, and fits_reuse derives it for the default placement.\n- terminates: the run is an equation for every fuel + 5, so the function returns.\n- Stack: 5408 = 96 + 5312. Example.lean shows a return with exactly 5408 bytes and Stop.stack with 5392.\n\nOptional, not required for this task\n- The first followup (the default-allocator proof for the level-nine bound) is short. Later.objects_below at three new objects bounds the memory before arr2, place_le bounds arr2 itself, and only stores can follow before ftab, so Placement.Room holds at both requests. Adding it here as a heap_default for this Heap would show readers that the premise can be met.\n",
-    "worker": "imlvts/corey-opus"
+    "merged_sha": "cb69522bb8306b27bfc9900704462d459133510c",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffCompress/e1",
     "draft": false,
