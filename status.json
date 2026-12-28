@@ -3,33 +3,19 @@
   "epoch": 9,
   "last": {
     "agent": {
-      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2ba32-0679-7b52-9125-1f38de02ea5a",
-      "turns": 1
+      "model": "claude-opus-5-6"
     },
-    "at": "2026-12-28T01:19:58Z",
-    "epoch": 8,
-    "outcome": "success",
-    "progress": "The requested L3 work is complete. L4 would need a single-call Oracle-to-Spec theorem. The existing stdio proofs cover sequences of reads.",
-    "spec": "f1a5a7d3a59aa4fd",
-    "summary": "Proved L3 refinement of BZ2_bzread against Bzip2.Oracle.Stdio.bzread through BZ2_bzRead.Spec, including termination, all three return paths, output bytes and memory after frame exit. Exported the caller Spec and exercised the 32-byte stack bound with lifted callees. The requested reviewer check printed 'checking: BZ2_bzread' and 'check-task: BZ2_bzread: ok (L3)'. git status reported 'nothing to commit, working tree clean'. The origin/master...HEAD diff is confined to the permitted function and results paths, and git diff --check passed.",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-28T01:20:34Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-28T01:30:44Z",
-    "kind": "review",
-    "nonce": "14a37b13fe7a4c5e",
-    "spec": "f1a5a7d3a59aa4fd",
-    "spec_rev": "bfff1b48fba9a3f7eb279c669ce8e0ce8b0f582b",
+    "at": "2026-12-28T01:31:39Z",
+    "comments": [],
+    "epoch": 9,
+    "outcome": "approve",
+    "reviewed_sha": "49e230fe4ed51a6384a5035f56a5d4b8ebdf1b99",
+    "summary": "Approve: L3 with termination is what is proved, and the record says so accurately.\n\nCheck: I ran `projects/bzip2/bridge/check-task.sh BZ2_bzread` myself: `check-task: BZ2_bzread: ok (L3)`, exit 0. No other function's directory differs from origin/master and none imports this one, so it is the only function the task's check covers. The diff stays inside fn/BZ2_bzread/ and results/BZ2_bzread.toml, and Lifted.lean is unchanged. The four listed theorems rest only on propext, Classical.choice and Quot.sound.\n\nWhat I judged beyond the check:\n- Subject: BZ2_bzread_refines and BZ2_bzread_safe are about `lifted`, and entry_spec and BZ2_bzread_stack about `entry`. The lifted blocks match bzlib.c:1481-1491.\n- Level: the statement applies Bzip2.Oracle.Stdio.bzread itself. The only assumption about the library callee is BZ2_bzRead.Spec E (E.call \"BZ2_bzRead\"), and pushed_pre proves its full Pre in the memory extended with bzerr. L3 is right.\n- Returns: 0 after stream end (without the call), the count for BZ_OK and BZ_STREAM_END, and -1 for every other code. Post ties the value and the buffer bytes to the Oracle's pair, and keeps the callee's Post for the handle, file and allocator across the frame exit.\n- Termination: three blocks of fuel suffice on every path, with every larger fuel covered. The callee's return comes from its Spec.\n- Preconditions: every field of Pre is in the record. They are the callee's, stated in the caller's memory without the private bzerr, plus the lastErr word that the C reads first. The early return asks only for that word. A null buf, len 0, negative len and write handles are covered. The non-null handle is the task's own condition.\n- Pre.heap quantifies over memories inside the call, so I checked that a caller can meet it. A scratch proof outside the repository derives Pre for the bridge's own malloc from BZ2_bzRead.heap_of_top, callee_room and pushed_given, with a bound on the caller's memory and no failing allocation.\n- blocked: true. proofs/Bzip2/Proofs/Stdio.lean has no theorem about bzread or about a single read refining Bzip2.Spec; read_reads and read_ends concern sequences through readUntilEnd. The task does not expect L4.\n- Stack: 32 = 16 for bzerr + 16 for BZ2_bzRead. Example.lean returns with 32 bytes and stops on the stack with 16.\n\nOptional, not required for this PR:\n- The scratch proof above is a few lines. A pre_of_top for BZ2_bzread, like the one in fn/BZ2_bzRead/HeaderHeap.lean, would record that Pre.heap can be met.\n- A lemma giving Pre.last for the next call from Post (the lastErr word after the frame exit) would save callers from unpacking Post.called after stream end.\n",
     "worker": "imlvts/corey-opus"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzread/e1",
     "draft": false,
