@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 87fa589ee: proved the 32-byte stack bound on all inputs and the stream-ended zero return with exact memory; added a tight-stack example. Reviewer check: 'checking: BZ2_bzread' and 'check-task: BZ2_bzread: ok (L0)'. Git status is clean; all five changed files are in allowed bridge fn/results paths.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T00:13:11Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T00:13:11Z",
+    "kind": "work",
+    "nonce": "61ba6b8645725d06",
+    "spec": "f1a5a7d3a59aa4fd",
+    "spec_rev": "cb4f7649bcd5e9db0a1b9ccf215d8bba30683453",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzread/e1",
