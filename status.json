@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "BZ2_bzWriteClose (bzlib.c:1009-1018) is at L3 against Bzip2.Oracle.Stdio.writeClose, with termination and a 5312-byte stack bound. This attempt addresses both review comments. (1) Post in Spec.lean no longer says 'there is some q': it holds BZ2_bzWriteClose64.Post for q := Oracle.Stdio.writeClose64 x.handle (x.abandon != 0) x.alloc, so the high halves of the totals stay tied to the Oracle, and the reply of writeClose is q's low projection. (2) The results record now states every premise inherited from BZ2_bzWriteClose64.Pre in words: ready, the error slot, the reading and writing representations, slot separation, when LoopPre applies, and its empty input, compressor history, verbosity below 2, incs table and counter restrictions, block number below 2^31, and the 256-byte placement ending strictly below 2^64 in each Grown memory of each Reached compressor call. Spec's docstring states the placement premise too. Example.lean now also compares the error code, both low counters and the file with the Oracle, and covers a short write and a failed flush, each followed by the abandoning close with null pointers. No other function's directory changed. Checked: the task's check on the committed tree printed 'checking: BZ2_bzWriteClose' and 'check-task: BZ2_bzWriteClose: ok (L3)', exit 0; git status is clean and all five changed files are in the allowed paths; a scratch lemma outside the repository confirmed that BZ2_bzWriteClose64.WriterPost.retry gives, from the new Post, StackRoom and Pre for the retry in bzlib.c:1525-1527.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T03:44:51Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T03:44:51Z",
+    "kind": "review",
+    "nonce": "4daab1bef9eb8ee2",
+    "spec": "a8cbcb7dbc0cee3f",
+    "spec_rev": "d49d7d1cd05951be01f4fe409d29d8c676e04340",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzWriteClose/e1",
