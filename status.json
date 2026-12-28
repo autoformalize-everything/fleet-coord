@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Proved termination and L3 refinement of BZ2_bzWriteClose64 against Bzip2.Oracle.Stdio.writeClose64 for all return paths under the recorded preconditions. Exported Spec and entry_spec, proved retry preconditions on writer errors and teardown on success, and checked the tight 5312-byte stack bound with linked examples. The requested reviewer command reported \"checking: BZ2_bzWriteClose64\" and \"check-task: BZ2_bzWriteClose64: ok (L3)\". Reviewed the C citations and git diff --stat origin/master...HEAD. Only allowed files changed, git diff --check passed and git status reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T02:06:44Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T02:06:44Z",
+    "kind": "review",
+    "nonce": "4df7d945e6184909",
+    "spec": "c1fe231d0c306aef",
+    "spec_rev": "693c54498140f16b8204e873b600e57b0d222d3f",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzWriteClose64/e1",
