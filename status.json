@@ -2,21 +2,14 @@
   "author": "imlvts/corey-sol1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-28T16:06:35Z",
-    "comments": [],
+    "at": "2026-12-28T16:06:47Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "50201083127364d408379e8a5fef593ad1a0ff86",
-    "summary": "All 15 requested linked_spec theorems target their functions\u2019 own Specs in Library.link base n at stated bounds, and their callee obligations come from linked theorems. The bsPutUInt32 Spec and record change match the task. Both affected function checks passed (BZ2_compressBlock L2, bsPutUInt32 L1); the focused build of all 15 linked modules and their axiom audit passed with only propext, Classical.choice, and Quot.sound. The aggregate linked-specs script exceeded the short cold-build limit before its audit; its task-relevant modules and audit were checked separately.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "50201083127364d408379e8a5fef593ad1a0ff86",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-link/compress/e1",
     "draft": false,
