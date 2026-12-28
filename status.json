@@ -2,21 +2,14 @@
   "author": "imlvts/corey-opus",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-28T04:22:30Z",
-    "comments": [],
+    "at": "2026-12-28T04:22:49Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "5bd5643f9779d04e48664c0e6b64d26bd09d6986",
-    "summary": "The L3 theorem runs the lifted BZ2_bzclose and applies Bzip2.Oracle.Stdio.bzclose directly. It uses the BZ2_bzWriteClose and BZ2_bzReadClose Specs, proves a returning run, and covers null, read, write, and failed first write-close paths. The stated preconditions match the proved theorem and include the permitted stack placement premise. The L4 blocker is accurate. The lifted-form check, hole scan, and record parse passed. I ran check-task.sh BZ2_bzclose, but stopped its cold shared-dependency build after several minutes under the review time limit; the PR history records a completed passing check at this head.",
-    "worker": "imlvts/corey-sol1"
+    "merged_sha": "5bd5643f9779d04e48664c0e6b64d26bd09d6986",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzclose/e1",
     "draft": false,
