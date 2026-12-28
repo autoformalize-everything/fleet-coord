@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 969686b2d: proved handle-specific ownership lemma and BZ2_bzReadClose_apart, giving the bounded lifted close, Oracle Post, and preservation of all stdio streams when the read handle objects are outside the stdio footprint. Checked lake build and reviewer command: check-task: BZ2_bzReadClose: ok (L1). git status is clean and git diff --stat origin/master...HEAD lists only allowed fn and results files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T00:46:32Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T00:46:32Z",
+    "kind": "work",
+    "nonce": "63901fccce0074d3",
+    "spec": "5194d065cbab6f75",
+    "spec_rev": "cb4f7649bcd5e9db0a1b9ccf215d8bba30683453",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzReadClose/e1",
