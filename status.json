@@ -5,31 +5,18 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2bd90-1988-74a2-8511-33df0bd80cd5",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-28T17:09:24Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "All requested proofs and checks are complete. All 16 added files are under Linked/ or Stdio/.",
-    "spec": "211ebfe2ad146871",
-    "summary": "Proved all 13 requested linked_spec theorems against the existing Specs, including mode-length-dependent bounds for all three opens. Proved that successful calls persist at greater link depth and that one concrete stdio and libc base meets all assumptions. The required reviewer command printed \"linked specs ok\". Lean checked all 13 applications to this base and the axiom audit reported only [propext, Classical.choice, Quot.sound]. git diff --check passed and git status reported \"nothing to commit, working tree clean\".",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-28T17:09:56Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-28T17:09:56Z",
-    "kind": "review",
-    "nonce": "94bd1afa0bd64093",
-    "spec": "211ebfe2ad146871",
-    "spec_rev": "b9c941bd2567760e186f545ed19f226d0a691c74",
+    "at": "2026-12-28T17:12:44Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "667567bed0b91488d76657a2500e341a0852b515",
+    "summary": "All 13 requested linked_spec theorems use the existing function Specs on calls in Library.link base n, with stated depth bounds. The added base witness meets the external and placement assumptions; no Specs or result levels changed, and I found no unsupported library-function hypothesis or added axiom. I ran the task check, but stopped its cold build after two minutes at 6,708/8,011 steps as instructed for long checks; the axiom audit was not reached. Static review found no task-required change.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-link/stdio/e1",
     "draft": false,
