@@ -1,19 +1,43 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-28T00:03:53Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-28T00:09:05Z",
-    "kind": "work",
-    "nonce": "b8d6ef4f2c5b3730",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b9f6-2dad-77f0-a14a-823102518f1a",
+      "turns": 1
+    },
+    "at": "2026-12-28T00:13:06Z",
+    "debug": {
+      "detail": "The full function has not reached L1: only its early-return path and all-input stack resource theorem are proved. No toolchain fault was found.",
+      "kind": "task",
+      "verify_log": "checking: BZ2_bzread\ncheck-task: BZ2_bzread: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "Prove the count and error paths after BZ2_bzRead, establish its Pre for the local bzerr slot, then relate all returns to Oracle.Stdio.bzread and export the full Spec for L3.",
     "spec": "f1a5a7d3a59aa4fd",
-    "spec_rev": "cb4f7649bcd5e9db0a1b9ccf215d8bba30683453",
+    "summary": "Committed 87fa589ee: proved the 32-byte stack bound on all inputs and the stream-ended zero return with exact memory; added a tight-stack example. Reviewer check: 'checking: BZ2_bzread' and 'check-task: BZ2_bzread: ok (L0)'. Git status is clean; all five changed files are in allowed bridge fn/results paths.",
     "worker": "imlvts/corey-sol1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/BZ2_bzread/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "87fa589ee359bca7755c79d10fcf10764c04f4a2",
+    "number": 309,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "f1a5a7d3a59aa4fd",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/309"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_bzread",
