@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Proved all 13 requested linked_spec theorems against the existing Specs, including mode-length-dependent bounds for all three opens. Proved that successful calls persist at greater link depth and that one concrete stdio and libc base meets all assumptions. The required reviewer command printed \"linked specs ok\". Lean checked all 13 applications to this base and the axiom audit reported only [propext, Classical.choice, Quot.sound]. git diff --check passed and git status reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T17:09:56Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T17:09:56Z",
+    "kind": "review",
+    "nonce": "94bd1afa0bd64093",
+    "spec": "211ebfe2ad146871",
+    "spec_rev": "b9c941bd2567760e186f545ed19f226d0a691c74",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-link/stdio/e1",
