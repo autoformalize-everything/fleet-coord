@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -26,7 +26,16 @@
     "summary": "The proof runs the lifted C function, uses the named callee Specs, and establishes termination and that the read handle, decompressor state, and existing arrays are freed. The exported L2/L3 postcondition is weaker than the required Oracle memory result. The required check was started, but its cold Lean build had not completed within the short review window.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T00:12:53Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T00:12:53Z",
+    "kind": "work",
+    "nonce": "a521be3278aef41f",
+    "spec": "5194d065cbab6f75",
+    "spec_rev": "cb4f7649bcd5e9db0a1b9ccf215d8bba30683453",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzReadClose/e1",
