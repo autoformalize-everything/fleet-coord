@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Proved the null-handle/null-error return with exact unchanged memory and the universal 5312-byte stack bound; committed both with an honest L0 record. Reviewer check: 'checking: BZ2_bzWriteClose64' and 'check-task: BZ2_bzWriteClose64: ok (L0)'. Git worktree is clean; the diff contains only three allowed files.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T01:28:36Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T01:28:36Z",
+    "kind": "work",
+    "nonce": "37d44c349ede65fc",
+    "spec": "c1fe231d0c306aef",
+    "spec_rev": "4e756650e4b5c434576815dbfad2e40426222d7f",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzWriteClose64/e1",
