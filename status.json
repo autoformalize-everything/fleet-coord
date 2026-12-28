@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed d5b738c79: proved the complete lifted count/error path conditional on a defined BZ2_bzRead result and local bzerr code; prior stream-end and all-input stack proofs remain. Reviewer check: \"checking: BZ2_bzread\" and \"check-task: BZ2_bzread: ok (L0)\". Git status is clean and all six changed files are within allowed bridge fn/results paths.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T00:21:57Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T00:21:57Z",
+    "kind": "work",
+    "nonce": "79623b072be09fb2",
+    "spec": "f1a5a7d3a59aa4fd",
+    "spec_rev": "cb4f7649bcd5e9db0a1b9ccf215d8bba30683453",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzread/e1",
