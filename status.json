@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 8,
+  "epoch": 9,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed ac4f299f9: proved entry_apart, carrying the object-separated Oracle close result to the entry call interface, including read handles with block arrays. Lean build succeeded. Ran the exact reviewer command: checking: BZ2_bzReadClose; check-task: BZ2_bzReadClose: ok (L1). git diff --check passed; git status is clean; git diff --stat origin/master...HEAD lists only allowed bridge function and results files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T01:19:15Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T01:19:15Z",
+    "kind": "work",
+    "nonce": "a5de464ea43469dc",
+    "spec": "5194d065cbab6f75",
+    "spec_rev": "bfff1b48fba9a3f7eb279c669ce8e0ce8b0f582b",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzReadClose/e1",
