@@ -5,31 +5,18 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2bd3d-17d2-7422-b707-84c8be27cbfb",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-28T16:15:39Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "All requested proofs and checks are complete. Out-of-scope follow-up: update bridge/README.md under Linking proofs to list the four linked functions and replace the old BZ2_bzCompressEnd limitation.",
-    "spec": "bb79744007341a22",
-    "summary": "Proved linked_spec for BZ2_bzCompressInit from depth 517 and BZ2_bzCompressEnd, BZ2_bzDecompressInit and BZ2_bzDecompressEnd from depth 12. Restricted reached callbacks to external names or the default for their slot, proved that free callbacks agree across depths, repaired callers and updated six records without changing levels. The reviewer command passed all 21 function checks and ended with \"linked specs ok\". The audit covered 31 linked theorems and reported \"[propext, Classical.choice, Quot.sound]\" for each new theorem. All 35 changed files are in scope. Git reported \"nothing to commit, working tree clean\".",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-28T16:16:45Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-28T16:26:54Z",
-    "kind": "review",
-    "nonce": "4ca09219abf7a971",
-    "spec": "bb79744007341a22",
-    "spec_rev": "d8e93f76bf44720eecd0b34c9e0060bac5723e56",
+    "at": "2026-12-28T16:28:59Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "b194a56e651da420a127cd393b3a98621a133244",
+    "summary": "The four requested linked_spec modules build, their check-task.sh checks pass, and each theorem uses only propext, Classical.choice, and Quot.sound. The callback restrictions, bounds, Spec changes, and records match TASK.md. I found no requested change. The complete 21-function importer sweep did not finish in this cold workspace: its first check exceeded the two-minute limit. Follow-up outside the allowed paths: bridge/README.md still describes BZ2_bzCompressEnd as unlinked.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-link/callbacks/e1",
     "draft": false,
