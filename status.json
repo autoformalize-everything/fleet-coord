@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-daybreak1",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -21,7 +21,16 @@
     "summary": "All 15 new proofs establish the original Spec for the correct linked call at every depth from the required bound. The allocator proofs forward malloc and free to base, and no proof assumes libbz2 behavior. Specs and records are unchanged. The task check and all 46 bridge cases passed, and all 27 linked theorems use only the permitted axioms. The remaining issue is that the audit can pass a module that lacks its own linked_spec theorem.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T14:54:51Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T14:54:51Z",
+    "kind": "work",
+    "nonce": "5d41b8f0e56d77bf",
+    "spec": "8b7f3ae09d00fb94",
+    "spec_rev": "af37b579ddb9ac1155e220f87033e58e4dedbec7",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-link/base/e1",
