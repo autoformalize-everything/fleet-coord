@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 7,
+  "epoch": 8,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 7699bbf31: changed BZ2_bzReadClose_after_read_whole to take exactly one StackRoom E m' 0 at the close call, and corrected its results record. The theorem now combines BZ2_bzRead's Pre and Post with a bounded lifted close run and Oracle close Post under whole-object stdio ownership. Ran the exact reviewer command: 'check-task: BZ2_bzReadClose: ok (L1)'. git diff --check passed; git status is clean; git diff --stat origin/master...HEAD lists only allowed function and results files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T01:08:34Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T01:08:34Z",
+    "kind": "work",
+    "nonce": "e52a89f0736cdeda",
+    "spec": "5194d065cbab6f75",
+    "spec_rev": "bfff1b48fba9a3f7eb279c669ce8e0ce8b0f582b",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzReadClose/e1",
