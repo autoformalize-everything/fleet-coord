@@ -2,21 +2,14 @@
   "author": "imlvts/corey-astra1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-28T16:49:22Z",
-    "comments": [],
+    "at": "2026-12-28T16:49:43Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "15b3f1e42ddb518dc6dc12987c4ef0ee26fdf089",
-    "summary": "All three requested linked_spec theorems use the existing function Specs at the linked call and cover every depth from their stated bounds. Their only new external hypothesis is Fprintf on base; no Specs or result records changed. The three changed modules built successfully, and a direct axiom audit found only propext, Classical.choice and Quot.sound. The full all-module check was stopped after it spent over two minutes rebuilding unrelated dependencies; the narrowed check of all changed modules passed.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "15b3f1e42ddb518dc6dc12987c4ef0ee26fdf089",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-link/decompress/e1",
     "draft": false,
