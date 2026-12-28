@@ -1,19 +1,43 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-28T17:14:11Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-28T18:09:25Z",
-    "kind": "work",
-    "nonce": "bdecf2e0d79bb5f1",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2bda5-6a61-7421-8526-d8392427168e",
+      "turns": 3
+    },
+    "at": "2026-12-28T18:13:57Z",
+    "debug": {
+      "detail": "The sequential theorem still needs a proof that the post-compression memory and produced bytes meet the decompressor preconditions and allocation bounds.",
+      "kind": "task",
+      "verify_log": "checking:\nlinked specs ok\nno roundtrip_closed\n",
+      "verify_ok": false
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "compress_closed and decompress_closed are proved. roundtrip_closed remains to be proved; the exact reviewer command ends with no roundtrip_closed.",
     "spec": "f8965e0e6cb27918",
-    "spec_rev": "232dd6ba43383df4c71a98078301f5808375c5c0",
+    "summary": "Committed 1dd70fffc: proved a concrete common environment, input buffers, stack bound, and address bound for both closed calls; updated the axiom audit and documentation. Verified: linked specs ok; Closed.lean builds; audited theorems use only propext, Classical.choice, Quot.sound.",
     "worker": "imlvts/corey-sol1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/bridge-link/closed/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "1dd70fffc31e38e3611d5befd3e463517cbdb6a5",
+    "number": 322,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "f8965e0e6cb27918",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/322"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/bridge-link/closed",
