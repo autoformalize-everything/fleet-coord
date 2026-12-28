@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 5,
+  "epoch": 6,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed a750e736a. Proved four address preservation lemmas for the compressor's original caller objects and narrowed roundtrip_closed's address handoff to newly allocated objects. Existing linked_spec, compress_closed, decompress_closed, and conditional roundtrip_closed theorems remain proved. The exact reviewer check passed: 'checking:', 'linked specs ok', 'closed theorems ok'. The four new lemmas each audit as axioms: [propext]. Git status is clean and all changed paths are allowed.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T19:35:20Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T19:35:20Z",
+    "kind": "work",
+    "nonce": "4a1eff7336bb30ec",
+    "spec": "f8965e0e6cb27918",
+    "spec_rev": "232dd6ba43383df4c71a98078301f5808375c5c0",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-link/closed/e1",
