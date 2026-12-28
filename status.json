@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-astra1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-28T16:29:57Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-28T16:40:07Z",
-    "kind": "work",
-    "nonce": "2682691ba788a03f",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2bd7c-e991-7921-a286-c1d5213eadff",
+      "turns": 1
+    },
+    "at": "2026-12-28T16:40:48Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "All three requested theorems are proved. No remaining work.",
     "spec": "b40df2745a5968e1",
-    "spec_rev": "de6c215c0e0020302ba2c7abce243cb00aec0e2b",
+    "summary": "Proved and committed linked_spec for unRLE_obuf_to_output_SMALL, BZ2_decompress and BZ2_bzDecompress using the existing Specs, linked callees and symbolic fuel bounds. The proofs preserve allocator outcomes and object histories across positive link depths and require only the external Fprintf contract on base for the parser and stream. The required reviewer command returned \"linked specs ok\". The audit checked 49 linked theorems and reported \"[propext, Classical.choice, Quot.sound]\" for each new theorem. Git showed only the three new Linked modules and reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/bridge-link/decompress/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "15b3f1e42ddb518dc6dc12987c4ef0ee26fdf089",
+    "number": 320,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "b40df2745a5968e1",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/320"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/bridge-link/decompress",
