@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 7,
+  "epoch": 8,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed a3b36bbbb. Proved pushed_usable, pushed_reg and pushed_placed for the wrapper's newly allocated error slot, plus code_count relating the C return-code test to Oracle cases. Targeted Lean builds succeeded. Reviewer check output: 'checking: BZ2_bzread' and 'check-task: BZ2_bzread: ok (L0)'. Git status is clean; origin/master...HEAD changes only allowed bridge fn/results paths.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T01:09:18Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T01:09:18Z",
+    "kind": "work",
+    "nonce": "cee12478d67948a4",
+    "spec": "f1a5a7d3a59aa4fd",
+    "spec_rev": "bfff1b48fba9a3f7eb279c669ce8e0ce8b0f582b",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzread/e1",
