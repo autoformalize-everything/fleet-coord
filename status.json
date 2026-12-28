@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 1dd70fffc: proved a concrete common environment, input buffers, stack bound, and address bound for both closed calls; updated the axiom audit and documentation. Verified: linked specs ok; Closed.lean builds; audited theorems use only propext, Classical.choice, Quot.sound.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T18:14:01Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T18:14:01Z",
+    "kind": "work",
+    "nonce": "e4b68ac064dbe8df",
+    "spec": "f8965e0e6cb27918",
+    "spec_rev": "232dd6ba43383df4c71a98078301f5808375c5c0",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-link/closed/e1",
