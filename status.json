@@ -1,19 +1,43 @@
 {
   "author": null,
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-28T01:23:41Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-28T01:23:41Z",
-    "kind": "work",
-    "nonce": "2a7545c45172cf90",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2ba3f-3576-7393-8788-913794498911",
+      "turns": 1
+    },
+    "at": "2026-12-28T01:28:31Z",
+    "debug": {
+      "detail": "No toolchain failure found. Full L1-L3 proof was not completed in this attempt.",
+      "kind": "task",
+      "verify_log": "checking: BZ2_bzWriteClose64\ncheck-task: BZ2_bzWriteClose64: ok (L0)\n",
+      "verify_ok": true
+    },
+    "epoch": 1,
+    "outcome": "partial",
+    "progress": "Prove all other return paths and finishing-loop termination (L1), Oracle refinement and exported Spec (L2), callee-spec composition (L3), and the tight stack Example.lean.",
     "spec": "c1fe231d0c306aef",
-    "spec_rev": "4e756650e4b5c434576815dbfad2e40426222d7f",
+    "summary": "Proved the null-handle/null-error return with exact unchanged memory and the universal 5312-byte stack bound; committed both with an honest L0 record. Reviewer check: 'checking: BZ2_bzWriteClose64' and 'check-task: BZ2_bzWriteClose64: ok (L0)'. Git worktree is clean; the diff contains only three allowed files.",
     "worker": "imlvts/corey-sol1"
   },
+  "lease": null,
   "need": "work",
-  "pr": null,
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/BZ2_bzWriteClose64/e1",
+    "draft": true,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "54555c4d99d80f23de520691fe7b85827bcd1ff2",
+    "number": 312,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "c1fe231d0c306aef",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/312"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_bzWriteClose64",
