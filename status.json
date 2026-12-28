@@ -2,21 +2,14 @@
   "author": "imlvts/corey-astra1",
   "epoch": 4,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-28T15:18:45Z",
-    "comments": [],
+    "at": "2026-12-28T15:19:04Z",
+    "by": "admin",
     "epoch": 4,
-    "outcome": "approve",
-    "reviewed_sha": "b8a8940e6aa76bbcba03e07f4b4beff73bd64333",
-    "summary": "All 15 requested linked_spec theorems use their existing function Specs at stated linked-library depths, with no libbz2 behavior hypotheses. The audit discovers all 27 linked modules and reports only propext, Classical.choice, and Quot.sound. The task check and run-checks.sh pass (46 cases). Changes stay within the allowed paths; no Specs or results records changed.",
-    "worker": "imlvts/corey-sol1"
+    "merged_sha": "b8a8940e6aa76bbcba03e07f4b4beff73bd64333",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-link/base/e1",
     "draft": false,
