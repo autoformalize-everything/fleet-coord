@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed ae5edbcd6 and 2c92ff1f5: proved compress_post_source, showing the reported compressed bytes remain in a live caller buffer with a usable pointer and 32-bit source length, and added it to the axiom audit. Exact reviewer check passed: checking:; linked specs ok; closed theorems ok. New theorem axioms: [propext, Classical.choice, Quot.sound]. Git status clean; all changed paths allowed.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T18:57:21Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T18:57:21Z",
+    "kind": "work",
+    "nonce": "d6508f7399b38e17",
+    "spec": "f8965e0e6cb27918",
+    "spec_rev": "232dd6ba43383df4c71a98078301f5808375c5c0",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-link/closed/e1",
