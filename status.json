@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "BZ2_bzclose (bzlib.c:1517-1535) is at L3 against Bzip2.Oracle.Stdio.bzclose, with termination and a stack bound of 5328 bytes (commit 5bd5643f9). For a null handle, and for any handle opened for reading or writing whatever the calls on it returned: everything is freed, each object once; the file is closed once unless it is stdin or stdout; all the handle's objects are dead before stdin is read, so nothing is read through the handle after it is freed. If the first BZ2_bzWriteClose fails, all five blocks are still alive and the second, with abandon 1, frees them. The callees are used only through their Specs, which did not need strengthening. The one extra stack premise is the permitted one (Finish.fits: a 256-byte object is placed below 2^64, in the memories with bzerr live), asked only of a close that finishes the stream; fits_reuse derives it for the default placement when E.addrBase and the live objects lie below 2^62. After.lean derives the precondition after BZ2_bzReadOpen, BZ2_bzRead, BZ2_bzWriteOpen and BZ2_bzWrite, failed reads and writes included. Example.lean runs the linked library on named files, stdin and stdout, with failed first closes, and shows the stack bound is tight (5312 bytes stops with Stop.stack). Checked: the task's check printed 'checking: BZ2_bzclose' and 'check-task: BZ2_bzclose: ok (L3)', exit 0; After.lean and Example.lean build; #print axioms on the record's four theorems, fits_reuse and the four After.lean theorems lists only propext, Classical.choice and Quot.sound; git status is clean and the diff has only fn/BZ2_bzclose/ and results/BZ2_bzclose.toml; the C citations were re-read against upstream/.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T04:17:02Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T04:17:02Z",
+    "kind": "review",
+    "nonce": "3d7ee6d9cd78066c",
+    "spec": "be205680951702fd",
+    "spec_rev": "0e2437cc8d91a93a4583c02010327ebc80c2d899",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzclose/e1",
