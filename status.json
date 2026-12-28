@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed a proved null-handle/non-null-bzerror return with its exact zero store, building on the prior null-bzerror and stack theorems. Reviewer check: checking: BZ2_bzWriteClose64; check-task: BZ2_bzWriteClose64: ok (L0). Git worktree is clean; all three files in origin/master...HEAD are allowed.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T01:33:38Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T01:33:38Z",
+    "kind": "work",
+    "nonce": "6ee91574c0abb8da",
+    "spec": "c1fe231d0c306aef",
+    "spec_rev": "2c8bcd3af5f89e11a3a02073655159b275f2c528",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzWriteClose64/e1",
