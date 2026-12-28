@@ -5,31 +5,18 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2bd7c-e991-7921-a286-c1d5213eadff",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-28T16:40:48Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "All three requested theorems are proved. No remaining work.",
-    "spec": "b40df2745a5968e1",
-    "summary": "Proved and committed linked_spec for unRLE_obuf_to_output_SMALL, BZ2_decompress and BZ2_bzDecompress using the existing Specs, linked callees and symbolic fuel bounds. The proofs preserve allocator outcomes and object histories across positive link depths and require only the external Fprintf contract on base for the parser and stream. The required reviewer command returned \"linked specs ok\". The audit checked 49 linked theorems and reported \"[propext, Classical.choice, Quot.sound]\" for each new theorem. Git showed only the three new Linked modules and reported \"nothing to commit, working tree clean\".",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-28T16:41:09Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-28T16:46:18Z",
-    "kind": "review",
-    "nonce": "a9a1a6b5d4ee13c6",
-    "spec": "b40df2745a5968e1",
-    "spec_rev": "de6c215c0e0020302ba2c7abce243cb00aec0e2b",
+    "at": "2026-12-28T16:49:22Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "15b3f1e42ddb518dc6dc12987c4ef0ee26fdf089",
+    "summary": "All three requested linked_spec theorems use the existing function Specs at the linked call and cover every depth from their stated bounds. Their only new external hypothesis is Fprintf on base; no Specs or result records changed. The three changed modules built successfully, and a direct axiom audit found only propext, Classical.choice and Quot.sound. The full all-module check was stopped after it spent over two minutes rebuilding unrelated dependencies; the narrowed check of all changed modules passed.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-link/decompress/e1",
     "draft": false,
