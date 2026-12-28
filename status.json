@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Proved L4 and termination for BZ2_bzBuffToBuffCompress. The exported Lean contract relates the lifted call to Stream.Compress.run with one FINISH, accounts for output bytes, length, cleanup and the 5408-byte stack bound, and proves that the format reader recovers the entire input on BZ_OK. Derived the signed block counter bound from sourceLen and extended the reused allocator contract for level nine. Checked success, short and zero-capacity output, no progress, and a stack 16 bytes below the bound. The requested reviewer command printed \"checking: BZ2_bzBuffToBuffCompress\" and \"check-task: BZ2_bzBuffToBuffCompress: ok (L4)\". Rechecked the C citations and all 17 changed paths. git diff --check passed and git status reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T00:43:06Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T00:43:06Z",
+    "kind": "review",
+    "nonce": "120cf0c9316c3dd3",
+    "spec": "7840155e5085fe9e",
+    "spec_rev": "cb4f7649bcd5e9db0a1b9ccf215d8bba30683453",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffCompress/e1",
