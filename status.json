@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 3c2939c73: proved BZ2_bzReadClose_no_arrays, which gives the bounded lifted run, Oracle Post and preservation of every stdio stream for read handles before block-array allocation, plus null and writing handles. Checked lake build +fn.BZ2_bzReadClose.After: Build completed successfully (7131 jobs). Ran the exact reviewer command: check-task: BZ2_bzReadClose: ok (L1). git diff --check passed; git status is clean; git diff --stat origin/master...HEAD contains only allowed fn/BZ2_bzReadClose and results/BZ2_bzReadClose files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T00:57:07Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T00:57:07Z",
+    "kind": "work",
+    "nonce": "8b0fdcaac1108993",
+    "spec": "5194d065cbab6f75",
+    "spec_rev": "bfff1b48fba9a3f7eb279c669ce8e0ce8b0f582b",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzReadClose/e1",
