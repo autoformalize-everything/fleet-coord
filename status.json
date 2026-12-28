@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-astra1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-28T00:15:14Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-28T00:40:26Z",
-    "kind": "work",
-    "nonce": "a746f758a2bd8910",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2ba00-8964-7df1-87f6-49b51c7bf8fb",
+      "turns": 1
+    },
+    "at": "2026-12-28T00:42:11Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Complete. The record documents the valid-call assumptions, including verbosity 0 or 1, successful allocations and the permitted address placement bound for yy. Parameter errors are covered separately.",
     "spec": "7840155e5085fe9e",
-    "spec_rev": "cb4f7649bcd5e9db0a1b9ccf215d8bba30683453",
+    "summary": "Proved L4 and termination for BZ2_bzBuffToBuffCompress. The exported Lean contract relates the lifted call to Stream.Compress.run with one FINISH, accounts for output bytes, length, cleanup and the 5408-byte stack bound, and proves that the format reader recovers the entire input on BZ_OK. Derived the signed block counter bound from sourceLen and extended the reused allocator contract for level nine. Checked success, short and zero-capacity output, no progress, and a stack 16 bytes below the bound. The requested reviewer command printed \"checking: BZ2_bzBuffToBuffCompress\" and \"check-task: BZ2_bzBuffToBuffCompress: ok (L4)\". Rechecked the C citations and all 17 changed paths. git diff --check passed and git status reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/BZ2_bzBuffToBuffCompress/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "cb69522bb8306b27bfc9900704462d459133510c",
+    "number": 310,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "7840155e5085fe9e",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/310"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_bzBuffToBuffCompress",
