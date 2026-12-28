@@ -5,31 +5,29 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2ba70-584b-7d03-9215-5194e211b6a4",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-28T02:28:59Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "None; L4 is not expected for an individual close call.",
-    "spec": "a8cbcb7dbc0cee3f",
-    "summary": "Proved BZ2_bzWriteClose to L3 via BZ2_bzWriteClose64.Spec, including the Oracle low-counter projection, stack theorem, and 5312/5296-byte example. Committed d8b7f90d9. Reviewer command reported: checking: BZ2_bzWriteClose; check-task: BZ2_bzWriteClose: ok (L3). Git status was clean; diff against origin/master contains only five allowed bridge function/result files.",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-28T02:29:26Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-28T02:34:39Z",
-    "kind": "review",
-    "nonce": "fba09a8578dacb72",
-    "spec": "a8cbcb7dbc0cee3f",
-    "spec_rev": "d49d7d1cd05951be01f4fe409d29d8c676e04340",
+    "at": "2026-12-28T02:37:35Z",
+    "comments": [
+      {
+        "body": "The existential `q` loses part of the callee guarantee the task asks `Spec` to retain. On success `BZ2_bzWriteClose64.WriterPost.result` ties `w.counts` in the represented writer before teardown to the actual `writeClose64` reply. Two replies differing only in `inHi` or `outHi` have the same projection, so this `Post` only ties the low halves to the Oracle. Use `let q := Bzip2.Oracle.Stdio.writeClose64 x.handle (x.abandon != 0) x.alloc` in place of `\u2203 q`, retaining both the callee `Post` and the projection equality. `call_run` already obtains exactly that `hp`.",
+        "line": 27,
+        "path": "projects/bzip2/bridge/fn/BZ2_bzWriteClose/Spec.lean"
+      },
+      {
+        "body": "Referencing `BZ2_bzWriteClose64.Pre` leaves caller restrictions unstated. In particular, the task explicitly requires the record to state that the 256-byte placement ends strictly below 2^64 in every `Grown` memory of each `Reached` compressor call, including stdio allocations. Describe `Pre.ready`, the optional error slot, the reader and writer representation and slot separation requirements, and when `LoopPre` applies (a writer with zero abandon, clear file error and `BZ_OK` last error). Include its empty input, compressor history, verbosity below 2, table and counter restrictions, per-pass block number below 2^31 and placement bound. The callee\u2019s record already spells these out and can be adapted for null high pointers.",
+        "line": 15,
+        "path": "projects/bzip2/bridge/results/BZ2_bzWriteClose.toml"
+      }
+    ],
+    "epoch": 2,
+    "outcome": "changes",
+    "reviewed_sha": "d8b7f90d9ecf83293eec1e9a25253bde12f7e095",
+    "summary": "The task check passed at L3. The proof runs the generated wrapper, calls BZ2_bzWriteClose64 through its Spec with both high pointers null, applies the named Oracle and establishes termination. The retry used by BZ2_bzclose is covered, and the stated L4 blocker is accurate. Please preserve the full Oracle-indexed callee postcondition on success and spell out the inherited preconditions in the results record.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzWriteClose/e1",
     "draft": false,
@@ -41,7 +39,7 @@
     "spec": "a8cbcb7dbc0cee3f",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/314"
   },
-  "rounds": 0,
+  "rounds": 1,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_bzWriteClose",
   "v": 1
