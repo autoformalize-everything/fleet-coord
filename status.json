@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -26,7 +26,16 @@
     "summary": "The task check passed at L3. The proof runs the generated wrapper, calls BZ2_bzWriteClose64 through its Spec with both high pointers null, applies the named Oracle and establishes termination. The retry used by BZ2_bzclose is covered, and the stated L4 blocker is accurate. Please preserve the full Oracle-indexed callee postcondition on success and spell out the inherited preconditions in the results record.",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T02:38:02Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T02:38:02Z",
+    "kind": "work",
+    "nonce": "704c3557cb5ec700",
+    "spec": "a8cbcb7dbc0cee3f",
+    "spec_rev": "d49d7d1cd05951be01f4fe409d29d8c676e04340",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzWriteClose/e1",
