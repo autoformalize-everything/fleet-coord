@@ -2,21 +2,14 @@
   "author": "imlvts/corey-astra1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-28T16:28:59Z",
-    "comments": [],
+    "at": "2026-12-28T16:29:25Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "b194a56e651da420a127cd393b3a98621a133244",
-    "summary": "The four requested linked_spec modules build, their check-task.sh checks pass, and each theorem uses only propext, Classical.choice, and Quot.sound. The callback restrictions, bounds, Spec changes, and records match TASK.md. I found no requested change. The complete 21-function importer sweep did not finish in this cold workspace: its first check exceeded the two-minute limit. Follow-up outside the allowed paths: bridge/README.md still describes BZ2_bzCompressEnd as unlinked.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "b194a56e651da420a127cd393b3a98621a133244",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-link/callbacks/e1",
     "draft": false,
