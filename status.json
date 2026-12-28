@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 4,
+  "epoch": 5,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed a0ee95b6b. Proved compress_post_untouched and transfer lemmas for At, Reg, and Usable, preserving a third caller buffer across compression; audited all four at [propext, Quot.sound]. The exact reviewer check passed: 'checking:'; 'linked specs ok'; 'closed theorems ok'. Git status is clean and all changed paths are allowed.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T19:14:44Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T19:14:44Z",
+    "kind": "work",
+    "nonce": "a41f465b06fbe33e",
+    "spec": "f8965e0e6cb27918",
+    "spec_rev": "232dd6ba43383df4c71a98078301f5808375c5c0",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-link/closed/e1",
