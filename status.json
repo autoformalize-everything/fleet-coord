@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sol1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-28T15:20:29Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-28T15:50:42Z",
-    "kind": "work",
-    "nonce": "82806d60d9bb99c2",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2bd3d-558c-7c83-a0c4-304287549ba1",
+      "turns": 2
+    },
+    "at": "2026-12-28T15:54:56Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "417356f901c2f7ab",
-    "spec_rev": "729f5db8436ef25ae791a831e1f440692f1f2711",
+    "summary": "Completed all 15 linked_spec theorems. Added BZ2_compressBlock, handle_compress, and BZ2_bzCompress in commit 502010831, following the earlier 12 proofs in 54381159f. The linked-spec audit passed with only [propext, Classical.choice, Quot.sound] for the new theorems. The exact reviewer command reported \"check-task: BZ2_compressBlock: ok (L2)\", \"check-task: bsPutUInt32: ok (L1)\", and \"linked specs ok\". Git status was clean; all 17 changed files are within the allowed paths.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/bridge-link/compress/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "50201083127364d408379e8a5fef593ad1a0ff86",
+    "number": 318,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "417356f901c2f7ab",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/318"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/bridge-link/compress",
