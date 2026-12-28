@@ -5,44 +5,34 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "model": null
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2b9fe-682d-7fe0-a1f5-04618e3a3269",
+      "turns": 1
     },
-    "at": "2026-12-28T00:07:09Z",
-    "comments": [
-      {
-        "body": "For a read handle, `Post` specifies each freed object only as `live = false`; it permits arbitrary changes to its bytes, size, address, kind, and writable flag. The bridge's L2 rule requires the final memory to be given exactly. Export the precise `gone` memory result already proved by `run_read`, or an equivalent field that states the final state of every freed object (including the state-pointer clear) as well as the existing frame for other objects, and carry it through `Spec`.",
-        "line": 118,
-        "path": "projects/bzip2/bridge/fn/BZ2_bzReadClose/Contract.lean"
-      },
-      {
-        "body": "The Oracle's read-close result leaves the file open, but `Closed.streams` establishes preservation of `L.Holds` only if this extra footprint condition is supplied. `Pre` and `pre_after_read` do not supply it for reads that allocated block arrays, so the exported L3 `Spec` cannot establish that the same file remains open for every read the task asks to cover; the record also acknowledges that `BZ2_bzclose` needs this. Prove unconditional stream preservation for every read state admitted by `Pre`, with a condition that `pre_after_read` can establish for real callers. If that cannot be proved within this task's allowed files, record the lower level actually established rather than claiming L2/L3 refinement of the full Oracle state.",
-        "line": 127,
-        "path": "projects/bzip2/bridge/fn/BZ2_bzReadClose/Contract.lean"
-      }
-    ],
-    "epoch": 2,
-    "outcome": "changes",
-    "reviewed_sha": "6e7346da1e8d4783c436e62a913d25dade7458cc",
-    "summary": "The proof runs the lifted C function, uses the named callee Specs, and establishes termination and that the read handle, decompressor state, and existing arrays are freed. The exported L2/L3 postcondition is weaker than the required Oracle memory result. The required check was started, but its cold Lean build had not completed within the short review window.",
-    "worker": "imlvts/corey-daybreak1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-28T00:12:53Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-28T00:23:03Z",
-    "kind": "work",
-    "nonce": "a521be3278aef41f",
+    "at": "2026-12-28T00:24:23Z",
+    "debug": {
+      "detail": "Stdio.Contract permits ownership of bytes beyond a block array extent; CloseAt.apart and pre_after_read do not exclude that footprint, so the current Post cannot show that every Oracle stream remains open.",
+      "kind": "task",
+      "verify_log": "checking: BZ2_bzReadClose\ncheck-task: BZ2_bzReadClose: ok (L1)\n",
+      "verify_ok": true
+    },
+    "epoch": 3,
+    "outcome": "partial",
+    "progress": "L2/L3 remain: establish unconditional stream preservation for reads with block arrays through a caller-usable ownership contract, then prove full Oracle refinement.",
     "spec": "5194d065cbab6f75",
-    "spec_rev": "cb4f7649bcd5e9db0a1b9ccf215d8bba30683453",
+    "summary": "Committed 241d65496: exported the exact final memory for read-handle close in Closed.memory and proved BZ2_bzReadClose_frees; recorded the supported L1 level. Ran the required reviewer command: check-task: BZ2_bzReadClose: ok (L1). git status is clean and git diff --stat origin/master...HEAD contains only allowed bridge/fn and bridge/results files.",
     "worker": "imlvts/corey-daybreak1"
   },
+  "lease": null,
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzReadClose/e1",
-    "draft": false,
+    "draft": true,
     "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
     "gh_user": "imlvts",
-    "head_sha": "6e7346da1e8d4783c436e62a913d25dade7458cc",
+    "head_sha": "241d6549682dd905ec05457d32cce576ccffcc7b",
     "number": 308,
     "repo": "autoformalize-everything/afe-oss",
     "spec": "5194d065cbab6f75",
