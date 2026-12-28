@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 6,
+  "epoch": 7,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 94a49095d. Proved compress_post_decoder_source, decoder_inputs_of_compress, and compress_post_decoder_targets; roundtrip_closed now checks the third buffer and length word in initial caller memory and derives the decoder source from compression's Post. The existing 64 linked_spec theorems, compress_closed, decompress_closed, conditional roundtrip_closed, and sample_closed_premises remain proved. The exact reviewer check printed 'checking:', 'linked specs ok', and 'closed theorems ok'. The new handoff theorems and all three closed theorems audited with only propext, Classical.choice, and Quot.sound. Git status is clean and all changed paths are allowed.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T19:54:33Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T19:54:33Z",
+    "kind": "work",
+    "nonce": "57bb77ba4e22a0d2",
+    "spec": "f8965e0e6cb27918",
+    "spec_rev": "232dd6ba43383df4c71a98078301f5808375c5c0",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-link/closed/e1",
