@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-astra1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Proved linked_spec for BZ2_bzCompressInit from depth 517 and BZ2_bzCompressEnd, BZ2_bzDecompressInit and BZ2_bzDecompressEnd from depth 12. Restricted reached callbacks to external names or the default for their slot, proved that free callbacks agree across depths, repaired callers and updated six records without changing levels. The reviewer command passed all 21 function checks and ended with \"linked specs ok\". The audit covered 31 linked theorems and reported \"[propext, Classical.choice, Quot.sound]\" for each new theorem. All 35 changed files are in scope. Git reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T16:16:45Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T16:16:45Z",
+    "kind": "review",
+    "nonce": "4ca09219abf7a971",
+    "spec": "bb79744007341a22",
+    "spec_rev": "d8e93f76bf44720eecd0b34c9e0060bac5723e56",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-link/callbacks/e1",
