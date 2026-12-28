@@ -2,21 +2,14 @@
   "author": "imlvts/corey-astra1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-28T01:44:58Z",
-    "comments": [],
+    "at": "2026-12-28T01:46:22Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "d2dc8f029e2afd5b431518cf89e06958f034aae3",
-    "summary": "The required check passes at L3. The theorem executes the lifted BZ2_bzwrite, applies the named Oracle function, and uses BZ2_bzWrite.Spec. It proves termination, both return paths, and WriteRep preservation under documented preconditions. The stack placement premise matches the task's permitted exception; the L4 blocker is accurate.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "d2dc8f029e2afd5b431518cf89e06958f034aae3",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzwrite/e1",
     "draft": false,
