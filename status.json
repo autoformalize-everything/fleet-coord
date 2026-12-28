@@ -1,6 +1,6 @@
 {
   "author": null,
-  "epoch": 2,
+  "epoch": 3,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 5c22343c5: proved decompress_closed_from for arbitrary memory with preserved generated tables, and roundtrip_closed composing linked compression and decompression under a post-compression decoder-buffer/address handoff premise. Checked exact reviewer command: 'linked specs ok' and 'closed theorems ok'. Axiom audit: 'Bzip2.Bridge.Closed.roundtrip_closed axioms: [propext, Classical.choice, Quot.sound]'. Git status is clean and all changed paths are allowed.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T18:36:24Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T18:36:24Z",
+    "kind": "work",
+    "nonce": "b513f1b28710d30d",
+    "spec": "f8965e0e6cb27918",
+    "spec_rev": "232dd6ba43383df4c71a98078301f5808375c5c0",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-link/closed/e1",
