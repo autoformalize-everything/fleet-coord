@@ -3,33 +3,19 @@
   "epoch": 4,
   "last": {
     "agent": {
-      "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2ba48-5b0b-7c23-a1ab-581f065131a7",
-      "turns": 1
+      "model": "claude-opus-5-6"
     },
-    "at": "2026-12-28T02:03:58Z",
-    "epoch": 3,
-    "outcome": "success",
-    "progress": "All requested L3 work is committed. The results record explains the L4 limitation and the permitted placement premise.",
-    "spec": "c1fe231d0c306aef",
-    "summary": "Proved termination and L3 refinement of BZ2_bzWriteClose64 against Bzip2.Oracle.Stdio.writeClose64 for all return paths under the recorded preconditions. Exported Spec and entry_spec, proved retry preconditions on writer errors and teardown on success, and checked the tight 5312-byte stack bound with linked examples. The requested reviewer command reported \"checking: BZ2_bzWriteClose64\" and \"check-task: BZ2_bzWriteClose64: ok (L3)\". Reviewed the C citations and git diff --stat origin/master...HEAD. Only allowed files changed, git diff --check passed and git status reported \"nothing to commit, working tree clean\".",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-28T02:06:44Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-28T02:11:53Z",
-    "kind": "review",
-    "nonce": "4df7d945e6184909",
-    "spec": "c1fe231d0c306aef",
-    "spec_rev": "693c54498140f16b8204e873b600e57b0d222d3f",
+    "at": "2026-12-28T02:16:12Z",
+    "comments": [],
+    "epoch": 4,
+    "outcome": "approve",
+    "reviewed_sha": "6d44ad503c1d31214b4835498d3f25e7dd53e706",
+    "summary": "Approve. BZ2_bzWriteClose64 is at L3 as recorded.\n\nWhat I ran, on 6d44ad503:\n- projects/bzip2/bridge/check-task.sh BZ2_bzWriteClose64: \"ok (L3)\", exit 0. No other function's directory differs from the merge base and none imports this one, so the task's check covers only this function.\n- #print axioms on the three recorded theorems and WriterPost.retry: only propext, Classical.choice and Quot.sound. fits_reuse: propext and Quot.sound.\n- git merge-tree with the current origin/master: no conflict. I did not rebuild on the merged tree.\n\nWhat I judged by reading:\n- Subject and level. BZ2_bzWriteClose64_refines is about `lifted`, entry_spec about `entry`, and both apply Bzip2.Oracle.Stdio.writeClose64 itself. Lifted.lean is unchanged. The library callees enter only through BZ2_bzCompress.Spec, BZ2_bzCompressEnd.Spec and default_bzfree.Spec, which are the entries of `uses`.\n- Coverage. A null handle, a reading handle, an initial file error, a compressor error, a write error, a flush error and success are all covered, for abandon zero and not. bzerror and each counter are independently optional, and may alias each other. The order of the stores is kept. The failure cases return WriteRep and Slots, and WriterPost.retry derives StackRoom and Pre for the second close, which is what BZ2_bzclose does (bzlib.c:1525-1527).\n- Preconditions. The fields of Pre, Slots and LoopPre are all in the record. LoopPre is asked only when the call enters the finish loop. LoopPre.empty is not a restriction on real callers: a write that returns BZ_OK leaves no unused input, and a failed one leaves lastErr or the sticky file error set, so the loop is not entered. The Free premise is the free clause of Heap in fn/BZ2_bzBuffToBuffDecompress/Heap.lean.\n- Placement. LoopPre.fits is the exception the task allows. It speaks of E.stackPlace only, covers the memories after whatever the stdio calls allocate, is stated in Spec (through Pre) and in the record, and fits_reuse derives it for the default placement.\n- Termination. The statement gives k <= fuelBound and holds for any extra fuel; potFin rules out the exhausted-fuel branch of finishLoop. terminates = true is right.\n- Stack. 5312 is BZ2_bzCompress's bound with no frame of its own. Example.lean returns with 5312 bytes and stops with Stop.stack at 5296.\n- blocked. True: the theorems in proofs/Bzip2/Proofs/Stdio.lean that reach Bzip2.Spec are about whole sequences of calls.\n\nOptional, not requested:\n- `blocked` could also name close_ok (proofs/Bzip2/Proofs/Stdio/Write.lean:589). It is about a single successful close, but concludes the internal invariant SInv and mentions no Bzip2.Spec constant, so it does not give L4 as it stands.\n- A lemma that derives LoopPre from the postconditions of BZ2_bzWriteOpen and BZ2_bzWrite (able_open and Post.next give most of it) would help whoever links a whole write session.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzWriteClose64/e1",
     "draft": false,
