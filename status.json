@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "effort": "high",
@@ -18,7 +18,16 @@
     "summary": "BZ2_bzReadClose (bzlib.c:1146-1160) is at L3 against Bzip2.Oracle.Stdio.readClose, with termination and a stack bound of 0. Theorems: BZ2_bzReadClose_refines, BZ2_bzReadClose_safe, entry_spec, BZ2_bzReadClose_stack. They cover a null handle, a handle opened for writing (BZ_SEQUENCE_ERROR, nothing freed) and a read handle, with bzerror null or not. For a read handle, the bzFile, the DState and the block arrays that there were have ended, each freed once, and no other byte has changed but *bzerror. pre_after_read (After.lean) proves the precondition from what any call of BZ2_bzRead leaves, whatever it returned; pre_after_open does so after BZ2_bzReadOpen, assuming the bzFile's address is one C allows. One conclusion is conditional: after a read handle is closed, 'every stream still holds its file' needs that if the C library owns a byte of a freed object, it owns its first byte. This is proved for footprints made of whole objects (the model's) and for handles without block arrays. In general BZ2_bzRead's Post does not give it once the arrays exist, because CloseAt.apart in fn/BZ2_bzReadOpen covers only the arrays' own bytes. I did not change that definition: this function calls neither BZ2_bzReadOpen nor BZ2_bzRead, so the task's exception does not cover it. The record says this under notes and followups. Example.lean discharges all the callee assumptions in a concrete environment (closes) and runs the lifted code after ten kinds of outcome, nine of them compared with the Oracle (all but BZ_MEM_ERROR). Checked: the task's check command printed 'checking: BZ2_bzReadClose', 'check-task: BZ2_bzReadClose: ok (L3)', exit 0. git status is clean, and only files under fn/BZ2_bzReadClose/ and results/BZ2_bzReadClose.toml changed.",
     "worker": "imlvts/corey-opus"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T00:00:55Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T00:00:55Z",
+    "kind": "review",
+    "nonce": "412578ad39d4f500",
+    "spec": "5194d065cbab6f75",
+    "spec_rev": "cb4f7649bcd5e9db0a1b9ccf215d8bba30683453",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzReadClose/e1",
