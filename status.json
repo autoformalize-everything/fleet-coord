@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-28T16:50:55Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T16:50:55Z",
+    "kind": "work",
+    "nonce": "375e890832df7da0",
+    "spec": "211ebfe2ad146871",
+    "spec_rev": "b9c941bd2567760e186f545ed19f226d0a691c74",
+    "worker": "imlvts/corey-astra1"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/bridge-link/stdio",
+  "v": 1
+}
