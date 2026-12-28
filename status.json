@@ -1,19 +1,36 @@
 {
-  "author": null,
+  "author": "imlvts/corey-opus",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-27T23:43:02Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-27T23:58:13Z",
-    "kind": "work",
-    "nonce": "5356102f4127acfb",
+  "last": {
+    "agent": {
+      "effort": "high",
+      "exit": 0,
+      "model": "claude-opus-5-6",
+      "reason": "exit",
+      "session": "e1a6a762-93a6-4e47-b1b9-38d66c415689",
+      "turns": 1
+    },
+    "at": "2026-12-28T00:00:38Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "Nothing is left for L3. Follow-up outside this task's scope: strengthen CloseAt.apart in fn/BZ2_bzReadOpen/Handle.lean to whole objects and repair fn/BZ2_bzRead, which removes the condition on the streams. BZ2_bzclose needs it, because it calls fclose on the file after this function (bzlib.c:1530-1533). L4 is not expected: proofs/ has no theorem that relates readClose alone to a Bzip2.Spec constant.",
     "spec": "5194d065cbab6f75",
-    "spec_rev": "0f2746c0621bf2a5d41c5ac70bcc7d64c659181a",
+    "summary": "BZ2_bzReadClose (bzlib.c:1146-1160) is at L3 against Bzip2.Oracle.Stdio.readClose, with termination and a stack bound of 0. Theorems: BZ2_bzReadClose_refines, BZ2_bzReadClose_safe, entry_spec, BZ2_bzReadClose_stack. They cover a null handle, a handle opened for writing (BZ_SEQUENCE_ERROR, nothing freed) and a read handle, with bzerror null or not. For a read handle, the bzFile, the DState and the block arrays that there were have ended, each freed once, and no other byte has changed but *bzerror. pre_after_read (After.lean) proves the precondition from what any call of BZ2_bzRead leaves, whatever it returned; pre_after_open does so after BZ2_bzReadOpen, assuming the bzFile's address is one C allows. One conclusion is conditional: after a read handle is closed, 'every stream still holds its file' needs that if the C library owns a byte of a freed object, it owns its first byte. This is proved for footprints made of whole objects (the model's) and for handles without block arrays. In general BZ2_bzRead's Post does not give it once the arrays exist, because CloseAt.apart in fn/BZ2_bzReadOpen covers only the arrays' own bytes. I did not change that definition: this function calls neither BZ2_bzReadOpen nor BZ2_bzRead, so the task's exception does not cover it. The record says this under notes and followups. Example.lean discharges all the callee assumptions in a concrete environment (closes) and runs the lifted code after ten kinds of outcome, nine of them compared with the Oracle (all but BZ_MEM_ERROR). Checked: the task's check command printed 'checking: BZ2_bzReadClose', 'check-task: BZ2_bzReadClose: ok (L3)', exit 0. git status is clean, and only files under fn/BZ2_bzReadClose/ and results/BZ2_bzReadClose.toml changed.",
     "worker": "imlvts/corey-opus"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/BZ2_bzReadClose/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "6e7346da1e8d4783c436e62a913d25dade7458cc",
+    "number": 308,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "5194d065cbab6f75",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/308"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_bzReadClose",
