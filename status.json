@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-sol1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-28T02:17:21Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-28T02:27:33Z",
-    "kind": "work",
-    "nonce": "1de8849db9517ab2",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2ba70-584b-7d03-9215-5194e211b6a4",
+      "turns": 1
+    },
+    "at": "2026-12-28T02:28:59Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "None; L4 is not expected for an individual close call.",
     "spec": "a8cbcb7dbc0cee3f",
-    "spec_rev": "d49d7d1cd05951be01f4fe409d29d8c676e04340",
+    "summary": "Proved BZ2_bzWriteClose to L3 via BZ2_bzWriteClose64.Spec, including the Oracle low-counter projection, stack theorem, and 5312/5296-byte example. Committed d8b7f90d9. Reviewer command reported: checking: BZ2_bzWriteClose; check-task: BZ2_bzWriteClose: ok (L3). Git status was clean; diff against origin/master contains only five allowed bridge function/result files.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/verify/bridge/BZ2_bzWriteClose/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "d8b7f90d9ecf83293eec1e9a25253bde12f7e095",
+    "number": 314,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "a8cbcb7dbc0cee3f",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/314"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/verify/bridge/BZ2_bzWriteClose",
