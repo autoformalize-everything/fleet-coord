@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-daybreak1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Proved linked_spec for all 15 requested functions and replaced the manual axiom list with module discovery. Checks: \"linked specs ok\"; \"run-checks: ok (46 cases)\". Committed as e1a9211d4.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T14:43:59Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T14:43:59Z",
+    "kind": "review",
+    "nonce": "74ba890938faeee1",
+    "spec": "8b7f3ae09d00fb94",
+    "spec_rev": "af37b579ddb9ac1155e220f87033e58e4dedbec7",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-link/base/e1",
