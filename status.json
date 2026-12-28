@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-astra1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-28T15:20:13Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-28T16:15:27Z",
-    "kind": "work",
-    "nonce": "39e0a3268104bf8e",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2bd3d-17d2-7422-b707-84c8be27cbfb",
+      "turns": 1
+    },
+    "at": "2026-12-28T16:15:39Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "All requested proofs and checks are complete. Out-of-scope follow-up: update bridge/README.md under Linking proofs to list the four linked functions and replace the old BZ2_bzCompressEnd limitation.",
     "spec": "bb79744007341a22",
-    "spec_rev": "729f5db8436ef25ae791a831e1f440692f1f2711",
+    "summary": "Proved linked_spec for BZ2_bzCompressInit from depth 517 and BZ2_bzCompressEnd, BZ2_bzDecompressInit and BZ2_bzDecompressEnd from depth 12. Restricted reached callbacks to external names or the default for their slot, proved that free callbacks agree across depths, repaired callers and updated six records without changing levels. The reviewer command passed all 21 function checks and ended with \"linked specs ok\". The audit covered 31 linked theorems and reported \"[propext, Classical.choice, Quot.sound]\" for each new theorem. All 35 changed files are in scope. Git reported \"nothing to commit, working tree clean\".",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/bridge-link/callbacks/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "b194a56e651da420a127cd393b3a98621a133244",
+    "number": 319,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "bb79744007341a22",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/319"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/bridge-link/callbacks",
