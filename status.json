@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 3,
+  "epoch": 4,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 241d65496: exported the exact final memory for read-handle close in Closed.memory and proved BZ2_bzReadClose_frees; recorded the supported L1 level. Ran the required reviewer command: check-task: BZ2_bzReadClose: ok (L1). git status is clean and git diff --stat origin/master...HEAD contains only allowed bridge/fn and bridge/results files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T00:24:29Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T00:24:29Z",
+    "kind": "work",
+    "nonce": "f43b994f9c27868b",
+    "spec": "5194d065cbab6f75",
+    "spec_rev": "cb4f7649bcd5e9db0a1b9ccf215d8bba30683453",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzReadClose/e1",
