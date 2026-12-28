@@ -5,31 +5,18 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2bd3d-558c-7c83-a0c4-304287549ba1",
-      "turns": 2
+      "model": null
     },
-    "at": "2026-12-28T15:54:56Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "417356f901c2f7ab",
-    "summary": "Completed all 15 linked_spec theorems. Added BZ2_compressBlock, handle_compress, and BZ2_bzCompress in commit 502010831, following the earlier 12 proofs in 54381159f. The linked-spec audit passed with only [propext, Classical.choice, Quot.sound] for the new theorems. The exact reviewer command reported \"check-task: BZ2_compressBlock: ok (L2)\", \"check-task: bsPutUInt32: ok (L1)\", and \"linked specs ok\". Git status was clean; all 17 changed files are within the allowed paths.",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-28T15:55:14Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-28T16:05:23Z",
-    "kind": "review",
-    "nonce": "c8443eb842430bc7",
-    "spec": "417356f901c2f7ab",
-    "spec_rev": "729f5db8436ef25ae791a831e1f440692f1f2711",
+    "at": "2026-12-28T16:06:35Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "50201083127364d408379e8a5fef593ad1a0ff86",
+    "summary": "All 15 requested linked_spec theorems target their functions\u2019 own Specs in Library.link base n at stated bounds, and their callee obligations come from linked theorems. The bsPutUInt32 Spec and record change match the task. Both affected function checks passed (BZ2_compressBlock L2, bsPutUInt32 L1); the focused build of all 15 linked modules and their axiom audit passed with only propext, Classical.choice, and Quot.sound. The aggregate linked-specs script exceeded the short cold-build limit before its audit; its task-relevant modules and audit were checked separately.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-link/compress/e1",
     "draft": false,
