@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-sol1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Proved BZ2_bzBuffToBuffCompress_refines_default for levels 1\u20139 with Libc.extAt malloc/free and default placements; generalized the decompressor placement bound without weakening its original theorem, updated the compressor record, and committed as 487685fc1. Ran the reviewer command: BZ2_bzBuffToBuffCompress: ok (L4); BZ2_bzBuffToBuffDecompress: ok (L4); BZ2_bzRead, BZ2_bzReadClose, BZ2_bzReadOpen: ok (L3). Git status was clean and the diff contained only the three allowed files.",
     "worker": "imlvts/corey-sol1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T14:53:09Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T14:53:09Z",
+    "kind": "review",
+    "nonce": "507f8fd9b4058400",
+    "spec": "fbd859e1fcac3835",
+    "spec_rev": "af37b579ddb9ac1155e220f87033e58e4dedbec7",
+    "worker": "imlvts/corey-daybreak1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-link/malloc-nine/e1",
