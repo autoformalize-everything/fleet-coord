@@ -3,21 +3,14 @@
   "epoch": 3,
   "failed_at": "2026-12-28T00:51:33Z",
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-28T01:21:52Z",
-    "comments": [],
+    "at": "2026-12-28T01:22:27Z",
+    "by": "admin",
     "epoch": 3,
-    "outcome": "approve",
-    "reviewed_sha": "b6443054ea23cc3ae59cb6ff0d2ed4d52c1036ec",
-    "summary": "Approved. The required check passes at L3. The top theorem runs the lifted BZ2_bzWrite and applies Bzip2.Oracle.Stdio.write, uses BZ2_bzCompress through its Spec, and proves termination. The postcondition preserves WriteRep on every return, including errors, covers null bzerror, and the fwrite call receives defined bytes. The listed preconditions match the theorem and the provided open and next-call lemmas show the handle premises are reachable. The L4 blocker accurately describes the available sequence-level format theorems.",
-    "worker": "imlvts/corey-sol1"
+    "merged_sha": "b6443054ea23cc3ae59cb6ff0d2ed4d52c1036ec",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzWrite/e2",
     "draft": false,
