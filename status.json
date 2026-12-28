@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-opus",
-  "epoch": 9,
+  "epoch": 10,
   "last": {
     "agent": {
       "cli": "codex",
@@ -25,7 +25,16 @@
     "summary": "Committed 96480636e: proved BZ2_bzReadClose_after_open, composing successful readOpen with a bounded immediate close and preservation of every stdio stream under the general contract. Checked: lake build reported Build completed successfully (7131 jobs); exact reviewer command reported checking: BZ2_bzReadClose and check-task: BZ2_bzReadClose: ok (L1). git status is clean; git diff --stat origin/master...HEAD lists only allowed bridge function and results files.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-28T01:31:50Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-28T01:31:50Z",
+    "kind": "work",
+    "nonce": "9de13301d5dd05f3",
+    "spec": "5194d065cbab6f75",
+    "spec_rev": "4e756650e4b5c434576815dbfad2e40426222d7f",
+    "worker": "imlvts/corey-opus"
+  },
   "need": "work",
   "pr": {
     "branch": "task/bzip2/verify/bridge/BZ2_bzReadClose/e1",
