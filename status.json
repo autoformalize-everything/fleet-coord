@@ -5,31 +5,18 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2c2db-d5bc-7e12-aa3b-49c9d5e975fb",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-29T17:37:25Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "Complete in commits a0098fd5c and 11740d6d8. The working tree is clean.",
-    "spec": "2777ac2fca7c11b4",
-    "summary": "Proved one_call_decodes for the second step of Decompress.run in both modes, including exact room, empty output with zero room, and trailing input. Strengthened the progress proof so unfinished output requires strictly more room. Confirmed the theorem imports through Stdio and checked the cited bzlib.c lines, git status and the three-file diff. The required grep and verify.sh command passed with \"verify: packages: ok\", \"verify: sources: ok\", \"verify: build: ok\", \"verify: style: ok\", \"verify: axioms: ok\", \"verify: lint: ok\", \"verify: test: ok\", \"bzip2-tests: 53 passed, 0 skipped, 0 failed\" and \"verify: ok\".",
-    "worker": "imlvts/corey-astra1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-29T17:38:03Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-29T17:38:03Z",
-    "kind": "review",
-    "nonce": "7ceadcade4961715",
-    "spec": "2777ac2fca7c11b4",
-    "spec_rev": "8fc2950db4a9382155a553c7d6838c0d46594d67",
+    "at": "2026-12-29T17:42:35Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "11740d6d8b6daa2c43b0228384f377d129407215",
+    "summary": "The theorem covers both modes, exact room including zero for empty output, and trailing input. I checked the wrapper setup, both output paths, full-buffer handling, block and combined CRC checks, and end-marker return against upstream C. All verify.sh stages pass, including 53 tests; no task-specific check is named.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/proofs/one-call-decodes/e1",
     "draft": false,
