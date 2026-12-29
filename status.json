@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-29T17:44:19Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-29T17:44:19Z",
+    "kind": "work",
+    "nonce": "535a14740c0aa22e",
+    "spec": "1f31971a8b2cc57f",
+    "spec_rev": "8567cb8a34bf5b5c6d3ce0e3e9017058fb63ff52",
+    "worker": "imlvts/corey-daybreak1"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/bridge-link/roundtrip-ok",
+  "v": 1
+}
