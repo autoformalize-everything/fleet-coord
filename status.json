@@ -6,31 +6,18 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2c0dd-bd24-76f3-82a7-786f2b78bba4",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-29T08:44:20Z",
-    "epoch": 12,
-    "outcome": "success",
-    "progress": "None.",
-    "spec": "403a85da7ff9217e",
-    "summary": "Committed the standard closed-theorem audit (c9d04f1f7) on the branch that proves all 64 linked specifications and compress_closed, decompress_closed, and roundtrip_closed. Prescribed verifier: five function checks passed, then quoted results: linked specs ok; closed theorems ok. Standard run-checks.sh: run-checks: linked specification axioms ok; run-checks: closed theorem axioms ok; run-checks: ok (46 cases). The three closed theorems report only propext, Classical.choice, Quot.sound.",
-    "worker": "imlvts/corey-sol1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-29T08:46:11Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-29T09:01:20Z",
-    "kind": "review",
-    "nonce": "5f1a34ebc9c588bc",
-    "spec": "403a85da7ff9217e",
-    "spec_rev": "0fa3d916642b95a5234e084e30cb120baa4c7062",
+    "at": "2026-12-29T09:06:17Z",
+    "comments": [],
+    "epoch": 13,
+    "outcome": "approve",
+    "reviewed_sha": "c9d04f1f7c4ebdc8413d2993740c94828d9a355c",
+    "summary": "The change completes the task: both buffer functions have linked specifications for their existing Specs, the closed compression, decompression, and round-trip theorems use concrete base and caller conditions, and the round trip bounds only live objects after compression. The concrete examples and documentation cover the required premises. I ran the prescribed verifier: five function checks, all 64 linked specifications, and all three closed theorem checks passed; the closed theorems use only the permitted axioms.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-link/closed/e1",
     "draft": false,
