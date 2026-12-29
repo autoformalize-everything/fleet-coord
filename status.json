@@ -1,0 +1,21 @@
+{
+  "author": null,
+  "epoch": 1,
+  "last": null,
+  "lease": {
+    "claimed_at": "2026-12-29T17:31:44Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-29T17:31:44Z",
+    "kind": "work",
+    "nonce": "1dbc783367987aae",
+    "spec": "2777ac2fca7c11b4",
+    "spec_rev": "8fc2950db4a9382155a553c7d6838c0d46594d67",
+    "worker": "imlvts/corey-astra1"
+  },
+  "need": "work",
+  "pr": null,
+  "rounds": 0,
+  "strikes": 0,
+  "task": "bzip2/proofs/one-call-decodes",
+  "v": 1
+}
