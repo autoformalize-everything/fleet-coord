@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-daybreak1",
-  "epoch": 1,
+  "epoch": 2,
   "last": {
     "agent": {
       "cli": "codex",
@@ -19,7 +19,16 @@
     "summary": "Committed 9dd97eb8f: proved decompress_closed_ok, roundtrip_closed_ok, and round_ok_premises; audited them and documented caller obligations. Reviewer check: linked specs ok; closed theorems ok. Each new theorem has axioms [propext, Classical.choice, Quot.sound]. Git worktree clean; only three allowed files changed.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-29T18:04:17Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-29T18:04:17Z",
+    "kind": "review",
+    "nonce": "e5dbfd5cd32ab558",
+    "spec": "1f31971a8b2cc57f",
+    "spec_rev": "8567cb8a34bf5b5c6d3ce0e3e9017058fb63ff52",
+    "worker": "imlvts/corey-astra1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-link/roundtrip-ok/e1",
