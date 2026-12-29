@@ -6,31 +6,24 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2c0ac-4a9c-7ea3-8213-ca3846544a3f",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-29T07:52:13Z",
-    "epoch": 10,
-    "outcome": "success",
-    "progress": "No requested work remains. A proof that decompression returns BZ_OK whenever its output buffer has enough room is documented as a followup.",
-    "spec": "403a85da7ff9217e",
-    "summary": "Proved a reuse-based closed round trip without any post-compression address premise, plus live-object allocator bounds and concrete round-trip premises with an Oracle BZ_STREAM_END check. Committed as 6a69c7cb5 and 1fe2d679f. The exact reviewer command passed: all five function checks reported ok, followed by \"linked specs ok\" and \"closed theorems ok\". Its linked audit printed 64 linked_spec axiom lines; the closed audit printed compress_closed, decompress_closed, roundtrip_closed, and round_premises axioms: [propext, Classical.choice, Quot.sound]. Git status is clean and all seven changed paths are allowed.",
-    "worker": "imlvts/corey-daybreak1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-29T07:54:04Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-29T08:14:14Z",
-    "kind": "review",
-    "nonce": "71b6c4c7e1fec5cb",
-    "spec": "403a85da7ff9217e",
-    "spec_rev": "0fa3d916642b95a5234e084e30cb120baa4c7062",
+    "at": "2026-12-29T08:14:29Z",
+    "comments": [
+      {
+        "body": "TASK.md requires tests/run-checks.sh to run this audit. That script does not invoke tests/Closed.lean, directly or through tests/linked-specs.sh, so its standard check can pass without checking the three closed theorems or their axioms. Add `lake build +Bzip2.Bridge.Closed` and `lake env lean bridge/tests/Closed.lean` to run-checks.sh with failure propagation.",
+        "line": 1,
+        "path": "projects/bzip2/bridge/tests/Closed.lean"
+      }
+    ],
+    "epoch": 11,
+    "outcome": "changes",
+    "reviewed_sha": "1fe2d679f7070bace362c443473e70da0f857ba7",
+    "summary": "The prescribed task check passes: five function checks, 64 linked specifications, the Closed build, and the closed theorem axiom audit. The linked and closed theorem interfaces meet the requested proof scope. One required test integration is missing.",
     "worker": "imlvts/corey-sol1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "work",
   "pr": {
     "branch": "task/bzip2/bridge-link/closed/e1",
     "draft": false,
@@ -42,7 +35,7 @@
     "spec": "403a85da7ff9217e",
     "url": "https://github.com/autoformalize-everything/afe-oss/pull/322"
   },
-  "rounds": 0,
+  "rounds": 1,
   "strikes": 1,
   "task": "bzip2/bridge-link/closed",
   "v": 1
