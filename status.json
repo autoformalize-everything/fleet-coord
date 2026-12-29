@@ -2,21 +2,14 @@
   "author": "imlvts/corey-daybreak1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-29T18:17:07Z",
-    "comments": [],
+    "at": "2026-12-29T18:17:34Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "9dd97eb8fb4794f7f7bb804db1026f3e5aa5746c",
-    "summary": "The task check passed for all 64 linked specifications and the closed theorems. Each new theorem uses only propext, Classical.choice and Quot.sound. The proofs establish BZ_OK, the length word and the output bytes for a valid first stream and for a successful compression followed by decompression, including exact fits. The second call runs in the memory left by the first, and round_ok_premises verifies the concrete layout. Existing statements, function specs and record levels are unchanged. The README covers the requested items. One optional clarification for callers is that the destination bytes must be disjoint from both the source and the length word, while the source and length word may overlap.",
-    "worker": "imlvts/corey-astra1"
+    "merged_sha": "9dd97eb8fb4794f7f7bb804db1026f3e5aa5746c",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/bridge-link/roundtrip-ok/e1",
     "draft": false,
