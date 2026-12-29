@@ -1,19 +1,37 @@
 {
-  "author": null,
+  "author": "imlvts/corey-daybreak1",
   "epoch": 1,
-  "last": null,
-  "lease": {
-    "claimed_at": "2026-12-29T17:44:19Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-29T17:59:29Z",
-    "kind": "work",
-    "nonce": "535a14740c0aa22e",
+  "last": {
+    "agent": {
+      "cli": "codex",
+      "effort": "high",
+      "exit": 0,
+      "model": null,
+      "reason": "exit",
+      "session": "01a2c2e7-5a14-7e82-a4a1-7c13b903816c",
+      "turns": 1
+    },
+    "at": "2026-12-29T18:03:18Z",
+    "epoch": 1,
+    "outcome": "success",
+    "progress": "",
     "spec": "1f31971a8b2cc57f",
-    "spec_rev": "8567cb8a34bf5b5c6d3ce0e3e9017058fb63ff52",
+    "summary": "Committed 9dd97eb8f: proved decompress_closed_ok, roundtrip_closed_ok, and round_ok_premises; audited them and documented caller obligations. Reviewer check: linked specs ok; closed theorems ok. Each new theorem has axioms [propext, Classical.choice, Quot.sound]. Git worktree clean; only three allowed files changed.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "need": "work",
-  "pr": null,
+  "lease": null,
+  "need": "review",
+  "pr": {
+    "branch": "task/bzip2/bridge-link/roundtrip-ok/e1",
+    "draft": false,
+    "fetch": "git@github.com:autoformalize-everything/afe-oss.git",
+    "gh_user": "imlvts",
+    "head_sha": "9dd97eb8fb4794f7f7bb804db1026f3e5aa5746c",
+    "number": 324,
+    "repo": "autoformalize-everything/afe-oss",
+    "spec": "1f31971a8b2cc57f",
+    "url": "https://github.com/autoformalize-everything/afe-oss/pull/324"
+  },
   "rounds": 0,
   "strikes": 0,
   "task": "bzip2/bridge-link/roundtrip-ok",
