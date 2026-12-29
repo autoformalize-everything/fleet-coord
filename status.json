@@ -2,21 +2,14 @@
   "author": "imlvts/corey-astra1",
   "epoch": 2,
   "last": {
-    "agent": {
-      "cli": "codex",
-      "effort": "high",
-      "model": null
-    },
-    "at": "2026-12-29T17:42:35Z",
-    "comments": [],
+    "at": "2026-12-29T17:42:59Z",
+    "by": "admin",
     "epoch": 2,
-    "outcome": "approve",
-    "reviewed_sha": "11740d6d8b6daa2c43b0228384f377d129407215",
-    "summary": "The theorem covers both modes, exact room including zero for empty output, and trailing input. I checked the wrapper setup, both output paths, full-buffer handling, block and combined CRC checks, and end-marker return against upstream C. All verify.sh stages pass, including 53 tests; no task-specific check is named.",
-    "worker": "imlvts/corey-daybreak1"
+    "merged_sha": "11740d6d8b6daa2c43b0228384f377d129407215",
+    "outcome": "accepted"
   },
   "lease": null,
-  "need": "merge",
+  "need": "done",
   "pr": {
     "branch": "task/bzip2/proofs/one-call-decodes/e1",
     "draft": false,
