@@ -5,31 +5,18 @@
     "agent": {
       "cli": "codex",
       "effort": "high",
-      "exit": 0,
-      "model": null,
-      "reason": "exit",
-      "session": "01a2c2e7-5a14-7e82-a4a1-7c13b903816c",
-      "turns": 1
+      "model": null
     },
-    "at": "2026-12-29T18:03:18Z",
-    "epoch": 1,
-    "outcome": "success",
-    "progress": "",
-    "spec": "1f31971a8b2cc57f",
-    "summary": "Committed 9dd97eb8f: proved decompress_closed_ok, roundtrip_closed_ok, and round_ok_premises; audited them and documented caller obligations. Reviewer check: linked specs ok; closed theorems ok. Each new theorem has axioms [propext, Classical.choice, Quot.sound]. Git worktree clean; only three allowed files changed.",
-    "worker": "imlvts/corey-daybreak1"
-  },
-  "lease": {
-    "claimed_at": "2026-12-29T18:04:17Z",
-    "gh_user": "imlvts",
-    "heartbeat_at": "2026-12-29T18:14:26Z",
-    "kind": "review",
-    "nonce": "e5dbfd5cd32ab558",
-    "spec": "1f31971a8b2cc57f",
-    "spec_rev": "8567cb8a34bf5b5c6d3ce0e3e9017058fb63ff52",
+    "at": "2026-12-29T18:17:07Z",
+    "comments": [],
+    "epoch": 2,
+    "outcome": "approve",
+    "reviewed_sha": "9dd97eb8fb4794f7f7bb804db1026f3e5aa5746c",
+    "summary": "The task check passed for all 64 linked specifications and the closed theorems. Each new theorem uses only propext, Classical.choice and Quot.sound. The proofs establish BZ_OK, the length word and the output bytes for a valid first stream and for a successful compression followed by decompression, including exact fits. The second call runs in the memory left by the first, and round_ok_premises verifies the concrete layout. Existing statements, function specs and record levels are unchanged. The README covers the requested items. One optional clarification for callers is that the destination bytes must be disjoint from both the source and the length word, while the source and length word may overlap.",
     "worker": "imlvts/corey-astra1"
   },
-  "need": "review",
+  "lease": null,
+  "need": "merge",
   "pr": {
     "branch": "task/bzip2/bridge-link/roundtrip-ok/e1",
     "draft": false,
