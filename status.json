@@ -1,6 +1,6 @@
 {
   "author": "imlvts/corey-daybreak1",
-  "epoch": 10,
+  "epoch": 11,
   "failed_at": "2026-12-28T21:03:20Z",
   "last": {
     "agent": {
@@ -20,7 +20,16 @@
     "summary": "Proved a reuse-based closed round trip without any post-compression address premise, plus live-object allocator bounds and concrete round-trip premises with an Oracle BZ_STREAM_END check. Committed as 6a69c7cb5 and 1fe2d679f. The exact reviewer command passed: all five function checks reported ok, followed by \"linked specs ok\" and \"closed theorems ok\". Its linked audit printed 64 linked_spec axiom lines; the closed audit printed compress_closed, decompress_closed, roundtrip_closed, and round_premises axioms: [propext, Classical.choice, Quot.sound]. Git status is clean and all seven changed paths are allowed.",
     "worker": "imlvts/corey-daybreak1"
   },
-  "lease": null,
+  "lease": {
+    "claimed_at": "2026-12-29T07:54:04Z",
+    "gh_user": "imlvts",
+    "heartbeat_at": "2026-12-29T07:54:04Z",
+    "kind": "review",
+    "nonce": "71b6c4c7e1fec5cb",
+    "spec": "403a85da7ff9217e",
+    "spec_rev": "0fa3d916642b95a5234e084e30cb120baa4c7062",
+    "worker": "imlvts/corey-sol1"
+  },
   "need": "review",
   "pr": {
     "branch": "task/bzip2/bridge-link/closed/e1",
